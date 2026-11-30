@@ -25,13 +25,20 @@ Programming Lab 2026 の Team Project 1 で使う starter code（研究の出発
 | Topic | テーマ名 | ディレクトリ | 主なアルゴリズム | README |
 | --- | --- | --- | --- | --- |
 | A1 | 線形探索と二分探索の性能比較 | `a1-search-algorithms/` | 線形探索・二分探索・探索回数・ソートを含めた探索戦略と損益分岐点（統合 Notebook [`A1_search_algorithms_starter.ipynb`](a1-search-algorithms/A1_search_algorithms_starter.ipynb)） | [README](a1-search-algorithms/README.md) |
-| A2 | 基本的なソートアルゴリズムの性能比較 | `a2-sorting-algorithms/` | バブルソート・選択ソート・挿入ソート | [README](a2-sorting-algorithms/README.md) |
+| A2 | 基本的なソートアルゴリズムの性能比較 | `a2-sorting-algorithms/` | バブル・選択・挿入・マージ・クイックソート、操作回数・安定性・補助メモリ（統合 Notebook [`A2_sorting_algorithms_starter.ipynb`](a2-sorting-algorithms/A2_sorting_algorithms_starter.ipynb)） | [README](a2-sorting-algorithms/README.md) |
 | A3 | スタックの実装方式と処理性能の比較 | `a3-stack-implementations/` | 固定長スタック（リスト）・deque 版スタック | [README](a3-stack-implementations/README.md) |
 | A4 | キューの実装方式と処理性能の比較 | `a4-queue-implementations/` | 固定長キュー（リングバッファ）・deque 版キュー | [README](a4-queue-implementations/README.md) |
 
 **A1 について：** A1「線形探索と二分探索の性能比較」は、1 つの Notebook（[`a1-search-algorithms/A1_search_algorithms_starter.ipynb`](a1-search-algorithms/A1_search_algorithms_starter.ipynb)）で進める自己完結型の教材です。教科書のサンプルコードは不要です。
 学生は Notebook の中で、探索回数つきの線形探索・二分探索、二分探索の最悪の探索回数、多数の探索の集計、ソートを含めた探索戦略の総時間と損益分岐点（必須 6 関数）を実装し、
 理論値と実測値の比較・データ条件による違い・探索戦略の比較を行います。lower/upper bound・範囲検索・補間探索・ジャンプ探索は選択課題、チーム独自開発は必須です。
+
+**A2 について：** A2「基本的なソートアルゴリズムの性能比較」は、1 つの Notebook（[`a2-sorting-algorithms/A2_sorting_algorithms_starter.ipynb`](a2-sorting-algorithms/A2_sorting_algorithms_starter.ipynb)）で進める自己完結型の教材です。教科書のサンプルコードは不要です。
+学生は Notebook の中で、バブル・選択・挿入ソート（Level 1、必須 3 関数）と、merge・マージソート・partition（Lomuto）・クイックソート（Level 2、必須 4 関数）を**自分で実装**し、
+データ数 N と実行時間、入力データの特性（ランダム・整列済み・逆順・ほぼ整列済み・重複が多い・すべて同じ値）、比較回数・書き込み回数と理論計算量、安定性と補助メモリ、Python 標準のソートとの比較の 5 つの実験を行います。
+比較回数・書き込み回数は教員提供のモジュールが自動で数えます。ヒープ・シェル・計数・3-way クイックソートは選択課題、チーム独自の研究（候補 A〜J）は必須です。
+A1 が探索、C5 が商品データの管理を扱うのに対し、A2 はソートアルゴリズムそのもの（動作原理・計算量・入力の特性・安定性・メモリ）を詳しく比べます。
+始め方は [A2 の README](a2-sorting-algorithms/README.md)、課題は [TASKS.md](a2-sorting-algorithms/TASKS.md) を読んでください。
 
 ### Team B：パズル・問題解決
 
@@ -135,7 +142,7 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 | Topic | 研究テーマ | 概念難易度 | 実装難易度 | 総合負荷 |
 |---|---|---|---|---|
 | A1 | 線形探索と二分探索の性能比較 ※7 | ★★☆☆☆ | ★★☆☆☆ | ★★★☆☆ |
-| A2 | 基本的なソートアルゴリズムの性能比較 | ★★☆☆☆ | ★★☆☆☆ | ★★☆☆☆ |
+| A2 | 基本的なソートアルゴリズムの性能比較 ※9 | ★★☆☆☆ | ★★★☆☆ | ★★★☆☆ |
 | A3 | スタックの実装方式と処理性能の比較 | ★☆☆☆☆ | ★★☆☆☆ | ★★☆☆☆ |
 | A4 | キューの実装方式と処理性能の比較 | ★★☆☆☆ | ★★☆☆☆ | ★★☆☆☆ |
 | B1 | ルービックキューブの解法アルゴリズムと計算量の比較 ※4 | ★★★★☆ | ★★★☆☆ | ★★★☆☆ |
@@ -167,6 +174,7 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 ※6 C4 は Core Research の代わりに、必須の 12 関数（ハッシュチェーン 8・Proof of Work 3・Merkle Root 1）・改ざん検出実験・PoW と Merkle Tree の計算量の比較・チーム独自開発（必須）を基準にしています。
 ※7 A1 は、基本的な探索アルゴリズムの概念・実装難易度は比較的低いが、前処理（ソート）を含む性能比較、損益分岐点の分析、独自の研究仮説による開発を必須とするため、総合負荷を中程度としています。
 ※8 C5 は Core Research の代わりに、必須の 14 関数（Level 1 の 7・Level 2 の 7）・実験 1〜5・チーム独自の研究（必須）を基準にしています。探索の概念は基本的ですが、改訂で商品の登録・削除とソート済みの索引の維持、失敗したときにデータを変えない在庫更新を必須にしたため、実装難易度を ★★☆☆☆ から ★★★☆☆ に上げています（2026-11-30 教員承認）。
+※9 A2 は Core Research の代わりに、必須の 7 関数（Level 1 の 3・Level 2 の 4）・実験 1〜5・チーム独自の研究（必須）を基準にしています。改訂でマージソート・クイックソート（再帰と分割統治）の実装、操作回数・安定性・補助メモリの実験、独自研究を必須にしたため、実装難易度と総合負荷を ★★☆☆☆ から ★★★☆☆ に上げています（2026-11-30 教員承認）。
 
 ### この表の読み方
 
@@ -181,12 +189,12 @@ Python 3 を使います。各トピックのディレクトリに移動して�
 
 ```bash
 git clone <このリポジトリの URL>
-cd programming-lab-2026-team-project-1-starter/a2-sorting-algorithms   # 担当トピックに移動
+cd programming-lab-2026-team-project-1-starter/a3-stack-implementations   # 担当トピックに移動
 
 python3 starter.py
 ```
 
-トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・B1・C2・C4・C5 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・C2・C4・C5 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
+トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
 
 ## 6. Google Colab Notebook の利用方法
 
@@ -238,12 +246,12 @@ python3 -m unittest discover -s tests -v
 <トピックのディレクトリ>/textbook/<ファイル名>.py
 ```
 
-例：原本の `chap06/bubble_sort1.py` → `a2-sorting-algorithms/textbook/bubble_sort1.py`
+例：原本の `chap04/fixed_stack.py` → `a3-stack-implementations/textbook/fixed_stack.py`
 
-各トピックのコードは `from textbook.bubble_sort1 import bubble_sort` のように import します。この配置にすれば、コードを変更せずに実行できます。
+各トピックのコードは `from textbook.fixed_stack import FixedStack` のように import します。この配置にすれば、コードを変更せずに実行できます。
 トピックごとに必要なファイルの一覧・コピーのコマンド例・確認方法は、各トピックの `README.md` の「教科書サンプルコードの準備（GitHub から clone した場合）」にあります。
 
-教科書のコードを使わないトピック（A1・B1・B2・C2・C4・C5・D1・D2・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
+教科書のコードを使わないトピック（A1・A2・B1・B2・C2・C4・C5・D1・D2・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
 
 ## 12. 著作権上の注意
 
