@@ -1,96 +1,75 @@
-# D2：距離計算と入力検証のテスト
+"""距離・コスト行列・ルートのコスト（D2-L1-1〜3）"""
 
+import copy
 import math
-import os
-import tempfile
 import unittest
-from pathlib import Path
 
-from distance import check_route, distance, route_distance
-from locations import delivery_ids, load_scenarios, validate_locations
-
-DATA_FILE = Path(__file__).parent.parent / "data" / "sample_deliveries.json"
-LOCS = {"Depot": (0, 0), "A": (3, 4), "B": (3, 0), "C": (0, 4)}
+from tests.common import euclid_matrix, random_asymmetric, tiny, tour_cost
+from tests.notebook_tasks import student
 
 
-class TestDistance(unittest.TestCase):
+class TestEuclidean(unittest.TestCase):
+    def test_values(self):
+        self.assertAlmostEqual(student.euclidean_distance((0, 0), (3, 4)), 5.0)
+        self.assertAlmostEqual(student.euclidean_distance((1.5, -2), (1.5, -2)), 0.0)
+        self.assertAlmostEqual(student.euclidean_distance((-1, -1), (2, 3)), 5.0)
+        self.assertAlmostEqual(student.euclidean_distance((0.1, 0.2), (0.4, 0.6)), 0.5)
 
-    def test_two_points(self):
-        """1. 2地点間のユークリッド距離"""
-        self.assertAlmostEqual(distance(LOCS, "Depot", "A"), 5.0)
-        self.assertAlmostEqual(distance(LOCS, "B", "C"), 5.0)
-        self.assertAlmostEqual(distance(LOCS, "A", "B"), 4.0)
-
-    def test_same_point(self):
-        """2. 同じ地点間の距離は 0"""
-        for location_id in LOCS:
-            self.assertEqual(distance(LOCS, location_id, location_id), 0.0)
-
-    def test_symmetric(self):
-        """3. 距離は対称"""
-        for a in LOCS:
-            for b in LOCS:
-                self.assertEqual(distance(LOCS, a, b), distance(LOCS, b, a))
-
-    def test_route_distance(self):
-        """4・5. ルートの総距離（配送拠点への帰着を含む）"""
-        # Depot → B → A → C → Depot = 3 + 4 + 3 + 4 = 14
-        self.assertAlmostEqual(route_distance(LOCS, "Depot", ["B", "A", "C"]), 14.0)
-        # Depot → A → B → C → Depot = 5 + 4 + 5 + 4 = 18（最後の C → Depot の 4 を含む）
-        self.assertAlmostEqual(route_distance(LOCS, "Depot", ["A", "B", "C"]), 18.0)
-
-    def test_no_deliveries(self):
-        """6. 配送先が0件なら総距離 0"""
-        self.assertEqual(route_distance({"Depot": (5, 5)}, "Depot", []), 0.0)
-        self.assertEqual(delivery_ids({"Depot": (5, 5)}, "Depot"), [])
-
-    def test_invalid_ids(self):
-        """7. 存在しない地点ID・重複・不足・配送拠点を含むルートは ValueError"""
+    def test_invalid(self):
         with self.assertRaises(ValueError):
-            distance(LOCS, "A", "Z")
-        for bad in [["A", "B", "Z"], ["A", "B", "B"], ["A", "B"], ["Depot", "A", "B", "C"], ["A", "B", "C", "A"]]:
-            with self.subTest(route=bad):
-                with self.assertRaises(ValueError):
-                    route_distance(LOCS, "Depot", bad)
-        check_route(LOCS, "Depot", ["C", "A", "B"])     # 正しいルートは例外にならない
+            student.euclidean_distance((0, 0, 0), (1, 1))
 
 
-class TestLocations(unittest.TestCase):
+class TestCostMatrix(unittest.TestCase):
+    def test_euclidean(self):
+        pts = tiny("town2")["points"]
+        before = copy.deepcopy(pts)
+        m = student.build_cost_matrix(pts)
+        self.assertEqual(pts, before)
+        exp = euclid_matrix(pts)
+        self.assertEqual(len(m), len(pts))
+        for i in range(len(pts)):
+            self.assertEqual(len(m[i]), len(pts))
+            for j in range(len(pts)):
+                self.assertAlmostEqual(m[i][j], exp[i][j])
 
-    def test_validate(self):
-        """配送拠点の存在、座標が有限の数値であること"""
-        validate_locations(LOCS, "Depot")
-        bad_cases = [
-            ({"A": (1, 2)}, "Depot"),                       # 配送拠点がない
-            ({"Depot": (0, 0), "A": (1,)}, "Depot"),        # 座標が2つでない
-            ({"Depot": (0, 0), "A": ("1", 2)}, "Depot"),    # 数値でない
-            ({"Depot": (0, 0), "A": (True, 2)}, "Depot"),   # bool は数値として扱わない
-            ({"Depot": (0, 0), "A": (math.nan, 2)}, "Depot"),
-            ({"Depot": (0, 0), "A": (math.inf, 2)}, "Depot"),
-        ]
-        for locations, depot in bad_cases:
-            with self.subTest(locations=locations):
-                with self.assertRaises(ValueError):
-                    validate_locations(locations, depot)
+    def test_manhattan_and_rows_are_separate(self):
+        m = student.build_cost_matrix([(0, 0), (3, 4), (1, 1)], "manhattan")
+        self.assertEqual(m[0][1], 7.0)
+        self.assertEqual(m[2][1], 5.0)
+        m[0][1] = 99
+        self.assertNotEqual(m[1][0], 99)
+        self.assertNotEqual(m[2][1], 99)
 
-    def test_load_sample(self):
-        """サンプルデータ：配送拠点1か所、配送先 5〜8 か所"""
-        for scenario in load_scenarios(DATA_FILE):
-            n = len(delivery_ids(scenario["locations"], scenario["depot"]))
-            self.assertTrue(5 <= n <= 8)
-            self.assertIn(scenario["depot"], scenario["locations"])
-
-    def test_duplicate_ids_in_json(self):
-        """JSON の地点IDの重複を検出する"""
-        text = ('{"scenarios": [{"name": "x", "description": "", "depot": "Depot",'
-                ' "locations": {"Depot": [0, 0], "A": [1, 1], "A": [2, 2]}}]}')
-        with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "deliveries.json")
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(text)
-            with self.assertRaises(ValueError):
-                load_scenarios(path)
+    def test_edge_cases(self):
+        self.assertEqual(student.build_cost_matrix([]), [])
+        self.assertEqual(student.build_cost_matrix([(1, 2)]), [[0.0]])
+        with self.assertRaises(ValueError):
+            student.build_cost_matrix([(0, 0)], "chebyshev")
 
 
-if __name__ == "__main__":
-    unittest.main()
+class TestRouteCost(unittest.TestCase):
+    def test_includes_return(self):
+        self.assertEqual(student.route_cost([1], [[0, 3], [4, 0]]), 7)
+        self.assertEqual(student.route_cost([], [[0.0]]), 0)
+        self.assertAlmostEqual(student.route_cost([1], euclid_matrix(tiny("single")["points"])), 10.0)
+
+    def test_direction_matters(self):
+        a = tiny("asymmetric")
+        r = a["expected"]["brute_force_route"]
+        self.assertEqual(student.route_cost(r, a["cost"]), 21)
+        self.assertEqual(student.route_cost(r[::-1], a["cost"]), 33)
+        for seed in range(5):
+            c = random_asymmetric(6, seed)
+            for route in ([1, 2, 3, 4, 5], [5, 3, 1, 2, 4]):
+                self.assertAlmostEqual(student.route_cost(route, c), tour_cost(route, c))
+
+    def test_other_depot_and_inf(self):
+        self.assertEqual(student.route_cost([0, 1], [[0, 1, 5], [1, 0, 2], [5, 2, 0]], 2), 8)
+        self.assertTrue(math.isinf(student.route_cost([1, 2, 3], tiny("unreachable_matrix")["cost"])))
+
+    def test_does_not_modify(self):
+        route, cost = [2, 1], [[0, 1, 2], [1, 0, 3], [2, 3, 0]]
+        before = copy.deepcopy((route, cost))
+        student.route_cost(route, cost)
+        self.assertEqual((route, cost), before)

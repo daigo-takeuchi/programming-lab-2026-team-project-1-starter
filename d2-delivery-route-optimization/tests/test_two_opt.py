@@ -1,81 +1,69 @@
-# D2：2-opt のテスト
-#
-# 部分反転（reverse_segment）のテストは常に実行する。
-# two_opt() のテストは、学生が実装するまでスキップされる（通常のテストは失敗しない）。
+"""2-opt（D2-L2-1）"""
 
+import copy
+import random
 import unittest
-from pathlib import Path
 
-import solvers
-from distance import route_distance
-from locations import delivery_ids, load_scenarios
-from two_opt import reverse_segment, two_opt
-
-DATA_FILE = Path(__file__).parent.parent / "data" / "sample_deliveries.json"
+import routedata
+from tests.common import euclid_matrix, optimum, random_asymmetric, tiny, tour_cost
+from tests.notebook_tasks import student
 
 
-class TestReverseSegment(unittest.TestCase):
-
-    def test_reverse(self):
-        """1. 部分反転が正しい"""
-        route = ["A", "B", "C", "D", "E"]
-        self.assertEqual(reverse_segment(route, 1, 2), ["A", "C", "B", "D", "E"])
-        self.assertEqual(reverse_segment(route, 1, 3), ["A", "D", "C", "B", "E"])
-        self.assertEqual(reverse_segment(route, 0, 4), ["E", "D", "C", "B", "A"])
-        self.assertEqual(reverse_segment(route, 2, 2), route)          # 1要素だけなら変わらない
-        self.assertEqual(route, ["A", "B", "C", "D", "E"])               # 元のリストは変更しない
-
-    def test_same_set_no_duplicates(self):
-        """2・3. 反転後も配送先の集合は変わらず、重複もない"""
-        route = ["A", "B", "C", "D", "E", "F"]
-        for i in range(len(route)):
-            for j in range(i, len(route)):
-                new = reverse_segment(route, i, j)
-                self.assertEqual(sorted(new), sorted(route))
-                self.assertEqual(len(set(new)), len(new))
-
-    def test_invalid_range(self):
-        """範囲外・i > j は ValueError"""
-        for i, j in [(-1, 2), (2, 1), (0, 5)]:
-            with self.assertRaises(ValueError):
-                reverse_segment(["A", "B", "C", "D", "E"], i, j)
-
-    def test_reverse_can_shorten_route(self):
-        """交差しているルートは、部分反転で短くなる（2-opt の基本原理）"""
-        locs = {"Depot": (0, 0), "A": (0, 2), "B": (2, 0), "C": (2, 2)}
-        crossed = ["A", "B", "C"]           # Depot→A→B→C→Depot は A–B と C–Depot が交差
-        fixed = reverse_segment(crossed, 1, 2)
-        self.assertEqual(fixed, ["A", "C", "B"])
-        self.assertLess(route_distance(locs, "Depot", fixed), route_distance(locs, "Depot", crossed))
+def is_local_optimum(r, cost):
+    c = tour_cost(r, cost)
+    return all(tour_cost(r[:i] + r[i:j + 1][::-1] + r[j + 1:], cost) >= c - 1e-9
+               for i in range(len(r)) for j in range(i + 1, len(r)))
 
 
 class TestTwoOpt(unittest.TestCase):
-    """4. two_opt() を実装したら実行されるテスト（未実装の間はスキップ）"""
+    def test_town2_reaches_optimum(self):
+        t = tiny("town2")
+        c = euclid_matrix(t["points"])
+        nn = t["expected"]["nearest_neighbor"]
+        route, evaluated = student.two_opt(nn, c)
+        self.assertAlmostEqual(tour_cost(route, c), t["expected"]["optimal_cost"], places=6)
+        self.assertGreater(evaluated, 0)
 
-    def setUp(self):
-        self.scenarios = load_scenarios(DATA_FILE)
-        try:
-            two_opt(["A"], {"Depot": (0, 0), "A": (1, 1)}, "Depot")
-        except NotImplementedError:
-            self.skipTest("two_opt は未実装")
+    def test_permutation_local_optimum_and_not_worse(self):
+        for seed in range(6):
+            pts = routedata.make_points(15, "uniform", seed)
+            c = euclid_matrix(pts)
+            start = list(range(1, 16))
+            random.Random(seed).shuffle(start)
+            before = list(start)
+            route, evaluated = student.two_opt(start, c)
+            self.assertEqual(start, before)                   # 入力を変えない
+            self.assertEqual(sorted(route), list(range(1, 16)))
+            self.assertLessEqual(tour_cost(route, c), tour_cost(start, c) + 1e-9)
+            self.assertTrue(is_local_optimum(route, c))
+            self.assertGreaterEqual(evaluated, 105)          # 少なくとも 1 周（15 × 14 / 2 候補）は評価する
 
-    def test_improves_and_stays_valid(self):
-        """改善後も正しいルートで、距離は初期ルート以下、最適解以上"""
-        for s in self.scenarios:
-            locs, depot = s["locations"], s["depot"]
-            optimum = solvers.brute_force(locs, depot)["distance"]
-            for initial in [solvers.nearest_neighbor(locs, depot)["route"],
-                            solvers.random_search(locs, depot, 1, seed=3)["route"]]:
-                result = two_opt(initial, locs, depot)
-                self.assertEqual(sorted(result["route"]), delivery_ids(locs, depot))
-                self.assertLessEqual(result["distance"], route_distance(locs, depot, initial) + 1e-9)
-                self.assertGreaterEqual(result["distance"], optimum - 1e-9)
-                self.assertAlmostEqual(result["distance"], route_distance(locs, depot, result["route"]))
+    def test_asymmetric(self):
+        a = tiny("asymmetric")
+        self.assertEqual(tour_cost(student.two_opt([1, 3, 2], a["cost"])[0], a["cost"]), 21)
+        for seed in range(6):
+            c = random_asymmetric(7, seed)
+            route, _ = student.two_opt([1, 2, 3, 4, 5, 6], c)
+            self.assertTrue(is_local_optimum(route, c), seed)
+            self.assertEqual(sorted(route), [1, 2, 3, 4, 5, 6])
 
-    # TODO：2-opt を実装したら、次のようなテストも追加してみよう
-    #   - 交差のあるルートを入力すると、交差のないルートが返る
-    #   - 2-opt の結果からは、どの (i, j) で反転しても短くならない（局所最適）
+    def test_other_depot(self):
+        pts = routedata.make_points(8, "uniform", 3)
+        c = euclid_matrix(pts)
+        route, _ = student.two_opt([0, 1, 2, 4, 5, 6, 7, 8], c, 3)
+        self.assertNotIn(3, route)
+        self.assertTrue(is_local_optimum_depot(route, c, 3))
+
+    def test_small(self):
+        self.assertEqual(student.two_opt([], [[0.0]])[0], [])
+        self.assertEqual(student.two_opt([1], [[0, 1], [1, 0]])[0], [1])
+        c = euclid_matrix(tiny("square4")["points"])
+        cc = copy.deepcopy(c)
+        self.assertAlmostEqual(tour_cost(student.two_opt([1, 3, 2], c)[0], c), optimum(c))
+        self.assertEqual(c, cc)
 
 
-if __name__ == "__main__":
-    unittest.main()
+def is_local_optimum_depot(r, cost, depot):
+    c = tour_cost(r, cost, depot)
+    return all(tour_cost(r[:i] + r[i:j + 1][::-1] + r[j + 1:], cost, depot) >= c - 1e-9
+               for i in range(len(r)) for j in range(i + 1, len(r)))
