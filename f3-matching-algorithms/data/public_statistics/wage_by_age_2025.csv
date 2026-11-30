@@ -1,0 +1,13 @@
+age_group,age_min,age_max,monthly_scheduled_earnings_man_yen,monthly_cash_earnings_man_yen,annual_special_earnings_man_yen,survey_year,source
+～19歳,,19,20.83,22.53,14.98,2025,wage_census_2025
+20～24歳,20,24,24.28,26.68,41.21,2025,wage_census_2025
+25～29歳,25,29,27.94,31.29,72.72,2025,wage_census_2025
+30～34歳,30,34,31.23,34.82,89.44,2025,wage_census_2025
+35～39歳,35,39,34.06,37.67,104.67,2025,wage_census_2025
+40～44歳,40,44,36.43,39.83,116.72,2025,wage_census_2025
+45～49歳,45,49,37.79,40.94,122.34,2025,wage_census_2025
+50～54歳,50,54,38.88,41.85,131.65,2025,wage_census_2025
+55～59歳,55,59,39.62,42.36,133.03,2025,wage_census_2025
+60～64歳,60,64,32.93,35.01,86.15,2025,wage_census_2025
+65～69歳,65,69,28.53,30.03,41.36,2025,wage_census_2025
+70歳～,70,,26.14,27.23,26.09,2025,wage_census_2025
