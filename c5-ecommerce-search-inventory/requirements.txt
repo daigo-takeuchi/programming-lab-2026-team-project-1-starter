@@ -1,0 +1,9 @@
+# C-5 統合 Starter：学生用の依存パッケージ（必要なものだけ）
+#
+# ipykernel  ：VS Code で Notebook（C5_ec_search_inventory_starter.ipynb）を実行するために必要です。
+# matplotlib ：グラフを表示します（なくても、文字の表示で課題を進められます）。
+#
+# 検索・在庫管理・測定・テストは、Python（3.10 以上）の標準ライブラリ（csv・random・bisect・time・tracemalloc など）だけで動きます。
+# NumPy・pandas・外部 API・データベースは使いません。
+ipykernel>=6.29
+matplotlib>=3.7
