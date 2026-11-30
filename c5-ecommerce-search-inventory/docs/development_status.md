@@ -7,10 +7,10 @@
 | 学生実装課題 | 18 関数（必須 14＝Level 1 の 7 ＋ Level 2 の 7、選択 4＝Level 3）。すべて Notebook の中 |
 | 実験 | 実験 1〜5（必須。教員提供のコードが学生の関数を使う）、独自研究（必須） |
 | 旧教材 | starter.py・products.py・search.py・sorting.py・inventory.py・benchmark.py・旧テスト・textbook/ を削除（`docs/textbook_dependency_audit.md`） |
-| 難易度 | 概念 ★2・実装 ★3（★2 から変更の提案）・総合負荷 ★3（親 README の ※8。教員の確認待ち） |
+| 難易度 | 概念 ★2・実装 ★3（★2 から変更）・総合負荷 ★3（親 README の ※8。2026-11-30 教員承認） |
 | 参照実装・誤りの例 | `solutions/`（Git 管理外）：参照実装 18 関数、誤りの例 33 種 |
 
-## 教員の判断を反映した設計（改訂時の判断）
+## 設計上の判断（2026-11-30 教員承認：実装難易度 ★3、ソートアルゴリズムの比較は独自研究の候補 I、商品IDは整数のまま）
 
 - データモデルは旧教材の `{"id": 整数, "name", "category", "price": 整数, "stock": 整数}` を維持（依頼文の例 `"P000001"` の文字列 ID にはしない）。Tiny データ `data/sample_products.csv`（20 件）も維持。
 - 旧 RQ2（価格順ソート）は `sort_by_price`（必須）として残した。ソートアルゴリズム自体の実装比較（旧 Advanced D、旧 Core 6 のバブル・選択ソート版）は A2 の中心課題なので、独自研究の候補 I に移した。
