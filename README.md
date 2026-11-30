@@ -54,7 +54,7 @@ Programming Lab 2026 の Team Project 1 で使う starter code（研究の出発
 | C2 | サイバー攻撃・障害に強いネットワーク構造の設計 | `c2-network-resilience/` | BFS・DFS・連結成分、障害シミュレーション（統合 Notebook [`C2_network_resilience_starter.ipynb`](c2-network-resilience/C2_network_resilience_starter.ipynb)） | [README](c2-network-resilience/README.md) |
 | C3 | RSA 暗号の仕組みと計算量 | `c3-rsa-cryptography/` | ユークリッドの互除法・拡張ユークリッド法・べき乗剰余 | [README](c3-rsa-cryptography/README.md) |
 | C4 | ブロックチェーンの仕組みと計算量 | `c4-blockchain-algorithms/` | SHA-256・ハッシュチェーン・改ざん検出・Proof of Work・Merkle Tree（統合 Notebook [`C4_blockchain_starter.ipynb`](c4-blockchain-algorithms/C4_blockchain_starter.ipynb)） | [README](c4-blockchain-algorithms/README.md) |
-| C5 | EC サイトの商品検索・在庫管理 | `c5-ecommerce-search-inventory/` | 線形探索・二分探索・ソート | [README](c5-ecommerce-search-inventory/README.md) |
+| C5 | EC サイトの商品検索・在庫管理 | `c5-ecommerce-search-inventory/` | 線形探索・二分探索・dict（ハッシュ表）の索引・条件検索・価格順の並べ替え・在庫更新と索引の維持（統合 Notebook [`C5_ec_search_inventory_starter.ipynb`](c5-ecommerce-search-inventory/C5_ec_search_inventory_starter.ipynb)） | [README](c5-ecommerce-search-inventory/README.md) |
 
 **C1 について：** C1 は、5 つのサブトピックを 1 つの Notebook（[`c1-web-attack-detection/C1_cybersecurity_starter.ipynb`](c1-web-attack-detection/C1_cybersecurity_starter.ipynb)）にまとめた教材です。**チームは担当する 1 テーマだけ**に取り組みます。
 
@@ -79,6 +79,13 @@ Programming Lab 2026 の Team Project 1 で使う starter code（研究の出発
 学生は Notebook の中で、ブロックのハッシュ計算・チェーンの構築と検証・改ざん箇所の検出（Level 1、必須）と、**Proof of Work**（条件・上限付きのマイニング・検証）と Merkle Root（Level 2、必須）を実装し、
 改ざん検出の実験、PoW の難易度と計算コスト（理論値 16ᵈ との比較）、Merkle Tree の計算量（Root の構築 O(N) と包含証明の検証 O(log N)）の比較、検証時間の Benchmark を行います。Merkle Proof などは選択課題、チーム独自開発は必須です。
 **教科書サンプルコードは不要です**（必要なパッケージは ipykernel と matplotlib だけ）。始め方は [C4 の README](c4-blockchain-algorithms/README.md)、課題は [TASKS.md](c4-blockchain-algorithms/TASKS.md) を読んでください。
+
+**C5 について：** C5「EC サイトの商品検索・在庫管理」は、1 つの Notebook（[`c5-ecommerce-search-inventory/C5_ec_search_inventory_starter.ipynb`](c5-ecommerce-search-inventory/C5_ec_search_inventory_starter.ipynb)）で進める自己完結型の教材です。
+架空の商品データ（合成データ）を list・ソート済み list・dict の 3 つの方式で管理し、「検索と在庫更新が繰り返される EC サイトでは、どのデータ構造とアルゴリズムの組み合わせが、正確性と処理効率の両面から適切か」を調べます（Web 画面・決済は作りません）。
+学生は Notebook の中で、商品IDの線形探索・ソート済みの索引と二分探索・dict の索引・カテゴリ検索・入荷・販売（Level 1、必須 7 関数）と、価格帯検索・価格順の並べ替え・低在庫の抽出・ソート済みの索引への挿入と削除・リストからの削除・商品情報の更新（Level 2、必須 7 関数）を実装し、
+商品数と検索時間、検索の成功率、索引の構築コストと検索回数による総コスト、更新（在庫・登録・削除）のコスト、検索と更新が混ざった業務（Read-heavy・Balanced・Update-heavy）の 5 つの実験を行います。商品名の部分一致・カテゴリ別の索引・複数条件の検索・カートの一括購入は選択課題、チーム独自の研究は必須です。
+A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探索を商品データの管理に使い、更新と索引の維持のコストを含めて比べます。
+**教科書サンプルコードは不要です**（必要なパッケージは ipykernel と matplotlib だけ）。始め方は [C5 の README](c5-ecommerce-search-inventory/README.md)、課題は [TASKS.md](c5-ecommerce-search-inventory/TASKS.md) を読んでください。
 
 ### Team D：社会インフラ・最適化
 
@@ -137,7 +144,7 @@ Programming Lab 2026 の Team Project 1 で使う starter code（研究の出発
 | C2 | サイバー攻撃・障害に強いネットワーク構造の設計 ※5 | ★★★☆☆ | ★★★☆☆ | ★★★☆☆ |
 | C3 | RSA 暗号の仕組みと計算量 | ★★★★☆ | ★★☆☆☆ | ★★★☆☆ |
 | C4 | ブロックチェーンの仕組みと計算量 ※6 | ★★★☆☆ | ★★★☆☆ | ★★★☆☆ |
-| C5 | EC サイトの商品検索・在庫管理 | ★★☆☆☆ | ★★☆☆☆ | ★★★☆☆ |
+| C5 | EC サイトの商品検索・在庫管理 ※8 | ★★☆☆☆ | ★★★☆☆ | ★★★☆☆ |
 | D1 | 携帯電話基地局・アンテナの最適配置 | ★★★☆☆ | ★★☆☆☆ | ★★★☆☆ |
 | D2 | 配送ルートの最適化 | ★★★☆☆ | ★★★☆☆ | ★★★★☆ |
 | D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 | ★★★★☆ | ★★☆☆☆ | ★★★★☆ |
@@ -159,6 +166,7 @@ Programming Lab 2026 の Team Project 1 で使う starter code（研究の出発
 ※5 C2 は Core Research の代わりに、Level 1（10 関数）・Level 2 の必須 4 関数・チーム独自開発（必須）を基準にしています。
 ※6 C4 は Core Research の代わりに、必須の 12 関数（ハッシュチェーン 8・Proof of Work 3・Merkle Root 1）・改ざん検出実験・PoW と Merkle Tree の計算量の比較・チーム独自開発（必須）を基準にしています。
 ※7 A1 は、基本的な探索アルゴリズムの概念・実装難易度は比較的低いが、前処理（ソート）を含む性能比較、損益分岐点の分析、独自の研究仮説による開発を必須とするため、総合負荷を中程度としています。
+※8 C5 は Core Research の代わりに、必須の 14 関数（Level 1 の 7・Level 2 の 7）・実験 1〜5・チーム独自の研究（必須）を基準にしています。探索の概念は基本的ですが、改訂で商品の登録・削除とソート済みの索引の維持、失敗したときにデータを変えない在庫更新を必須にしたため、実装難易度を ★★☆☆☆ から ★★★☆☆ に上げています（教員の確認待ち）。
 
 ### この表の読み方
 
@@ -178,7 +186,7 @@ cd programming-lab-2026-team-project-1-starter/a2-sorting-algorithms   # 担当�
 python3 starter.py
 ```
 
-トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・B1・C2・C4 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・C2・C4 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
+トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・B1・C2・C4・C5 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・C2・C4・C5 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
 
 ## 6. Google Colab Notebook の利用方法
 
@@ -235,7 +243,7 @@ python3 -m unittest discover -s tests -v
 各トピックのコードは `from textbook.bubble_sort1 import bubble_sort` のように import します。この配置にすれば、コードを変更せずに実行できます。
 トピックごとに必要なファイルの一覧・コピーのコマンド例・確認方法は、各トピックの `README.md` の「教科書サンプルコードの準備（GitHub から clone した場合）」にあります。
 
-教科書のコードを使わないトピック（A1・B1・B2・C2・C4・D1・D2・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
+教科書のコードを使わないトピック（A1・B1・B2・C2・C4・C5・D1・D2・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
 
 ## 12. 著作権上の注意
 
