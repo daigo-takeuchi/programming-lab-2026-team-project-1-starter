@@ -1,0 +1,601 @@
+soc_code,occupation,element_id,skill,scale_id,scale_name,value,recommend_suppress,not_relevant,date
+11-3021.00,Computer and Information Systems Managers,2.B.1.a,Social Perceptiveness,IM,Importance,3.62,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.a,Social Perceptiveness,LV,Level,3.75,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.b,Coordination,IM,Importance,3.75,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.b,Coordination,LV,Level,3.88,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.c,Persuasion,IM,Importance,3.12,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.c,Persuasion,LV,Level,3.50,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.d,Negotiation,IM,Importance,3.00,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.d,Negotiation,LV,Level,3.25,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.e,Instructing,IM,Importance,3.12,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.e,Instructing,LV,Level,3.88,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.f,Service Orientation,IM,Importance,2.88,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.1.f,Service Orientation,LV,Level,3.12,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.2.i,Complex Problem Solving,IM,Importance,3.75,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.2.i,Complex Problem Solving,LV,Level,3.88,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.a,Operations Analysis,IM,Importance,3.12,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.a,Operations Analysis,LV,Level,3.38,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.b,Technology Design,IM,Importance,2.50,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.b,Technology Design,LV,Level,2.00,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.c,Equipment Selection,IM,Importance,1.88,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.c,Equipment Selection,LV,Level,2.00,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.d,Installation,IM,Importance,1.00,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.d,Installation,LV,Level,0.00,N,Y,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.e,Programming,IM,Importance,2.75,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.e,Programming,LV,Level,2.62,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.g,Operations Monitoring,IM,Importance,2.88,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.g,Operations Monitoring,LV,Level,2.88,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.h,Operation and Control,IM,Importance,2.00,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.h,Operation and Control,LV,Level,1.62,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.j,Equipment Maintenance,IM,Importance,1.38,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.j,Equipment Maintenance,LV,Level,0.62,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.k,Troubleshooting,IM,Importance,2.50,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.k,Troubleshooting,LV,Level,2.50,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.l,Repairing,IM,Importance,1.50,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.l,Repairing,LV,Level,0.75,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.m,Quality Control Analysis,IM,Importance,2.75,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.3.m,Quality Control Analysis,LV,Level,3.00,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.4.e,Judgment and Decision Making,IM,Importance,3.88,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.4.e,Judgment and Decision Making,LV,Level,3.75,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.4.g,Systems Analysis,IM,Importance,3.62,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.4.g,Systems Analysis,LV,Level,3.50,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.4.h,Systems Evaluation,IM,Importance,3.62,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.4.h,Systems Evaluation,LV,Level,3.88,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.5.a,Time Management,IM,Importance,3.38,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.5.a,Time Management,LV,Level,3.75,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.5.b,Management of Financial Resources,IM,Importance,3.00,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.5.b,Management of Financial Resources,LV,Level,3.38,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.5.c,Management of Material Resources,IM,Importance,2.75,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.5.c,Management of Material Resources,LV,Level,3.12,N,N,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.5.d,Management of Personnel Resources,IM,Importance,3.62,N,,07/2016
+11-3021.00,Computer and Information Systems Managers,2.B.5.d,Management of Personnel Resources,LV,Level,3.75,N,N,07/2016
+15-1211.00,Computer Systems Analysts,2.B.1.a,Social Perceptiveness,IM,Importance,3.12,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.a,Social Perceptiveness,LV,Level,3.12,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.b,Coordination,IM,Importance,3.12,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.b,Coordination,LV,Level,3.25,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.c,Persuasion,IM,Importance,2.75,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.c,Persuasion,LV,Level,3.00,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.d,Negotiation,IM,Importance,2.50,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.d,Negotiation,LV,Level,2.50,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.e,Instructing,IM,Importance,2.88,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.e,Instructing,LV,Level,3.62,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.f,Service Orientation,IM,Importance,3.00,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.1.f,Service Orientation,LV,Level,3.00,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.2.i,Complex Problem Solving,IM,Importance,3.38,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.2.i,Complex Problem Solving,LV,Level,4.00,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.a,Operations Analysis,IM,Importance,3.00,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.a,Operations Analysis,LV,Level,3.75,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.b,Technology Design,IM,Importance,2.88,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.b,Technology Design,LV,Level,3.12,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.c,Equipment Selection,IM,Importance,2.25,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.c,Equipment Selection,LV,Level,2.38,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.d,Installation,IM,Importance,1.62,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.d,Installation,LV,Level,0.75,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.e,Programming,IM,Importance,3.25,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.e,Programming,LV,Level,4.00,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.g,Operations Monitoring,IM,Importance,3.00,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.g,Operations Monitoring,LV,Level,3.12,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.h,Operation and Control,IM,Importance,2.50,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.h,Operation and Control,LV,Level,2.50,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.j,Equipment Maintenance,IM,Importance,1.88,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.j,Equipment Maintenance,LV,Level,1.00,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.k,Troubleshooting,IM,Importance,3.12,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.k,Troubleshooting,LV,Level,3.88,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.l,Repairing,IM,Importance,1.88,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.l,Repairing,LV,Level,1.25,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.m,Quality Control Analysis,IM,Importance,3.00,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.3.m,Quality Control Analysis,LV,Level,3.50,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.4.e,Judgment and Decision Making,IM,Importance,3.62,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.4.e,Judgment and Decision Making,LV,Level,4.12,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.4.g,Systems Analysis,IM,Importance,3.75,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.4.g,Systems Analysis,LV,Level,4.00,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.4.h,Systems Evaluation,IM,Importance,3.75,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.4.h,Systems Evaluation,LV,Level,4.12,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.5.a,Time Management,IM,Importance,3.12,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.5.a,Time Management,LV,Level,3.38,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.5.b,Management of Financial Resources,IM,Importance,2.12,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.5.b,Management of Financial Resources,LV,Level,2.00,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.5.c,Management of Material Resources,IM,Importance,2.00,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.5.c,Management of Material Resources,LV,Level,1.75,N,N,08/2023
+15-1211.00,Computer Systems Analysts,2.B.5.d,Management of Personnel Resources,IM,Importance,2.88,N,,08/2023
+15-1211.00,Computer Systems Analysts,2.B.5.d,Management of Personnel Resources,LV,Level,3.00,N,N,08/2023
+15-1212.00,Information Security Analysts,2.B.1.a,Social Perceptiveness,IM,Importance,2.75,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.1.a,Social Perceptiveness,LV,Level,2.75,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.1.b,Coordination,IM,Importance,3.00,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.1.b,Coordination,LV,Level,3.00,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.1.c,Persuasion,IM,Importance,2.62,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.1.c,Persuasion,LV,Level,2.88,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.1.d,Negotiation,IM,Importance,2.62,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.1.d,Negotiation,LV,Level,2.75,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.1.e,Instructing,IM,Importance,2.88,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.1.e,Instructing,LV,Level,3.12,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.1.f,Service Orientation,IM,Importance,2.88,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.1.f,Service Orientation,LV,Level,2.75,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.2.i,Complex Problem Solving,IM,Importance,3.75,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.2.i,Complex Problem Solving,LV,Level,3.62,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.a,Operations Analysis,IM,Importance,2.50,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.a,Operations Analysis,LV,Level,2.50,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.b,Technology Design,IM,Importance,2.12,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.b,Technology Design,LV,Level,2.12,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.c,Equipment Selection,IM,Importance,1.75,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.c,Equipment Selection,LV,Level,1.00,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.d,Installation,IM,Importance,1.50,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.d,Installation,LV,Level,0.50,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.e,Programming,IM,Importance,2.62,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.e,Programming,LV,Level,2.25,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.g,Operations Monitoring,IM,Importance,3.00,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.g,Operations Monitoring,LV,Level,3.12,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.h,Operation and Control,IM,Importance,1.75,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.h,Operation and Control,LV,Level,0.88,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.j,Equipment Maintenance,IM,Importance,1.62,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.j,Equipment Maintenance,LV,Level,0.88,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.k,Troubleshooting,IM,Importance,2.12,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.k,Troubleshooting,LV,Level,1.88,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.l,Repairing,IM,Importance,1.62,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.l,Repairing,LV,Level,0.75,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.3.m,Quality Control Analysis,IM,Importance,3.00,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.3.m,Quality Control Analysis,LV,Level,3.12,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.4.e,Judgment and Decision Making,IM,Importance,3.38,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.4.e,Judgment and Decision Making,LV,Level,3.62,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.4.g,Systems Analysis,IM,Importance,3.38,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.4.g,Systems Analysis,LV,Level,3.38,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.4.h,Systems Evaluation,IM,Importance,3.00,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.4.h,Systems Evaluation,LV,Level,3.38,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.5.a,Time Management,IM,Importance,3.12,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.5.a,Time Management,LV,Level,3.12,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.5.b,Management of Financial Resources,IM,Importance,1.75,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.5.b,Management of Financial Resources,LV,Level,1.12,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.5.c,Management of Material Resources,IM,Importance,1.75,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.5.c,Management of Material Resources,LV,Level,1.00,N,N,08/2018
+15-1212.00,Information Security Analysts,2.B.5.d,Management of Personnel Resources,IM,Importance,2.88,N,,08/2018
+15-1212.00,Information Security Analysts,2.B.5.d,Management of Personnel Resources,LV,Level,2.88,N,N,08/2018
+15-1221.00,Computer and Information Research Scientists,2.B.1.a,Social Perceptiveness,IM,Importance,3.00,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.a,Social Perceptiveness,LV,Level,3.12,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.b,Coordination,IM,Importance,3.00,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.b,Coordination,LV,Level,3.75,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.c,Persuasion,IM,Importance,2.75,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.c,Persuasion,LV,Level,3.50,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.d,Negotiation,IM,Importance,2.50,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.d,Negotiation,LV,Level,2.62,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.e,Instructing,IM,Importance,3.00,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.e,Instructing,LV,Level,3.38,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.f,Service Orientation,IM,Importance,2.75,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.1.f,Service Orientation,LV,Level,2.88,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.2.i,Complex Problem Solving,IM,Importance,4.00,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.2.i,Complex Problem Solving,LV,Level,4.38,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.a,Operations Analysis,IM,Importance,3.12,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.a,Operations Analysis,LV,Level,3.88,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.b,Technology Design,IM,Importance,3.12,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.b,Technology Design,LV,Level,4.12,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.c,Equipment Selection,IM,Importance,1.88,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.c,Equipment Selection,LV,Level,1.75,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.d,Installation,IM,Importance,1.00,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.d,Installation,LV,Level,0.00,N,Y,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.e,Programming,IM,Importance,3.62,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.e,Programming,LV,Level,4.50,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.g,Operations Monitoring,IM,Importance,2.62,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.g,Operations Monitoring,LV,Level,2.75,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.h,Operation and Control,IM,Importance,2.00,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.h,Operation and Control,LV,Level,1.75,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.j,Equipment Maintenance,IM,Importance,1.12,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.j,Equipment Maintenance,LV,Level,0.25,N,Y,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.k,Troubleshooting,IM,Importance,2.38,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.k,Troubleshooting,LV,Level,3.00,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.l,Repairing,IM,Importance,1.12,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.l,Repairing,LV,Level,0.25,N,Y,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.m,Quality Control Analysis,IM,Importance,2.38,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.3.m,Quality Control Analysis,LV,Level,2.62,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.4.e,Judgment and Decision Making,IM,Importance,4.00,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.4.e,Judgment and Decision Making,LV,Level,4.62,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.4.g,Systems Analysis,IM,Importance,3.75,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.4.g,Systems Analysis,LV,Level,4.38,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.4.h,Systems Evaluation,IM,Importance,3.62,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.4.h,Systems Evaluation,LV,Level,4.88,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.5.a,Time Management,IM,Importance,3.38,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.5.a,Time Management,LV,Level,3.88,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.5.b,Management of Financial Resources,IM,Importance,2.50,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.5.b,Management of Financial Resources,LV,Level,2.88,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.5.c,Management of Material Resources,IM,Importance,2.25,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.5.c,Management of Material Resources,LV,Level,2.62,N,N,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.5.d,Management of Personnel Resources,IM,Importance,2.88,N,,08/2019
+15-1221.00,Computer and Information Research Scientists,2.B.5.d,Management of Personnel Resources,LV,Level,3.62,N,N,08/2019
+15-1232.00,Computer User Support Specialists,2.B.1.a,Social Perceptiveness,IM,Importance,3.12,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.a,Social Perceptiveness,LV,Level,2.75,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.b,Coordination,IM,Importance,2.88,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.b,Coordination,LV,Level,2.88,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.c,Persuasion,IM,Importance,2.62,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.c,Persuasion,LV,Level,2.38,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.d,Negotiation,IM,Importance,2.38,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.d,Negotiation,LV,Level,2.38,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.e,Instructing,IM,Importance,3.00,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.e,Instructing,LV,Level,3.62,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.f,Service Orientation,IM,Importance,3.12,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.1.f,Service Orientation,LV,Level,3.12,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.2.i,Complex Problem Solving,IM,Importance,3.62,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.2.i,Complex Problem Solving,LV,Level,3.25,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.a,Operations Analysis,IM,Importance,2.38,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.a,Operations Analysis,LV,Level,2.62,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.b,Technology Design,IM,Importance,2.00,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.b,Technology Design,LV,Level,1.62,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.c,Equipment Selection,IM,Importance,1.88,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.c,Equipment Selection,LV,Level,1.75,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.d,Installation,IM,Importance,2.25,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.d,Installation,LV,Level,2.12,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.e,Programming,IM,Importance,2.25,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.e,Programming,LV,Level,2.00,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.g,Operations Monitoring,IM,Importance,3.00,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.g,Operations Monitoring,LV,Level,2.88,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.h,Operation and Control,IM,Importance,2.88,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.h,Operation and Control,LV,Level,2.88,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.j,Equipment Maintenance,IM,Importance,2.12,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.j,Equipment Maintenance,LV,Level,2.00,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.k,Troubleshooting,IM,Importance,3.00,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.k,Troubleshooting,LV,Level,2.88,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.l,Repairing,IM,Importance,2.12,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.l,Repairing,LV,Level,2.00,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.m,Quality Control Analysis,IM,Importance,2.88,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.3.m,Quality Control Analysis,LV,Level,3.00,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.4.e,Judgment and Decision Making,IM,Importance,3.25,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.4.e,Judgment and Decision Making,LV,Level,3.00,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.4.g,Systems Analysis,IM,Importance,3.00,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.4.g,Systems Analysis,LV,Level,3.00,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.4.h,Systems Evaluation,IM,Importance,2.88,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.4.h,Systems Evaluation,LV,Level,3.00,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.5.a,Time Management,IM,Importance,3.00,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.5.a,Time Management,LV,Level,3.00,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.5.b,Management of Financial Resources,IM,Importance,1.62,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.5.b,Management of Financial Resources,LV,Level,0.62,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.5.c,Management of Material Resources,IM,Importance,1.88,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.5.c,Management of Material Resources,LV,Level,1.00,N,N,08/2023
+15-1232.00,Computer User Support Specialists,2.B.5.d,Management of Personnel Resources,IM,Importance,2.38,N,,08/2023
+15-1232.00,Computer User Support Specialists,2.B.5.d,Management of Personnel Resources,LV,Level,2.38,N,N,08/2023
+15-1242.00,Database Administrators,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,N,,08/2023
+15-1242.00,Database Administrators,2.B.1.a,Social Perceptiveness,LV,Level,3.00,N,N,08/2023
+15-1242.00,Database Administrators,2.B.1.b,Coordination,IM,Importance,3.00,N,,08/2023
+15-1242.00,Database Administrators,2.B.1.b,Coordination,LV,Level,3.12,N,N,08/2023
+15-1242.00,Database Administrators,2.B.1.c,Persuasion,IM,Importance,2.62,N,,08/2023
+15-1242.00,Database Administrators,2.B.1.c,Persuasion,LV,Level,2.75,N,N,08/2023
+15-1242.00,Database Administrators,2.B.1.d,Negotiation,IM,Importance,2.00,N,,08/2023
+15-1242.00,Database Administrators,2.B.1.d,Negotiation,LV,Level,2.00,N,N,08/2023
+15-1242.00,Database Administrators,2.B.1.e,Instructing,IM,Importance,3.00,N,,08/2023
+15-1242.00,Database Administrators,2.B.1.e,Instructing,LV,Level,3.75,N,N,08/2023
+15-1242.00,Database Administrators,2.B.1.f,Service Orientation,IM,Importance,2.88,N,,08/2023
+15-1242.00,Database Administrators,2.B.1.f,Service Orientation,LV,Level,3.00,N,N,08/2023
+15-1242.00,Database Administrators,2.B.2.i,Complex Problem Solving,IM,Importance,3.88,N,,08/2023
+15-1242.00,Database Administrators,2.B.2.i,Complex Problem Solving,LV,Level,4.12,N,N,08/2023
+15-1242.00,Database Administrators,2.B.3.a,Operations Analysis,IM,Importance,3.12,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.a,Operations Analysis,LV,Level,3.25,N,N,08/2023
+15-1242.00,Database Administrators,2.B.3.b,Technology Design,IM,Importance,2.38,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.b,Technology Design,LV,Level,2.38,N,N,08/2023
+15-1242.00,Database Administrators,2.B.3.c,Equipment Selection,IM,Importance,1.50,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.c,Equipment Selection,LV,Level,0.88,N,N,08/2023
+15-1242.00,Database Administrators,2.B.3.d,Installation,IM,Importance,1.38,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.d,Installation,LV,Level,0.50,N,Y,08/2023
+15-1242.00,Database Administrators,2.B.3.e,Programming,IM,Importance,3.38,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.e,Programming,LV,Level,3.88,N,N,08/2023
+15-1242.00,Database Administrators,2.B.3.g,Operations Monitoring,IM,Importance,2.75,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.g,Operations Monitoring,LV,Level,2.88,N,N,08/2023
+15-1242.00,Database Administrators,2.B.3.h,Operation and Control,IM,Importance,1.50,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.h,Operation and Control,LV,Level,0.88,N,N,08/2023
+15-1242.00,Database Administrators,2.B.3.j,Equipment Maintenance,IM,Importance,1.00,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.j,Equipment Maintenance,LV,Level,0.00,N,Y,08/2023
+15-1242.00,Database Administrators,2.B.3.k,Troubleshooting,IM,Importance,2.50,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.k,Troubleshooting,LV,Level,2.50,N,N,08/2023
+15-1242.00,Database Administrators,2.B.3.l,Repairing,IM,Importance,1.12,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.l,Repairing,LV,Level,0.12,N,Y,08/2023
+15-1242.00,Database Administrators,2.B.3.m,Quality Control Analysis,IM,Importance,2.50,N,,08/2023
+15-1242.00,Database Administrators,2.B.3.m,Quality Control Analysis,LV,Level,2.50,N,N,08/2023
+15-1242.00,Database Administrators,2.B.4.e,Judgment and Decision Making,IM,Importance,3.75,N,,08/2023
+15-1242.00,Database Administrators,2.B.4.e,Judgment and Decision Making,LV,Level,4.00,N,N,08/2023
+15-1242.00,Database Administrators,2.B.4.g,Systems Analysis,IM,Importance,3.12,N,,08/2023
+15-1242.00,Database Administrators,2.B.4.g,Systems Analysis,LV,Level,3.88,N,N,08/2023
+15-1242.00,Database Administrators,2.B.4.h,Systems Evaluation,IM,Importance,3.12,N,,08/2023
+15-1242.00,Database Administrators,2.B.4.h,Systems Evaluation,LV,Level,4.00,N,N,08/2023
+15-1242.00,Database Administrators,2.B.5.a,Time Management,IM,Importance,2.88,N,,08/2023
+15-1242.00,Database Administrators,2.B.5.a,Time Management,LV,Level,2.88,N,N,08/2023
+15-1242.00,Database Administrators,2.B.5.b,Management of Financial Resources,IM,Importance,1.75,N,,08/2023
+15-1242.00,Database Administrators,2.B.5.b,Management of Financial Resources,LV,Level,1.38,N,N,08/2023
+15-1242.00,Database Administrators,2.B.5.c,Management of Material Resources,IM,Importance,1.88,N,,08/2023
+15-1242.00,Database Administrators,2.B.5.c,Management of Material Resources,LV,Level,1.62,N,N,08/2023
+15-1242.00,Database Administrators,2.B.5.d,Management of Personnel Resources,IM,Importance,2.75,N,,08/2023
+15-1242.00,Database Administrators,2.B.5.d,Management of Personnel Resources,LV,Level,3.00,N,N,08/2023
+15-1244.00,Network and Computer Systems Administrators,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.a,Social Perceptiveness,LV,Level,2.88,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.b,Coordination,IM,Importance,3.00,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.b,Coordination,LV,Level,3.00,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.c,Persuasion,IM,Importance,2.50,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.c,Persuasion,LV,Level,2.88,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.d,Negotiation,IM,Importance,2.38,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.d,Negotiation,LV,Level,2.75,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.e,Instructing,IM,Importance,3.00,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.e,Instructing,LV,Level,3.75,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.f,Service Orientation,IM,Importance,2.75,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.1.f,Service Orientation,LV,Level,2.88,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.2.i,Complex Problem Solving,IM,Importance,3.88,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.2.i,Complex Problem Solving,LV,Level,4.00,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.a,Operations Analysis,IM,Importance,3.00,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.a,Operations Analysis,LV,Level,3.62,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.b,Technology Design,IM,Importance,2.75,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.b,Technology Design,LV,Level,3.00,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.c,Equipment Selection,IM,Importance,2.88,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.c,Equipment Selection,LV,Level,3.38,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.d,Installation,IM,Importance,2.62,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.d,Installation,LV,Level,2.62,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.e,Programming,IM,Importance,3.50,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.e,Programming,LV,Level,3.75,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.g,Operations Monitoring,IM,Importance,3.50,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.g,Operations Monitoring,LV,Level,3.75,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.h,Operation and Control,IM,Importance,3.12,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.h,Operation and Control,LV,Level,3.38,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.j,Equipment Maintenance,IM,Importance,3.12,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.j,Equipment Maintenance,LV,Level,3.62,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.k,Troubleshooting,IM,Importance,4.00,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.k,Troubleshooting,LV,Level,4.12,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.l,Repairing,IM,Importance,3.12,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.l,Repairing,LV,Level,3.12,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.m,Quality Control Analysis,IM,Importance,3.38,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.3.m,Quality Control Analysis,LV,Level,3.75,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.4.e,Judgment and Decision Making,IM,Importance,4.00,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.4.e,Judgment and Decision Making,LV,Level,4.12,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.4.g,Systems Analysis,IM,Importance,4.00,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.4.g,Systems Analysis,LV,Level,4.00,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.4.h,Systems Evaluation,IM,Importance,4.00,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.4.h,Systems Evaluation,LV,Level,4.38,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.5.a,Time Management,IM,Importance,3.25,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.5.a,Time Management,LV,Level,3.38,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.5.b,Management of Financial Resources,IM,Importance,1.75,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.5.b,Management of Financial Resources,LV,Level,1.38,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.5.c,Management of Material Resources,IM,Importance,2.25,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.5.c,Management of Material Resources,LV,Level,2.25,N,N,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.5.d,Management of Personnel Resources,IM,Importance,2.88,N,,08/2026
+15-1244.00,Network and Computer Systems Administrators,2.B.5.d,Management of Personnel Resources,LV,Level,3.00,N,N,08/2026
+15-1252.00,Software Developers,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,N,,08/2025
+15-1252.00,Software Developers,2.B.1.a,Social Perceptiveness,LV,Level,3.38,N,N,08/2025
+15-1252.00,Software Developers,2.B.1.b,Coordination,IM,Importance,3.00,N,,08/2025
+15-1252.00,Software Developers,2.B.1.b,Coordination,LV,Level,3.12,N,N,08/2025
+15-1252.00,Software Developers,2.B.1.c,Persuasion,IM,Importance,2.75,N,,08/2025
+15-1252.00,Software Developers,2.B.1.c,Persuasion,LV,Level,3.12,N,N,08/2025
+15-1252.00,Software Developers,2.B.1.d,Negotiation,IM,Importance,2.62,N,,08/2025
+15-1252.00,Software Developers,2.B.1.d,Negotiation,LV,Level,2.88,N,N,08/2025
+15-1252.00,Software Developers,2.B.1.e,Instructing,IM,Importance,2.88,N,,08/2025
+15-1252.00,Software Developers,2.B.1.e,Instructing,LV,Level,3.12,N,N,08/2025
+15-1252.00,Software Developers,2.B.1.f,Service Orientation,IM,Importance,2.88,N,,08/2025
+15-1252.00,Software Developers,2.B.1.f,Service Orientation,LV,Level,3.00,N,N,08/2025
+15-1252.00,Software Developers,2.B.2.i,Complex Problem Solving,IM,Importance,3.38,N,,08/2025
+15-1252.00,Software Developers,2.B.2.i,Complex Problem Solving,LV,Level,3.50,N,N,08/2025
+15-1252.00,Software Developers,2.B.3.a,Operations Analysis,IM,Importance,3.25,N,,08/2025
+15-1252.00,Software Developers,2.B.3.a,Operations Analysis,LV,Level,3.12,Y,N,08/2025
+15-1252.00,Software Developers,2.B.3.b,Technology Design,IM,Importance,3.38,N,,08/2025
+15-1252.00,Software Developers,2.B.3.b,Technology Design,LV,Level,3.62,N,N,08/2025
+15-1252.00,Software Developers,2.B.3.c,Equipment Selection,IM,Importance,2.12,N,,08/2025
+15-1252.00,Software Developers,2.B.3.c,Equipment Selection,LV,Level,1.75,Y,N,08/2025
+15-1252.00,Software Developers,2.B.3.d,Installation,IM,Importance,1.88,N,,08/2025
+15-1252.00,Software Developers,2.B.3.d,Installation,LV,Level,1.00,N,N,08/2025
+15-1252.00,Software Developers,2.B.3.e,Programming,IM,Importance,4.00,N,,08/2025
+15-1252.00,Software Developers,2.B.3.e,Programming,LV,Level,4.12,Y,N,08/2025
+15-1252.00,Software Developers,2.B.3.g,Operations Monitoring,IM,Importance,2.75,N,,08/2025
+15-1252.00,Software Developers,2.B.3.g,Operations Monitoring,LV,Level,2.38,N,N,08/2025
+15-1252.00,Software Developers,2.B.3.h,Operation and Control,IM,Importance,2.00,N,,08/2025
+15-1252.00,Software Developers,2.B.3.h,Operation and Control,LV,Level,1.75,Y,N,08/2025
+15-1252.00,Software Developers,2.B.3.j,Equipment Maintenance,IM,Importance,1.25,N,,08/2025
+15-1252.00,Software Developers,2.B.3.j,Equipment Maintenance,LV,Level,0.25,N,Y,08/2025
+15-1252.00,Software Developers,2.B.3.k,Troubleshooting,IM,Importance,2.62,N,,08/2025
+15-1252.00,Software Developers,2.B.3.k,Troubleshooting,LV,Level,2.38,N,N,08/2025
+15-1252.00,Software Developers,2.B.3.l,Repairing,IM,Importance,1.12,N,,08/2025
+15-1252.00,Software Developers,2.B.3.l,Repairing,LV,Level,0.25,N,Y,08/2025
+15-1252.00,Software Developers,2.B.3.m,Quality Control Analysis,IM,Importance,2.75,N,,08/2025
+15-1252.00,Software Developers,2.B.3.m,Quality Control Analysis,LV,Level,2.75,Y,N,08/2025
+15-1252.00,Software Developers,2.B.4.e,Judgment and Decision Making,IM,Importance,3.62,N,,08/2025
+15-1252.00,Software Developers,2.B.4.e,Judgment and Decision Making,LV,Level,3.75,N,N,08/2025
+15-1252.00,Software Developers,2.B.4.g,Systems Analysis,IM,Importance,3.50,N,,08/2025
+15-1252.00,Software Developers,2.B.4.g,Systems Analysis,LV,Level,3.88,N,N,08/2025
+15-1252.00,Software Developers,2.B.4.h,Systems Evaluation,IM,Importance,3.38,N,,08/2025
+15-1252.00,Software Developers,2.B.4.h,Systems Evaluation,LV,Level,4.12,N,N,08/2025
+15-1252.00,Software Developers,2.B.5.a,Time Management,IM,Importance,3.12,N,,08/2025
+15-1252.00,Software Developers,2.B.5.a,Time Management,LV,Level,3.25,N,N,08/2025
+15-1252.00,Software Developers,2.B.5.b,Management of Financial Resources,IM,Importance,1.75,N,,08/2025
+15-1252.00,Software Developers,2.B.5.b,Management of Financial Resources,LV,Level,1.00,N,N,08/2025
+15-1252.00,Software Developers,2.B.5.c,Management of Material Resources,IM,Importance,1.62,N,,08/2025
+15-1252.00,Software Developers,2.B.5.c,Management of Material Resources,LV,Level,1.00,N,N,08/2025
+15-1252.00,Software Developers,2.B.5.d,Management of Personnel Resources,IM,Importance,2.25,N,,08/2025
+15-1252.00,Software Developers,2.B.5.d,Management of Personnel Resources,LV,Level,2.62,N,N,08/2025
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.a,Social Perceptiveness,LV,Level,2.88,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.b,Coordination,IM,Importance,3.00,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.b,Coordination,LV,Level,3.00,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.c,Persuasion,IM,Importance,2.50,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.c,Persuasion,LV,Level,2.62,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.d,Negotiation,IM,Importance,2.12,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.d,Negotiation,LV,Level,2.12,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.e,Instructing,IM,Importance,2.62,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.e,Instructing,LV,Level,2.88,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.f,Service Orientation,IM,Importance,2.50,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.1.f,Service Orientation,LV,Level,2.75,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.2.i,Complex Problem Solving,IM,Importance,3.38,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.2.i,Complex Problem Solving,LV,Level,3.12,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.a,Operations Analysis,IM,Importance,3.12,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.a,Operations Analysis,LV,Level,3.38,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.b,Technology Design,IM,Importance,2.62,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.b,Technology Design,LV,Level,2.62,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.c,Equipment Selection,IM,Importance,1.75,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.c,Equipment Selection,LV,Level,1.12,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.d,Installation,IM,Importance,2.00,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.d,Installation,LV,Level,1.75,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.e,Programming,IM,Importance,3.62,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.e,Programming,LV,Level,3.75,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.g,Operations Monitoring,IM,Importance,3.00,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.g,Operations Monitoring,LV,Level,2.62,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.h,Operation and Control,IM,Importance,1.88,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.h,Operation and Control,LV,Level,1.38,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.j,Equipment Maintenance,IM,Importance,1.00,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.j,Equipment Maintenance,LV,Level,0.00,N,Y,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.k,Troubleshooting,IM,Importance,2.88,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.k,Troubleshooting,LV,Level,3.00,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.l,Repairing,IM,Importance,1.12,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.l,Repairing,LV,Level,0.12,N,Y,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.m,Quality Control Analysis,IM,Importance,3.38,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.3.m,Quality Control Analysis,LV,Level,3.62,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.e,Judgment and Decision Making,IM,Importance,3.12,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.e,Judgment and Decision Making,LV,Level,3.62,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.g,Systems Analysis,IM,Importance,3.12,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.g,Systems Analysis,LV,Level,3.00,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.h,Systems Evaluation,IM,Importance,3.25,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.4.h,Systems Evaluation,LV,Level,3.50,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.a,Time Management,IM,Importance,3.00,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.a,Time Management,LV,Level,3.00,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.b,Management of Financial Resources,IM,Importance,1.50,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.b,Management of Financial Resources,LV,Level,0.62,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.c,Management of Material Resources,IM,Importance,1.50,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.c,Management of Material Resources,LV,Level,0.62,N,N,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.d,Management of Personnel Resources,IM,Importance,2.12,N,,08/2022
+15-1253.00,Software Quality Assurance Analysts and Testers,2.B.5.d,Management of Personnel Resources,LV,Level,2.00,N,N,08/2022
+15-1254.00,Web Developers,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,N,,07/2017
+15-1254.00,Web Developers,2.B.1.a,Social Perceptiveness,LV,Level,2.75,N,N,07/2017
+15-1254.00,Web Developers,2.B.1.b,Coordination,IM,Importance,3.00,N,,07/2017
+15-1254.00,Web Developers,2.B.1.b,Coordination,LV,Level,3.00,N,N,07/2017
+15-1254.00,Web Developers,2.B.1.c,Persuasion,IM,Importance,2.88,N,,07/2017
+15-1254.00,Web Developers,2.B.1.c,Persuasion,LV,Level,3.12,N,N,07/2017
+15-1254.00,Web Developers,2.B.1.d,Negotiation,IM,Importance,2.75,N,,07/2017
+15-1254.00,Web Developers,2.B.1.d,Negotiation,LV,Level,2.75,N,N,07/2017
+15-1254.00,Web Developers,2.B.1.e,Instructing,IM,Importance,2.75,N,,07/2017
+15-1254.00,Web Developers,2.B.1.e,Instructing,LV,Level,3.25,N,N,07/2017
+15-1254.00,Web Developers,2.B.1.f,Service Orientation,IM,Importance,2.88,N,,07/2017
+15-1254.00,Web Developers,2.B.1.f,Service Orientation,LV,Level,2.88,N,N,07/2017
+15-1254.00,Web Developers,2.B.2.i,Complex Problem Solving,IM,Importance,3.62,N,,07/2017
+15-1254.00,Web Developers,2.B.2.i,Complex Problem Solving,LV,Level,3.62,N,N,07/2017
+15-1254.00,Web Developers,2.B.3.a,Operations Analysis,IM,Importance,3.62,N,,07/2017
+15-1254.00,Web Developers,2.B.3.a,Operations Analysis,LV,Level,4.00,N,N,07/2017
+15-1254.00,Web Developers,2.B.3.b,Technology Design,IM,Importance,2.50,N,,07/2017
+15-1254.00,Web Developers,2.B.3.b,Technology Design,LV,Level,2.38,N,N,07/2017
+15-1254.00,Web Developers,2.B.3.c,Equipment Selection,IM,Importance,2.00,N,,07/2017
+15-1254.00,Web Developers,2.B.3.c,Equipment Selection,LV,Level,2.00,N,N,07/2017
+15-1254.00,Web Developers,2.B.3.d,Installation,IM,Importance,1.25,N,,07/2017
+15-1254.00,Web Developers,2.B.3.d,Installation,LV,Level,0.50,N,Y,07/2017
+15-1254.00,Web Developers,2.B.3.e,Programming,IM,Importance,4.12,N,,07/2017
+15-1254.00,Web Developers,2.B.3.e,Programming,LV,Level,4.25,N,N,07/2017
+15-1254.00,Web Developers,2.B.3.g,Operations Monitoring,IM,Importance,2.25,N,,07/2017
+15-1254.00,Web Developers,2.B.3.g,Operations Monitoring,LV,Level,2.12,N,N,07/2017
+15-1254.00,Web Developers,2.B.3.h,Operation and Control,IM,Importance,1.62,N,,07/2017
+15-1254.00,Web Developers,2.B.3.h,Operation and Control,LV,Level,0.62,N,N,07/2017
+15-1254.00,Web Developers,2.B.3.j,Equipment Maintenance,IM,Importance,1.00,N,,07/2017
+15-1254.00,Web Developers,2.B.3.j,Equipment Maintenance,LV,Level,0.00,N,Y,07/2017
+15-1254.00,Web Developers,2.B.3.k,Troubleshooting,IM,Importance,2.12,N,,07/2017
+15-1254.00,Web Developers,2.B.3.k,Troubleshooting,LV,Level,2.62,N,N,07/2017
+15-1254.00,Web Developers,2.B.3.l,Repairing,IM,Importance,1.00,N,,07/2017
+15-1254.00,Web Developers,2.B.3.l,Repairing,LV,Level,0.00,N,Y,07/2017
+15-1254.00,Web Developers,2.B.3.m,Quality Control Analysis,IM,Importance,2.75,N,,07/2017
+15-1254.00,Web Developers,2.B.3.m,Quality Control Analysis,LV,Level,2.75,N,N,07/2017
+15-1254.00,Web Developers,2.B.4.e,Judgment and Decision Making,IM,Importance,3.38,N,,07/2017
+15-1254.00,Web Developers,2.B.4.e,Judgment and Decision Making,LV,Level,3.38,N,N,07/2017
+15-1254.00,Web Developers,2.B.4.g,Systems Analysis,IM,Importance,3.12,N,,07/2017
+15-1254.00,Web Developers,2.B.4.g,Systems Analysis,LV,Level,3.38,N,N,07/2017
+15-1254.00,Web Developers,2.B.4.h,Systems Evaluation,IM,Importance,3.00,N,,07/2017
+15-1254.00,Web Developers,2.B.4.h,Systems Evaluation,LV,Level,3.25,N,N,07/2017
+15-1254.00,Web Developers,2.B.5.a,Time Management,IM,Importance,3.00,N,,07/2017
+15-1254.00,Web Developers,2.B.5.a,Time Management,LV,Level,2.88,N,N,07/2017
+15-1254.00,Web Developers,2.B.5.b,Management of Financial Resources,IM,Importance,1.75,N,,07/2017
+15-1254.00,Web Developers,2.B.5.b,Management of Financial Resources,LV,Level,1.25,N,N,07/2017
+15-1254.00,Web Developers,2.B.5.c,Management of Material Resources,IM,Importance,1.75,N,,07/2017
+15-1254.00,Web Developers,2.B.5.c,Management of Material Resources,LV,Level,1.50,N,N,07/2017
+15-1254.00,Web Developers,2.B.5.d,Management of Personnel Resources,IM,Importance,2.38,N,,07/2017
+15-1254.00,Web Developers,2.B.5.d,Management of Personnel Resources,LV,Level,2.25,N,N,07/2017
+15-1255.00,Web and Digital Interface Designers,2.B.1.a,Social Perceptiveness,IM,Importance,2.75,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.a,Social Perceptiveness,LV,Level,3.00,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.b,Coordination,IM,Importance,2.88,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.b,Coordination,LV,Level,2.75,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.c,Persuasion,IM,Importance,2.75,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.c,Persuasion,LV,Level,2.62,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.d,Negotiation,IM,Importance,2.50,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.d,Negotiation,LV,Level,2.62,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.e,Instructing,IM,Importance,2.62,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.e,Instructing,LV,Level,2.50,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.f,Service Orientation,IM,Importance,2.88,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.1.f,Service Orientation,LV,Level,3.00,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.2.i,Complex Problem Solving,IM,Importance,3.38,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.2.i,Complex Problem Solving,LV,Level,3.50,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.a,Operations Analysis,IM,Importance,3.00,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.a,Operations Analysis,LV,Level,2.75,Y,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.b,Technology Design,IM,Importance,2.62,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.b,Technology Design,LV,Level,2.38,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.c,Equipment Selection,IM,Importance,1.25,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.c,Equipment Selection,LV,Level,1.00,Y,Y,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.d,Installation,IM,Importance,1.00,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.d,Installation,LV,Level,0.00,N,Y,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.e,Programming,IM,Importance,3.25,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.e,Programming,LV,Level,2.62,Y,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.g,Operations Monitoring,IM,Importance,2.50,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.g,Operations Monitoring,LV,Level,2.00,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.h,Operation and Control,IM,Importance,1.25,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.h,Operation and Control,LV,Level,0.38,N,Y,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.j,Equipment Maintenance,IM,Importance,1.25,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.j,Equipment Maintenance,LV,Level,0.38,N,Y,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.k,Troubleshooting,IM,Importance,2.38,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.k,Troubleshooting,LV,Level,2.00,Y,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.l,Repairing,IM,Importance,1.38,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.l,Repairing,LV,Level,0.50,N,Y,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.m,Quality Control Analysis,IM,Importance,2.62,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.3.m,Quality Control Analysis,LV,Level,2.50,Y,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.4.e,Judgment and Decision Making,IM,Importance,3.50,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.4.e,Judgment and Decision Making,LV,Level,3.38,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.4.g,Systems Analysis,IM,Importance,2.75,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.4.g,Systems Analysis,LV,Level,3.12,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.4.h,Systems Evaluation,IM,Importance,2.88,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.4.h,Systems Evaluation,LV,Level,3.38,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.5.a,Time Management,IM,Importance,3.00,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.5.a,Time Management,LV,Level,3.12,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.5.b,Management of Financial Resources,IM,Importance,2.12,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.5.b,Management of Financial Resources,LV,Level,1.75,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.5.c,Management of Material Resources,IM,Importance,2.12,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.5.c,Management of Material Resources,LV,Level,1.75,N,N,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.5.d,Management of Personnel Resources,IM,Importance,2.25,N,,08/2026
+15-1255.00,Web and Digital Interface Designers,2.B.5.d,Management of Personnel Resources,LV,Level,2.12,N,N,08/2026
+15-2051.00,Data Scientists,2.B.1.a,Social Perceptiveness,IM,Importance,2.88,N,,08/2026
+15-2051.00,Data Scientists,2.B.1.a,Social Perceptiveness,LV,Level,2.88,N,N,08/2026
+15-2051.00,Data Scientists,2.B.1.b,Coordination,IM,Importance,2.88,N,,08/2026
+15-2051.00,Data Scientists,2.B.1.b,Coordination,LV,Level,3.00,N,N,08/2026
+15-2051.00,Data Scientists,2.B.1.c,Persuasion,IM,Importance,2.75,N,,08/2026
+15-2051.00,Data Scientists,2.B.1.c,Persuasion,LV,Level,3.00,N,N,08/2026
+15-2051.00,Data Scientists,2.B.1.d,Negotiation,IM,Importance,2.25,N,,08/2026
+15-2051.00,Data Scientists,2.B.1.d,Negotiation,LV,Level,2.25,N,N,08/2026
+15-2051.00,Data Scientists,2.B.1.e,Instructing,IM,Importance,2.75,N,,08/2026
+15-2051.00,Data Scientists,2.B.1.e,Instructing,LV,Level,3.12,N,N,08/2026
+15-2051.00,Data Scientists,2.B.1.f,Service Orientation,IM,Importance,2.50,N,,08/2026
+15-2051.00,Data Scientists,2.B.1.f,Service Orientation,LV,Level,2.75,N,N,08/2026
+15-2051.00,Data Scientists,2.B.2.i,Complex Problem Solving,IM,Importance,3.75,N,,08/2026
+15-2051.00,Data Scientists,2.B.2.i,Complex Problem Solving,LV,Level,4.12,N,N,08/2026
+15-2051.00,Data Scientists,2.B.3.a,Operations Analysis,IM,Importance,1.50,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.a,Operations Analysis,LV,Level,0.75,N,Y,08/2026
+15-2051.00,Data Scientists,2.B.3.b,Technology Design,IM,Importance,1.62,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.b,Technology Design,LV,Level,1.00,N,N,08/2026
+15-2051.00,Data Scientists,2.B.3.c,Equipment Selection,IM,Importance,1.12,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.c,Equipment Selection,LV,Level,0.12,N,Y,08/2026
+15-2051.00,Data Scientists,2.B.3.d,Installation,IM,Importance,1.00,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.d,Installation,LV,Level,0.00,N,Y,08/2026
+15-2051.00,Data Scientists,2.B.3.e,Programming,IM,Importance,3.75,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.e,Programming,LV,Level,3.88,Y,N,08/2026
+15-2051.00,Data Scientists,2.B.3.g,Operations Monitoring,IM,Importance,1.88,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.g,Operations Monitoring,LV,Level,1.38,N,N,08/2026
+15-2051.00,Data Scientists,2.B.3.h,Operation and Control,IM,Importance,1.25,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.h,Operation and Control,LV,Level,0.38,N,Y,08/2026
+15-2051.00,Data Scientists,2.B.3.j,Equipment Maintenance,IM,Importance,1.00,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.j,Equipment Maintenance,LV,Level,0.00,N,Y,08/2026
+15-2051.00,Data Scientists,2.B.3.k,Troubleshooting,IM,Importance,1.12,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.k,Troubleshooting,LV,Level,0.12,N,Y,08/2026
+15-2051.00,Data Scientists,2.B.3.l,Repairing,IM,Importance,1.00,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.l,Repairing,LV,Level,0.00,N,Y,08/2026
+15-2051.00,Data Scientists,2.B.3.m,Quality Control Analysis,IM,Importance,1.88,N,,08/2026
+15-2051.00,Data Scientists,2.B.3.m,Quality Control Analysis,LV,Level,1.38,N,N,08/2026
+15-2051.00,Data Scientists,2.B.4.e,Judgment and Decision Making,IM,Importance,3.38,N,,08/2026
+15-2051.00,Data Scientists,2.B.4.e,Judgment and Decision Making,LV,Level,4.00,N,N,08/2026
+15-2051.00,Data Scientists,2.B.4.g,Systems Analysis,IM,Importance,2.75,N,,08/2026
+15-2051.00,Data Scientists,2.B.4.g,Systems Analysis,LV,Level,2.88,Y,N,08/2026
+15-2051.00,Data Scientists,2.B.4.h,Systems Evaluation,IM,Importance,2.75,N,,08/2026
+15-2051.00,Data Scientists,2.B.4.h,Systems Evaluation,LV,Level,3.00,Y,N,08/2026
+15-2051.00,Data Scientists,2.B.5.a,Time Management,IM,Importance,3.00,N,,08/2026
+15-2051.00,Data Scientists,2.B.5.a,Time Management,LV,Level,2.88,N,N,08/2026
+15-2051.00,Data Scientists,2.B.5.b,Management of Financial Resources,IM,Importance,1.38,N,,08/2026
+15-2051.00,Data Scientists,2.B.5.b,Management of Financial Resources,LV,Level,0.50,N,N,08/2026
+15-2051.00,Data Scientists,2.B.5.c,Management of Material Resources,IM,Importance,1.50,N,,08/2026
+15-2051.00,Data Scientists,2.B.5.c,Management of Material Resources,LV,Level,0.75,N,N,08/2026
+15-2051.00,Data Scientists,2.B.5.d,Management of Personnel Resources,IM,Importance,2.38,N,,08/2026
+15-2051.00,Data Scientists,2.B.5.d,Management of Personnel Resources,LV,Level,2.38,N,N,08/2026
