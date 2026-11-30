@@ -2,15 +2,15 @@
 
 | 項目 | 状態 |
 | --- | --- |
-| 版 | v1.0 候補（ブランチ `feature/a2-integrated-starter`。push・PR・マージは教員の確認後） |
+| 版 | v1.0（ブランチ `feature/a2-integrated-starter`。2026-11-30 教員承認） |
 | Notebook | `A2_sorting_algorithms_starter.ipynb`（`scripts/build_notebook.py` で生成。Markdown 56・コード 29） |
 | 学生実装課題 | 11 関数（必須 7＝Level 1 の bubble_sort・selection_sort・insertion_sort ＋ Level 2 の merge・merge_sort・partition・quick_sort、選択 4＝heap_sort・shell_sort・counting_sort・quick_sort_3way）。すべて Notebook の中 |
 | 実験 | 実験 1〜5 とクイックソートの最悪の場合の観察（必須。教員提供のコードが学生の関数を使う）、独自研究（必須、候補 A〜J） |
 | 旧教材 | starter.py・tests/test_sorting.py・textbook/ を削除（`docs/textbook_dependency_audit.md`） |
-| 難易度 | 概念 ★2・実装 ★3・総合負荷 ★3 の提案（改訂前は ★2・★2・★2。親 README の ※9。**教員の確認待ち**） |
+| 難易度 | 概念 ★2・実装 ★3・総合負荷 ★3（改訂前は ★2・★2・★2。親 README の ※9。2026-11-30 教員承認） |
 | 参照実装・誤りの例 | `solutions/`（Git 管理外）：参照実装 11 関数（教科書とは独立に作成）、誤りの例 28 種 |
 
-## 設計上の判断（教員の確認待ち）
+## 設計上の判断（2026-11-30 教員承認：Integrated Notebook 方式、必須 7・選択 4、Lomuto・末尾 pivot、早期終了なしのバブルソート、操作回数の自動計測、実験 1〜5、独自研究の必須化と候補 A〜J、親 README の例の A3 への変更）
 
 - 改訂前の 3 つ（バブル・選択・挿入）の仕様を引き継いだ：in-place・戻り値 None、バブルは早期終了なし（比較は常に N(N−1)/2）、挿入は「ずらす」。
 - 比較回数・書き込み回数は学生に数えさせず、`sortbench.count_operations`（要素を数える箱に入れる・リストへの代入を数える）で自動で数える（実装の負担を増やさず、定義を統一するため）。
