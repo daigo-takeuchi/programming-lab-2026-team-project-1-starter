@@ -116,7 +116,7 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 | --- | --- | --- | --- | --- |
 | F1 | キャリア・ライフイベント・世代間資源継承の意思決定と最適化（4 テーマから 1 つを選ぶ：F-1A キャリア選択・教育投資と生涯所得／F-1B 家族形成・子育て・介護と資源配分／F-1C 住宅取得・居住選択と長期家計設計／F-1D 世代間資源継承と次世代の生活設計） | `f1-career-income-optimization/` | 年次シミュレーション・累積和、線形探索・二分探索、全探索、ソート（統合 Notebook [`F1_life_planning_starter.ipynb`](f1-career-income-optimization/F1_life_planning_starter.ipynb)） | [README](f1-career-income-optimization/README.md) |
 | F2 | 資産形成と早期リタイア（FIRE）のシミュレーション | `f2-financial-independence/` | シミュレーション・線形探索・ソート | [README](f2-financial-independence/README.md) |
-| F3 | 出会いとマッチングのアルゴリズム | `f3-matching-algorithms/` | Gale-Shapley 法・Greedy 法・モンテカルロ法 | [README](f3-matching-algorithms/README.md) |
+| F3 | 出会いとマッチングのアルゴリズム ― AI・推薦システム・ソーシャルネットワーク | `f3-matching-algorithms/` | 類似度・Top-K 推薦・Greedy 法・Gale–Shapley 法・モンテカルロ法、グラフ（統合 Notebook [`F3_matching_recommender_starter.ipynb`](f3-matching-algorithms/F3_matching_recommender_starter.ipynb)） | [README](f3-matching-algorithms/README.md) |
 | F4 | パートナーシップの安定性と意思決定 | `f4-partnership-simulation/` | Greedy 法・シミュレーション・モンテカルロ法 | [README](f4-partnership-simulation/README.md) |
 | F5 | 自由テーマによるアルゴリズム研究 | `f5-open-research-project/` | チームが選ぶ（初期デモは線形探索・二分探索） | [README](f5-open-research-project/README.md) |
 
@@ -130,6 +130,14 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 学習の流れは、① Level 1（基本実装、必須）→ ② Level 2（探索・ソートによる改良、推奨）→ ③ チーム独自の機能開発（必須）→ ④ 動作確認・性能評価・考察・発表 です。
 データは教材用の人工データと、公開統計（e-Stat）を加工したデータを使います（公開統計がなくても Level 1・2 は実行できます）。
 始め方は [F1 の README](f1-career-income-optimization/README.md)、課題と評価は [TASKS.md](f1-career-income-optimization/TASKS.md) を読んでください。
+
+
+**F3 について：** F3「出会いとマッチングのアルゴリズム ― AI・推薦システム・ソーシャルネットワーク」（Matching Algorithms: AI, Recommender Systems and Social Networks）は、1 つの Notebook（[`f3-matching-algorithms/F3_matching_recommender_starter.ipynb`](f3-matching-algorithms/F3_matching_recommender_starter.ipynb)）で進める自己完結型の教材です。教科書のサンプルコードは不要です。
+恋愛・結婚マッチング、就職・転職サービス、SNS などで使われる推薦・相互選択のアルゴリズム（類似度・Top-K 推薦・希望順位・Greedy・Gale–Shapley）を実装し、適合性・成立率・安定性・計算量を比べます（必須 12 関数）。
+さらに、公開統計（賃金構造基本統計調査・家計調査・社会生活基本調査）で校正したシミュレーション Life Quest で、マッチング後のキャリア・家計・時間配分・協力・ストレスイベントへのレジリエンスを、同じ条件の複数の試行で比べます。
+発展ルートでは、O*NET の技能データによる求人推薦と採用枠つきのマッチング（Career Match）、SNS のつながりの推薦とネットワークの評価（Social Connect）、相互選択の予測・多目的最適化を選べます。チーム独自の研究は必須です。
+F4「パートナーシップの安定性と意思決定」の家事分担・外部ストレス・意思決定の戦略の一部を、Life Quest として発展的に統合しています（F4 の教材は残っています）。F1 が 1 人・1 世帯の長期の家計設計を扱うのに対し、F3 は複数の主体の相互選択・協力・共同適応を中心にします。
+始め方は [F3 の README](f3-matching-algorithms/README.md)、課題は [TASKS.md](f3-matching-algorithms/TASKS.md) を読んでください。
 
 ## 4.1 トピック別の難易度・作業負荷の目安
 
@@ -160,7 +168,7 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 | E3 | 神経回路モデリング — ANN・SNN 比較と Spiking Manifesto の実装 | ★★★★★ | ★★★☆☆ | ★★★★★ |
 | F1 | キャリア・ライフイベント・世代間資源継承の意思決定と最適化（担当する 1 テーマ） | ★★☆☆☆ | ★★☆☆☆ | ★★★☆☆ |
 | F2 | 資産形成と早期リタイア（FIRE）のシミュレーション | ★★☆☆☆ | ★☆☆☆☆ | ★★★☆☆ |
-| F3 | 出会いとマッチングのアルゴリズム | ★★★★☆ | ★★☆☆☆ | ★★★★☆ |
+| F3 | 出会いとマッチングのアルゴリズム ― AI・推薦システム・ソーシャルネットワーク ※10 | ★★★☆☆ | ★★★☆☆ | ★★★★☆ |
 | F4 | パートナーシップの安定性と意思決定 | ★★★★☆ | ★★☆☆☆ | ★★★★★ |
 | F5 | 自由テーマによるアルゴリズム研究 | ★★☆☆☆〜 ※1 | ★★★☆☆ | ★★★★☆ |
 | G1 | 国家・世界経済の成長と資源配分の最適化 ※2 | ★★★★☆ | ★★☆☆☆ | ★★★★★ |
@@ -175,6 +183,7 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 ※7 A1 は、基本的な探索アルゴリズムの概念・実装難易度は比較的低いが、前処理（ソート）を含む性能比較、損益分岐点の分析、独自の研究仮説による開発を必須とするため、総合負荷を中程度としています。
 ※8 C5 は Core Research の代わりに、必須の 14 関数（Level 1 の 7・Level 2 の 7）・実験 1〜5・チーム独自の研究（必須）を基準にしています。探索の概念は基本的ですが、改訂で商品の登録・削除とソート済みの索引の維持、失敗したときにデータを変えない在庫更新を必須にしたため、実装難易度を ★★☆☆☆ から ★★★☆☆ に上げています（2026-11-30 教員承認）。
 ※9 A2 は Core Research の代わりに、必須の 7 関数（Level 1 の 3・Level 2 の 4）・実験 1〜5・チーム独自の研究（必須）を基準にしています。改訂でマージソート・クイックソート（再帰と分割統治）の実装、操作回数・安定性・補助メモリの実験、独自研究を必須にしたため、実装難易度と総合負荷を ★★☆☆☆ から ★★★☆☆ に上げています（2026-11-30 教員承認）。
+※10 F3 は Core Research の代わりに、必須の 12 関数（推薦・マッチング 6、Life Quest 4、統合 2）・実験 1〜6（と 2b）・チーム独自の研究（必須、Life・Career・Social の発展ルートから選ぶ）を基準にしています。改訂で数理モデル（関係継続の確率モデル）を中心とする構成から、推薦・マッチングの実装と生活のシミュレーションを中心とする構成に変えたため、概念難易度を ★★★★☆ から ★★★☆☆ に下げ、実装難易度を ★★☆☆☆ から ★★★☆☆ に上げる提案です。総合負荷は、実験と独自研究の範囲が広いため ★★★★☆ のままとしています（教員の確認待ち）。
 
 ### この表の読み方
 
@@ -194,11 +203,11 @@ cd programming-lab-2026-team-project-1-starter/a3-stack-implementations   # 担�
 python3 starter.py
 ```
 
-トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
+トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・F3 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・F3 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
 
 ## 6. Google Colab Notebook の利用方法
 
-`notebooks/` があるトピック（E2・E3・F1〜F5・G1・G2）では、Notebook を Google Colab またはローカルの Jupyter / VSCode で開けます。
+`notebooks/` があるトピック（E2・E3・F1・F2・F4・F5・G1・G2）では、Notebook を Google Colab またはローカルの Jupyter / VSCode で開けます。
 Notebook の最初の「準備」セルで、トピックの `.py` を import できるように設定します。手順は各トピックの `README.md` と Notebook の説明を参照してください。
 Colab で実行するときも、教科書サンプルコードを `textbook/` に配置する必要があります。
 
@@ -251,7 +260,7 @@ python3 -m unittest discover -s tests -v
 各トピックのコードは `from textbook.fixed_stack import FixedStack` のように import します。この配置にすれば、コードを変更せずに実行できます。
 トピックごとに必要なファイルの一覧・コピーのコマンド例・確認方法は、各トピックの `README.md` の「教科書サンプルコードの準備（GitHub から clone した場合）」にあります。
 
-教科書のコードを使わないトピック（A1・A2・B1・B2・C2・C4・C5・D1・D2・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
+教科書のコードを使わないトピック（A1・A2・B1・B2・C2・C4・C5・D1・D2・F3・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
 
 ## 12. 著作権上の注意
 
