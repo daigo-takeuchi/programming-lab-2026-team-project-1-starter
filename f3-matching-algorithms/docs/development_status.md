@@ -1,14 +1,27 @@
-# F-3 開発状況（2026-11-30）
+# F-3 開発状況（2026-12-01 更新）
 
 ## 状態
 
 | 項目 | 状態 |
 | --- | --- |
-| ブランチ | `feature/f3-integrated-starter`（ローカルのみ。push・PR・merge は未実施） |
-| 版 | v1.0 候補（**教員の承認待ち**） |
+| ブランチ | `feature/f3-integrated-starter`（2026-12-01 に PR を作成して main にマージする） |
+| 版 | **v1.0（2026-12-01 教員承認）** |
 | 配布 ZIP | `dist/f3-matching-recommender-starter.zip`（Git 管理外）。SHA-256・大きさは下の登録候補を参照 |
-| チームへの導入 | 未実施（T017 は初期状態のまま） |
-| starter_packages.json | **未登録**（下の候補は `approved: false`） |
+| チームへの導入 | T017（PR のマージ・正式登録の後に導入。記録は team_project の starter_installations.json） |
+| starter_packages.json | PR のマージ後に登録する（登録の正本は team_project の starter_packages.json。登録時に approved を true、merge_commit・pull_request を実際の値にする） |
+
+## 教員の承認事項（2026-12-01）
+
+- 正式タイトル：F3：出会いとマッチングのアルゴリズム ― AI・推薦システム・ソーシャルネットワーク（Matching Algorithms: AI, Recommender Systems and Social Networks）
+- 構成：共通の Match Engine と、Life Match / Life Quest・Career Match / Career Quest・Social Connect / Network Quest
+- 学生実装：必須 12・選択 9・計 21 関数。Life Quest の基本の実験は必須、Career・Social の本格的な実装は選択の発展課題、独自研究は必須
+- 難易度：概念 ★★★☆☆（3/5）・実装 ★★★☆☆（3/5）・総合負荷 ★★★★☆（4/5）
+- F4：独立した研究トピックとして存続（協力行動・信頼の形成・ゲーム理論・共同の意思決定・適応的な戦略を、より詳しく研究する）。今回 F4 のファイルは変更しない
+- 旧公開履歴（7e2966d の旧 F3 の完成コード）：履歴の書き換え・force push はしない。チームのリポジトリには承認済み ZIP の展開内容だけを入れる
+- データ：公開統計・O*NET・Synthetic data の構成を v1.0 として承認。利用条件を確認できないデータは加えない
+- 承認対象の ZIP：35 ファイル、107,206 バイト、SHA-256 `7c4b250b5387957908fbe3b0a56028bc36ef8b18b611719c186f71aa80d05b0a`
+
+最終技術監査の結果は `docs/final_audit.md`（v1.1 への申し送り：O*NET の商標記号と変更の文言、外部支援の発動の条件、住居費の仮定、compare_strategies の負担）。
 
 ## 構成
 
@@ -65,8 +78,8 @@ ZIP を作り直すと SHA-256 が変わる（README などを変えた場合）
 
 ## 未解決・教員の判断が必要なこと
 
-1. 難易度（★★★ / ★★★ / ★★★★）は提案。親 README の ※10 に記載。
+1. 難易度は 2026-12-01 に教員が承認（親 README の ※10）。
 2. 改訂前の公開コミット 7e2966d に旧 F3 の完成コードがある（履歴は書き換えていない。`docs/textbook_dependency_audit.md`）。
-3. F4 は変更していない。F4 を今後どう扱うか（存続・F3 への案内の追加など）は教員の判断。
+3. F4 は独立したトピックとして存続（2026-12-01 教員決定）。今回 F4 のファイルは変更していない。
 4. Speed Dating などの研究データは、利用条件を確認できたら `data/optional/` に置く手順だけ用意してある。
 5. Windows ネイティブでの Notebook の実行、Python 3.13・3.14、学生による試行は未確認。
