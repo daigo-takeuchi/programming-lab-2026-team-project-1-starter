@@ -99,8 +99,13 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 | Topic | テーマ名 | ディレクトリ | 主なアルゴリズム | README |
 | --- | --- | --- | --- | --- |
 | D1 | 携帯電話基地局・アンテナの最適配置 | `d1-cell-tower-placement/` | 全探索・Greedy 法 | [README](d1-cell-tower-placement/README.md) |
-| D2 | 配送ルートの最適化 | `d2-delivery-route-optimization/` | 全探索・最近傍法・2-opt | [README](d2-delivery-route-optimization/README.md) |
+| D2 | 配送ルートの最適化 | `d2-delivery-route-optimization/` | 全探索・最近傍法・2-opt・Dijkstra 法、時間指定・容量（統合 Notebook [`D2_delivery_route_optimization_starter.ipynb`](d2-delivery-route-optimization/D2_delivery_route_optimization_starter.ipynb)） | [README](d2-delivery-route-optimization/README.md) |
 | D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 | `d3-earthquake-route-planning/` | BFS・Dijkstra 法・A* | [README](d3-earthquake-route-planning/README.md) |
+
+**D2 について：** D2「配送ルートの最適化」（Delivery Route Optimization）は、1 つの Notebook（[`d2-delivery-route-optimization/D2_delivery_route_optimization_starter.ipynb`](d2-delivery-route-optimization/D2_delivery_route_optimization_starter.ipynb)）で進める自己完結型の教材です。教科書のサンプルコードは不要で、必須の課題・実験はインターネットに接続せずに実行できます。
+距離行列・全探索・最近傍法・2-opt・Dijkstra 法・時間指定・積載容量を実装し（必須 10 関数）、Synthetic data と実データ（米国の Amazon の実配送ルート〔CC BY-NC 4.0〕、東京都中央区 日本橋周辺の実道路〔OpenStreetMap、ODbL〕に架空の注文を置く Tokyo Delivery Challenge）で、正しさ・計算時間・解の品質を比べます。
+発展ルートでは、フードデリバリーと動的な注文、ドローン（実測飛行のエネルギー）、レストランの配膳ロボット・複数車両を選べます。チーム独自の研究は必須です。日本国内の実配送の記録は、公開されていて再配布できるものが見つからなかったため含まれていません。
+始め方は [D2 の README](d2-delivery-route-optimization/README.md)、課題は [TASKS.md](d2-delivery-route-optimization/TASKS.md) を読んでください。
 
 ### Team E：AI・計算・ロボティクス
 
@@ -161,7 +166,7 @@ F4「パートナーシップの安定性と意思決定」の家事分担・外
 | C4 | ブロックチェーンの仕組みと計算量 ※6 | ★★★☆☆ | ★★★☆☆ | ★★★☆☆ |
 | C5 | EC サイトの商品検索・在庫管理 ※8 | ★★☆☆☆ | ★★★☆☆ | ★★★☆☆ |
 | D1 | 携帯電話基地局・アンテナの最適配置 | ★★★☆☆ | ★★☆☆☆ | ★★★☆☆ |
-| D2 | 配送ルートの最適化 | ★★★☆☆ | ★★★☆☆ | ★★★★☆ |
+| D2 | 配送ルートの最適化 ※11 | ★★★☆☆ | ★★★☆☆ | ★★★☆☆ |
 | D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 | ★★★★☆ | ★★☆☆☆ | ★★★★☆ |
 | E1 | 自律移動ロボットの経路探索アルゴリズム | ★★★☆☆ | ★★☆☆☆ | ★★★☆☆ |
 | E2 | CPU・GPU・TPU による計算性能とアルゴリズムの関係 | ★★★☆☆ | ★★☆☆☆ | ★★★★☆ |
@@ -184,6 +189,7 @@ F4「パートナーシップの安定性と意思決定」の家事分担・外
 ※8 C5 は Core Research の代わりに、必須の 14 関数（Level 1 の 7・Level 2 の 7）・実験 1〜5・チーム独自の研究（必須）を基準にしています。探索の概念は基本的ですが、改訂で商品の登録・削除とソート済みの索引の維持、失敗したときにデータを変えない在庫更新を必須にしたため、実装難易度を ★★☆☆☆ から ★★★☆☆ に上げています（2026-11-30 教員承認）。
 ※9 A2 は Core Research の代わりに、必須の 7 関数（Level 1 の 3・Level 2 の 4）・実験 1〜5・チーム独自の研究（必須）を基準にしています。改訂でマージソート・クイックソート（再帰と分割統治）の実装、操作回数・安定性・補助メモリの実験、独自研究を必須にしたため、実装難易度と総合負荷を ★★☆☆☆ から ★★★☆☆ に上げています（2026-11-30 教員承認）。
 ※10 F3 は Core Research の代わりに、必須の 12 関数（推薦・マッチング 6、Life Quest 4、統合 2）・実験 1〜6（と 2b）・チーム独自の研究（必須、Life・Career・Social の発展ルートから選ぶ）を基準にしています。改訂で数理モデル（関係継続の確率モデル）を中心とする構成から、推薦・マッチングの実装と生活のシミュレーションを中心とする構成に変えたため、概念難易度を ★★★★☆ から ★★★☆☆ に下げ、実装難易度を ★★☆☆☆ から ★★★☆☆ に上げています。総合負荷は、実験と独自研究の範囲が広いため ★★★★☆ のままとしています（2026-12-01 教員承認）。
+※11 D2 は Core Research の代わりに、必須の 10 関数（距離・ルート評価・最近傍法・全探索・2-opt・Dijkstra 法・経路の復元・時刻表・容量）・実験 1〜5（Synthetic・日本橋の実道路・Amazon の実配送）・チーム独自の研究（必須、フードデリバリー・ドローン・配膳ロボット・複数車両などから選ぶ）を基準にしています。改訂で Dijkstra 法・時間指定・容量を必須にし、独自研究を必須にした一方、性能比較の実験のコードは教材が用意するようにしたため、総合負荷を ★★★★☆ から ★★★☆☆ にする提案です（概念・実装は ★★★☆☆ のまま。教員の確認待ち）。
 
 ### この表の読み方
 
@@ -203,7 +209,7 @@ cd programming-lab-2026-team-project-1-starter/a3-stack-implementations   # 担�
 python3 starter.py
 ```
 
-トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・F3 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・F3 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
+トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・D2・F3 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・D2・F3 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
 
 ## 6. Google Colab Notebook の利用方法
 
