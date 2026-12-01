@@ -127,7 +127,7 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 | F2 | 資産形成と早期リタイア（FIRE）のシミュレーション | `f2-financial-independence/` | シミュレーション・線形探索・ソート | [README](f2-financial-independence/README.md) |
 | F3 | 出会いとマッチングのアルゴリズム ― AI・推薦システム・ソーシャルネットワーク | `f3-matching-algorithms/` | 類似度・Top-K 推薦・Greedy 法・Gale–Shapley 法・モンテカルロ法、グラフ（統合 Notebook [`F3_matching_recommender_starter.ipynb`](f3-matching-algorithms/F3_matching_recommender_starter.ipynb)） | [README](f3-matching-algorithms/README.md) |
 | F4 | パートナーシップの安定性と意思決定 | `f4-partnership-simulation/` | Greedy 法・シミュレーション・モンテカルロ法 | [README](f4-partnership-simulation/README.md) |
-| F5 | 自由テーマによるアルゴリズム研究 | `f5-open-research-project/` | チームが選ぶ（初期デモは線形探索・二分探索） | [README](f5-open-research-project/README.md) |
+| F5 | 自由テーマによるアルゴリズム研究 | `f5-open-research-project/` | チームが選ぶ。統合 Starter v1.0 はチームの研究テーマ「生成 AI を用いた自然言語指示に基づくロボット動作計画と安全な実行制御」用：ルールベース・編集距離・TF-IDF、テンプレート・BFS・Dijkstra 法、動作系列の検証（統合 Notebook [`F5_generative_ai_robotics_starter.ipynb`](f5-open-research-project/F5_generative_ai_robotics_starter.ipynb)） | [README](f5-open-research-project/README.md) |
 
 **F1 について：** F1「キャリア・ライフイベント・世代間資源継承の意思決定と最適化」（Decision-Making and Optimization of Career Paths, Life Events, and Intergenerational Resource Transfer）は、4 つのテーマを 1 つの Notebook（[`f1-career-income-optimization/F1_life_planning_starter.ipynb`](f1-career-income-optimization/F1_life_planning_starter.ipynb)）にまとめた教材です。全 4 テーマが同じ Notebook を使い、**チームは 4 テーマのうち 1 テーマだけ**に取り組みます。
 
@@ -214,11 +214,11 @@ cd programming-lab-2026-team-project-1-starter/a3-stack-implementations   # 担�
 python3 starter.py
 ```
 
-トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・D2・D3・F3 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・D2・D3・F3 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
+トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・D2・D3・F3・F5 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・D2・D3・F3・F5 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
 
 ## 6. Google Colab Notebook の利用方法
 
-`notebooks/` があるトピック（E2・E3・F1・F2・F4・F5・G1・G2）では、Notebook を Google Colab またはローカルの Jupyter / VSCode で開けます。
+`notebooks/` があるトピック（E2・E3・F1・F2・F4・G1・G2）では、Notebook を Google Colab またはローカルの Jupyter / VSCode で開けます。
 Notebook の最初の「準備」セルで、トピックの `.py` を import できるように設定します。手順は各トピックの `README.md` と Notebook の説明を参照してください。
 Colab で実行するときも、教科書サンプルコードを `textbook/` に配置する必要があります。
 
