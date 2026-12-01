@@ -1,7 +1,7 @@
 """D3：データの読み込みと Synthetic data の生成（【教員提供コード】このファイルは編集しなくてよい）
 
 ■ データの区分（data/README.md・data/dataset_sources.md）
-  Real network（実在の交通網）   : 東京都区部の主要道路・両国周辺の詳細な道路（OpenStreetMap）、鉄道（国土数値情報 N02）
+  Real network（実在の交通網）   : 東京都区部の主要道路・東京湾岸詳細道路ネットワーク（OpenStreetMap）、鉄道（国土数値情報 N02）
   Official regulatory（公式規制）: 警視庁「大震災発生時の交通規制」を出典として、教材の作成者が作った**構造化ルール表**
   Hybrid                         : 実在の道路網 ＋ 教育用の閉塞・リスク・需要
   Synthetic                      : Tiny・Small のグラフ、閉塞、リスク（ハザード）、施設の容量、需要
@@ -10,9 +10,12 @@
 ■ 主な関数
   load_tiny(name) / TINY_NAMES               : 手で確かめられる小さなグラフと期待値
   make_small_city(rows, cols, seed)          : Synthetic な街（川と橋・幹線道路・一方通行。100〜1,000 ノード）
+  make_scaling_graph(n, seed, structure)     : 規模の比較用の Synthetic な道路網（碁盤目・ランダム、約 n ノード）
   load_tokyo_roads(profile)                  : 東京都区部の主要道路（profile="drive"：車両、"walk"：徒歩）
-  load_detail_roads(profile)                 : 両国周辺（隅田川の両岸）の詳細な道路
-  load_detail_facilities()                   : 両国周辺の OpenStreetMap の避難場所・公園（**公式の指定・開設を保証しない**）
+  load_waterfront_roads(profile)             : 東京湾岸詳細道路ネットワーク（江東区湾岸部・中央区南部。橋・運河・細街路を含む）
+  load_waterfront_bridges()                  : 東京湾岸の橋（同じ橋の短い辺をまとめたもの。名前は OSM のタグから）
+  load_waterfront_places()                   : 東京湾岸の地域の代表地点（東雲・豊洲・…・銀座。研究のための代表地点）
+  load_waterfront_facilities()               : 東京湾岸の OpenStreetMap の公園（**教育用の仮想的な避難先の候補。公式の指定・開設を保証しない**）
   load_rail()                                : 東京都区部の鉄道（駅・駅の間のリンク・乗換）
   SPEED_KMH・WALK_MPS                        : 速度の仮定（実測ではない）
 
@@ -106,6 +109,46 @@ def make_small_city(rows=20, cols=20, seed=0, block_m=200.0, oneway_share=0.15):
     return disastergraph.make_graph(nodes, edges)
 
 
+def make_scaling_graph(n, seed=0, structure="grid", degree=4, oneway_share=0.15, spacing_m=200.0):
+    """規模の比較用の Synthetic な道路網（**架空**。約 n ノード）。同じ引数なら同じグラフ
+
+    structure="grid"   : 碁盤目（一辺 round(√n)）。隣どうしを結ぶ
+    structure="random" : 正方形の中にランダムに置いた点を、近い degree 個の点と結ぶ（疎・密を degree で変える）
+    道路の長さは点の間の距離 × 1.0〜1.3、速度は 15〜40 km/h のランダム（重みにばらつきを持たせる）。oneway_share の割合は一方通行。
+    辺の属性は実道路と同じ（length_m・time_s・modes・risk・road_type・name・bridge）。緯度経度は持たない（x_m・y_m だけ）。
+    """
+    rng = random.Random(f"scale-{structure}-{n}-{seed}-{degree}")
+    if structure == "grid":
+        side = max(2, round(math.sqrt(n)))
+        pts = {f"g{r}_{c}": (c * spacing_m, r * spacing_m) for r in range(side) for c in range(side)}
+        pairs = [(f"g{r}_{c}", f"g{r + dr}_{c + dc}") for r in range(side) for c in range(side) for dr, dc in ((0, 1), (1, 0))
+                 if r + dr < side and c + dc < side]
+    elif structure == "random":
+        size = spacing_m * math.sqrt(n)
+        pts = {f"v{i}": (rng.uniform(0, size), rng.uniform(0, size)) for i in range(n)}
+        keys = sorted(pts)
+        pairs = set()
+        for a in keys:
+            near = sorted((math.dist(pts[a], pts[b]), b) for b in keys if b != a)[:degree]
+            pairs.update(tuple(sorted((a, b))) for _, b in near)
+        pairs = sorted(pairs)
+    else:
+        raise ValueError("structure は 'grid' か 'random'")
+    nodes = {k: {"x_m": x, "y_m": y, "lat": None, "lon": None, "name": k} for k, (x, y) in pts.items()}
+    edges, k = {}, 0
+    for a, b in pairs:
+        length = math.dist(pts[a], pts[b]) * rng.uniform(1.0, 1.3)
+        speed = rng.uniform(15, 40) / 3.6
+        dirs = [(a, b), (b, a)]
+        if rng.random() < oneway_share:
+            dirs = [dirs[rng.randrange(2)]]
+        for u, v in dirs:
+            k += 1
+            edges[f"s{k:05d}"] = {"from": u, "to": v, "length_m": round(length, 1), "time_s": round(length / speed, 1), "modes": ["walk"] + VEHICLES,
+                                  "road_type": "synthetic", "name": "", "bridge": False, "risk": round(rng.uniform(0, 2) * length / 100, 3)}
+    return disastergraph.make_graph(nodes, edges)
+
+
 def disasterdata_speed(road_type):
     return SPEED_KMH.get(road_type, 15)
 
@@ -124,7 +167,7 @@ def _hazard_at(x, y, hz):
     return h
 
 
-def _road_graph(prefix, profile, respect_foot=True):
+def _road_graph(prefix, profile, respect_foot=True, foot_column="foot"):
     if profile not in ("drive", "walk"):
         raise ValueError("profile は 'drive' か 'walk'")
     nodes_rows = _read_csv(DATA_DIR / "real" / f"{prefix}_nodes.csv")
@@ -139,13 +182,18 @@ def _road_graph(prefix, profile, respect_foot=True):
         risk = round(_hazard_at((a["x_m"] + b["x_m"]) / 2, (a["y_m"] + b["y_m"]) / 2, hz) * length / 100, 4)
         base = {"length_m": length, "road_type": r["road_type"], "name": r["name"], "ref": r["ref"],
                 "bridge": r["bridge"] == "True", "oneway": r["oneway"] == "True", "osm_way_id": r["osm_way_id"], "risk": risk}
+        for extra in ("bridge_id", "layer", "maxspeed", "foot_tag"):           # 東京湾岸のデータだけにある列
+            if extra in r:
+                base[extra] = r[extra]
+        if "tunnel" in r:
+            base["tunnel"] = r["tunnel"] == "True"
         if profile == "drive":
             if r["motor"] != "True":
                 continue
             edges[r["edge_id"]] = dict(base, **{"from": r["from"], "to": r["to"], "modes": list(VEHICLES),
                                                 "time_s": round(length / (disasterdata_speed(r["road_type"]) / 3.6), 2)})
         else:
-            if respect_foot and r["foot"] != "True":
+            if respect_foot and r[foot_column] != "True":
                 continue
             walk = dict(base, modes=["walk"], time_s=round(length / WALK_MPS, 2))
             edges[r["edge_id"]] = dict(walk, **{"from": r["from"], "to": r["to"]})
@@ -165,18 +213,59 @@ def load_tokyo_roads(profile="drive"):
     return _road_graph("tokyo_major_roads", profile, respect_foot=False)
 
 
-def load_detail_roads(profile="walk"):
-    """両国周辺（墨田区・中央区・江東区の隅田川の両岸）の詳細な道路（OSM の車道・歩道など）"""
-    return _road_graph("ryogoku_detail_roads", profile)
+def load_waterfront_roads(profile="drive", strict_foot=False):
+    """東京湾岸詳細道路ネットワーク（Tokyo Waterfront Road Network。江東区の東雲・豊洲・有明・辰巳、中央区の晴海・勝どき・月島・築地・銀座・新富町）
+
+    OSM の車道（trunk〜living_street）と歩行者専用道路（pedestrian）。歩道（footway）・敷地内の道路・高速道路は含まない。
+    profile="drive"：車両が通れる辺（一方通行は片方向）。profile="walk"：徒歩で通れる辺（一方通行の逆向きも歩ける）。
+    徒歩は、**車道に並行する歩道を歩けると仮定**して、foot=no の車道も歩けるとする（OSM では歩道が別の線で描かれ、
+    車道に foot=no が付くが、歩道の線は規模のため含めていない。仮定）。strict_foot=True なら OSM の foot タグどおり（監査・比較用）。
+    辺の属性：bridge（橋・高架）・bridge_id（同じ橋の辺のまとまり）・tunnel・layer・maxspeed（OSM のタグ。速度の計算には使わない）。
+    """
+    return _road_graph("tokyo_waterfront_roads", profile, foot_column="foot_osm" if strict_foot else "foot")
 
 
-def load_detail_facilities():
-    """両国周辺の OpenStreetMap の施設（emergency=assembly_point・公園）。**公式の指定・開設・容量を保証しない**
+def load_waterfront_bridges():
+    """東京湾岸の橋：[{"bridge_id", "label"（橋の名前。OSM の bridge:name → 近くの歩道の橋の名前 → 道路の名前）, "label_source",
+    "road_names", "road_types", "edge_ids"（車両・徒歩のグラフの辺ID。徒歩のグラフでは逆向きの辺 ＋ "w" もある）, "motor", "lat", "lon"}]
 
-    戻り値：[{"facility_id", "kind", "name", "node_id"（最も近い道路のノード）, "snap_m", "lat", "lon"}]
+    同じ名前の橋でも、上りと下りが別の bridge_id になることがある（OSM で別の道路として描かれているため）。
+    """
+    out = []
+    for r in _read_csv(DATA_DIR / "real" / "tokyo_waterfront_bridges.csv"):
+        out.append(dict(r, edge_ids=r["edge_ids"].split(";"), osm_way_ids=r["osm_way_ids"].split(";"), n_edges=int(r["n_edges"]),
+                        motor=r["motor"] == "True", lat=float(r["lat"]), lon=float(r["lon"])))
+    return out
+
+
+def bridge_edges(graph, bridges, labels):
+    """橋の名前（label）のリスト → そのグラフにある辺ID の集合（徒歩のグラフの逆向きの辺も含む）。名前が見つからなければ ValueError"""
+    found = [b for b in bridges if b["label"] in set(labels)]
+    missing = set(labels) - {b["label"] for b in found}
+    if missing:
+        raise ValueError(f"橋が見つかりません: {sorted(missing)}")
+    ids = {e for b in found for e in b["edge_ids"]}
+    return {eid for eid in graph["edges"] if eid in ids or (eid.endswith("w") and eid[:-1] in ids)}
+
+
+def load_waterfront_places():
+    """東京湾岸の地域の代表地点：[{"place", "ward", "lat", "lon", "source", "drive_node", "walk_node", ...}]
+
+    駅は国土数値情報 N02 の駅の位置（複数の路線は平均）、晴海は駅がないため OSM の公園の重心。**研究のための代表地点**で、
+    その地域の中心・特定の施設を表すものではない。drive_node・walk_node はそれぞれ車両・徒歩のグラフで最も近いノード。
+    """
+    return [dict(r, lat=float(r["lat"]), lon=float(r["lon"]), drive_snap_m=float(r["drive_snap_m"]), walk_snap_m=float(r["walk_snap_m"]))
+            for r in _read_csv(DATA_DIR / "real" / "tokyo_waterfront_places.csv")]
+
+
+def load_waterfront_facilities():
+    """東京湾岸の OpenStreetMap の公園（leisure=park）。**教育用の仮想的な避難先の候補**で、行政が指定する避難場所・避難所ではない。
+    開設状況・対象とする災害・収容人数は保証しない（使う場合は Synthetic な値を与える）。
+
+    戻り値：[{"facility_id", "kind", "name", "node_id"（最も近い徒歩のノード）, "snap_m", "lat", "lon"}]
     """
     return [dict(r, snap_m=float(r["snap_m"]), lat=float(r["lat"]), lon=float(r["lon"]))
-            for r in _read_csv(DATA_DIR / "real" / "ryogoku_detail_facilities.csv")]
+            for r in _read_csv(DATA_DIR / "real" / "tokyo_waterfront_facilities.csv")]
 
 
 # ---------------------------------------------------------------------------

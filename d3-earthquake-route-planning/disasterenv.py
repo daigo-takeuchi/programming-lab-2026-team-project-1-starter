@@ -13,6 +13,7 @@
   major_road_closures(graph, n, seed, road_types) : 主要道路の閉塞（Synthetic）
   bridge_closures(graph, names=None)           : 橋の辺（OSM の bridge=yes）の閉塞（Synthetic）
   closures_to_events(edge_ids, event_time, known_time, ...) : 閉塞の集合 → イベントの列
+  scale_edge_time(graph, edge_ids, factor)     : 一部の辺の所要時間を factor 倍にした新しいグラフ（混雑・徐行の Synthetic なシナリオ）
   sample_od_pairs(graph, n, seed, min_dist_m)  : 出発地・目的地の組（同じ seed なら同じ組）
   simulate_trip(graph, origin, destination, events, strategy, replan_route, weight, ...) :
       1 台（1 人）の移動のシミュレーション。学生の replan_route を使う。
@@ -69,6 +70,16 @@ def bridge_closures(graph, names=None):
     """橋の辺を閉塞する（names を指定すると、名前にその語を含む橋だけ）"""
     return {eid for eid, e in graph["edges"].items()
             if e.get("bridge") and (names is None or any(nm in (e.get("name") or "") for nm in names))}
+
+
+def scale_edge_time(graph, edge_ids, factor):
+    """edge_ids の辺の所要時間 time_s を factor 倍にした**新しい**グラフ（混雑・徐行の Synthetic なシナリオ。元のグラフは変えない）"""
+    ids = set(edge_ids)
+    edges = {eid: (dict(e, time_s=round(e["time_s"] * factor, 2)) if eid in ids else dict(e)) for eid, e in graph["edges"].items()}
+    g = disastergraph.make_graph(graph["nodes"], edges)
+    if "meta" in graph:
+        g["meta"] = graph["meta"]
+    return g
 
 
 def closures_to_events(edge_ids, event_time=0.0, known_time=None, reopen_time=None, source_type="synthetic", prefix="ev"):
@@ -186,5 +197,5 @@ def check_violations(graph, path, forbidden):
     return sum(1 for eid in path or () if eid in set(forbidden))
 
 
-__all__ = ["random_closures", "regional_closures", "major_road_closures", "bridge_closures", "closures_to_events",
+__all__ = ["random_closures", "regional_closures", "major_road_closures", "bridge_closures", "closures_to_events", "scale_edge_time",
            "sample_od_pairs", "simulate_trip", "check_violations", "disastergraph"]

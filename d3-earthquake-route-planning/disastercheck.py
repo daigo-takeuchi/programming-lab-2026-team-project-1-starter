@@ -15,16 +15,47 @@
   run_if_implemented(func, *args) : 未実装なら「[スキップ]」と表示して None を返す（実験用。ほかの例外は隠さない）
   summary() / reset()             : 集計
 
+確認の 1 回の実行には時間の上限（TIME_LIMIT_S = 10 秒）がある。超えると [エラー]（時間切れ：無限ループの可能性）と表示して、
+カーネルを止めずに次の確認へ進む（Linux・macOS の SIGALRM を使う。Windows では上限なしで実行する）。
+
 args には、引数のタプルの代わりに「引数のタプルを作る関数」（例：lambda: (索引を作る(),)）も渡せる。
 その関数の中で未実装の関数を呼んでも、[未実装] として表示される（セルが止まらない）。
 表示の記号は既存の統合 Starter と同じ（[OK]・[NG]・[未実装]・[スキップ]・[エラー]）。
 """
 
+import contextlib
 import copy
 import math
+import signal
+import threading
 import traceback
 
 _counts = {"OK": 0, "NG": 0, "未実装": 0, "エラー": 0}
+
+
+TIME_LIMIT_S = 10
+
+
+class CheckTimeout(Exception):
+    """確認の時間の上限を超えた（無限ループの可能性）"""
+
+
+@contextlib.contextmanager
+def _limit(seconds=None):
+    seconds = TIME_LIMIT_S if seconds is None else seconds
+    if not (seconds and hasattr(signal, "setitimer") and threading.current_thread() is threading.main_thread()):
+        yield
+        return
+
+    def handler(signum, frame):
+        raise CheckTimeout(f"{seconds} 秒以内に終わりませんでした（無限ループ・止まらないくり返しの可能性）")
+    old = signal.signal(signal.SIGALRM, handler)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
 
 
 def _short(value, limit=200):
@@ -58,7 +89,9 @@ def _record(status, label, lines=()):
 
 
 def _error_lines(error):
-    frame = traceback.extract_tb(error.__traceback__)[-1]
+    frames = traceback.extract_tb(error.__traceback__)
+    own = [f for f in frames if not f.filename.endswith("disastercheck.py")]      # 時間切れのときは、止まった学生のコードの行を示す
+    frame = (own or frames)[-1]
     return [f"{type(error).__name__}: {error}", f"場所: {frame.name}() の中の「{frame.line}」"]
 
 
@@ -67,7 +100,8 @@ def _prepare(label, args):
     if not callable(args):
         return args, None
     try:
-        return args(), None
+        with _limit():
+            return args(), None
     except NotImplementedError:
         return None, _record("未実装", label, ["まだ実装されていません（確認用のデータを作る関数が未実装）"])
     except Exception as error:        # noqa: BLE001
@@ -81,7 +115,8 @@ def check(label, func, args, expected=None, predicate=None, mutates=False):
         return status
     snapshot = copy.deepcopy(args)
     try:
-        actual = func(*args)
+        with _limit():
+            actual = func(*args)
     except NotImplementedError:
         return _record("未実装", label, ["まだ実装されていません"])
     except Exception as error:        # noqa: BLE001  学生のプログラムの誤りを表示するため
@@ -108,7 +143,8 @@ def check_raises(label, func, args, error_type=ValueError):
         return status
     snapshot = copy.deepcopy(args)
     try:
-        func(*args)
+        with _limit():
+            func(*args)
     except NotImplementedError:
         return _record("未実装", label, ["まだ実装されていません"])
     except error_type:
@@ -126,7 +162,8 @@ def check_state(label, func, args, predicate):
     if status:
         return status
     try:
-        actual = func(*args)
+        with _limit():
+            actual = func(*args)
     except NotImplementedError:
         return _record("未実装", label, ["まだ実装されていません"])
     except Exception as error:        # noqa: BLE001

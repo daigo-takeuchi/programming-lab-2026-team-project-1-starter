@@ -30,7 +30,8 @@ _LAYER_STYLE = {"closed": ("#C44E52", 2.2, "物理的な閉塞", "closed"),
                 "delayed": ("#CCB974", 1.4, "流入抑制（遅れ）", "inflow suppression"),
                 "restored": ("#55A868", 2.0, "復旧", "restored"),
                 "emergency_road": ("#8172B3", 1.4, "緊急自動車専用路など", "emergency roads"),
-                "rail": ("#555555", 1.0, "鉄道", "rail")}
+                "rail": ("#555555", 1.0, "鉄道", "rail"),
+                "bridge": ("#4C9BE8", 1.8, "橋・高架（OSM の bridge）", "bridges")}
 _JP_FONT = None
 if HAS_MPL:
     _installed = {f.name for f in font_manager.fontManager.ttflist}
