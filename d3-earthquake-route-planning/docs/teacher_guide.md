@@ -25,7 +25,7 @@
 | 追加監査（規制の重なり・到達率 0・環八の遅れ・リスク・再計画・鉄道・東京湾岸の品質） | `python3 scripts/audit_d3.py` |
 | 配布物の作成 | `python3 scripts/build_student_package.py [--force] [--output-dir <dir>]`（既定は dist/、Git 管理外） |
 | Tiny のデータ | `python3 scripts/make_tiny_data.py`（期待値は参照実装で計算） |
-| 実データの加工 | `python3 scripts/prepare_real_data.py rail <dir>`・`roads <dir>`・`waterfront <dir>`（取得済みの元ファイルから。取得方法は data/dataset_sources.md） |
+| 実データの加工 | `python3 scripts/prepare_real_data.py rail <dir>`・`roads <dir>`・`waterfront <dir>`・`proxy_sidewalks <dir>`（仮想歩道辺の判定。取得済みの元ファイルから。取得方法は data/dataset_sources.md） |
 
 run_reference_check.py は、未実装（State A）・すべて（State C、Bellman–Ford 法に渡されたグラフの最大の大きさも記録）・必須だけ（State B）・必須 ＋ 各ルート（search・rail・evacuation・restoration・common）・
 親フォルダから・matplotlib なし・誤りの例（学生 70・教員提供 5。unittest と Notebook、検出の方法の内訳）を確かめる。
