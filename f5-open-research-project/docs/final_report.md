@@ -330,3 +330,24 @@ merge_commit・pull_request は未確定（存在しない番号を書かない�
 
 - **assistant_authored のデータの実物の教員レビュー**（ページは用意済み。承認の条件にするかは教員の判断）。
 - それ以外の技術的な未解決事項はない（学生配布物の変更が必要な点は見つかっていない）。
+
+## 正式承認（2026-12-01 JST）
+
+- **承認日**：2026-12-01（日本時間）。**教員が F5 Integrated Starter v1.0 を正式に承認した。**
+- **承認対象 ZIP**：`f5-open-research-project/dist/f5-generative-ai-robotics-starter.zip`、44 ファイル、196,537 B、
+  SHA-256 `e49676da34dc7e77580cada0b777ec5e9bc2cdeae948c1a32806a81320bc6158`、ZIP ルート f5-generative-ai-robotics-starter、メインの Notebook
+  F5_generative_ai_robotics_starter.ipynb（230 セル、学生実装課題 30＝共通必須コア 7・ルート別の必須 19・発展 4）、教員提供モジュール 11、配布テスト 153。
+- **難易度**：概念 ★★★★☆・実装 ★★★☆☆・総合 ★★★★☆（親 README の表と ※1 を更新）。
+- **教員の判断**：正式トピック名・ディレクトリ名・研究タイトルは変えない。単一 Notebook・Stage 0〜5・30 関数・コア 7・Route A/B/E/F・Stage 4（MuJoCo・実機への展開）・
+  Stage 5（独自研究）を採用。実装の負荷（コアのみ 7・208 行、A 11・263、B 11・286、E 15・320、F 14・292、E＋F 18・350）を承認し、E＋F は選択の発展構成。
+  各チームはコアと少なくとも 1 ルート。生成 AI とロボット制御の階層・動作プリミティブ（HOME・MOVE・GRASP・LIFT・PLACE・RELEASE）を採用し、任意のコード・制御信号を直接
+  実行する経路は設けない。Route E・F（PID・LQR・ANN・RNN・SNN、密行列とイベント駆動）を採用し、特定の制御器が優れるという結論を前提にしない。MuJoCo の教育用モデル
+  （直交ロボット・1 自由度の関節。多関節アーム・PiPER の Digital Twin ではない）を採用し、学生の環境への導入は選択。subtheme_undecided=true。
+- **assistant_authored の最終監査**：Claude Code が 135 件を確認し、重大な期待ラベルの誤り・安全性の誤り・ライセンスの問題はなかった（教員本人の全件レビューではない）。
+  記録：`teacher_audit/f5/assistant_authored_final_audit.md`。
+- **既存の検証の再利用の根拠**：承認の時点の HEAD 95f9f14 で、ZIP の中身が今のソースから作る配布ファイルと同じ、Mutation の記録 102 件すべての指紋（配布物の全ファイル・
+  誤りのコード・検証スクリプトの SHA-256）が一致（94/94・同値 2・教員提供 6/6・判定保留 0）。10 条件の検証・ZIP 単独のオフライン検証・Windows の unittest・T018 の
+  模擬導入・管理テスト 48/48 は同じ配布物に対する結果。大規模な再実行はしていない。
+- **既知の制約**：lqr_step の式が教師データの生成スクリプト（配布物の外）にもある。強制安全チェックと Mock の状態遷移は学生が閲覧できる。旧履歴 7e2966d のデモのコードは書き換えない。
+- **未検証**：Windows ネイティブでの Notebook の実行、ライブの LLM、学生の環境の MuJoCo、実機、学生による実際の利用・GitHub からの clone。
+- **実機は接続・動作させていない。**API は呼んでいない。snn_agent は変更・複製していない（MuJoCo の検証で Python を読み取り専用で借用しただけ）。
