@@ -1,0 +1,5 @@
+# D3 統合 Starter：必須の課題はすべて Python の標準ライブラリだけで動く（NetworkX・GIS のライブラリは不要）
+# Notebook を VS Code・Jupyter で実行するためのカーネル
+ipykernel
+# 図の表示（なくても、図の代わりに文字で表示して課題を進められる）
+matplotlib
