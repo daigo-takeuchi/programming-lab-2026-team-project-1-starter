@@ -121,4 +121,4 @@ N02 2023：ページの使用許諾条件「2020年（令和2年）以降：オ�
   代わりに `bf_big_number_init`（inf の代わりに 10⁹ で初期化し、到達できない負閉路を誤って検出する）を加えた。
 - 検出の方法は run_reference_check の分類（assertion_failure・exception・timeout・resource_limit_exceeded・check_timeout・cell_error・dead_kernel・infrastructure_error・survived）。
   dead_kernel・infrastructure_error は判定保留として検出に数えない（今回は 0 件）。Notebook の確認は 1 回 10 秒の上限（SIGALRM）で無限ループを [エラー] にするので、カーネルの停止に頼らない。
-- 最終の数値は development_status.md の検証の表（最後の全体の検証の結果）。
+- 最後の全体の検証（2026-12-01 14:43〜16:03）：unittest 70 / 70（assertion_failure 65・timeout 5）、Notebook 70 / 70（assertion_failure 70）、教員提供 5 / 5。詳しくは development_status.md。

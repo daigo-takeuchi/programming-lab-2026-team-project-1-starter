@@ -1,7 +1,8 @@
 """【教員用】学生配布用のフォルダと ZIP を作る（D2 の build_student_package.py を D3 向けに書き直したもの）
 
 - **許可リスト方式**：ALLOWLIST のファイルだけをコピーする。それ以外（solutions/、scripts/、docs/、
-  旧教材・教科書のコード textbook/、tests/test_student_package.py（教員用）、仮想環境、キャッシュ、results/、dist/）は含まれない。
+  旧教材・教科書のコード textbook/、tests/test_student_package.py（教員用）、教員の開発用の CLAUDE.md、仮想環境、キャッシュ、results/、dist/）は含まれない。
+  学生向けの生成 AI の利用方針は AI_LEARNING_GUIDE.md（チームのリポジトリへの導入スクリプトは CLAUDE.md を配布しないファイルとして扱うため）。
 - Notebook は配布用のコピーで、実行結果・実行カウント・教員用のメタデータを消す。学生用の .gitignore は STUDENT_GITIGNORE から作る。
 - 作成後に、学生実装課題が未実装のままであること、参照実装（solutions/、あれば）と教科書コードが混ざっていないことを確かめる。
 - ZIP は中のファイルの日時を固定して作る（同じ内容なら同じ SHA-256）。既存の配布物は --force のときだけ作り直す。
@@ -28,20 +29,21 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 PACKAGE_NAME = "d3-earthquake-route-planning-starter"
 NOTEBOOK_NAME = "D3_earthquake_route_planning_starter.ipynb"
 STUB = 'raise NotImplementedError("学生実装課題")'
-N_TASKS = 17
+N_TASKS = 18
 
 ALLOWLIST = [
-    "README.md", "TASKS.md", "CLAUDE.md", "requirements.txt", NOTEBOOK_NAME,
+    "README.md", "TASKS.md", "AI_LEARNING_GUIDE.md", "requirements.txt", NOTEBOOK_NAME,
     "disasterdata.py", "disastergraph.py", "disasterrules.py", "disasterenv.py", "disasterbench.py", "disastercheck.py", "disasterviz.py",
     "data/README.md", "data/data_dictionary.md", "data/dataset_sources.md", "data/dataset_manifest.json", "data/optional/README.md",
     "data/licenses/README.md",
     "data/tiny/tiny_graphs.json", "data/scenarios/synthetic_hazard.json", "data/official/keishicho_earthquake_rules.json",
     "data/real/tokyo_major_roads_nodes.csv", "data/real/tokyo_major_roads_edges.csv", "data/real/tokyo_major_roads_metadata.json",
-    "data/real/ryogoku_detail_roads_nodes.csv", "data/real/ryogoku_detail_roads_edges.csv", "data/real/ryogoku_detail_roads_metadata.json",
-    "data/real/ryogoku_detail_facilities.csv",
+    "data/real/tokyo_waterfront_roads_nodes.csv", "data/real/tokyo_waterfront_roads_edges.csv", "data/real/tokyo_waterfront_roads_metadata.json",
+    "data/real/tokyo_waterfront_bridges.csv", "data/real/tokyo_waterfront_places.csv", "data/real/tokyo_waterfront_facilities.csv",
     "data/real/tokyo_rail_stations.csv", "data/real/tokyo_rail_links.csv", "data/real/tokyo_rail_metadata.json",
-    "tests/__init__.py", "tests/common.py", "tests/notebook_tasks.py", "tests/test_data.py", "tests/test_search.py",
-    "tests/test_closures_rules.py", "tests/test_risk_destination.py", "tests/test_replan.py", "tests/test_optional.py",
+    "tests/__init__.py", "tests/common.py", "tests/notebook_tasks.py", "tests/cases/expected_cases.json", "tests/test_data.py", "tests/test_bench.py",
+    "tests/test_search.py", "tests/test_astar_bellman_ford.py", "tests/test_cross.py", "tests/test_closures_rules.py",
+    "tests/test_risk_destination.py", "tests/test_replan.py", "tests/test_optional.py",
 ]
 DATA_GLOBS = []
 
@@ -63,7 +65,7 @@ results/
 """
 
 FORBIDDEN_WORDS = ("/home/", "/mnt/", "C:\\Users", "solutions/", "reference_solutions", "student_mistakes",
-                   "build_notebook", "run_reference_check", "prepare_real_data", "make_tiny_data", "d3_generator", "fixed_queue",
+                   "build_notebook", "run_reference_check", "prepare_real_data", "make_tiny_data", "make_test_cases", "d3_generator", "fixed_queue",
                    "from textbook", "import textbook", "柴田", "新・明解", "sbcr.jp")
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 
@@ -214,7 +216,7 @@ def main():
     manifest_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:2]))
     print(f"作成: {package_dir}")
-    print("確認: Notebook の実行結果なし、学生実装課題 17 関数は未実装のまま、"
+    print(f"確認: Notebook の実行結果なし、学生実装課題 {N_TASKS} 関数は未実装のまま、"
           + (f"参照実装 {n_checked} 関数の混入なし" if n_checked else "参照実装がないため混入チェックは省略"))
 
 
