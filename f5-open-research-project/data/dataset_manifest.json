@@ -1,0 +1,53 @@
+{
+ "seed": 20261201,
+ "generator": "教員用の生成スクリプト（配布しない）",
+ "files": {
+  "commands/benchmark.json": {
+   "bytes": 54205,
+   "sha256": "3d80b8322bb3c950188b3514de224182ea59eeeb5ac7d2e4d096856837840792"
+  },
+  "commands/candidates.json": {
+   "bytes": 15856,
+   "sha256": "ebab71fcb5a5ccce2214ef8cc2309fec2bfdb460a302ea25ed509a9257306533"
+  },
+  "commands/e2e.json": {
+   "bytes": 9085,
+   "sha256": "b2e82e929743b47a20a946b8a52a606637ed49545aef7ba8b26a4bc24d33a876"
+  },
+  "commands/robustness.json": {
+   "bytes": 11975,
+   "sha256": "a769e086ba03a27bcffaf1b6069004c9db986cc6fed025c2c09bfdf9973e5d5e"
+  },
+  "commands/small.json": {
+   "bytes": 12293,
+   "sha256": "7b56ff4de3fecc4788cc7365113782133140a7f1b79b5ee92371d248b2a3e658"
+  },
+  "commands/tiny.json": {
+   "bytes": 3665,
+   "sha256": "1cc63c48de21cad7c6171e19f7b8515cce979099455400e8a0f87f3d1fb7d28a"
+  },
+  "lexicon.json": {
+   "bytes": 2251,
+   "sha256": "9ccd145e24f02f8842492b761e1593a368c689e6587357f640bc13f867ecd774"
+  },
+  "llm/recorded_responses.json": {
+   "bytes": 35603,
+   "sha256": "60c80438d06128b763e1353fd4eb0c2d25277efba162f8fe6cb037ce51b76dc5"
+  },
+  "scenes/scenes.json": {
+   "bytes": 18182,
+   "sha256": "c6bb54c223a5513ab1a5b2c5aab4c7e5e5248603a9b0b76ca01f81726806c454"
+  }
+ },
+ "counts": {
+  "candidates": 52,
+  "benchmark": 138,
+  "small": 31,
+  "robustness": 33
+ },
+ "sources": [
+  "assistant_authored",
+  "synthetic_perturbation",
+  "synthetic_template"
+ ]
+}

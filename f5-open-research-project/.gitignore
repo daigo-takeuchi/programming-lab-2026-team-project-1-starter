@@ -1,14 +1,38 @@
+# Python
 __pycache__/
-*.pyc
-.venv/
-.pytest_cache/
-.ipynb_checkpoints/
-.vscode/
-.DS_Store
-.idea/
+*.py[cod]
 *.egg-info/
-notebooks/*.slides.html
-notebooks/figures/
+build/
+dist/
+
+# 仮想環境
+.venv/
+venv/
+env/
+
+# テスト・ツール
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# エディタ・OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- F5 統合 Starter（2026-12 改訂で追加）----
+# 教員用の参照実装・誤りの例（学生に配布しない。Git 管理外）
+solutions/
+# 学生配布物（scripts/build_student_package.py で作る）
+*.zip
+# 実験結果・LLM の実行記録（各チームが作る。API キー・個人情報を含めない）
 results/
-# 教科書のコードを公開リポジトリに含めない場合は、次の行のコメントを外す
-# textbook/*.py
+llm_runs/
+# 秘密情報（API キーなどを置かない。置いてしまった場合も Git に入れない）
+.env
+.env.*
+*.key
+*.pem

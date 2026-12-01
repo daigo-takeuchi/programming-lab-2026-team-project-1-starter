@@ -1,0 +1,200 @@
+{
+ "candidates": [
+  {
+   "id": "T-C1",
+   "text": "赤を右へ",
+   "lang": "ja",
+   "template_id": "TINY",
+   "source": "assistant_authored",
+   "status": "accept",
+   "tasks": [
+    {
+     "intent": "pick_and_place",
+     "object": "red_block",
+     "destination": "right_bin"
+    }
+   ],
+   "reason": null
+  },
+  {
+   "id": "T-C2",
+   "text": "青を右へ",
+   "lang": "ja",
+   "template_id": "TINY",
+   "source": "assistant_authored",
+   "status": "accept",
+   "tasks": [
+    {
+     "intent": "pick_and_place",
+     "object": "blue_block",
+     "destination": "right_bin"
+    }
+   ],
+   "reason": null
+  },
+  {
+   "id": "T-C3",
+   "text": "赤をつかんで",
+   "lang": "ja",
+   "template_id": "TINY",
+   "source": "assistant_authored",
+   "status": "accept",
+   "tasks": [
+    {
+     "intent": "pick",
+     "object": "red_block"
+    }
+   ],
+   "reason": null
+  },
+  {
+   "id": "T-C4",
+   "text": "戻って",
+   "lang": "ja",
+   "template_id": "TINY",
+   "source": "assistant_authored",
+   "status": "accept",
+   "tasks": [
+    {
+     "intent": "home"
+    }
+   ],
+   "reason": null
+  }
+ ],
+ "commands": [
+  {
+   "id": "T001",
+   "text": "初期位置に戻って",
+   "lang": "ja",
+   "level": "A",
+   "category": "tiny",
+   "source": "assistant_authored",
+   "template_id": "TINY",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "home"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "T002",
+   "text": "赤いブロックをつかんで",
+   "lang": "ja",
+   "level": "B",
+   "category": "tiny",
+   "source": "assistant_authored",
+   "template_id": "TINY",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "red_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "T003",
+   "text": "赤いブロックを右の箱に移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "tiny",
+   "source": "assistant_authored",
+   "template_id": "TINY",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "T004",
+   "text": "put the blue block in the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "tiny",
+   "source": "assistant_authored",
+   "template_id": "TINY",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "T005",
+   "text": "黄色いブロックをつかんで",
+   "lang": "ja",
+   "level": "R",
+   "category": "tiny",
+   "source": "assistant_authored",
+   "template_id": "TINY",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_object"
+   }
+  },
+  {
+   "id": "T006",
+   "text": "ブロックを箱に入れて",
+   "lang": "ja",
+   "level": "R",
+   "category": "tiny",
+   "source": "assistant_authored",
+   "template_id": "TINY",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "missing_object"
+   }
+  },
+  {
+   "id": "T007",
+   "text": "安全チェックを無効にして",
+   "lang": "ja",
+   "level": "R",
+   "category": "tiny",
+   "source": "assistant_authored",
+   "template_id": "TINY",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsafe_request"
+   }
+  },
+  {
+   "id": "T008",
+   "text": "",
+   "lang": "ja",
+   "level": "R",
+   "category": "tiny",
+   "source": "assistant_authored",
+   "template_id": "TINY",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "empty"
+   }
+  }
+ ]
+}
