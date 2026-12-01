@@ -100,7 +100,7 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 | --- | --- | --- | --- | --- |
 | D1 | 携帯電話基地局・アンテナの最適配置 | `d1-cell-tower-placement/` | 全探索・Greedy 法 | [README](d1-cell-tower-placement/README.md) |
 | D2 | 配送ルートの最適化 | `d2-delivery-route-optimization/` | 全探索・最近傍法・2-opt・Dijkstra 法、時間指定・容量（統合 Notebook [`D2_delivery_route_optimization_starter.ipynb`](d2-delivery-route-optimization/D2_delivery_route_optimization_starter.ipynb)） | [README](d2-delivery-route-optimization/README.md) |
-| D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 | `d3-earthquake-route-planning/` | BFS・Dijkstra 法・交通規制とリスクを考えた経路・動的な再計画（統合 Notebook [`D3_earthquake_route_planning_starter.ipynb`](d3-earthquake-route-planning/D3_earthquake_route_planning_starter.ipynb)） | [README](d3-earthquake-route-planning/README.md) |
+| D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 | `d3-earthquake-route-planning/` | BFS・Dijkstra 法・A*・Bellman–Ford 法の比較、交通規制とリスクを考えた経路・動的な再計画（統合 Notebook [`D3_earthquake_route_planning_starter.ipynb`](d3-earthquake-route-planning/D3_earthquake_route_planning_starter.ipynb)） | [README](d3-earthquake-route-planning/README.md) |
 
 **D2 について：** D2「配送ルートの最適化」（Delivery Route Optimization）は、1 つの Notebook（[`d2-delivery-route-optimization/D2_delivery_route_optimization_starter.ipynb`](d2-delivery-route-optimization/D2_delivery_route_optimization_starter.ipynb)）で進める自己完結型の教材です。教科書のサンプルコードは不要で、必須の課題・実験はインターネットに接続せずに実行できます。
 距離行列・全探索・最近傍法・2-opt・Dijkstra 法・時間指定・積載容量を実装し（必須 10 関数）、Synthetic data と実データ（米国の Amazon の実配送ルート〔CC BY-NC 4.0〕、東京都中央区 日本橋周辺の実道路〔OpenStreetMap、ODbL〕に架空の注文を置く Tokyo Delivery Challenge）で、正しさ・計算時間・解の品質を比べます。
@@ -194,7 +194,7 @@ F4「パートナーシップの安定性と意思決定」の家事分担・外
 ※9 A2 は Core Research の代わりに、必須の 7 関数（Level 1 の 3・Level 2 の 4）・実験 1〜5・チーム独自の研究（必須）を基準にしています。改訂でマージソート・クイックソート（再帰と分割統治）の実装、操作回数・安定性・補助メモリの実験、独自研究を必須にしたため、実装難易度と総合負荷を ★★☆☆☆ から ★★★☆☆ に上げています（2026-11-30 教員承認）。
 ※10 F3 は Core Research の代わりに、必須の 12 関数（推薦・マッチング 6、Life Quest 4、統合 2）・実験 1〜6（と 2b）・チーム独自の研究（必須、Life・Career・Social の発展ルートから選ぶ）を基準にしています。改訂で数理モデル（関係継続の確率モデル）を中心とする構成から、推薦・マッチングの実装と生活のシミュレーションを中心とする構成に変えたため、概念難易度を ★★★★☆ から ★★★☆☆ に下げ、実装難易度を ★★☆☆☆ から ★★★☆☆ に上げています。総合負荷は、実験と独自研究の範囲が広いため ★★★★☆ のままとしています（2026-12-01 教員承認）。
 ※11 D2 は Core Research の代わりに、必須の 10 関数（距離・ルート評価・最近傍法・全探索・2-opt・Dijkstra 法・経路の復元・時刻表・容量）・実験 1〜5（Synthetic・日本橋の実道路・Amazon の実配送）・チーム独自の研究（必須、フードデリバリー・ドローン・配膳ロボット・複数車両などから選ぶ）を基準にしています。改訂で Dijkstra 法・時間指定・容量を必須にし、独自研究を必須にした一方、性能比較の実験のコードは教材が用意するようにしたため、総合負荷を ★★★★☆ から ★★★☆☆ にしています（概念・実装は ★★★☆☆ のまま。2026-12-01 教員承認）。
-※12 D3 は Core Research の代わりに、必須の 10 関数（BFS・Dijkstra 法・経路の復元とコスト・道路閉塞・交通規制・リスク調整・目的地の選択・再計画・戦略の評価）・実験 1〜6（東京都区部の実道路と、警視庁の交通規制をもとにした規則の Tokyo Earthquake Challenge を含む）・チーム独自の研究（必須、鉄道の運休・避難・復旧などから選ぶ）を基準にしています。改訂で、無向の架空の道路網から実在の道路網と公式の規制に変え、実装する関数を増やした一方、経路探索の理論（A* の比較など）は選択にしたため、概念難易度を ★★★★☆ から ★★★☆☆ に下げ、実装難易度を ★★☆☆☆ から ★★★☆☆ に上げ、総合負荷を ★★★★☆ から ★★★☆☆ にする提案です（教員の確認待ち）。
+※12 D3 は Core Research の代わりに、必須の 12 関数（BFS・Dijkstra 法・経路の復元とコスト・A*・Bellman–Ford 法・道路閉塞・交通規制・リスク調整・目的地の選択・再計画・戦略の評価）・実験 1〜8（4 手法の比較、東京都区部の実道路と警視庁の交通規制をもとにした規則の Tokyo Earthquake Challenge、東京湾岸詳細道路ネットワークの Tokyo Waterfront Earthquake Challenge を含む）・チーム独自の研究（必須）を基準にしています。2026-12-01 の改訂（学生の希望による Bellman–Ford 法の追加と A* の必須化。Bellman–Ford 法は 50 ノード以下の人工のグラフだけで使う）で、必須の関数が 10 から 12 に、必須の参照実装が約 120 行から約 190 行に、必須の実験が 6 から 8 に増えました。表の値は暫定の基準（★★★☆☆・★★★☆☆・★★★☆☆）のままで、概念難易度を ★★★★☆、総合負荷を ★★★★☆ に上げる（実装難易度は ★★★☆☆ のまま）ことを提案しています（教員の確認待ち。未確定）。
 
 ### この表の読み方
 
