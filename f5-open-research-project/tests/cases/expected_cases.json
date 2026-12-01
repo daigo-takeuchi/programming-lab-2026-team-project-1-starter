@@ -1,0 +1,213 @@
+{
+ "note": "教員用のスクリプトが、学生の課題とは別の方法（状態の列挙と Bellman–Ford 型の緩和・編集のグラフの探索）で計算した期待値（None は到達できない）",
+ "plans": [
+  {
+   "scene": "tiny",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "red_block",
+    "destination": "right_bin"
+   },
+   "reachable_states": 14,
+   "transitions": 41,
+   "min_actions": 7,
+   "min_cost": 8.0
+  },
+  {
+   "scene": "tiny",
+   "task": {
+    "intent": "pick",
+    "object": "red_block"
+   },
+   "reachable_states": 14,
+   "transitions": 41,
+   "min_actions": 3,
+   "min_cost": 3.0
+  },
+  {
+   "scene": "tiny",
+   "task": {
+    "intent": "home"
+   },
+   "reachable_states": 14,
+   "transitions": 41,
+   "min_actions": 0,
+   "min_cost": 0.0
+  },
+  {
+   "scene": "basic",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "red_block",
+    "destination": "right_bin"
+   },
+   "reachable_states": 2907,
+   "transitions": 11232,
+   "min_actions": 7,
+   "min_cost": 12.0
+  },
+  {
+   "scene": "basic",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "green_block",
+    "destination": "left_bin"
+   },
+   "reachable_states": 2907,
+   "transitions": 11232,
+   "min_actions": 7,
+   "min_cost": 12.0
+  },
+  {
+   "scene": "basic",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "blue_block",
+    "destination": "center_bin"
+   },
+   "reachable_states": 2907,
+   "transitions": 11232,
+   "min_actions": 8,
+   "min_cost": 12.0
+  },
+  {
+   "scene": "obstacle",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "red_block",
+    "destination": "right_bin"
+   },
+   "reachable_states": 160,
+   "transitions": 498,
+   "min_actions": 8,
+   "min_cost": 22.0
+  },
+  {
+   "scene": "obstacle",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "blue_block",
+    "destination": "left_bin"
+   },
+   "reachable_states": 160,
+   "transitions": 498,
+   "min_actions": null,
+   "min_cost": null
+  },
+  {
+   "scene": "unreachable",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "red_block",
+    "destination": "right_bin"
+   },
+   "reachable_states": 1474,
+   "transitions": 5004,
+   "min_actions": null,
+   "min_cost": null
+  },
+  {
+   "scene": "holding",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "red_block",
+    "destination": "left_bin"
+   },
+   "reachable_states": 2907,
+   "transitions": 11232,
+   "min_actions": 10,
+   "min_cost": 13.0
+  },
+  {
+   "scene": "holding",
+   "task": {
+    "intent": "home"
+   },
+   "reachable_states": 2907,
+   "transitions": 11232,
+   "min_actions": 1,
+   "min_cost": 2.0
+  },
+  {
+   "scene": "narrow",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "green_block",
+    "destination": "center_bin"
+   },
+   "reachable_states": 2907,
+   "transitions": 10698,
+   "min_actions": 8,
+   "min_cost": 12.0
+  },
+  {
+   "scene": "basic",
+   "task": {
+    "intent": "pick_and_place",
+    "object": "red_block",
+    "destination": "right_bin",
+    "constraints": {
+     "avoid": [
+      "blue_block"
+     ]
+    }
+   },
+   "reachable_states": 310,
+   "transitions": 1233,
+   "min_actions": 7,
+   "min_cost": 12.0
+  }
+ ],
+ "edit_distance": [
+  {
+   "a": "kitten",
+   "b": "sitting",
+   "distance": 3
+  },
+  {
+   "a": "",
+   "b": "abc",
+   "distance": 3
+  },
+  {
+   "a": "ab",
+   "b": "ba",
+   "distance": 2
+  },
+  {
+   "a": "flaw",
+   "b": "lawn",
+   "distance": 2
+  },
+  {
+   "a": "赤を右へ",
+   "b": "青を左へ",
+   "distance": 2
+  },
+  {
+   "a": "abc",
+   "b": "abc",
+   "distance": 0
+  },
+  {
+   "a": "intent",
+   "b": "intern",
+   "distance": 2
+  },
+  {
+   "a": "ロボット",
+   "b": "ロボ",
+   "distance": 2
+  },
+  {
+   "a": "put",
+   "b": "pull",
+   "distance": 2
+  },
+  {
+   "a": "右の箱",
+   "b": "左の箱へ",
+   "distance": 2
+  }
+ ]
+}

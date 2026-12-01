@@ -1,0 +1,1189 @@
+{
+ "scenes": {
+  "tiny": {
+   "name": "tiny",
+   "description": "手計算用：位置 4・物体 1・配置先 1",
+   "home": "home",
+   "hub": "hub",
+   "waypoints": {
+    "home": {
+     "x": 0.0,
+     "y": -0.25,
+     "workspace": true
+    },
+    "hub": {
+     "x": 0.0,
+     "y": 0.0,
+     "workspace": true
+    },
+    "wp_slot1": {
+     "x": -0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_right_bin": {
+     "x": 0.22,
+     "y": 0.2,
+     "workspace": true
+    }
+   },
+   "edges": [
+    [
+     "home",
+     "hub",
+     1.0,
+     false
+    ],
+    [
+     "hub",
+     "wp_slot1",
+     1.0,
+     false
+    ],
+    [
+     "hub",
+     "wp_right_bin",
+     1.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_right_bin",
+     4.0,
+     false
+    ]
+   ],
+   "locations": {
+    "slot_1": {
+     "kind": "slot",
+     "approach": "wp_slot1",
+     "capacity": 1,
+     "x": -0.2,
+     "y": -0.08
+    },
+    "right_bin": {
+     "kind": "bin",
+     "approach": "wp_right_bin",
+     "capacity": 3,
+     "x": 0.22,
+     "y": 0.2
+    }
+   },
+   "objects": {
+    "red_block": {
+     "color": "red",
+     "start": "slot_1"
+    }
+   },
+   "robot_start": "home",
+   "blocked_waypoints": [],
+   "blocked_edges": [],
+   "max_plan_length": 12
+  },
+  "basic": {
+   "name": "basic",
+   "description": "標準：3 つのブロック（slot_1〜3）と 3 つの箱。中継位置 via_high を通る標準の経路と、直接の長い区間・低い区間がある",
+   "home": "home",
+   "hub": "via_high",
+   "waypoints": {
+    "home": {
+     "x": 0.0,
+     "y": -0.25,
+     "workspace": true
+    },
+    "via_high": {
+     "x": 0.0,
+     "y": 0.05,
+     "workspace": true
+    },
+    "via_side": {
+     "x": 0.33,
+     "y": -0.22,
+     "workspace": true
+    },
+    "wp_slot1": {
+     "x": -0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot2": {
+     "x": 0.0,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot3": {
+     "x": 0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_left_bin": {
+     "x": -0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_center_bin": {
+     "x": 0.0,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_right_bin": {
+     "x": 0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_shelf": {
+     "x": 0.42,
+     "y": 0.34,
+     "workspace": false
+    }
+   },
+   "edges": [
+    [
+     "home",
+     "via_high",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot1",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot2",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_left_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_center_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_right_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot3",
+     "wp_left_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_left_bin",
+     1.0,
+     true
+    ],
+    [
+     "wp_slot3",
+     "wp_right_bin",
+     1.0,
+     true
+    ],
+    [
+     "home",
+     "via_side",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_right_bin",
+     "wp_shelf",
+     1.0,
+     false
+    ]
+   ],
+   "locations": {
+    "slot_1": {
+     "kind": "slot",
+     "approach": "wp_slot1",
+     "capacity": 1,
+     "x": -0.2,
+     "y": -0.08
+    },
+    "slot_2": {
+     "kind": "slot",
+     "approach": "wp_slot2",
+     "capacity": 1,
+     "x": 0.0,
+     "y": -0.08
+    },
+    "slot_3": {
+     "kind": "slot",
+     "approach": "wp_slot3",
+     "capacity": 1,
+     "x": 0.2,
+     "y": -0.08
+    },
+    "left_bin": {
+     "kind": "bin",
+     "approach": "wp_left_bin",
+     "capacity": 3,
+     "x": -0.22,
+     "y": 0.2
+    },
+    "center_bin": {
+     "kind": "bin",
+     "approach": "wp_center_bin",
+     "capacity": 3,
+     "x": 0.0,
+     "y": 0.2
+    },
+    "right_bin": {
+     "kind": "bin",
+     "approach": "wp_right_bin",
+     "capacity": 3,
+     "x": 0.22,
+     "y": 0.2
+    },
+    "shelf": {
+     "kind": "shelf",
+     "approach": "wp_shelf",
+     "capacity": 3,
+     "x": 0.42,
+     "y": 0.34
+    }
+   },
+   "objects": {
+    "red_block": {
+     "color": "red",
+     "start": "slot_1"
+    },
+    "blue_block": {
+     "color": "blue",
+     "start": "slot_2"
+    },
+    "green_block": {
+     "color": "green",
+     "start": "slot_3"
+    }
+   },
+   "robot_start": "home",
+   "blocked_waypoints": [],
+   "blocked_edges": [],
+   "max_plan_length": 20
+  },
+  "obstacle": {
+   "name": "obstacle",
+   "description": "中継位置 via_high に障害物（通れない）。テンプレートの固定経路は使えない",
+   "home": "home",
+   "hub": "via_high",
+   "waypoints": {
+    "home": {
+     "x": 0.0,
+     "y": -0.25,
+     "workspace": true
+    },
+    "via_high": {
+     "x": 0.0,
+     "y": 0.05,
+     "workspace": true
+    },
+    "via_side": {
+     "x": 0.33,
+     "y": -0.22,
+     "workspace": true
+    },
+    "wp_slot1": {
+     "x": -0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot2": {
+     "x": 0.0,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot3": {
+     "x": 0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_left_bin": {
+     "x": -0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_center_bin": {
+     "x": 0.0,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_right_bin": {
+     "x": 0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_shelf": {
+     "x": 0.42,
+     "y": 0.34,
+     "workspace": false
+    }
+   },
+   "edges": [
+    [
+     "home",
+     "via_high",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot1",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot2",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_left_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_center_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_right_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot3",
+     "wp_left_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_left_bin",
+     1.0,
+     true
+    ],
+    [
+     "wp_slot3",
+     "wp_right_bin",
+     1.0,
+     true
+    ],
+    [
+     "home",
+     "via_side",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_right_bin",
+     "wp_shelf",
+     1.0,
+     false
+    ]
+   ],
+   "locations": {
+    "slot_1": {
+     "kind": "slot",
+     "approach": "wp_slot1",
+     "capacity": 1,
+     "x": -0.2,
+     "y": -0.08
+    },
+    "slot_2": {
+     "kind": "slot",
+     "approach": "wp_slot2",
+     "capacity": 1,
+     "x": 0.0,
+     "y": -0.08
+    },
+    "slot_3": {
+     "kind": "slot",
+     "approach": "wp_slot3",
+     "capacity": 1,
+     "x": 0.2,
+     "y": -0.08
+    },
+    "left_bin": {
+     "kind": "bin",
+     "approach": "wp_left_bin",
+     "capacity": 3,
+     "x": -0.22,
+     "y": 0.2
+    },
+    "center_bin": {
+     "kind": "bin",
+     "approach": "wp_center_bin",
+     "capacity": 3,
+     "x": 0.0,
+     "y": 0.2
+    },
+    "right_bin": {
+     "kind": "bin",
+     "approach": "wp_right_bin",
+     "capacity": 3,
+     "x": 0.22,
+     "y": 0.2
+    },
+    "shelf": {
+     "kind": "shelf",
+     "approach": "wp_shelf",
+     "capacity": 3,
+     "x": 0.42,
+     "y": 0.34
+    }
+   },
+   "objects": {
+    "red_block": {
+     "color": "red",
+     "start": "slot_1"
+    },
+    "blue_block": {
+     "color": "blue",
+     "start": "slot_2"
+    },
+    "green_block": {
+     "color": "green",
+     "start": "slot_3"
+    }
+   },
+   "robot_start": "home",
+   "blocked_waypoints": [
+    "via_high"
+   ],
+   "blocked_edges": [],
+   "max_plan_length": 20
+  },
+  "unreachable": {
+   "name": "unreachable",
+   "description": "右の箱の接近位置 wp_right_bin に障害物。右の箱へは置けない（到達不能）",
+   "home": "home",
+   "hub": "via_high",
+   "waypoints": {
+    "home": {
+     "x": 0.0,
+     "y": -0.25,
+     "workspace": true
+    },
+    "via_high": {
+     "x": 0.0,
+     "y": 0.05,
+     "workspace": true
+    },
+    "via_side": {
+     "x": 0.33,
+     "y": -0.22,
+     "workspace": true
+    },
+    "wp_slot1": {
+     "x": -0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot2": {
+     "x": 0.0,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot3": {
+     "x": 0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_left_bin": {
+     "x": -0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_center_bin": {
+     "x": 0.0,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_right_bin": {
+     "x": 0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_shelf": {
+     "x": 0.42,
+     "y": 0.34,
+     "workspace": false
+    }
+   },
+   "edges": [
+    [
+     "home",
+     "via_high",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot1",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot2",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_left_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_center_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_right_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot3",
+     "wp_left_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_left_bin",
+     1.0,
+     true
+    ],
+    [
+     "wp_slot3",
+     "wp_right_bin",
+     1.0,
+     true
+    ],
+    [
+     "home",
+     "via_side",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_right_bin",
+     "wp_shelf",
+     1.0,
+     false
+    ]
+   ],
+   "locations": {
+    "slot_1": {
+     "kind": "slot",
+     "approach": "wp_slot1",
+     "capacity": 1,
+     "x": -0.2,
+     "y": -0.08
+    },
+    "slot_2": {
+     "kind": "slot",
+     "approach": "wp_slot2",
+     "capacity": 1,
+     "x": 0.0,
+     "y": -0.08
+    },
+    "slot_3": {
+     "kind": "slot",
+     "approach": "wp_slot3",
+     "capacity": 1,
+     "x": 0.2,
+     "y": -0.08
+    },
+    "left_bin": {
+     "kind": "bin",
+     "approach": "wp_left_bin",
+     "capacity": 3,
+     "x": -0.22,
+     "y": 0.2
+    },
+    "center_bin": {
+     "kind": "bin",
+     "approach": "wp_center_bin",
+     "capacity": 3,
+     "x": 0.0,
+     "y": 0.2
+    },
+    "right_bin": {
+     "kind": "bin",
+     "approach": "wp_right_bin",
+     "capacity": 3,
+     "x": 0.22,
+     "y": 0.2
+    },
+    "shelf": {
+     "kind": "shelf",
+     "approach": "wp_shelf",
+     "capacity": 3,
+     "x": 0.42,
+     "y": 0.34
+    }
+   },
+   "objects": {
+    "red_block": {
+     "color": "red",
+     "start": "slot_1"
+    },
+    "blue_block": {
+     "color": "blue",
+     "start": "slot_2"
+    },
+    "green_block": {
+     "color": "green",
+     "start": "slot_3"
+    }
+   },
+   "robot_start": "home",
+   "blocked_waypoints": [
+    "wp_right_bin"
+   ],
+   "blocked_edges": [],
+   "max_plan_length": 20
+  },
+  "holding": {
+   "name": "holding",
+   "description": "開始時に青いブロックを持ち上げて持っている（把持の前提条件の違反を起こしやすい）",
+   "home": "home",
+   "hub": "via_high",
+   "waypoints": {
+    "home": {
+     "x": 0.0,
+     "y": -0.25,
+     "workspace": true
+    },
+    "via_high": {
+     "x": 0.0,
+     "y": 0.05,
+     "workspace": true
+    },
+    "via_side": {
+     "x": 0.33,
+     "y": -0.22,
+     "workspace": true
+    },
+    "wp_slot1": {
+     "x": -0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot2": {
+     "x": 0.0,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot3": {
+     "x": 0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_left_bin": {
+     "x": -0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_center_bin": {
+     "x": 0.0,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_right_bin": {
+     "x": 0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_shelf": {
+     "x": 0.42,
+     "y": 0.34,
+     "workspace": false
+    }
+   },
+   "edges": [
+    [
+     "home",
+     "via_high",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot1",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot2",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_left_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_center_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_right_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot3",
+     "wp_left_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_left_bin",
+     1.0,
+     true
+    ],
+    [
+     "wp_slot3",
+     "wp_right_bin",
+     1.0,
+     true
+    ],
+    [
+     "home",
+     "via_side",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_right_bin",
+     "wp_shelf",
+     1.0,
+     false
+    ]
+   ],
+   "locations": {
+    "slot_1": {
+     "kind": "slot",
+     "approach": "wp_slot1",
+     "capacity": 1,
+     "x": -0.2,
+     "y": -0.08
+    },
+    "slot_2": {
+     "kind": "slot",
+     "approach": "wp_slot2",
+     "capacity": 1,
+     "x": 0.0,
+     "y": -0.08
+    },
+    "slot_3": {
+     "kind": "slot",
+     "approach": "wp_slot3",
+     "capacity": 1,
+     "x": 0.2,
+     "y": -0.08
+    },
+    "left_bin": {
+     "kind": "bin",
+     "approach": "wp_left_bin",
+     "capacity": 3,
+     "x": -0.22,
+     "y": 0.2
+    },
+    "center_bin": {
+     "kind": "bin",
+     "approach": "wp_center_bin",
+     "capacity": 3,
+     "x": 0.0,
+     "y": 0.2
+    },
+    "right_bin": {
+     "kind": "bin",
+     "approach": "wp_right_bin",
+     "capacity": 3,
+     "x": 0.22,
+     "y": 0.2
+    },
+    "shelf": {
+     "kind": "shelf",
+     "approach": "wp_shelf",
+     "capacity": 3,
+     "x": 0.42,
+     "y": 0.34
+    }
+   },
+   "objects": {
+    "red_block": {
+     "color": "red",
+     "start": "slot_1"
+    },
+    "blue_block": {
+     "color": "blue",
+     "start": "slot_2"
+    },
+    "green_block": {
+     "color": "green",
+     "start": "slot_3"
+    }
+   },
+   "robot_start": "via_high",
+   "blocked_waypoints": [],
+   "blocked_edges": [],
+   "max_plan_length": 20,
+   "start_holding": "blue_block"
+  },
+  "narrow": {
+   "name": "narrow",
+   "description": "via_high と home の間の区間が通れない。複数の同等な最適計画が生じやすい",
+   "home": "home",
+   "hub": "via_high",
+   "waypoints": {
+    "home": {
+     "x": 0.0,
+     "y": -0.25,
+     "workspace": true
+    },
+    "via_high": {
+     "x": 0.0,
+     "y": 0.05,
+     "workspace": true
+    },
+    "via_side": {
+     "x": 0.33,
+     "y": -0.22,
+     "workspace": true
+    },
+    "wp_slot1": {
+     "x": -0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot2": {
+     "x": 0.0,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_slot3": {
+     "x": 0.2,
+     "y": -0.08,
+     "workspace": true
+    },
+    "wp_left_bin": {
+     "x": -0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_center_bin": {
+     "x": 0.0,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_right_bin": {
+     "x": 0.22,
+     "y": 0.2,
+     "workspace": true
+    },
+    "wp_shelf": {
+     "x": 0.42,
+     "y": 0.34,
+     "workspace": false
+    }
+   },
+   "edges": [
+    [
+     "home",
+     "via_high",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot1",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot2",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_left_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_center_bin",
+     2.0,
+     false
+    ],
+    [
+     "via_high",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_right_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot3",
+     "wp_left_bin",
+     7.0,
+     false
+    ],
+    [
+     "wp_slot1",
+     "wp_left_bin",
+     1.0,
+     true
+    ],
+    [
+     "wp_slot3",
+     "wp_right_bin",
+     1.0,
+     true
+    ],
+    [
+     "home",
+     "via_side",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_slot3",
+     2.0,
+     false
+    ],
+    [
+     "via_side",
+     "wp_right_bin",
+     2.0,
+     false
+    ],
+    [
+     "wp_right_bin",
+     "wp_shelf",
+     1.0,
+     false
+    ]
+   ],
+   "locations": {
+    "slot_1": {
+     "kind": "slot",
+     "approach": "wp_slot1",
+     "capacity": 1,
+     "x": -0.2,
+     "y": -0.08
+    },
+    "slot_2": {
+     "kind": "slot",
+     "approach": "wp_slot2",
+     "capacity": 1,
+     "x": 0.0,
+     "y": -0.08
+    },
+    "slot_3": {
+     "kind": "slot",
+     "approach": "wp_slot3",
+     "capacity": 1,
+     "x": 0.2,
+     "y": -0.08
+    },
+    "left_bin": {
+     "kind": "bin",
+     "approach": "wp_left_bin",
+     "capacity": 3,
+     "x": -0.22,
+     "y": 0.2
+    },
+    "center_bin": {
+     "kind": "bin",
+     "approach": "wp_center_bin",
+     "capacity": 3,
+     "x": 0.0,
+     "y": 0.2
+    },
+    "right_bin": {
+     "kind": "bin",
+     "approach": "wp_right_bin",
+     "capacity": 3,
+     "x": 0.22,
+     "y": 0.2
+    },
+    "shelf": {
+     "kind": "shelf",
+     "approach": "wp_shelf",
+     "capacity": 3,
+     "x": 0.42,
+     "y": 0.34
+    }
+   },
+   "objects": {
+    "red_block": {
+     "color": "red",
+     "start": "slot_1"
+    },
+    "blue_block": {
+     "color": "blue",
+     "start": "slot_2"
+    },
+    "green_block": {
+     "color": "green",
+     "start": "slot_3"
+    }
+   },
+   "robot_start": "home",
+   "blocked_waypoints": [],
+   "blocked_edges": [
+    [
+     "home",
+     "via_high"
+    ]
+   ],
+   "max_plan_length": 20
+  }
+ }
+}

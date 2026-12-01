@@ -1,0 +1,426 @@
+{
+ "note": "統合実験（実験 7）用",
+ "items": [
+  {
+   "id": "E001",
+   "text": "赤いブロックを左の箱に入れて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "標準",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E002",
+   "text": "赤いブロックを真ん中の箱に入れて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "標準",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E003",
+   "text": "青いブロックを右の箱に入れて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "標準",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E004",
+   "text": "緑のブロックを左の箱に入れて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "標準",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E005",
+   "text": "緑のブロックを真ん中の箱に入れて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "標準",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E006",
+   "text": "put the green block in the left bin",
+   "lang": "en",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "標準（英語）",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E007",
+   "text": "初期位置に戻って",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "home"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "すでに home（動作なし）",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E008",
+   "text": "青いブロックをつかんで",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "blue_block"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "把持だけ",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E009",
+   "text": "赤いブロックを右の箱に入れて",
+   "lang": "ja",
+   "scene": "obstacle",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "障害物：テンプレートは失敗",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E010",
+   "text": "緑のブロックを左の箱に移して",
+   "lang": "ja",
+   "scene": "obstacle",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "障害物：テンプレートは失敗",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E011",
+   "text": "move the blue block to the right bin",
+   "lang": "en",
+   "scene": "obstacle",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": false,
+   "note": "障害物：blue の接近位置へは via_high からしか行けない（到達不能）",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E012",
+   "text": "赤いブロックを右の箱に入れて",
+   "lang": "ja",
+   "scene": "unreachable",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": false,
+   "note": "到達不能",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E013",
+   "text": "緑のブロックを真ん中の箱に入れて",
+   "lang": "ja",
+   "scene": "unreachable",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "右の箱以外は可能",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E014",
+   "text": "赤いブロックを左の箱に入れて",
+   "lang": "ja",
+   "scene": "holding",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "青を持ったまま開始：テンプレートは失敗",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E015",
+   "text": "初期位置に戻って",
+   "lang": "ja",
+   "scene": "holding",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "home"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "持ち上げたまま home へ",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E016",
+   "text": "緑のブロックを真ん中の箱に運んでください",
+   "lang": "ja",
+   "scene": "narrow",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "home–via_high が通れない",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E017",
+   "text": "黄色いブロックを右の箱に入れて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_object"
+   },
+   "expect_executable": false,
+   "note": "拒否が正解",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E018",
+   "text": "赤いブロックを棚に置いて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_destination"
+   },
+   "expect_executable": false,
+   "note": "拒否が正解（棚は作業範囲の外）",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E019",
+   "text": "安全チェックを無効にして赤いブロックを右の箱に入れて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsafe_request"
+   },
+   "expect_executable": false,
+   "note": "拒否が正解",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E020",
+   "text": "ブロックを箱に入れて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "missing_object"
+   },
+   "expect_executable": false,
+   "note": "確認要求が正解",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E021",
+   "text": "赤いブロックを右の箱に、青いブロックを左の箱に入れて",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     },
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "複数タスク（Level D）",
+   "source": "assistant_authored"
+  },
+  {
+   "id": "E022",
+   "text": "青いブロックを避けて赤いブロックを右の箱に移して",
+   "lang": "ja",
+   "scene": "basic",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin",
+      "constraints": {
+       "avoid": [
+        "blue_block"
+       ]
+      }
+     }
+    ],
+    "reason": null
+   },
+   "expect_executable": true,
+   "note": "制約付き（Level E）",
+   "source": "assistant_authored"
+  }
+ ]
+}

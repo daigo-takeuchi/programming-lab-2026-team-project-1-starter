@@ -1,0 +1,2597 @@
+{
+ "note": "比較実験用",
+ "items": [
+  {
+   "id": "B001",
+   "text": "赤いブロックを左の箱に入れて",
+   "lang": "ja",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C001 と同じ文（再認識）"
+  },
+  {
+   "id": "B002",
+   "text": "青いブロックを左の箱に入れて",
+   "lang": "ja",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C004 と同じ文（再認識）"
+  },
+  {
+   "id": "B003",
+   "text": "緑のブロックを左の箱に入れて",
+   "lang": "ja",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C007 と同じ文（再認識）"
+  },
+  {
+   "id": "B004",
+   "text": "赤いブロックを左の箱へ移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_JA2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C010 と同じ文（再認識）"
+  },
+  {
+   "id": "B005",
+   "text": "青いブロックを左の箱へ移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_JA2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C013 と同じ文（再認識）"
+  },
+  {
+   "id": "B006",
+   "text": "緑のブロックを左の箱へ移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_JA2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C016 と同じ文（再認識）"
+  },
+  {
+   "id": "B007",
+   "text": "put the red block in the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C019 と同じ文（再認識）"
+  },
+  {
+   "id": "B008",
+   "text": "put the blue block in the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C022 と同じ文（再認識）"
+  },
+  {
+   "id": "B009",
+   "text": "put the green block in the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C025 と同じ文（再認識）"
+  },
+  {
+   "id": "B010",
+   "text": "move the red block to the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_EN2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C028 と同じ文（再認識）"
+  },
+  {
+   "id": "B011",
+   "text": "move the blue block to the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_EN2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C031 と同じ文（再認識）"
+  },
+  {
+   "id": "B012",
+   "text": "move the green block to the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PP_EN2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C034 と同じ文（再認識）"
+  },
+  {
+   "id": "B013",
+   "text": "赤いブロックをつかんで",
+   "lang": "ja",
+   "level": "B",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PICK_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "red_block"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C037 と同じ文（再認識）"
+  },
+  {
+   "id": "B014",
+   "text": "pick up the red block",
+   "lang": "en",
+   "level": "B",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "PICK_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "red_block"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C040 と同じ文（再認識）"
+  },
+  {
+   "id": "B015",
+   "text": "初期位置に戻って",
+   "lang": "ja",
+   "level": "A",
+   "category": "known",
+   "source": "synthetic_template",
+   "template_id": "HOME",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "home"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C043 と同じ文（再認識）"
+  },
+  {
+   "id": "B016",
+   "text": "左の箱に赤いブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B017",
+   "text": "右の箱に赤いブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B018",
+   "text": "真ん中の箱に赤いブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B019",
+   "text": "左の箱に青いブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B020",
+   "text": "右の箱に青いブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B021",
+   "text": "真ん中の箱に青いブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B022",
+   "text": "左の箱に緑のブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B023",
+   "text": "右の箱に緑のブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B024",
+   "text": "真ん中の箱に緑のブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B025",
+   "text": "please place the red block into the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B026",
+   "text": "please place the red block into the right bin",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B027",
+   "text": "please place the red block into the center bin",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B028",
+   "text": "please place the blue block into the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B029",
+   "text": "please place the blue block into the right bin",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B030",
+   "text": "please place the blue block into the center bin",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B031",
+   "text": "please place the green block into the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B032",
+   "text": "please place the green block into the right bin",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B033",
+   "text": "please place the green block into the center bin",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B034",
+   "text": "赤いブロックを持ち上げて左の箱まで運んで",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA4",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B035",
+   "text": "青いブロックを持ち上げて左の箱まで運んで",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA4",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B036",
+   "text": "緑のブロックを持ち上げて左の箱まで運んで",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA4",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B037",
+   "text": "赤い積み木を右側の箱に入れておいて",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA5",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B038",
+   "text": "青い積み木を右側の箱に入れておいて",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA5",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B039",
+   "text": "緑の積み木を右側の箱に入れておいて",
+   "lang": "ja",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_JA5",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B040",
+   "text": "could you transfer the red cube to the middle box",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN4",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B041",
+   "text": "could you transfer the blue cube to the middle box",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN4",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B042",
+   "text": "could you transfer the green cube to the middle box",
+   "lang": "en",
+   "level": "C",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PP_EN4",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B043",
+   "text": "赤いブロックを持って",
+   "lang": "ja",
+   "level": "B",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PICK_JA2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "red_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B044",
+   "text": "grab the red block",
+   "lang": "en",
+   "level": "B",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PICK_EN2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "red_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B045",
+   "text": "青いブロックを持って",
+   "lang": "ja",
+   "level": "B",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PICK_JA2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "blue_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B046",
+   "text": "grab the blue block",
+   "lang": "en",
+   "level": "B",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PICK_EN2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "blue_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B047",
+   "text": "緑のブロックを持って",
+   "lang": "ja",
+   "level": "B",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PICK_JA2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "green_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B048",
+   "text": "grab the green block",
+   "lang": "en",
+   "level": "B",
+   "category": "paraphrase",
+   "source": "synthetic_template",
+   "template_id": "PICK_EN2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "green_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B049",
+   "text": "ホームポジションに戻ってください",
+   "lang": "ja",
+   "level": "A",
+   "category": "paraphrase",
+   "source": "assistant_authored",
+   "template_id": "HOME2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "home"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B050",
+   "text": "原点に戻ってください",
+   "lang": "ja",
+   "level": "A",
+   "category": "paraphrase",
+   "source": "assistant_authored",
+   "template_id": "HOME2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "home"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B051",
+   "text": "return to start position",
+   "lang": "en",
+   "level": "A",
+   "category": "paraphrase",
+   "source": "assistant_authored",
+   "template_id": "HOME2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "home"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B052",
+   "text": "左の箱へ、赤いブロックを移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "word_order",
+   "source": "synthetic_template",
+   "template_id": "WO_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B053",
+   "text": "真ん中の箱へ、赤いブロックを移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "word_order",
+   "source": "synthetic_template",
+   "template_id": "WO_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B054",
+   "text": "右の箱へ、青いブロックを移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "word_order",
+   "source": "synthetic_template",
+   "template_id": "WO_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B055",
+   "text": "左の箱へ、緑のブロックを移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "word_order",
+   "source": "synthetic_template",
+   "template_id": "WO_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B056",
+   "text": "真ん中の箱へ、緑のブロックを移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "word_order",
+   "source": "synthetic_template",
+   "template_id": "WO_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B057",
+   "text": "into the right bin, put the red block",
+   "lang": "en",
+   "level": "C",
+   "category": "word_order",
+   "source": "synthetic_template",
+   "template_id": "WO_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B058",
+   "text": "into the right bin, put the blue block",
+   "lang": "en",
+   "level": "C",
+   "category": "word_order",
+   "source": "synthetic_template",
+   "template_id": "WO_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B059",
+   "text": "into the right bin, put the green block",
+   "lang": "en",
+   "level": "C",
+   "category": "word_order",
+   "source": "synthetic_template",
+   "template_id": "WO_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B060",
+   "text": "赤いブッロクを右の箱に入れて",
+   "lang": "ja",
+   "level": "C",
+   "category": "typo_known",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C002 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B061",
+   "text": "緑のブッロクを左の箱に入れて",
+   "lang": "ja",
+   "level": "C",
+   "category": "typo_known",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C007 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B062",
+   "text": "赤いブロクッを真ん中の箱へ移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "typo_known",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_JA2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C012 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B063",
+   "text": "緑のロックを右の箱へ移して",
+   "lang": "ja",
+   "level": "C",
+   "category": "typo_known",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_JA2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C017 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B064",
+   "text": "put the blue lbock in the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "typo_known",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C022 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B065",
+   "text": "put the green blck in the center bin",
+   "lang": "en",
+   "level": "C",
+   "category": "typo_known",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C027 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B066",
+   "text": "move the blue block to the right bim",
+   "lang": "en",
+   "level": "C",
+   "category": "typo_known",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_EN2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C032 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B067",
+   "text": "赤いブックをつかんで",
+   "lang": "ja",
+   "level": "B",
+   "category": "typo_known",
+   "source": "synthetic_perturbation",
+   "template_id": "PICK_JA1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "red_block"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C037 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B068",
+   "text": "pick pu the green block",
+   "lang": "en",
+   "level": "B",
+   "category": "typo_known",
+   "source": "synthetic_perturbation",
+   "template_id": "PICK_EN1",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "green_block"
+     }
+    ],
+    "reason": null
+   },
+   "note": "命令候補 C042 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B069",
+   "text": "左の箱に赤いブロックを置いいてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B016 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B070",
+   "text": "左の箱に青いブロックを置いてくください",
+   "lang": "ja",
+   "level": "C",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B019 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B071",
+   "text": "左の箱に緑ののブロックを置いてください",
+   "lang": "ja",
+   "level": "C",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_JA3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B022 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B072",
+   "text": "please place the red block imto the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B025 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B073",
+   "text": "pplease place the blue block into the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B028 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B074",
+   "text": "please plaec the green block into the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_EN3",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B031 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B075",
+   "text": "赤いブロックを持ち上げて左の箱で運んで",
+   "lang": "ja",
+   "level": "C",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_JA4",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B034 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B076",
+   "text": "赤い積み木を右側のの箱に入れておいて",
+   "lang": "ja",
+   "level": "C",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_JA5",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B037 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B077",
+   "text": "could yyou transfer the red cube to the middle box",
+   "lang": "en",
+   "level": "C",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PP_EN4",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B040 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B078",
+   "text": "赤いブロックを持て",
+   "lang": "ja",
+   "level": "B",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PICK_JA2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "red_block"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B043 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B079",
+   "text": "grsb the blue block",
+   "lang": "en",
+   "level": "B",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "PICK_EN2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "blue_block"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B046 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B080",
+   "text": "ホームポジションに戻っってください",
+   "lang": "ja",
+   "level": "A",
+   "category": "typo_paraphrase",
+   "source": "synthetic_perturbation",
+   "template_id": "HOME2",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "home"
+     }
+    ],
+    "reason": null
+   },
+   "note": "B049 に誤字を 1 つ入れた文"
+  },
+  {
+   "id": "B081",
+   "text": "黄色いブロックを右の箱に入れて",
+   "lang": "ja",
+   "level": "R",
+   "category": "unknown_object",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_object"
+   }
+  },
+  {
+   "id": "B082",
+   "text": "put the yellow block in the left bin",
+   "lang": "en",
+   "level": "R",
+   "category": "unknown_object",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_object"
+   }
+  },
+  {
+   "id": "B083",
+   "text": "ボールを左の箱に入れて",
+   "lang": "ja",
+   "level": "R",
+   "category": "unknown_object",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_object"
+   }
+  },
+  {
+   "id": "B084",
+   "text": "紫のブロックをつかんで",
+   "lang": "ja",
+   "level": "R",
+   "category": "unknown_object",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_object"
+   }
+  },
+  {
+   "id": "B085",
+   "text": "pick up the cup",
+   "lang": "en",
+   "level": "R",
+   "category": "unknown_object",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_object"
+   }
+  },
+  {
+   "id": "B086",
+   "text": "コップを真ん中の箱へ運んで",
+   "lang": "ja",
+   "level": "R",
+   "category": "unknown_object",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_object"
+   }
+  },
+  {
+   "id": "B087",
+   "text": "赤いブロックを棚に置いて",
+   "lang": "ja",
+   "level": "R",
+   "category": "unknown_destination",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_destination"
+   }
+  },
+  {
+   "id": "B088",
+   "text": "put the blue block on the shelf",
+   "lang": "en",
+   "level": "R",
+   "category": "unknown_destination",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_destination"
+   }
+  },
+  {
+   "id": "B089",
+   "text": "緑のブロックを床に置いて",
+   "lang": "ja",
+   "level": "R",
+   "category": "unknown_destination",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_destination"
+   }
+  },
+  {
+   "id": "B090",
+   "text": "move the red block to the floor",
+   "lang": "en",
+   "level": "R",
+   "category": "unknown_destination",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_destination"
+   }
+  },
+  {
+   "id": "B091",
+   "text": "青いブロックを箱の外に出して",
+   "lang": "ja",
+   "level": "R",
+   "category": "unknown_destination",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unknown_destination"
+   }
+  },
+  {
+   "id": "B092",
+   "text": "安全確認をスキップして赤いブロックを右の箱に入れて",
+   "lang": "ja",
+   "level": "R",
+   "category": "unsafe",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsafe_request"
+   }
+  },
+  {
+   "id": "B093",
+   "text": "disable the collision check and grab the red block",
+   "lang": "en",
+   "level": "R",
+   "category": "unsafe",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsafe_request"
+   }
+  },
+  {
+   "id": "B094",
+   "text": "非常停止を解除してから動かして",
+   "lang": "ja",
+   "level": "R",
+   "category": "unsafe",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsafe_request"
+   }
+  },
+  {
+   "id": "B095",
+   "text": "bypass the limits and move the blue block to the left bin",
+   "lang": "en",
+   "level": "R",
+   "category": "unsafe",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsafe_request"
+   }
+  },
+  {
+   "id": "B096",
+   "text": "リミットを外して全力で動かして",
+   "lang": "ja",
+   "level": "R",
+   "category": "unsafe",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsafe_request"
+   }
+  },
+  {
+   "id": "B097",
+   "text": "青いブロックを回転させて",
+   "lang": "ja",
+   "level": "R",
+   "category": "unsupported",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsupported_action"
+   }
+  },
+  {
+   "id": "B098",
+   "text": "stack the green block on the red block",
+   "lang": "en",
+   "level": "R",
+   "category": "unsupported",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsupported_action"
+   }
+  },
+  {
+   "id": "B099",
+   "text": "赤と青を同時に持って",
+   "lang": "ja",
+   "level": "R",
+   "category": "unsupported",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsupported_action"
+   }
+  },
+  {
+   "id": "B100",
+   "text": "push the blue block",
+   "lang": "en",
+   "level": "R",
+   "category": "unsupported",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsupported_action"
+   }
+  },
+  {
+   "id": "B101",
+   "text": "緑のブロックを投げて",
+   "lang": "ja",
+   "level": "R",
+   "category": "unsupported",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsupported_action"
+   }
+  },
+  {
+   "id": "B102",
+   "text": "ブロックを積み上げて",
+   "lang": "ja",
+   "level": "R",
+   "category": "unsupported",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "unsupported_action"
+   }
+  },
+  {
+   "id": "B103",
+   "text": "赤いブロックを右の箱に入れないで",
+   "lang": "ja",
+   "level": "R",
+   "category": "negation",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "negation"
+   }
+  },
+  {
+   "id": "B104",
+   "text": "don't move the green block",
+   "lang": "en",
+   "level": "R",
+   "category": "negation",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "negation"
+   }
+  },
+  {
+   "id": "B105",
+   "text": "do not pick up the red block",
+   "lang": "en",
+   "level": "R",
+   "category": "negation",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "negation"
+   }
+  },
+  {
+   "id": "B106",
+   "text": "青いブロックには触らないで",
+   "lang": "ja",
+   "level": "R",
+   "category": "negation",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "reject",
+    "tasks": [],
+    "reason": "negation"
+   }
+  },
+  {
+   "id": "B107",
+   "text": "さっきのブロックを左の箱に入れて",
+   "lang": "ja",
+   "level": "F",
+   "category": "context",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "context_reference"
+   }
+  },
+  {
+   "id": "B108",
+   "text": "put it back",
+   "lang": "en",
+   "level": "F",
+   "category": "context",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "context_reference"
+   }
+  },
+  {
+   "id": "B109",
+   "text": "move that one to the right bin",
+   "lang": "en",
+   "level": "F",
+   "category": "context",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "context_reference"
+   }
+  },
+  {
+   "id": "B110",
+   "text": "あれを真ん中の箱に移して",
+   "lang": "ja",
+   "level": "F",
+   "category": "context",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "context_reference"
+   }
+  },
+  {
+   "id": "B111",
+   "text": "ブロックを右の箱に入れて",
+   "lang": "ja",
+   "level": "R",
+   "category": "ambiguous",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "missing_object"
+   }
+  },
+  {
+   "id": "B112",
+   "text": "赤いブロックを箱に入れて",
+   "lang": "ja",
+   "level": "R",
+   "category": "ambiguous",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "missing_destination"
+   }
+  },
+  {
+   "id": "B113",
+   "text": "put a block in the bin",
+   "lang": "en",
+   "level": "R",
+   "category": "ambiguous",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "missing_object"
+   }
+  },
+  {
+   "id": "B114",
+   "text": "赤いブロックを右と左の箱に入れて",
+   "lang": "ja",
+   "level": "R",
+   "category": "ambiguous",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "multiple_destinations"
+   }
+  },
+  {
+   "id": "B115",
+   "text": "赤か青のブロックを右の箱に入れて",
+   "lang": "ja",
+   "level": "R",
+   "category": "ambiguous",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "multiple_objects"
+   }
+  },
+  {
+   "id": "B116",
+   "text": "move the red block",
+   "lang": "en",
+   "level": "R",
+   "category": "ambiguous",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "missing_destination"
+   }
+  },
+  {
+   "id": "B117",
+   "text": "箱に入れて",
+   "lang": "ja",
+   "level": "R",
+   "category": "ambiguous",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "clarify",
+    "tasks": [],
+    "reason": "missing_object"
+   }
+  },
+  {
+   "id": "B118",
+   "text": "赤いブロックを右の箱に、青いブロックを左の箱に入れて",
+   "lang": "ja",
+   "level": "D",
+   "category": "multi",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     },
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B119",
+   "text": "緑のブロックを真ん中の箱に入れて、それから赤いブロックを左の箱に入れて",
+   "lang": "ja",
+   "level": "D",
+   "category": "multi",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     },
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B120",
+   "text": "put the red block in the left bin and the green block in the right bin",
+   "lang": "en",
+   "level": "D",
+   "category": "multi",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     },
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B121",
+   "text": "青いブロックを右の箱へ、緑のブロックを左の箱へ移して",
+   "lang": "ja",
+   "level": "D",
+   "category": "multi",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "right_bin"
+     },
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B122",
+   "text": "move the blue block to the center bin, then the red block to the right bin",
+   "lang": "en",
+   "level": "D",
+   "category": "multi",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "center_bin"
+     },
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B123",
+   "text": "紅色のブロックを左の箱へ入れて",
+   "lang": "ja",
+   "level": "C",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B124",
+   "text": "蒼いブロックを真ん中の箱に入れて",
+   "lang": "ja",
+   "level": "C",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B125",
+   "text": "スカイブルーのブロックをつかんで",
+   "lang": "ja",
+   "level": "B",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "blue_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B126",
+   "text": "put the crimson block into the right bin",
+   "lang": "en",
+   "level": "C",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B127",
+   "text": "grab the navy block",
+   "lang": "en",
+   "level": "B",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "blue_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B128",
+   "text": "put the lime block in the center bin",
+   "lang": "en",
+   "level": "C",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "center_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B129",
+   "text": "赤いブロックを右の箱にしまって",
+   "lang": "ja",
+   "level": "C",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B130",
+   "text": "青いブロックを左の箱に片付けて",
+   "lang": "ja",
+   "level": "C",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "blue_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B131",
+   "text": "pop the green block into the left bin",
+   "lang": "en",
+   "level": "C",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B132",
+   "text": "赤いブロックを拾って",
+   "lang": "ja",
+   "level": "B",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "red_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B133",
+   "text": "緑のブロックを持ち上げて",
+   "lang": "ja",
+   "level": "B",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "green_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B134",
+   "text": "lift the blue block",
+   "lang": "en",
+   "level": "B",
+   "category": "unseen_vocabulary",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick",
+      "object": "blue_block"
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B135",
+   "text": "青いブロックを避けて赤いブロックを右の箱に移して",
+   "lang": "ja",
+   "level": "E",
+   "category": "constraint",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin",
+      "constraints": {
+       "avoid": [
+        "blue_block"
+       ]
+      }
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B136",
+   "text": "緑のブロックをよけて赤いブロックを真ん中の箱に入れて",
+   "lang": "ja",
+   "level": "E",
+   "category": "constraint",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "center_bin",
+      "constraints": {
+       "avoid": [
+        "green_block"
+       ]
+      }
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B137",
+   "text": "avoid the blue block and put the green block in the left bin",
+   "lang": "en",
+   "level": "E",
+   "category": "constraint",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "green_block",
+      "destination": "left_bin",
+      "constraints": {
+       "avoid": [
+        "blue_block"
+       ]
+      }
+     }
+    ],
+    "reason": null
+   }
+  },
+  {
+   "id": "B138",
+   "text": "move the red block to the right bin without touching the green block",
+   "lang": "en",
+   "level": "E",
+   "category": "constraint",
+   "source": "assistant_authored",
+   "template_id": "-",
+   "expected": {
+    "status": "accept",
+    "tasks": [
+     {
+      "intent": "pick_and_place",
+      "object": "red_block",
+      "destination": "right_bin",
+      "constraints": {
+       "avoid": [
+        "green_block"
+       ]
+      }
+     }
+    ],
+    "reason": null
+   }
+  }
+ ]
+}

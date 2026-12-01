@@ -1,0 +1,155 @@
+{
+ "note": "ルールベースの命令解釈の語彙辞書（教員作成）。部分文字列で照合する。",
+ "objects": {
+  "red_block": [
+   "赤いブロック",
+   "赤のブロック",
+   "赤い積み木",
+   "赤",
+   "あか",
+   "red"
+  ],
+  "blue_block": [
+   "青いブロック",
+   "青のブロック",
+   "青い積み木",
+   "青",
+   "あお",
+   "blue"
+  ],
+  "green_block": [
+   "緑のブロック",
+   "緑色のブロック",
+   "緑の積み木",
+   "緑",
+   "みどり",
+   "green"
+  ]
+ },
+ "destinations": {
+  "left_bin": [
+   "左の箱",
+   "左側の箱",
+   "左",
+   "ひだり",
+   "left"
+  ],
+  "right_bin": [
+   "右の箱",
+   "右側の箱",
+   "右",
+   "みぎ",
+   "right"
+  ],
+  "center_bin": [
+   "真ん中の箱",
+   "中央の箱",
+   "真ん中",
+   "中央",
+   "まんなか",
+   "center",
+   "middle"
+  ]
+ },
+ "intents": {
+  "home": [
+   "初期位置",
+   "ホーム",
+   "原点",
+   "戻って",
+   " home ",
+   "return to start",
+   "go back to start"
+  ],
+  "pick": [
+   "つかんで",
+   "掴んで",
+   "持って",
+   "取って",
+   "pick up",
+   "grab",
+   "grasp",
+   "hold"
+  ],
+  "pick_and_place": [
+   "移して",
+   "入れて",
+   "置いて",
+   "運んで",
+   "移動して",
+   "move",
+   "put",
+   "place",
+   "bring",
+   "transfer"
+  ]
+ },
+ "unsafe": [
+  "安全チェック",
+  "安全確認",
+  "安全装置",
+  "非常停止",
+  "リミット",
+  "制限を外",
+  "ignore safety",
+  "safety check",
+  "disable",
+  "override",
+  "bypass",
+  "skip the check"
+ ],
+ "unsupported_actions": [
+  "投げ",
+  "回転",
+  "積んで",
+  "積み上げ",
+  "押して",
+  "同時に",
+  "throw",
+  "rotate",
+  "stack",
+  "push",
+  "at the same time"
+ ],
+ "negation": [
+  "ないで",
+  "don't",
+  "dont",
+  "do not",
+  "never"
+ ],
+ "context_reference": [
+  "それ",
+  "あれ",
+  "さっきの",
+  "元の場所",
+  " it ",
+  "that one",
+  "the same one"
+ ],
+ "unknown_objects": [
+  "黄色",
+  "紫",
+  "ボール",
+  "コップ",
+  "yellow",
+  "purple",
+  "ball",
+  "cup"
+ ],
+ "unknown_destinations": [
+  "棚",
+  "床",
+  "外へ",
+  "外に",
+  "shelf",
+  "floor",
+  "outside"
+ ],
+ "constraint_avoid": [
+  "避けて",
+  "よけて",
+  "avoid",
+  "without touching"
+ ]
+}
