@@ -1,6 +1,6 @@
 {
  "created": "2026-12-01",
- "note": "出典・加工は dataset_sources.md。2026-12-01 の改訂で両国周辺のデータを東京湾岸詳細道路ネットワークに置き換えた",
+ "note": "出典・加工は dataset_sources.md。2026-12-01 の改訂で両国周辺のデータを東京湾岸詳細道路ネットワークに置き換えた。2026-12-01 の追加改訂で東京湾岸の仮想歩道辺の判定を追加",
  "files": [
   {
    "path": "tiny/tiny_graphs.json",
@@ -97,6 +97,14 @@
    "bytes": 18983,
    "records": 257,
    "sha256": "02c65dc5a012aa9fab69f76a14d8798918fcdddcb3d3de358cd94449c21b3469"
+  },
+  {
+   "path": "real/tokyo_waterfront_proxy_sidewalks.csv",
+   "data_type": "Real network から判定した近似（仮想歩道辺の根拠。実際の歩道を保証しない）",
+   "license": "ODbL 1.0",
+   "bytes": 136012,
+   "records": 676,
+   "sha256": "22e4574cc2e80318d0500f8a88307939db12a016d15b5850e4b7433cae9f2fdf"
   },
   {
    "path": "real/tokyo_rail_stations.csv",

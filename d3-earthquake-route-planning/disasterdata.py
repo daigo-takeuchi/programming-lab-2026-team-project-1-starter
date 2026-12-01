@@ -12,11 +12,14 @@
   make_small_city(rows, cols, seed)          : Synthetic な街（川と橋・幹線道路・一方通行。100〜1,000 ノード）
   make_scaling_graph(n, seed, structure)     : 規模の比較用の Synthetic な道路網（碁盤目・ランダム、約 n ノード）
   load_tokyo_roads(profile)                  : 東京都区部の主要道路（profile="drive"：車両、"walk"：徒歩）
-  load_waterfront_roads(profile)             : 東京湾岸詳細道路ネットワーク（江東区湾岸部・中央区南部。橋・運河・細街路を含む）
+  load_waterfront_roads(profile, walk_model) : 東京湾岸詳細道路ネットワーク（江東区湾岸部・中央区南部。橋・運河・細街路を含む）。
+                                               徒歩は Strict Pedestrian Network と Proxy Sidewalk Network（仮想歩道辺）の 2 種類
+  load_waterfront_proxy_sidewalks()          : 仮想歩道辺の判定の記録（根拠・信頼度・採用しなかった理由）
+  walk_edges_for(graph, road_edge_ids)       : 車道の閉塞 → 徒歩のグラフで閉塞する辺（逆向き・仮想歩道辺を含む）
   load_waterfront_bridges()                  : 東京湾岸の橋（同じ橋の短い辺をまとめたもの。名前は OSM のタグから）
   load_waterfront_places()                   : 東京湾岸の地域の代表地点（東雲・豊洲・…・銀座。研究のための代表地点）
   load_waterfront_facilities()               : 東京湾岸の OpenStreetMap の公園（**教育用の仮想的な避難先の候補。公式の指定・開設を保証しない**）
-  load_rail()                                : 東京都区部の鉄道（駅・駅の間のリンク・乗換）
+  load_rail(network, walk_model)             : 鉄道（駅・駅の間のリンク・乗換）と徒歩の複合交通グラフ（東京都区部の主要道路／東京湾岸）
   SPEED_KMH・WALK_MPS                        : 速度の仮定（実測ではない）
 
 速度・所要時間・リスクはすべて**教育用の仮定**から計算した推定値。
@@ -167,7 +170,32 @@ def _hazard_at(x, y, hz):
     return h
 
 
-def _road_graph(prefix, profile, respect_foot=True, foot_column="foot"):
+FOOT_ALLOWED = ("yes", "designated", "permissive", "official")
+FOOT_DENIED = ("no", "private", "use_sidepath")
+
+
+def waterfront_strict_walkable(row):
+    """東京湾岸の Strict Pedestrian Network の判定（OSM のタグだけから。不明なときは保守的に「歩けない」）
+
+    foot=yes・designated・permissive・official → 歩ける（交通手段ごとの指定は access より優先）
+    foot=no・private・use_sidepath → 歩けない（foot=no の車道を徒歩の辺にしない）
+    access=no・private（foot の指定なし）→ 歩けない
+    道路トンネル（foot の指定なし）→ 歩けない（歩行者が通れるかをタグで確かめられないため）
+    それ以外（foot の指定なし）→ 歩ける
+    """
+    foot = row.get("foot_tag", "")
+    if foot in FOOT_ALLOWED:
+        return True
+    if foot in FOOT_DENIED:
+        return False
+    if row.get("access", "") in ("no", "private"):
+        return False
+    if row.get("tunnel") == "True":
+        return False
+    return True
+
+
+def _road_graph(prefix, profile, respect_foot=True, foot_column="foot", walk_rule=None):
     if profile not in ("drive", "walk"):
         raise ValueError("profile は 'drive' か 'walk'")
     nodes_rows = _read_csv(DATA_DIR / "real" / f"{prefix}_nodes.csv")
@@ -193,9 +221,12 @@ def _road_graph(prefix, profile, respect_foot=True, foot_column="foot"):
             edges[r["edge_id"]] = dict(base, **{"from": r["from"], "to": r["to"], "modes": list(VEHICLES),
                                                 "time_s": round(length / (disasterdata_speed(r["road_type"]) / 3.6), 2)})
         else:
-            if respect_foot and r[foot_column] != "True":
+            if walk_rule is not None:
+                if not walk_rule(r):
+                    continue
+            elif respect_foot and r[foot_column] != "True":
                 continue
-            walk = dict(base, modes=["walk"], time_s=round(length / WALK_MPS, 2))
+            walk = dict(base, modes=["walk"], time_s=round(length / WALK_MPS, 2), walk_kind="road")
             edges[r["edge_id"]] = dict(walk, **{"from": r["from"], "to": r["to"]})
             if r["oneway"] == "True":                      # 一方通行は車両の規制。歩行者は逆向きにも歩ける
                 edges[r["edge_id"] + "w"] = dict(walk, **{"from": r["to"], "to": r["from"]})
@@ -207,22 +238,77 @@ def _road_graph(prefix, profile, respect_foot=True, foot_column="foot"):
 def load_tokyo_roads(profile="drive"):
     """東京都区部の主要道路（OSM の trunk・primary と link。高速道路・首都高は含まない）
 
-    profile="walk" では、**歩道が並行していると仮定して**すべての辺を徒歩で通れるとする（OSM では幹線道路の歩道が別の線として
-    描かれ、車道に foot=no が付いていることが多いが、主要道路網には歩道の線を含めていないため。仮定）。一方通行の逆向きも歩ける。
+    profile="walk" は **Strict**（2026-12-01 の改訂）：OSM で歩けない車道（foot=no、access=no / private）を徒歩の辺にしない。
+    幹線道路の歩道は OSM で別の線として描かれることが多いが、主要道路網には歩道・生活道路の線を含めていないので、
+    **徒歩の経路は現実より大きく遠回り・到達できないことがある**（モデルの制約。徒歩の詳しい分析は東京湾岸のネットワークで行う）。
+    道路トンネルの列がないため、foot の指定のないトンネルは除けていない（既知の制約）。一方通行の逆向きは歩ける。
     """
-    return _road_graph("tokyo_major_roads", profile, respect_foot=False)
+    return _road_graph("tokyo_major_roads", profile, respect_foot=True)
 
 
-def load_waterfront_roads(profile="drive", strict_foot=False):
+def load_waterfront_roads(profile="drive", walk_model="proxy"):
     """東京湾岸詳細道路ネットワーク（Tokyo Waterfront Road Network。江東区の東雲・豊洲・有明・辰巳、中央区の晴海・勝どき・月島・築地・銀座・新富町）
 
     OSM の車道（trunk〜living_street）と歩行者専用道路（pedestrian）。歩道（footway）・敷地内の道路・高速道路は含まない。
-    profile="drive"：車両が通れる辺（一方通行は片方向）。profile="walk"：徒歩で通れる辺（一方通行の逆向きも歩ける）。
-    徒歩は、**車道に並行する歩道を歩けると仮定**して、foot=no の車道も歩けるとする（OSM では歩道が別の線で描かれ、
-    車道に foot=no が付くが、歩道の線は規模のため含めていない。仮定）。strict_foot=True なら OSM の foot タグどおり（監査・比較用）。
-    辺の属性：bridge（橋・高架）・bridge_id（同じ橋の辺のまとまり）・tunnel・layer・maxspeed（OSM のタグ。速度の計算には使わない）。
+    profile="drive"：車両が通れる辺（一方通行は片方向）。徒歩のモデルを変えても、車両のグラフは変わらない。
+    profile="walk"：徒歩で通れる辺（一方通行の逆向きも歩ける）。walk_model で 2 種類から選ぶ（2026-12-01 の改訂、案 E）。
+      "strict"：Strict Pedestrian Network。foot=no の車道・歩行者の通行が確かめられない道路トンネル・access=no の道路を使わない
+                （waterfront_strict_walkable）。**歩道の線を含めていないので、現実より遠回り・到達できないことがある**。
+      "proxy" ：Proxy Sidewalk Network。Strict に、**仮想歩道辺**（walk_kind="proxy_sidewalk"、辺 ID "ps_<元の車道の辺 ID>"・逆向きは末尾 "r"）を加える。
+                foot=no の車道そのものは使わない。並行する歩道の線が区間に沿ってある（9 割以上・向きがそろう・layer と橋が一致・両端の
+                交差点の近くに歩道の線がある）車道の区間だけに、車道とは別の辺として加える（load_waterfront_proxy_sidewalks の adopted）。
+                **仮想歩道辺は、実際の歩道の位置・幅・連続性・通行の可否を保証しない教育用の近似**。道路トンネルには作らない。
+    辺の属性：bridge（橋・高架）・bridge_id・tunnel・layer・maxspeed（OSM のタグ。速度の計算には使わない）、徒歩では walk_kind（"road" / "proxy_sidewalk"）。
     """
-    return _road_graph("tokyo_waterfront_roads", profile, foot_column="foot_osm" if strict_foot else "foot")
+    if walk_model not in ("strict", "proxy"):
+        raise ValueError("walk_model は 'strict' か 'proxy'")
+    if profile == "drive":
+        return _road_graph("tokyo_waterfront_roads", "drive")
+    g = _road_graph("tokyo_waterfront_roads", "walk", walk_rule=waterfront_strict_walkable)
+    g["meta"] = dict(g["meta"], walk_model=walk_model)
+    if walk_model == "strict":
+        return g
+    edges = dict(g["edges"])
+    hz = _hazard()
+    for r in load_waterfront_proxy_sidewalks():
+        if not r["adopted"]:
+            continue
+        a, b = g["nodes"][r["from"]], g["nodes"][r["to"]]
+        length = float(r["length_m"])
+        risk = round(_hazard_at((a["x_m"] + b["x_m"]) / 2, (a["y_m"] + b["y_m"]) / 2, hz) * length / 100, 4)
+        base = {"length_m": length, "time_s": round(length / WALK_MPS, 2), "modes": ["walk"], "road_type": "proxy_sidewalk",
+                "name": (r["name"] or "道路") + "（仮想歩道）", "ref": "", "bridge": r["bridge"] == "True", "bridge_id": r["bridge_id"],
+                "tunnel": False, "oneway": False, "osm_way_id": r["osm_way_id"], "risk": risk, "walk_kind": "proxy_sidewalk",
+                "source_edge_id": r["source_edge_id"], "proxy_confidence": r["confidence"], "proxy_coverage": float(r["coverage"])}
+        edges["ps_" + r["source_edge_id"]] = dict(base, **{"from": r["from"], "to": r["to"]})
+        edges["ps_" + r["source_edge_id"] + "r"] = dict(base, **{"from": r["to"], "to": r["from"]})
+    out = disastergraph.make_graph(g["nodes"], edges)
+    out["meta"] = g["meta"]
+    return out
+
+
+def load_waterfront_proxy_sidewalks():
+    """仮想歩道辺の判定の記録（foot=no の車道の辺ごと。採用しなかった辺と理由も含む）
+
+    [{"source_edge_id", "osm_way_id", "from", "to", "length_m", "name", "bridge", "bridge_id", "tunnel", "layer", "sidewalk_tags",
+      "coverage"（区間に沿って並行する歩道の線がある割合）, "start_support"・"end_support"（端の交差点の近くの歩道・横断歩道の線）,
+      "evidence_ways"（根拠の歩道の OSM way）, "adopted", "confidence"（high / medium）, "reason"}]
+    """
+    out = []
+    for r in _read_csv(DATA_DIR / "real" / "tokyo_waterfront_proxy_sidewalks.csv"):
+        out.append(dict(r, adopted=r["adopted"] == "True", start_support=r["start_support"] == "True", end_support=r["end_support"] == "True"))
+    return out
+
+
+def walk_edges_for(graph, road_edge_ids):
+    """車道の辺 ID の集合 → そのグラフで同じ道路に当たる辺 ID の集合（その辺・徒歩の逆向き（＋"w"）・仮想歩道辺（ps_…））。
+
+    物理的な閉塞は道路の全幅（車道と歩道）に及ぶ、という教育用の仮定で、徒歩のグラフの閉塞に使う。
+    車両だけの交通規制には使わない（規制は apply_traffic_restrictions の affected_modes で移動手段ごとに分ける）。
+    """
+    ids = set(road_edge_ids)
+    return {eid for eid, e in graph["edges"].items()
+            if eid in ids or (eid.endswith("w") and eid[:-1] in ids) or e.get("source_edge_id") in ids}
 
 
 def load_waterfront_bridges():
@@ -239,13 +325,13 @@ def load_waterfront_bridges():
 
 
 def bridge_edges(graph, bridges, labels):
-    """橋の名前（label）のリスト → そのグラフにある辺ID の集合（徒歩のグラフの逆向きの辺も含む）。名前が見つからなければ ValueError"""
+    """橋の名前（label）のリスト → そのグラフにある辺ID の集合（徒歩のグラフの逆向きの辺・その橋の仮想歩道辺も含む。橋全体の閉塞に使う）。
+    名前が見つからなければ ValueError"""
     found = [b for b in bridges if b["label"] in set(labels)]
     missing = set(labels) - {b["label"] for b in found}
     if missing:
         raise ValueError(f"橋が見つかりません: {sorted(missing)}")
-    ids = {e for b in found for e in b["edge_ids"]}
-    return {eid for eid in graph["edges"] if eid in ids or (eid.endswith("w") and eid[:-1] in ids)}
+    return walk_edges_for(graph, {e for b in found for e in b["edge_ids"]})
 
 
 def load_waterfront_places():
@@ -276,15 +362,30 @@ DWELL_S = 30.0            # 停車時間 [s]（仮定）
 TRANSFER_S = 300.0        # 同じグループコードの駅の間の乗換時間 [s]（仮定）
 
 
-def load_rail(with_access=True):
+WATERFRONT_BBOX = (35.625, 139.750, 35.685, 139.825)
+WATERFRONT_ACCESS_MAX_M = 150.0     # 東京湾岸で駅と道路をつなぐ直線距離の上限（それより遠い駅はつながない）
+
+
+def load_rail(with_access=True, network="major", walk_model="proxy"):
     """鉄道のグラフ（駅 = ノード "st_{駅コード}"、駅の間 = 鉄道の辺（両方向）、乗換 = 徒歩の辺）
 
-    with_access=True なら、各駅を最も近い主要道路のノード（徒歩のグラフ）と徒歩の辺でつなぎ、
-    主要道路の徒歩のグラフと合わせた**複合交通グラフ**を返す（駅と道路の間の徒歩の距離は直線距離 × 1.3、という仮定）。
-    辺の "kind"：rail・transfer・access・walk。鉄道の辺は "line"（事業者:路線名）を持つ。
+    with_access=True なら、各駅を最も近い道路のノード（徒歩の辺があるノード）と徒歩の辺（access）でつなぎ、
+    徒歩のグラフと合わせた**複合交通グラフ**を返す（駅と道路の間の徒歩の距離は直線距離 × 1.3 ＋ 60 秒、という仮定。
+    駅の出入口・地下の通路の位置は表していない）。辺の "kind"：rail・transfer・access・walk。鉄道の辺は "line"（事業者:路線名）を持つ。
+    network="major"     ：東京都区部の駅と主要道路（徒歩は Strict。**歩道・生活道路を含まないので、徒歩だけの経路は大きく遠回り・到達できないことがある**）。
+    network="waterfront"：東京湾岸の範囲の中の駅と、その間の駅の間のリンクだけ（範囲の外へ出る区間は含まない）、東京湾岸の徒歩のグラフ
+                          （walk_model="strict" / "proxy"）。駅から 150 m 以内に徒歩の辺のあるノードがなければ、その駅はつながない
+                          （運河の向こう側などへの誤った接続を避けるため。meta["access_skipped"]）。
     """
+    if network not in ("major", "waterfront"):
+        raise ValueError("network は 'major' か 'waterfront'")
     st = _read_csv(DATA_DIR / "real" / "tokyo_rail_stations.csv")
     links = _read_csv(DATA_DIR / "real" / "tokyo_rail_links.csv")
+    if network == "waterfront":
+        s_, w_, n_, e_ = WATERFRONT_BBOX
+        st = [r for r in st if s_ <= float(r["lat"]) <= n_ and w_ <= float(r["lon"]) <= e_]
+        inside = {r["station_code"] for r in st}
+        links = [l for l in links if l["from"] in inside and l["to"] in inside]
     nodes = {f"st_{r['station_code']}": {"lat": float(r["lat"]), "lon": float(r["lon"]), "x_m": float(r["x_m"]), "y_m": float(r["y_m"]),
                                          "name": r["name"], "line": f"{r['operator']}:{r['line']}", "group": r["group_code"]} for r in st}
     edges = {}
@@ -309,21 +410,27 @@ def load_rail(with_access=True):
                                            "name": "乗換", "road_type": "transfer", "bridge": False, "risk": 0.0, "time_s": TRANSFER_S}
     if not with_access:
         return disastergraph.make_graph(nodes, edges)
-    roads = load_tokyo_roads("walk")
+    roads = load_tokyo_roads("walk") if network == "major" else load_waterfront_roads("walk", walk_model=walk_model)
     for eid, e in roads["edges"].items():
         edges[eid] = dict(e, kind="walk")
     rn = roads["nodes"]
     nodes.update(rn)
-    keys = sorted(rn)
+    keys = sorted(n for n in rn if roads["out"].get(n))           # 徒歩の辺があるノードだけにつなぐ
+    skipped = []
     for s in [n for n in list(nodes) if n.startswith("st_")]:
         a = nodes[s]
         best = min(keys, key=lambda n: (rn[n]["x_m"] - a["x_m"]) ** 2 + (rn[n]["y_m"] - a["y_m"]) ** 2)
-        d = disastergraph.haversine_m(a["lat"], a["lon"], rn[best]["lat"], rn[best]["lon"]) * 1.3
+        straight = disastergraph.haversine_m(a["lat"], a["lon"], rn[best]["lat"], rn[best]["lon"])
+        if network == "waterfront" and straight > WATERFRONT_ACCESS_MAX_M:
+            skipped.append(s)
+            continue
+        d = straight * 1.3
         for j, (u, v) in enumerate([(s, best), (best, s)]):
             edges[f"ac_{s}_{j}"] = {"from": u, "to": v, "length_m": round(d, 1), "modes": ["walk"], "kind": "access", "name": "駅と道路の間",
                                     "road_type": "access", "bridge": False, "risk": 0.0, "time_s": round(d / WALK_MPS + 60, 1)}
     g = disastergraph.make_graph(nodes, edges)
-    g["meta"] = json.loads((DATA_DIR / "real" / "tokyo_rail_metadata.json").read_text(encoding="utf-8"))
+    g["meta"] = dict(json.loads((DATA_DIR / "real" / "tokyo_rail_metadata.json").read_text(encoding="utf-8")),
+                     network=network, walk_model=walk_model if network == "waterfront" else "strict", access_skipped=skipped)
     return g
 
 

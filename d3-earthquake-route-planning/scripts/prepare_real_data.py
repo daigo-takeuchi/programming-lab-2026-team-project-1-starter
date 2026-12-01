@@ -3,6 +3,7 @@
   python3 scripts/prepare_real_data.py rail  <N02 の GeoJSON のフォルダ>
   python3 scripts/prepare_real_data.py roads <Overpass の JSON のフォルダ>（macro.json）
   python3 scripts/prepare_real_data.py waterfront <Overpass の JSON のフォルダ>（waterfront.json・q_waterfront.txt）
+  python3 scripts/prepare_real_data.py proxy_sidewalks <Overpass の JSON のフォルダ>（waterfront.json。仮想歩道辺の根拠の判定）
 
 元ファイルの取得方法・取得日・SHA-256 は data/dataset_sources.md に記録する。
 """
@@ -634,6 +635,146 @@ def prepare_waterfront(src):
     print("bridges", len(bridges), "facilities", collections.Counter(f["kind"] for f in fac), "places", len(places))
 
 
+# ---------------------------------------------------------------- 東京湾岸の仮想歩道辺（2026-12-01 の追加改訂、案 E）
+SIDEWALK_HW = {"footway", "path", "pedestrian", "steps", "cycleway"}
+PROXY_RADIUS_M = 25.0          # 歩道の線を探す距離
+PROXY_ANGLE_DEG = 30.0         # 車道と歩道の線の向きの差の上限（平行であること）
+PROXY_STEP_M = 10.0            # 車道に沿って調べる間隔
+PROXY_MIN_COVERAGE = 0.9       # 区間に沿って歩道の線がある割合の下限
+PROXY_END_RADIUS_M = 30.0      # 両端の交差点の近くに歩道・横断歩道の線があること
+# 道路の way に sidewalk=no / sidewalk:both=no があるとき（歩道なしのタグ）は、形状の根拠があっても採用しない（矛盾は保守的に扱う）
+
+
+def _layer(t):
+    try:
+        return int(str(t.get("layer", "0")).split(";")[0])
+    except ValueError:
+        return 0
+
+
+def evaluate_proxy_sidewalks(raw, edges_csv):
+    """foot=no の車道の辺ごとに、並行する歩道の線の根拠を調べる（仮想歩道辺の候補）。採用しない理由も記録する"""
+    pts = {el["id"]: (el["lat"], el["lon"]) for el in raw["elements"] if el["type"] == "node"}
+    ways = {el["id"]: el for el in raw["elements"] if el["type"] == "way"}
+    segs, grid = [], collections.defaultdict(list)
+    for w in ways.values():
+        t = w.get("tags", {})
+        if t.get("highway") not in SIDEWALK_HW:
+            continue
+        info = {"way": w["id"], "layer": _layer(t), "bridge": t.get("bridge") not in (None, "no"), "tunnel": t.get("tunnel") not in (None, "no"),
+                "crossing": t.get("footway") == "crossing", "access_no": t.get("access") in ("no", "private") or t.get("foot") in ("no", "private"),
+                "sidewalk": t.get("footway") == "sidewalk"}
+        ns_ = [n for n in w["nodes"] if n in pts]
+        for a, b in zip(ns_, ns_[1:]):
+            p, q = xy(*pts[a]), xy(*pts[b])
+            k = len(segs)
+            segs.append((p, q, info))
+            for cx in range(int(min(p[0], q[0]) // 50) - 1, int(max(p[0], q[0]) // 50) + 2):
+                for cy in range(int(min(p[1], q[1]) // 50) - 1, int(max(p[1], q[1]) // 50) + 2):
+                    grid[(cx, cy)].append(k)
+
+    def near_segments(x, y, r):
+        out = set()
+        for cx in range(int((x - r) // 50), int((x + r) // 50) + 1):
+            for cy in range(int((y - r) // 50), int((y + r) // 50) + 1):
+                out.update(grid.get((cx, cy), ()))
+        return out
+
+    def dist_seg(x, y, p, q):
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        L = dx * dx + dy * dy
+        u = 0.0 if L == 0 else max(0.0, min(1.0, ((x - p[0]) * dx + (y - p[1]) * dy) / L))
+        return math.hypot(x - p[0] - u * dx, y - p[1] - u * dy)
+
+    rows = []
+    for e in edges_csv:
+        if e["foot_tag"] != "no":
+            continue
+        w = ways[int(e["osm_way_id"])]
+        t = w["tags"]
+        base = {"source_edge_id": e["edge_id"], "osm_way_id": e["osm_way_id"], "from": e["from"], "to": e["to"], "length_m": e["length_m"],
+                "road_type": e["road_type"], "name": e["name"], "bridge": e["bridge"], "bridge_id": e["bridge_id"], "tunnel": e["tunnel"],
+                "layer": t.get("layer", ""), "sidewalk_tags": ";".join(f"{k}={v}" for k, v in sorted(t.items()) if k.startswith("sidewalk"))}
+        if e["tunnel"] == "True":
+            rows.append(dict(base, coverage="", start_support="", end_support="", evidence_ways="", adopted=False, confidence="", reason="道路トンネル（対象外）"))
+            continue
+        if t.get("access") in ("no", "private"):
+            rows.append(dict(base, coverage="", start_support="", end_support="", evidence_ways="", adopted=False, confidence="", reason="access による立入禁止（対象外）"))
+            continue
+        no_sidewalk_tag = t.get("sidewalk") in ("no", "none") or t.get("sidewalk:both") in ("no", "none")
+        a, b = int(e["from"][1:]), int(e["to"][1:])
+        nodes = w["nodes"]
+        ia = [i for i, n in enumerate(nodes) if n == a]
+        ib = [i for i, n in enumerate(nodes) if n == b]
+        i, j = min(((i, j) for i in ia for j in ib), key=lambda p: abs(p[0] - p[1]))
+        geom = nodes[i:j + 1] if i <= j else nodes[j:i + 1][::-1]
+        P = [xy(*pts[n]) for n in geom if n in pts]
+        road_layer, road_bridge = _layer(t), t.get("bridge") not in (None, "no")
+
+        def consistent(info, allow_crossing):
+            if info["tunnel"] or info["access_no"] or (info["crossing"] and not allow_crossing):
+                return False
+            if road_bridge:
+                return info["bridge"] or info["layer"] == road_layer and road_layer != 0
+            return (not info["bridge"]) and info["layer"] == road_layer
+        samples, hit, evidence = 0, 0, collections.Counter()
+        for p, q in zip(P, P[1:]):
+            L = math.dist(p, q)
+            ang = math.atan2(q[1] - p[1], q[0] - p[0])
+            n = max(1, int(L // PROXY_STEP_M))
+            for k in range(n + 1):
+                x, y = p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n
+                samples += 1
+                best = None
+                for s in near_segments(x, y, PROXY_RADIUS_M):
+                    sp, sq, info = segs[s]
+                    if not consistent(info, False) or dist_seg(x, y, sp, sq) > PROXY_RADIUS_M:
+                        continue
+                    sang = math.atan2(sq[1] - sp[1], sq[0] - sp[0])
+                    diff = abs((math.degrees(ang - sang) + 90) % 180 - 90)
+                    if diff <= PROXY_ANGLE_DEG:
+                        best = info["way"]
+                        break
+                if best is not None:
+                    hit += 1
+                    evidence[best] += 1
+        cov = hit / samples if samples else 0.0
+
+        def support(pt):
+            return any(consistent(segs[s][2], True) and dist_seg(pt[0], pt[1], segs[s][0], segs[s][1]) <= PROXY_END_RADIUS_M
+                       for s in near_segments(pt[0], pt[1], PROXY_END_RADIUS_M))
+        s0, s1 = support(P[0]), support(P[-1])
+        adopted = cov >= PROXY_MIN_COVERAGE and s0 and s1 and not no_sidewalk_tag
+        if no_sidewalk_tag and cov >= PROXY_MIN_COVERAGE and s0 and s1:
+            conf, reason = "", "sidewalk タグが歩道なしを示す（形状の根拠と矛盾するため除外）"
+        elif adopted:
+            conf = "high" if cov >= 0.98 else "medium"
+            reason = "採用：区間に沿った並行する歩道の線・両端の接続"
+        elif cov == 0:
+            conf, reason = "", "近くに並行する歩道の線がない"
+        elif cov < PROXY_MIN_COVERAGE:
+            conf, reason = "", "一部の区間だけ並行する歩道の線がある"
+        else:
+            conf, reason = "", "端の交差点の近くに歩道・横断歩道の線がない"
+        rows.append(dict(base, coverage=round(cov, 3), start_support=s0, end_support=s1,
+                         evidence_ways=";".join(str(x) for x, _ in evidence.most_common(5)), adopted=adopted, confidence=conf, reason=reason))
+    return rows
+
+
+def prepare_proxy_sidewalks(src):
+    src = Path(src)
+    raw = json.loads((src / "waterfront.json").read_text(encoding="utf-8"))
+    edges_csv = list(csv.DictReader(open(OUT / "tokyo_waterfront_roads_edges.csv", encoding="utf-8")))
+    rows = evaluate_proxy_sidewalks(raw, edges_csv)
+    cols = ["source_edge_id", "osm_way_id", "from", "to", "length_m", "road_type", "name", "bridge", "bridge_id", "tunnel", "layer", "sidewalk_tags",
+            "coverage", "start_support", "end_support", "evidence_ways", "adopted", "confidence", "reason"]
+    with open(OUT / "tokyo_waterfront_proxy_sidewalks.csv", "w", newline="", encoding="utf-8") as fp:
+        wr = csv.DictWriter(fp, fieldnames=cols)
+        wr.writeheader()
+        wr.writerows(sorted(rows, key=lambda r: r["source_edge_id"]))
+    print("候補", len(rows), collections.Counter(r["reason"] for r in rows), "採用", collections.Counter(r["confidence"] for r in rows if r["adopted"]))
+
+
 if __name__ == "__main__":
-    {"rail": prepare_rail, "roads": prepare_roads, "waterfront": prepare_waterfront}.get(
-        sys.argv[1], lambda s: sys.exit("rail / roads / waterfront"))(sys.argv[2])
+    {"rail": prepare_rail, "roads": prepare_roads, "waterfront": prepare_waterfront, "proxy_sidewalks": prepare_proxy_sidewalks}.get(
+        sys.argv[1], lambda s: sys.exit("rail / roads / waterfront / proxy_sidewalks"))(sys.argv[2])

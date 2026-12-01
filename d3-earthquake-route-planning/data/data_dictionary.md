@@ -20,6 +20,9 @@
 | foot・motor | 徒歩・車両が通れるか（OSM の access・foot などから。東京湾岸の foot は「並行する歩道を歩ける」の仮定を含む） | R・D・A |
 | osm_way_id | OSM の way の ID | R |
 
+徒歩のグラフの辺には **walk_kind**（"road" = 歩行者が通れる道路、"proxy_sidewalk" = 仮想歩道辺：A・D）が付きます。仮想歩道辺（辺 ID "ps_<元の車道の辺 ID>"、逆向きは末尾 "r"）は
+**source_edge_id**（元の車道の辺）・**proxy_confidence**（high / medium）・**proxy_coverage**（区間に沿って歩道の線がある割合）を持ちます（判定の記録は real/tokyo_waterfront_proxy_sidewalks.csv）。
+
 読み込み後のグラフの辺には、さらに **time_s**（推定の所要時間 [s] = 長さ ÷ 道路種別の速度の仮定、徒歩は 1.2 m/s：A）、
 **modes**（通れる移動手段：D）、**risk**（リスクスコア = Synthetic なハザード × 長さ ÷ 100、単位なし・確率ではない：S）が付きます。
 
