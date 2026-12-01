@@ -1,0 +1,110 @@
+{
+ "created": "2026-12-01",
+ "note": "出典・加工は dataset_sources.md",
+ "files": [
+  {
+   "path": "tiny/tiny_graphs.json",
+   "data_type": "Synthetic",
+   "license": "教材の作成者",
+   "bytes": 18590,
+   "records": null,
+   "sha256": "4935b4efb639b992f1b1e7cebc449b3b01b401278105d1a45f4a227510f8bd47"
+  },
+  {
+   "path": "scenarios/synthetic_hazard.json",
+   "data_type": "Synthetic",
+   "license": "教材の作成者",
+   "bytes": 1312,
+   "records": null,
+   "sha256": "c92b51e44c670cad7548f9f665efff60607e75aa89b53266ceaf745b82b228b4"
+  },
+  {
+   "path": "official/keishicho_earthquake_rules.json",
+   "data_type": "Official regulatory（構造化）",
+   "license": "警視庁ホームページの利用条件（出典・加工の明示）",
+   "bytes": 7144,
+   "records": null,
+   "sha256": "d77825823c5223192a0503b3f0d711e286ec32d8f406ac14e658633987eb307c"
+  },
+  {
+   "path": "real/tokyo_major_roads_nodes.csv",
+   "data_type": "Real network",
+   "license": "ODbL 1.0",
+   "bytes": 486157,
+   "records": 8079,
+   "sha256": "b3fc8fe6c87fa49b278fd2429ed688db0bec6ab37112a5ce055ea4aa21379f0e"
+  },
+  {
+   "path": "real/tokyo_major_roads_edges.csv",
+   "data_type": "Real network",
+   "license": "ODbL 1.0",
+   "bytes": 1025274,
+   "records": 11014,
+   "sha256": "0932d4bed467ff1e1223b0d01e76fd7968db3611984e5869be2c25698428376f"
+  },
+  {
+   "path": "real/tokyo_major_roads_metadata.json",
+   "data_type": "Real network（メタデータ）",
+   "license": "ODbL 1.0",
+   "bytes": 2129,
+   "records": null,
+   "sha256": "0fbbba42c211feb6eea239959b8e3164511fe6b2b2f20d4ff3826ea02913963d"
+  },
+  {
+   "path": "real/ryogoku_detail_roads_nodes.csv",
+   "data_type": "Real network",
+   "license": "ODbL 1.0",
+   "bytes": 197765,
+   "records": 3900,
+   "sha256": "6f1501f15f850b702c9572f9737ead619cb97248ba0de691bec12f472d4ac078"
+  },
+  {
+   "path": "real/ryogoku_detail_roads_edges.csv",
+   "data_type": "Real network",
+   "license": "ODbL 1.0",
+   "bytes": 832909,
+   "records": 10148,
+   "sha256": "d00264f72bdcc3a33d45284984bef869c17e2a5ce5eea8f48abd5bf5e6f875c9"
+  },
+  {
+   "path": "real/ryogoku_detail_roads_metadata.json",
+   "data_type": "Real network（メタデータ）",
+   "license": "ODbL 1.0",
+   "bytes": 1435,
+   "records": null,
+   "sha256": "bbcad124aee0046d03bc3fd7e250293a2f5d9ee8d41160618263191edef036d5"
+  },
+  {
+   "path": "real/ryogoku_detail_facilities.csv",
+   "data_type": "Real network（公式の指定ではない）",
+   "license": "ODbL 1.0",
+   "bytes": 2478,
+   "records": 35,
+   "sha256": "5b15eed576ed4ad9abb0ee742e5430defb6e71271306ad785b5594bb3a5d89d9"
+  },
+  {
+   "path": "real/tokyo_rail_stations.csv",
+   "data_type": "Real network",
+   "license": "CC BY 4.0",
+   "bytes": 73480,
+   "records": 793,
+   "sha256": "56fbdf048cccbb6acf227951c39eb2d01e867c5f65efb7cd73ab808bcd149065"
+  },
+  {
+   "path": "real/tokyo_rail_links.csv",
+   "data_type": "Real network",
+   "license": "CC BY 4.0",
+   "bytes": 39992,
+   "records": 764,
+   "sha256": "4564dca913b4b77a0015a7b14dee0b638e5151cc843dbce7393af650d3d544b7"
+  },
+  {
+   "path": "real/tokyo_rail_metadata.json",
+   "data_type": "Real network（メタデータ）",
+   "license": "CC BY 4.0",
+   "bytes": 1230,
+   "records": null,
+   "sha256": "e70ebd37d9148502102e43c5403d719008035d0444f68faac3a677a589a8334e"
+  }
+ ]
+}
