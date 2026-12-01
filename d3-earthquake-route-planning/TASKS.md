@@ -56,7 +56,7 @@
 | 実験 2 | ネットワークの規模と計算性能（25〜1,000 ノード。Bellman–Ford は 50 ノードまで） | 4 手法 | Synthetic | RQ9 |
 | 実験 3 | 実道路の平常時（主要道路・東京湾岸の地域の間の移動） | BFS・Dijkstra・A* | Real network | RQ1・RQ9 |
 | 実験 4 | 道路閉塞（ランダム・地域に集中・主要道路・橋） | Dijkstra・A* | Hybrid（閉塞は Synthetic） | RQ1・RQ10 |
-| 実験 5 | Tokyo Earthquake Challenge（平常時・閉塞・第一次・第二次・復旧 × 移動手段、出発地・目的地の位置） | BFS・Dijkstra・A* | Hybrid（規制は Official の構造化） | RQ1・RQ2・RQ10 |
+| 実験 5 | Tokyo Earthquake Challenge（平常時・閉塞・第一次・第二次・復旧 × 車両の区分、出発地・目的地の位置。徒歩は比べない：主要道路網の徒歩は Strict だけのため） | BFS・Dijkstra・A* | Hybrid（規制は Official の構造化） | RQ1・RQ2・RQ10 |
 | 実験 6 | リスクと時間のトレードオフ（東京湾岸・徒歩） | Dijkstra・A* | Hybrid（リスクは Synthetic） | RQ3 |
 | 実験 7 | 動的な再計画（固定・再計画・oracle × 探索の手法） | BFS・Dijkstra・A* | Synthetic | RQ4・RQ10 |
 | 実験 8 | Tokyo Waterfront Earthquake Challenge（S0〜S7：閉塞・橋・コスト・仮想の規制・情報の遅れ・復旧） | BFS・Dijkstra・A* | Hybrid（災害は Synthetic） | RQ1・RQ4・RQ10 |
@@ -66,14 +66,15 @@
 | ルート | 関数 | 章 | RQ |
 | --- | --- | --- | --- |
 | A 探索の発展と情報 | `find_alternative_routes`・`simulate_partial_observation`（Bellman–Ford 法の収束・A* のヒューリスティックの実験は必須の関数で実行） | 第17章 | RQ8 |
-| B 鉄道 | `multimodal_shortest_path` | 第14章 | RQ5 |
+| B 鉄道 | `multimodal_shortest_path`（東京湾岸の徒歩 ＋ 鉄道の比較も） | 第14章 | RQ5・RQ11 |
+| 徒歩のネットワークの比較 | 新しい関数は不要（Strict と Proxy を必須の関数で比べる） | 第13章 | RQ11（選択） |
 | C 避難 | `assign_evacuation_destinations` | 第15章 | RQ7 |
 | D 復旧・E 緊急物資 | `evaluate_restoration_priority`（物資の輸送は必須の関数で実行） | 第16章 | RQ6 |
 | 共通 | `pareto_front` | 第17章 | RQ3 |
 
 ## 5. 独自研究（必須）
 
-第18章の候補（A〜L）から選ぶか、チームで新しいテーマを提案します（**応用領域はチームと教員の相談で決めます**）。
+第18章の候補（A〜M）から選ぶか、チームで新しいテーマを提案します（**応用領域はチームと教員の相談で決めます**）。
 4 手法の比較を希望するチームは、候補 A（探索の効率）・B（A* のヒューリスティック）・C（Bellman–Ford 法の収束。50 ノード以下）が出発点になります。
 RQ・仮説・比較する戦略・データとシナリオ（区分）・独立変数と従属変数・統制した条件・反復・結果の図・考察・モデルの限界・役割と実装の履歴を、第18章の【記入欄】に書きます。
 提供された実験のパラメータを変えるだけでも、明確な仮説と妥当な比較があれば初級の独自研究として認められます。

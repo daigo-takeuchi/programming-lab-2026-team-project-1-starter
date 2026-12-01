@@ -148,6 +148,7 @@ md("""
 | RQ6 | どの道路・橋を先に復旧すると、到達可能性が効率よく回復するか | 選択（第16章、実験 8 の S7） |
 | RQ7 | 避難施設の開設・容量が違うとき、どんな避難先の選び方が有効か | 選択（第15章） |
 | RQ8 | 災害情報の遅れ・欠落は、動的な経路計画にどう影響するか | 選択（第17章、実験 8 の S6） |
+| RQ11 | 道路ネットワークにおける歩道の表現方法は、災害時の徒歩移動の到達可能性・移動時間・橋への依存の推定にどの程度影響するか | 選択（第13章の徒歩ネットワークの比較、第14章の徒歩と鉄道） |
 
 発展の問い（独自研究の候補、第18章）：A* のヒューリスティックの精度と探索の効率、Bellman–Ford 法の早期終了の効果、辺の処理の順番と収束の速さ、情報の遅れ、リスクと時間のトレードオフ、復旧の順番。
 
@@ -748,7 +749,17 @@ md("""
 
 - 座標：緯度経度（度）と、東京駅付近を原点とする**局所的な平面座標 x_m・y_m [m]**（描画用の近似）。道路の長さは、形状点の間の Haversine 距離（大円距離）の合計です。**緯度経度の差をそのまま m として扱いません。**
 - 所要時間：道路種別ごとの速度（例：trunk 30 km/h、primary 25 km/h、residential 15 km/h）と、徒歩 1.2 m/s の**仮定**から計算した推定値です（実測ではない。OSM の maxspeed は使っていない）。
-- 東京湾岸の徒歩のグラフは、**車道に並行する歩道を歩けると仮定**しています（OSM では歩道が別の線で描かれ、車道に foot=no が付くことがあるが、歩道の線は規模のため含めていない）。
+- **徒歩のモデル**（2026-12-01 の改訂）：**車道と歩道は別の地物**です。OSM では幹線道路の歩道が別の線で描かれ、車道に foot=no（歩行者の通行禁止）が付くことが多いのですが、
+  この教材の道路網は規模のため歩道の線を含めていません。そこで、**foot=no の車道を徒歩の辺として直接は使わず**、次の 2 種類の徒歩のネットワークを用意しました。
+
+  | 徒歩のネットワーク | 内容 |
+  | --- | --- |
+  | **Strict Pedestrian Network**（`walk_model="strict"`） | foot=no の車道、歩行者の通行を確かめられない道路トンネル、access=no の道路を使わない。歩道の線がないので、**現実より遠回り・到達できないことがある** |
+  | **Proxy Sidewalk Network**（`walk_model="proxy"`、東京湾岸の既定） | Strict に、**仮想歩道辺**（車道とは別の辺。`walk_kind="proxy_sidewalk"`、辺 ID `ps_…`）を加える。foot=no の車道の区間のうち、OSM の歩道の線が区間に沿って並行し（9 割以上）、layer・橋が一致し、両端の交差点の近くに歩道の線がある区間だけ。**道路トンネルには作らない** |
+
+  仮想歩道辺は並行する歩道を近似する**教育用のモデル**で、近くに歩道の線があることは全区間を通れることを保証しません。
+  **実際の歩道の存在・連続性・通行の可否を現地で確かめたモデルではありません。** Strict にも歩道データの欠落による制約があります。どちらも実際の災害時の避難経路の案内には使えません。
+- **東京都区部の主要道路の徒歩は Strict だけ**です（歩道・生活道路の線がないので、徒歩の経路は大きく遠回り・到達できないことがあります）。徒歩の詳しい分析は東京湾岸で行います。
 - 高速道路・首都高速道路は含めていません。取得した範囲の外を回る道は含まれません（**範囲の境界で道路を切った影響**があります）。
 - 道路の交差は、OSM で同じノードを共有する場合だけ接続しています（橋・トンネル・高架の立体交差は、平面上で交わっていても接続しない）。右左折の禁止は表していません。
 """)
@@ -760,11 +771,13 @@ print("取得日（UTC）:", ROAD["meta"]["retrieved_at_utc"], "／ OSM のデ�
 print("出典:", ROAD["meta"]["attribution"], "／", ROAD["meta"]["license"])
 print("zone（環七・環八からの位置の近似）:", dict(collections.Counter(n["zone"] for n in ROAD["nodes"].values())))
 WF = disasterdata.load_waterfront_roads("drive")
-WF_WALK = disasterdata.load_waterfront_roads("walk")
+WF_WALK = disasterdata.load_waterfront_roads("walk", walk_model="proxy")          # 徒歩の既定：Proxy Sidewalk Network
+WF_WALK_STRICT = disasterdata.load_waterfront_roads("walk", walk_model="strict")  # 比較用：Strict Pedestrian Network
 WF_BRIDGES = disasterdata.load_waterfront_bridges()
 PLACES = {p["place"]: p for p in disasterdata.load_waterfront_places()}
 print("\\n東京湾岸（車両）:", disastergraph.graph_stats(WF))
-print("東京湾岸（徒歩）:", disastergraph.graph_stats(WF_WALK))
+print("東京湾岸（徒歩、Proxy）:", disastergraph.graph_stats(WF_WALK), "／ 仮想歩道辺", sum(e.get("walk_kind") == "proxy_sidewalk" for e in WF_WALK["edges"].values()))
+print("東京湾岸（徒歩、Strict）:", disastergraph.graph_stats(WF_WALK_STRICT))
 print("範囲:", WF["meta"]["area"], "／ 取得日（UTC）:", WF["meta"]["retrieved_at_utc"])
 print("橋:", len(WF_BRIDGES), "（名前の例：", ", ".join(sorted({b["label"] for b in WF_BRIDGES if b["label"].endswith("大橋")})[:8]), "…）")
 disasterbench.print_table([{"地点": p["place"], "区": p["ward"], "位置の出典": p["source"], "車両のノードまで [m]": p["drive_snap_m"]} for p in PLACES.values()])
@@ -1035,7 +1048,9 @@ md("""
 | 第二次規制（一部） | あり | 第二次（国道 1・15・357 号と緊急自動車専用路を緊急交通路とする**想定**） |
 | 部分的な復旧 | 閉塞の半分を復旧 | 第二次 |
 
-徒歩は車両の規制の対象外として扱い、徒歩の道路網（一方通行の逆向きも歩ける）で調べます。**規制を無視した経路は推奨しません**（違反の確認にだけ使う）。
+この実験は**車両**（一般車両・緊急自動車・災害応急対策車両）の比較です。**規制を無視した経路は推奨しません**（違反の確認にだけ使う）。
+**徒歩は比べません**：主要道路網には歩道・生活道路の線がなく、foot=no の車道を歩けない Strict の徒歩のグラフでは、平常時でも外側 → 都心の 12 組のうち 2 組しか到達できませんでした
+（2026-12-01 の監査）。これは**モデルの制約を示す例**で、東京都区部の実際の徒歩の到達率ではありません。徒歩の詳しい分析は、東京湾岸（第13章）で行います。
 """)
 md(f"""
 {EXPERIMENT}（必須）**実験 5：Tokyo Earthquake Challenge**（RQ1・RQ2・RQ10） — (1) 外側 → 都心の到達率・時間、(2) **出発地と目的地の位置（環七の内側・外側）**による違い、
@@ -1051,14 +1066,13 @@ def tec_states(seed=9):
 
 
 def tec_graph(base, cl, rules, mode):
-    cl_mode = {x for e in cl for x in (e, e + "w")} & set(base["edges"])     # 徒歩のグラフでは逆向きの辺（w）も閉塞する
-    g = apply_traffic_restrictions(apply_road_closures(base, cl_mode), rules if mode != "walk" else [], mode)
+    cl_mode = set(cl) & set(base["edges"])
+    g = apply_traffic_restrictions(apply_road_closures(base, cl_mode), rules, mode)
     forbidden = set().union(cl_mode, *[set(r["edge_ids"]) for r in rules if r["type"] == "prohibit" and mode in r["affected_modes"]])
     return g, forbidden
 
 
 def experiment5(n_pairs=12, seed=9):
-    walk = disasterdata.load_tokyo_roads("walk")
     outside = sorted(n for n, d in ROAD["nodes"].items() if d["zone"] in ("between7_8", "outside8"))
     targets = sorted(n for n, d in ROAD["nodes"].items() if d["zone"] == "inside7" and d["y_m"] ** 2 + d["x_m"] ** 2 < 3000 ** 2)
     rng = __import__("random").Random(seed)
@@ -1068,8 +1082,8 @@ def experiment5(n_pairs=12, seed=9):
     for name, cl, scenario in states:
         rules = disasterrules.map_rules(ROAD, scenario)
         row = {"状態": name}
-        for mode in ["walk", "car", "emergency", "disaster_response"]:
-            g, forbidden = tec_graph(walk if mode == "walk" else ROAD, cl, rules, mode)
+        for mode in ["car", "emergency", "disaster_response"]:
+            g, forbidden = tec_graph(ROAD, cl, rules, mode)
             times, viol = [], 0
             for k, (s, t) in enumerate(pairs):
                 d, p = dijkstra(g, s, TIME)
@@ -1077,7 +1091,7 @@ def experiment5(n_pairs=12, seed=9):
                 viol += disasterenv.check_violations(g, path, forbidden)
                 if path is not None:
                     times.append(d[t] / 60)
-                if k < 2 and mode != "walk":                  # 手法の間の矛盾がないこと（同じ規制済みのグラフ）
+                if k < 2:                                     # 手法の間の矛盾がないこと（同じ規制済みのグラフ）
                     vmax = VMAX_DRIVE
                     pa, ca, _ = a_star(g, s, t, TIME, disasterbench.lower_bound_heuristic(g, t, vmax))
                     hb = bfs(g, s)[0][t]
@@ -1089,8 +1103,9 @@ def experiment5(n_pairs=12, seed=9):
             assert viol == 0, (name, mode)
         rows.append(row)
     print(f"■ 外側 → 都心（{n_pairs} 組）")
-    disasterbench.print_table(rows, ["状態"] + [f"{m} 到達率" for m in ["walk", "car", "emergency", "disaster_response"]])
-    disasterbench.print_table(rows, ["状態"] + [f"{m} 中央値 [分]" for m in ["walk", "car", "emergency", "disaster_response"]])
+    disasterbench.print_table(rows, ["状態"] + [f"{m} 到達率" for m in ["car", "emergency", "disaster_response"]])
+    disasterbench.print_table(rows, ["状態"] + [f"{m} 中央値 [分]" for m in ["car", "emergency", "disaster_response"]])
+    print("徒歩はこの実験では比べない（主要道路網の徒歩は Strict だけで、歩道の線がないため。第13章で東京湾岸の徒歩を調べる）")
     print(f"規制・閉塞した辺を通った経路の数：0。手法の間の矛盾なし：{consistency[1]} / {consistency[0]}（Dijkstra・A*・BFS の到達の可否、Dijkstra と A* のコスト）")
     print("\\n■ 出発地・目的地の位置（環七の内側・外側）による違い（各 6 組、一般車両・緊急自動車・災害応急対策車両）")
     inside = sorted(n for n, d in ROAD["nodes"].items() if d["zone"] == "inside7")
@@ -1441,12 +1456,14 @@ def wf_scenarios(seed=21):
             ("S3 複数か所の閉塞", s3, set(), []), ("S4 コストの増加", set(), s4, []), ("S5 仮想の交通規制", set(), set(), s5_rules)]
 
 
-def wf_graph(mode, closed, slow, rules):
-    base = WF_WALK if mode == "walk" else WF
-    cl = {x for e in closed for x in (e, e + "w")} & set(base["edges"])
+def wf_graph(mode, closed, slow, rules, walk_graph=None):
+    \"\"\"シナリオのグラフ。徒歩では、車道の閉塞を徒歩の逆向きの辺・その区間の仮想歩道辺にも広げる（物理的な閉塞は道路の全幅に及ぶ、という仮定）。
+    車両だけの規制（S5）は徒歩に当てない\"\"\"
+    base = (walk_graph or WF_WALK) if mode == "walk" else WF
+    cl = disasterdata.walk_edges_for(base, closed) if mode == "walk" else set(closed) & set(base["edges"])
     g = apply_road_closures(base, cl)
     if slow:
-        g = disasterenv.scale_edge_time(g, {x for e in slow for x in (e, e + "w")} & set(g["edges"]), 2.0)
+        g = disasterenv.scale_edge_time(g, disasterdata.walk_edges_for(g, slow) if mode == "walk" else set(slow) & set(g["edges"]), 2.0)
     g = apply_traffic_restrictions(g, rules if mode != "walk" else [], "walk" if mode == "walk" else mode)
     forbidden = set(cl) | {e for r in rules if r["type"] == "prohibit" and mode in r["affected_modes"] for e in r["edge_ids"]}
     return g, forbidden
@@ -1535,6 +1552,57 @@ def experiment8():
 EXP8 = run_if_implemented(experiment8)
 """)
 md(f"""
+{EXPERIMENT}（選択、RQ11）**徒歩ネットワークの比較：Strict と Proxy** — 同じ OD の組・同じ速度（1.2 m/s）・同じ災害条件・同じ探索（Dijkstra 法・BFS）で、
+2 種類の徒歩のネットワークを比べます。必須の関数だけで動きます（新しい実装は不要）。**仮想歩道辺は教育用の近似で、実際の歩道の通行の可否を保証しません。**
+""")
+code("""
+def optional_walk_network_experiment():
+    nets = {"Strict": WF_WALK_STRICT, "Proxy": WF_WALK}
+    for name, g in nets.items():
+        used = {e["from"] for e in g["edges"].values()} | {e["to"] for e in g["edges"].values()}
+        pr = [e for e in g["edges"].values() if e.get("walk_kind") == "proxy_sidewalk"]
+        print(f"{name}：辺 {len(g['edges'])}（仮想歩道辺 {len(pr)}）、辺のあるノード {len(used)}")
+    bridges = disasterdata.bridge_edges(WF, WF_BRIDGES, ["晴海大橋", "豊洲大橋", "東雲橋", "勝鬨橋"])
+    rows = []
+    for a, b in WF_PAIRS:
+        for name, g0 in nets.items():
+            for cond, g in [("平常時", g0), ("4 つの橋の閉塞", apply_road_closures(g0, disasterdata.walk_edges_for(g0, bridges)))]:
+                s, t = PLACES[a]["walk_node"], PLACES[b]["walk_node"]
+                d, p = dijkstra(g, s, TIME)
+                path = reconstruct_path(g, p, s, t)
+                if path is None:                                  # 到達できない移動は 0 分にしない
+                    rows.append({"移動": f"{a}→{b}", "ネットワーク": name, "条件": cond, "到達": False})
+                    continue
+                proxy_m = sum(g["edges"][e]["length_m"] for e in path if g["edges"][e].get("walk_kind") == "proxy_sidewalk")
+                total_m = calculate_path_cost(g, path, LENGTH)
+                rows.append({"移動": f"{a}→{b}", "ネットワーク": name, "条件": cond, "到達": True, "時間 [分]": d[t] / 60, "距離 [km]": total_m / 1000,
+                             "ホップ（BFS）": bfs(g, s)[0][t], "仮想歩道辺の距離 [km]": proxy_m / 1000, "仮想歩道辺の割合": proxy_m / total_m if total_m else 0.0})
+    disasterbench.print_table(rows)
+    summary = []
+    for name in nets:
+        for cond in ("平常時", "4 つの橋の閉塞"):
+            rs = [r for r in rows if r["ネットワーク"] == name and r["条件"] == cond]
+            ok = [r for r in rs if r["到達"]]
+            summary.append({"ネットワーク": name, "条件": cond, "到達率": len(ok) / len(rs), "時間の平均 [分]（到達した組）": statistics.mean(r["時間 [分]"] for r in ok) if ok else None,
+                            "仮想歩道辺の割合の平均": statistics.mean(r["仮想歩道辺の割合"] for r in ok) if ok else None})
+    disasterbench.print_table(summary)
+    parks = [f["node_id"] for f in disasterdata.load_waterfront_facilities()]
+    for name, g in nets.items():
+        origin = PLACES["東雲"]["walk_node"]
+        d = dijkstra(g, origin, TIME)[0]
+        reach = [d[n] for n in parks if math.isfinite(d[n])]
+        print(f"{name}：東雲から到達できる公園（仮想的な避難先の候補） {len(reach)} / {len(parks)}、最も近い公園まで {min(reach) / 60:.1f} 分" if reach else f"{name}：到達できる公園なし")
+    s, t = PLACES["東雲"]["walk_node"], PLACES["豊洲"]["walk_node"]
+    disasterviz.plot_network(WF_WALK, layers={"bridge": {e for e, x in WF_WALK["edges"].items() if x.get("walk_kind") == "proxy_sidewalk"}},
+                             paths={"Strict": reconstruct_path(WF_WALK_STRICT, dijkstra(WF_WALK_STRICT, s, TIME)[1], s, t),
+                                    "Proxy": reconstruct_path(WF_WALK, dijkstra(WF_WALK, s, TIME)[1], s, t)},
+                             points={"東雲": [s], "豊洲": [t]},
+                             title=disasterviz.label("東雲→豊洲（徒歩）：Strict と Proxy（青い線は仮想歩道辺）", "Shinonome to Toyosu: strict vs proxy sidewalks"))
+
+
+run_if_implemented(optional_walk_network_experiment)
+""")
+md(f"""
 {THINK}（必須、RQ1・RQ4・RQ10）橋の閉塞（S2）で到達できなくなった（または大きく遠回りになった）のはどの移動か。それはなぜか（運河・河川と橋の位置）。
 局所的な閉塞（S1）・複数か所の閉塞（S3）・コストの増加（S4）・仮想の規制（S5）で、影響の受け方はどう違ったか。探索の手法で変わったのは何か（経路・計算量・時間）。
 情報の遅れ（S6）は到達率・移動時間・再計画の回数にどう影響したか。復旧（S7）の順番で何が変わりそうか。**この結果を、実際の地震の被害・橋の耐震性の評価として説明してはいけない**理由を書く。
@@ -1552,6 +1620,9 @@ md("""
 - 乗換は**同じグループコード**（300 m 以内の同じ名前の駅）の駅だけ。線路が交差していても乗換できるとはみなしません。
 - **無理に帰宅しない**：大地震の後は一斉帰宅を控え、安全な場所で待つことが求められています。この章の「徒歩」の結果は、徒歩での帰宅を勧めるものではありません。
 - 鉄道のネットワークでも 4 手法の比較は発展の研究の候補ですが、**Bellman–Ford 法は鉄道のネットワーク（数千ノード）には使いません**。
+- **主要道路網の徒歩は Strict**（foot=no の車道を歩かない）です。主要道路網には歩道・生活道路の線がないので、**「徒歩だけ」の経路は現実より大きく遠回り、または到達できない**ことがあります
+  （モデルの制約）。この不完全な徒歩のネットワークとの比較から、鉄道の利用が有利だと直接結論づけてはいけません。到達できない移動は「到達不能」と表示し、0 分として扱いません。
+- 東京湾岸の範囲では、詳細な道路網（Strict・Proxy）と鉄道を合わせた**徒歩と鉄道の比較**もできます（下の 2 つ目の実験。駅と道路の接続は直線距離 150 m 以内のノードだけ、徒歩の距離は直線距離 × 1.3 ＋ 60 秒の仮定。駅の出入口の位置は表していない）。
 
 | 関数 | 仕様 |
 | --- | --- |
@@ -1590,15 +1661,41 @@ def optional_rail_experiment(wait_hours=(3, 6)):
         _, part, _ = multimodal_shortest_path(rail, s, t, lines[:1])
         _, walk, _ = multimodal_shortest_path(rail, s, t, walk_only=True)
         row = {"区間": f"{a}→{b}", "平常時 [分]": normal / 60, "運休した路線": lines[0] if lines else "-", "1 路線運休 [分]": part / 60,
-               "徒歩だけ [分]": walk / 60}
+               "徒歩だけ [分]（Strict）": walk / 60 if math.isfinite(walk) else "到達不能"}
         for h in wait_hours:
             row[f"{h} 時間待って再開 [分]"] = h * 60 + normal / 60
         rows.append(row)
     disasterbench.print_table(rows)
     print("待つ選択肢は、待つ場所が安全で、運行が再開する（仮定）場合の値。徒歩の値は推定時間で、混雑・疲労・余震の危険を含まない")
+    print("徒歩だけの値は、歩道・生活道路の線を含まない主要道路網（Strict）での値で、現実より大きく遠回り・到達不能になることがある（鉄道の有利さの根拠にしない）")
 
 
 run_if_implemented(optional_rail_experiment)
+""")
+md(f"{EXPERIMENT}（選択、RQ5・RQ11）東京湾岸の範囲で、徒歩だけ・徒歩 ＋ 鉄道を、Strict と Proxy の徒歩のネットワークで比べ、路線の一部の運休の影響も調べます（範囲の中の駅と駅の間だけ）。")
+code("""
+def optional_waterfront_rail_experiment():
+    pairs = [("東雲", "銀座"), ("有明", "銀座"), ("豊洲", "築地"), ("辰巳", "月島"), ("晴海", "新富町")]
+    rows = []
+    for model in ("strict", "proxy"):
+        mm = disasterdata.load_rail(network="waterfront", walk_model=model)
+        lines = sorted({e["line"] for e in mm["edges"].values() if e["kind"] == "rail"})
+        for a, b in pairs:
+            s, t = PLACES[a]["walk_node"], PLACES[b]["walk_node"]
+            _, walk, _ = multimodal_shortest_path(mm, s, t, walk_only=True)
+            path, both, by_kind = multimodal_shortest_path(mm, s, t)
+            used = sorted({mm["edges"][e]["line"] for e in (path or []) if mm["edges"][e]["kind"] == "rail"})
+            _, part, _ = multimodal_shortest_path(mm, s, t, used[:1])
+            fmt = lambda x: round(x / 60, 1) if math.isfinite(x) else "到達不能"     # noqa: E731
+            rows.append({"徒歩のモデル": model, "移動": f"{a}→{b}", "徒歩だけ [分]": fmt(walk), "徒歩＋鉄道 [分]": fmt(both),
+                         "使った路線": ",".join(u.split(":")[1] for u in used) or "-", "最初の路線が運休 [分]": fmt(part) if used else "-",
+                         "鉄道の時間 [分]": round(by_kind.get("rail", 0) / 60, 1)})
+        print(f"{model}：範囲の中の駅 {sum(n.startswith('st_') for n in mm['nodes'])}、路線 {len(lines)}、道路につながない駅 {len(mm['meta']['access_skipped'])}")
+    disasterbench.print_table(rows)
+    print("駅の間の時間・乗換・駅と道路の間の徒歩はすべて仮定。範囲の外を通る鉄道・道路の経路は含まない。実際の運行・駅の出入口・混雑を表すものではない")
+
+
+run_if_implemented(optional_waterfront_rail_experiment)
 """)
 
 # ======================================================================
@@ -1883,6 +1980,7 @@ md("""
 | J | 第二次交通規制の路線の選び方と、災害応急対策車両の到達時間 | 第9・10章 |
 | K | 鉄道の運休と、待機・徒歩・部分的な運行再開（ルート B）／避難先の容量（ルート C）／緊急物資の拠点（ルート E） | 第14〜16章 |
 | L | 増分的な再計画（D* Lite・Lifelong Planning A*・増分 Bellman–Ford・SPFA など。上級。完成した実装は必須ではない） | — |
+| M | **歩道の表し方と徒歩の推定（RQ11）**：Strict と Proxy の違い、仮想歩道辺の採用の条件（被覆の割合・距離）を変えたときの到達・時間・橋への依存の変化 | 第13・14章 |
 
 - 研究の記入欄：RQ・仮説・比較する経路戦略・データとシナリオ（区分も）・独立変数・従属変数・統制した条件・反復（seed）・結果の図・考察・モデルの限界・チームの役割と実装の履歴。
 - 実際の災害時の行動を勧める結論、実在の道路・地域・橋の危険性を断定する結論は書きません。
