@@ -5,8 +5,8 @@
 
 | データ | ライセンス・利用条件 | 帰属表示（例） | 主な条件 |
 | --- | --- | --- | --- |
-| `real/tokyo_major_roads_*`・`real/ryogoku_detail_*` | Open Database License (ODbL) 1.0（https://opendatacommons.org/licenses/odbl/1-0/） | © OpenStreetMap contributors（https://www.openstreetmap.org/copyright） | 帰属表示と、ODbL で利用できることの明示。**このデータを加工したデータベースを公開するときは ODbL で公開する**（地図の図などの成果物は帰属表示だけでよい） |
-| `real/tokyo_rail_*` | CC BY 4.0（https://creativecommons.org/licenses/by/4.0/） | 出典：「国土数値情報（鉄道データ）」（国土交通省）を加工して作成 | 出典の表示・加工したことの明示。国が作成したかのように公表しない |
+| `real/tokyo_major_roads_*`・`real/tokyo_waterfront_*` | Open Database License (ODbL) 1.0（https://opendatacommons.org/licenses/odbl/1-0/） | © OpenStreetMap contributors（https://www.openstreetmap.org/copyright） | 帰属表示と、ODbL で利用できることの明示。**このデータを加工したデータベースを公開するときは ODbL で公開する**（地図の図などの成果物は帰属表示だけでよい） |
+| `real/tokyo_rail_*`（`tokyo_waterfront_places.csv` の駅の位置も） | CC BY 4.0（https://creativecommons.org/licenses/by/4.0/） | 出典：国土交通省国土数値情報ダウンロードサイト（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html）。「国土数値情報（鉄道データ）」（国土交通省）をもとに加工して作成 | 出典の表示・加工したことの明示。国が作成したかのように公表しない |
 | `official/keishicho_earthquake_rules.json` | 警視庁ホームページ「権利、リンクについて」（出典の記載・加工の明示） | 出典：警視庁ホームページの内容をもとに教材の作成者が構造化・加工して作成 | 警視庁が作成したかのように使わない。最新の規制は警視庁の公式情報で確かめる |
 | `tiny/`・`scenarios/`、Synthetic な閉塞・需要・容量 | 教材の作成者が作成 | 不要（授業の課題での利用） | — |
 

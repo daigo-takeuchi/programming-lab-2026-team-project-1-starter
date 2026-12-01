@@ -246,6 +246,15 @@
      "E",
      "F"
     ],
+    "hops_from_A": {
+     "A": 0,
+     "B": 1,
+     "C": 1,
+     "D": 2,
+     "E": 3,
+     "F": 4,
+     "G": null
+    },
     "time_dist": {
      "A": 0.0,
      "B": 10.0,
@@ -284,7 +293,8 @@
     ],
     "risk10_cost_A_F": 107.0,
     "closed_e09_time_A_F": 60.0,
-    "closed_e05_e09_time_A_F": 95.0
+    "closed_e05_e09_time_A_F": 95.0,
+    "closed_e05_e06_e09_reach_D": false
    }
   },
   "ring": {
@@ -1061,6 +1071,973 @@
       "f2"
      ]
     ]
+   }
+  },
+  "hops": {
+   "note": "S から T へ：辺の数が最小なのは S→T（1 本、100 秒）。時間の最小は 20 秒で、S→A→T（2 本）と S→B→C→T（3 本）の 2 つ（同じコスト）。BFS は辺の数の最小を、Dijkstra 法・A*・Bellman–Ford 法は時間の最小を返す（どちらの 20 秒の経路も正しい）",
+   "nodes": {
+    "S": {
+     "x_m": 0,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "S"
+    },
+    "A": {
+     "x_m": 100,
+     "y_m": 100,
+     "lat": null,
+     "lon": null,
+     "name": "A"
+    },
+    "B": {
+     "x_m": 100,
+     "y_m": -100,
+     "lat": null,
+     "lon": null,
+     "name": "B"
+    },
+    "C": {
+     "x_m": 200,
+     "y_m": -100,
+     "lat": null,
+     "lon": null,
+     "name": "C"
+    },
+    "T": {
+     "x_m": 300,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "T"
+    }
+   },
+   "edges": {
+    "h1": {
+     "from": "S",
+     "to": "T",
+     "length_m": 300,
+     "time_s": 100,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "遠回りの幹線（1 本）",
+     "bridge": false
+    },
+    "h2": {
+     "from": "S",
+     "to": "A",
+     "length_m": 150,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "h3": {
+     "from": "A",
+     "to": "T",
+     "length_m": 150,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "h4": {
+     "from": "S",
+     "to": "B",
+     "length_m": 150,
+     "time_s": 5,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "h5": {
+     "from": "B",
+     "to": "C",
+     "length_m": 100,
+     "time_s": 5,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "h6": {
+     "from": "C",
+     "to": "T",
+     "length_m": 150,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    }
+   },
+   "expected": {
+    "hops_from_S": {
+     "A": 1,
+     "B": 1,
+     "C": 2,
+     "S": 0,
+     "T": 1
+    },
+    "bfs_path_S_T": [
+     "h1"
+    ],
+    "time_S_T": 20.0,
+    "optimal_paths_S_T": [
+     [
+      "h2",
+      "h3"
+     ],
+     [
+      "h4",
+      "h5",
+      "h6"
+     ]
+    ]
+   }
+  },
+  "negative": {
+   "note": "人工のグラフ（負の重みは数学的な性質を調べるためだけ）。S→A 2、S→B 5、B→A −4、A→G 2。S→B→A→G のコストは 3。辺は辞書の順（a_AG・b_BA・c_SB・d_SA）に処理するので、in-place の Bellman–Ford 法でも 3 回目の走査まで G の値が変わる。U には到達できない",
+   "nodes": {
+    "S": {
+     "x_m": 0,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "S"
+    },
+    "A": {
+     "x_m": 100,
+     "y_m": 50,
+     "lat": null,
+     "lon": null,
+     "name": "A"
+    },
+    "B": {
+     "x_m": 100,
+     "y_m": -50,
+     "lat": null,
+     "lon": null,
+     "name": "B"
+    },
+    "G": {
+     "x_m": 200,
+     "y_m": 50,
+     "lat": null,
+     "lon": null,
+     "name": "G"
+    },
+    "U": {
+     "x_m": 300,
+     "y_m": -50,
+     "lat": null,
+     "lon": null,
+     "name": "U"
+    }
+   },
+   "edges": {
+    "a_AG": {
+     "from": "A",
+     "to": "G",
+     "length_m": 1,
+     "time_s": 2,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "b_BA": {
+     "from": "B",
+     "to": "A",
+     "length_m": 1,
+     "time_s": -4,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "c_SB": {
+     "from": "S",
+     "to": "B",
+     "length_m": 1,
+     "time_s": 5,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "d_SA": {
+     "from": "S",
+     "to": "A",
+     "length_m": 1,
+     "time_s": 2,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "u_UG": {
+     "from": "U",
+     "to": "G",
+     "length_m": 1,
+     "time_s": 1,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    }
+   },
+   "expected": {
+    "dist_from_S": {
+     "A": 1.0,
+     "B": 5.0,
+     "G": 3.0,
+     "S": 0.0,
+     "U": null
+    },
+    "path_S_G": [
+     "c_SB",
+     "b_BA",
+     "a_AG"
+    ],
+    "iterations": 4,
+    "relaxations": 5,
+    "trace": [
+     {
+      "A": 2.0,
+      "B": 5.0,
+      "G": null,
+      "S": 0.0,
+      "U": null
+     },
+     {
+      "A": 1.0,
+      "B": 5.0,
+      "G": 4.0,
+      "S": 0.0,
+      "U": null
+     },
+     {
+      "A": 1.0,
+      "B": 5.0,
+      "G": 3.0,
+      "S": 0.0,
+      "U": null
+     },
+     {
+      "A": 1.0,
+      "B": 5.0,
+      "G": 3.0,
+      "S": 0.0,
+      "U": null
+     }
+    ],
+    "iterations_without_early_stop": 4
+   }
+  },
+  "negcycle": {
+   "note": "A→B→A の閉路の合計は 1 + (−3) = −2（負閉路）で、S から到達できる。X→Y→X（合計 −4）は S・Q からは到達できない。S からは負閉路を検出する（最短経路は定まらない）。Q からは負閉路の影響を受けない（T まで 2）",
+   "nodes": {
+    "S": {
+     "x_m": 0,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "S"
+    },
+    "A": {
+     "x_m": 100,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "A"
+    },
+    "B": {
+     "x_m": 200,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "B"
+    },
+    "T": {
+     "x_m": 0,
+     "y_m": 100,
+     "lat": null,
+     "lon": null,
+     "name": "T"
+    },
+    "X": {
+     "x_m": 300,
+     "y_m": 100,
+     "lat": null,
+     "lon": null,
+     "name": "X"
+    },
+    "Y": {
+     "x_m": 400,
+     "y_m": 100,
+     "lat": null,
+     "lon": null,
+     "name": "Y"
+    },
+    "Q": {
+     "x_m": -100,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "Q"
+    }
+   },
+   "edges": {
+    "c1": {
+     "from": "S",
+     "to": "A",
+     "length_m": 1,
+     "time_s": 1,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "c2": {
+     "from": "A",
+     "to": "B",
+     "length_m": 1,
+     "time_s": 1,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "c3": {
+     "from": "B",
+     "to": "A",
+     "length_m": 1,
+     "time_s": -3,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "c4": {
+     "from": "S",
+     "to": "T",
+     "length_m": 1,
+     "time_s": 4,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "x1": {
+     "from": "X",
+     "to": "Y",
+     "length_m": 1,
+     "time_s": 1,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "x2": {
+     "from": "Y",
+     "to": "X",
+     "length_m": 1,
+     "time_s": -5,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "q1": {
+     "from": "Q",
+     "to": "T",
+     "length_m": 1,
+     "time_s": 2,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    }
+   },
+   "expected": {
+    "negative_cycle_from_S": true,
+    "negative_cycle_from_Q": false,
+    "dist_from_Q": {
+     "A": null,
+     "B": null,
+     "Q": 0.0,
+     "S": null,
+     "T": 2.0,
+     "X": null,
+     "Y": null
+    },
+    "negative_cycle_from_X": true
+   }
+  },
+  "chain": {
+   "note": "P0→P1→…→P9 の一方通行の 10 ノード・9 辺。辺ID の順（＝処理の順）が道路の向きと同じ。1 回目の走査で全部の距離が決まり、2 回目の走査で変化がないので早期終了する",
+   "nodes": {
+    "P0": {
+     "x_m": 0,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P0"
+    },
+    "P1": {
+     "x_m": 100,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P1"
+    },
+    "P2": {
+     "x_m": 200,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P2"
+    },
+    "P3": {
+     "x_m": 300,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P3"
+    },
+    "P4": {
+     "x_m": 400,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P4"
+    },
+    "P5": {
+     "x_m": 500,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P5"
+    },
+    "P6": {
+     "x_m": 600,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P6"
+    },
+    "P7": {
+     "x_m": 700,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P7"
+    },
+    "P8": {
+     "x_m": 800,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P8"
+    },
+    "P9": {
+     "x_m": 900,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P9"
+    }
+   },
+   "edges": {
+    "k00": {
+     "from": "P0",
+     "to": "P1",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k01": {
+     "from": "P1",
+     "to": "P2",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k02": {
+     "from": "P2",
+     "to": "P3",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k03": {
+     "from": "P3",
+     "to": "P4",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k04": {
+     "from": "P4",
+     "to": "P5",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k05": {
+     "from": "P5",
+     "to": "P6",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k06": {
+     "from": "P6",
+     "to": "P7",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k07": {
+     "from": "P7",
+     "to": "P8",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k08": {
+     "from": "P8",
+     "to": "P9",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    }
+   },
+   "expected": {
+    "dist_P9": 90.0,
+    "iterations": 2,
+    "iterations_without_early_stop": 9,
+    "relaxations": 9
+   }
+  },
+  "chain_reversed": {
+   "note": "P0→P1→…→P9 の一方通行の 10 ノード・9 辺。辺ID の順が道路の向きと逆。1 回の走査で 1 本ずつしか距離が伝わらないので、最大の V−1 = 9 回の走査が必要",
+   "nodes": {
+    "P0": {
+     "x_m": 0,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P0"
+    },
+    "P1": {
+     "x_m": 100,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P1"
+    },
+    "P2": {
+     "x_m": 200,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P2"
+    },
+    "P3": {
+     "x_m": 300,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P3"
+    },
+    "P4": {
+     "x_m": 400,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P4"
+    },
+    "P5": {
+     "x_m": 500,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P5"
+    },
+    "P6": {
+     "x_m": 600,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P6"
+    },
+    "P7": {
+     "x_m": 700,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P7"
+    },
+    "P8": {
+     "x_m": 800,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P8"
+    },
+    "P9": {
+     "x_m": 900,
+     "y_m": 0,
+     "lat": null,
+     "lon": null,
+     "name": "P9"
+    }
+   },
+   "edges": {
+    "k08": {
+     "from": "P0",
+     "to": "P1",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k07": {
+     "from": "P1",
+     "to": "P2",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k06": {
+     "from": "P2",
+     "to": "P3",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k05": {
+     "from": "P3",
+     "to": "P4",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k04": {
+     "from": "P4",
+     "to": "P5",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k03": {
+     "from": "P5",
+     "to": "P6",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k02": {
+     "from": "P6",
+     "to": "P7",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k01": {
+     "from": "P7",
+     "to": "P8",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    },
+    "k00": {
+     "from": "P8",
+     "to": "P9",
+     "length_m": 100,
+     "time_s": 10,
+     "risk": 0.0,
+     "modes": [
+      "walk",
+      "car",
+      "emergency",
+      "disaster_response"
+     ],
+     "road_type": "road",
+     "name": "",
+     "bridge": false
+    }
+   },
+   "expected": {
+    "dist_P9": 90.0,
+    "iterations": 9,
+    "iterations_without_early_stop": 9,
+    "relaxations": 9
    }
   }
  }

@@ -23,18 +23,31 @@
 | 欠損 | name・ref が空の道路がある。速度・車線数は使っていない |
 | 制約 | 通行の可否・交通規制・災害時の状態を保証しない。右左折の禁止・道路の幅・高速道路は含まない。範囲の境界の外の迂回路は含まない |
 
-### 1.2 両国周辺の詳細な道路と公園（OpenStreetMap）
+### 1.2 東京湾岸詳細道路ネットワーク（Tokyo Waterfront Road Network、OpenStreetMap）
+
+2026-12-01 の改訂で、両国周辺の詳細な道路と公園（`ryogoku_detail_*`）から置き換えた（旧データは配布物から除いた。Git の履歴には残る）。
 
 | 項目 | 内容 |
 | --- | --- |
-| ファイル | `real/ryogoku_detail_roads_nodes.csv`（3,900 行）・`real/ryogoku_detail_roads_edges.csv`（10,148 行）・`real/ryogoku_detail_roads_metadata.json`・`real/ryogoku_detail_facilities.csv`（35 行） |
-| 取得 | Overpass API、2026-11-30T22:47:00Z（OSM のデータの時点 2026-11-30T22:45:51Z） |
-| 対象地域 | 南 35.684・西 139.785・北 35.700・東 139.805（墨田区・中央区・江東区、隅田川の両岸） |
-| 元の形式 | Overpass の JSON（1,262,950 バイト、SHA-256 `a65d24237ff5534029e48fac47e3b609a13e396189330004b2235004f102e4a1`。加工後に削除） |
-| 加工 | すべての highway（motorway を除く）。歩道・階段などは徒歩だけ。徒歩で互いに行き来できる最大の部分だけを残した。施設は leisure=park の公園（35 か所。emergency=assembly_point のタグは範囲の中になかった）を、最も近い徒歩のノードに対応づけた |
-| SHA-256 | nodes `6f1501f15f850b702c9572f9737ead619cb97248ba0de691bec12f472d4ac078`、edges `d00264f72bdcc3a33d45284984bef869c17e2a5ce5eea8f48abd5bf5e6f875c9`、facilities `5b15eed576ed4ad9abb0ee742e5430defb6e71271306ad785b5594bb3a5d89d9` |
-| ライセンス・帰属 | ODbL 1.0、© OpenStreetMap contributors |
-| 制約 | **公園は公式の指定緊急避難場所・指定避難所ではない**（指定・開設・容量を保証しない）。容量・開設は教材の中で Synthetic に設定する |
+| ファイル | `real/tokyo_waterfront_roads_nodes.csv`（5,559 行）・`real/tokyo_waterfront_roads_edges.csv`（11,429 行）・`real/tokyo_waterfront_roads_metadata.json`・`real/tokyo_waterfront_bridges.csv`（290 行）・`real/tokyo_waterfront_places.csv`（10 行）・`real/tokyo_waterfront_facilities.csv`（257 行） |
+| 提供 | OpenStreetMap の貢献者（取得は Overpass API） |
+| API | https://overpass-api.de/api/interpreter（件数の問い合わせ 1 回と本体の取得 1 回。混雑のため別のサーバー overpass.kumi.systems にも各 1 回問い合わせたが、応答なし・504 だった。合計 4 回の HTTP 要求） |
+| 取得日 | 2026-12-01T03:34:27Z（UTC。日本時間 2026-12-01 12:34）、OSM のデータの時点 2026-12-01T03:33:20Z |
+| 範囲（bounding box） | 南 35.625・西 139.750・北 35.685・東 139.825（Overpass の表記 `(35.625,139.750,35.685,139.825)`。初期候補のまま。代表地点 10 か所の間がすべて車両・徒歩で到達でき、規模が目標の範囲に入ったため調整しなかった） |
+| 取得の問い合わせ | `[out:json][timeout:240][maxsize:536870912];(way["highway"](bbox);way["leisure"="park"](bbox);node["emergency"="assembly_point"](bbox);node["leisure"="park"](bbox););out body;>;out skel qt;` |
+| 元の形式 | Overpass の JSON（12,726,644 バイト、SHA-256 `0f44a1ac7c91b5d696065ee732f958b1a4839f21594d183e142fd44fab725c81`。教員の監査用フォルダに保存。配布しない） |
+| 使った道路種別 | trunk・primary・secondary・tertiary（と各 link）・unclassified・residential・living_street・pedestrian。**含めない**：footway（12,936 本）・service（2,015）・steps（1,690）・path・cycleway・motorway・motorway_link（首都高速道路など）・建設中・計画中 |
+| 加工 | 範囲の外のノードで道路を切った（行政区の境界では切らない）。交差点・端点だけをノードにし、途中の形状点（17,733 点）の間の Haversine 距離の合計を辺の長さ [m] にした（形状点の座標は残していない）。OSM で同じノードを共有する道路だけを接続した（橋・トンネル・高架は、平面上で交わっていても接続しない）。oneway=yes/-1・ロータリーを有向の辺で表した。access・motor_vehicle・motorcar が no / private の道路は車両不可、pedestrian は車両不可、access が no / private は徒歩も不可。徒歩・車両のどちらかで通れる辺の弱連結の最大の部分だけを残した（取得の時点の 102 の弱連結の成分のうち最大のもの。孤立したノード 6）。橋の辺は、同じ名前・道路種別で端点を共有する辺を 1 つの橋（bridge_id）にまとめた |
+| 保持した属性 | OSM のノード ID・way ID、緯度経度、道路種別、道路名、ref、長さ、一方通行、bridge（橋・高架。viaduct を含む）・bridge:name、tunnel、layer、maxspeed、access、motor_vehicle、foot（元のタグ `foot_tag`、タグどおりの可否 `foot_osm`、並行する歩道の仮定を含む可否 `foot`）、motor |
+| 規模 | 5,559 ノード・11,429 辺（車両のグラフ 11,041 辺、徒歩のグラフ 17,040 辺）。CSV の合計 約 1.5 MB |
+| 橋 | 290 のまとまり（名前の出典：bridge:name 160、道路の名前 123、近くの歩道の橋の名前 7）。東雲橋・晴海大橋・木遣り橋・豊洲大橋・勝鬨橋・黎明橋・相生橋はデータにある（勝鬨橋は、車道の way に橋の名前がなく、7 m 離れた歩道の橋の名前から付けた）。**築地大橋は、取得したデータに橋の名前がない**（環二通りの bridge=viaduct として表れる）ので、名前では使わない |
+| 代表地点 | 東雲・豊洲・有明・辰巳・勝どき・月島・築地・銀座・新富町は国土数値情報 N02 の駅の位置（複数の路線は平均）、晴海は駅がないため OSM の公園「晴海第三公園」の重心。最も近い車両・徒歩のノード（最大 87 m） |
+| 公園 | leisure=park 257 か所（範囲の中、道路から 300 m 以内）。emergency=assembly_point のタグは範囲の中になかった |
+| SHA-256 | nodes `94f7e2f5a65723d8997106f6567ad482fe65415cb89beabfe2cbc437cb4a1042`、edges `150171ce7169736ed903d84a19f8c4f40ec658e4f185e059ccebcfcacdd5875a`、metadata `32bb31d4fd2204d7d0316cc1f604ba4dd25a504c1b4b0a49b8af707b6e3cecc6`、bridges `cdbfcdb6be2a8be563cb03f713271351d6a23d62162ac6f969434eccb768fbc4`、places `d0d449cc3fd4f7ceeb3f6c0f2715619edf4b129cba0af005757eb73e4f559251`、facilities `02c65dc5a012aa9fab69f76a14d8798918fcdddcb3d3de358cd94449c21b3469` |
+| ライセンス・再配布 | **Open Database License (ODbL) 1.0**。加工したデータベースは ODbL で提供する |
+| 帰属表示 | © OpenStreetMap contributors（https://www.openstreetmap.org/copyright） |
+| 欠損 | name・ref が空の道路がある。maxspeed は 2,346 辺だけ（速度の計算には使わない） |
+| 制約 | **歩道（footway）を含まない**ので、徒歩は「車道に並行する歩道を歩ける」と仮定する（OSM で foot=no の車道も歩ける。タグどおりにすると弱連結の成分は 31 になるが、代表地点の間はすべて到達できる）。範囲の境界で 210 本の道路を切った（範囲の外の迂回路は含まない）。右左折の禁止・時間帯の規制・道路の幅は表していない。**公園は行政が指定する避難場所・避難所ではない**（指定・開設・容量を保証しない。容量・開設は教材の中で Synthetic に設定する）。通行の可否・災害時の状態・橋の耐震性を保証しない |
 
 ### 1.3 東京都区部の鉄道（国土数値情報 N02）
 
@@ -48,8 +61,8 @@
 | 元の形式 | `N02-23_RailroadSection.geojson`（SHA-256 `3e046812c9dca3fc875913be5c6894f52d3fe4c7b9a265a819cc2f3821277155`）、`N02-23_Station.geojson`（SHA-256 `0251e06aa68236ca17a613d7b183353fdf6ac9ecb904232fafaa548de42d0e17`）。加工後に削除 |
 | 加工 | 主要道路と同じ範囲の駅と路線を抜き出し、同じ路線の線路に沿って隣の駅までの長さ（Haversine の合計）を求めて駅の間のリンクにした。別の路線の線路の交差を接続とみなさない（乗換は同じグループコードの駅だけ） |
 | SHA-256 | stations `56fbdf048cccbb6acf227951c39eb2d01e867c5f65efb7cd73ab808bcd149065`、links `4564dca913b4b77a0015a7b14dee0b638e5151cc843dbce7393af650d3d544b7` |
-| ライセンス・再配布 | **CC BY 4.0**（国土数値情報の利用規約：2020 年以降のデータはオープンデータ（CC_BY_4.0）） |
-| 帰属表示 | 出典：「国土数値情報（鉄道データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html）を加工して作成 |
+| ライセンス・再配布 | **CC BY 4.0**（N02 2023 年度版のページの使用許諾条件「2020年（令和2年）以降：オープンデータ（CC_BY_4.0）」。「一部制限」の表記・第三者の権利の制限の記載はない。2026-12-01 に再確認） |
+| 帰属表示 | 出典：国土交通省国土数値情報ダウンロードサイト（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2023.html）。「国土数値情報（鉄道データ）」（国土交通省）をもとに教材の作成者が加工して作成（利用規約 2026-03-23 施行の記載例に合わせた。2026-12-01 確認） |
 | 制約 | 時刻表・運行本数は含まない（所要時間は仮定）。N02 の路線名は正式な路線の区分（例：東京〜田端は「東北線」、山手線は品川〜新宿〜田端）で、運転系統とは違う。並行する線路（快速線など）の駅の飛ばしがリンクに表れることがある |
 
 ## 2. Official regulatory（公式の規制）
@@ -67,9 +80,9 @@
 
 | データ | 内容 |
 | --- | --- |
-| `tiny/tiny_graphs.json`（SHA-256 `4935b4efb639b992f1b1e7cebc449b3b01b401278105d1a45f4a227510f8bd47`） | 手で確かめられる 4 つのグラフと期待値（教材の作成者が作成） |
+| `tiny/tiny_graphs.json`（SHA-256 `534f104555127ae808762ce6ce8016817935a5e786def637608acd354fe9da27`） | 手で確かめられる 9 つのグラフと期待値（教材の作成者が作成。negative・negcycle は負の重みを含む人工のグラフ。2026-12-01 に 5 つ追加し、既存の 4 つは変えていない） |
 | `scenarios/synthetic_hazard.json`（SHA-256 `c92b51e44c670cad7548f9f665efff60607e75aa89b53266ceaf745b82b228b4`） | 架空のハザード（リスク）の地点。**実在の地域の危険度ではない** |
-| `disasterdata.make_small_city`・`disasterenv` の閉塞・需要・容量 | 固定の seed で作る架空のデータ（ファイルとしては同梱しない） |
+| `disasterdata.make_small_city`・`make_scaling_graph`・`disasterenv` の閉塞・混雑・需要・容量・情報の遅れ | 固定の seed で作る架空のデータ（ファイルとしては同梱しない） |
 
 ## 4. Historical disaster（過去の災害の観測）
 

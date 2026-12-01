@@ -1,14 +1,14 @@
 {
  "created": "2026-12-01",
- "note": "出典・加工は dataset_sources.md",
+ "note": "出典・加工は dataset_sources.md。2026-12-01 の改訂で両国周辺のデータを東京湾岸詳細道路ネットワークに置き換えた",
  "files": [
   {
    "path": "tiny/tiny_graphs.json",
    "data_type": "Synthetic",
    "license": "教材の作成者",
-   "bytes": 18590,
+   "bytes": 35724,
    "records": null,
-   "sha256": "4935b4efb639b992f1b1e7cebc449b3b01b401278105d1a45f4a227510f8bd47"
+   "sha256": "534f104555127ae808762ce6ce8016817935a5e786def637608acd354fe9da27"
   },
   {
    "path": "scenarios/synthetic_hazard.json",
@@ -51,36 +51,52 @@
    "sha256": "0fbbba42c211feb6eea239959b8e3164511fe6b2b2f20d4ff3826ea02913963d"
   },
   {
-   "path": "real/ryogoku_detail_roads_nodes.csv",
+   "path": "real/tokyo_waterfront_roads_nodes.csv",
    "data_type": "Real network",
    "license": "ODbL 1.0",
-   "bytes": 197765,
-   "records": 3900,
-   "sha256": "6f1501f15f850b702c9572f9737ead619cb97248ba0de691bec12f472d4ac078"
+   "bytes": 278460,
+   "records": 5559,
+   "sha256": "94f7e2f5a65723d8997106f6567ad482fe65415cb89beabfe2cbc437cb4a1042"
   },
   {
-   "path": "real/ryogoku_detail_roads_edges.csv",
+   "path": "real/tokyo_waterfront_roads_edges.csv",
    "data_type": "Real network",
    "license": "ODbL 1.0",
-   "bytes": 832909,
-   "records": 10148,
-   "sha256": "d00264f72bdcc3a33d45284984bef869c17e2a5ce5eea8f48abd5bf5e6f875c9"
+   "bytes": 1187774,
+   "records": 11429,
+   "sha256": "150171ce7169736ed903d84a19f8c4f40ec658e4f185e059ccebcfcacdd5875a"
   },
   {
-   "path": "real/ryogoku_detail_roads_metadata.json",
+   "path": "real/tokyo_waterfront_roads_metadata.json",
    "data_type": "Real network（メタデータ）",
    "license": "ODbL 1.0",
-   "bytes": 1435,
+   "bytes": 3672,
    "records": null,
-   "sha256": "bbcad124aee0046d03bc3fd7e250293a2f5d9ee8d41160618263191edef036d5"
+   "sha256": "32bb31d4fd2204d7d0316cc1f604ba4dd25a504c1b4b0a49b8af707b6e3cecc6"
   },
   {
-   "path": "real/ryogoku_detail_facilities.csv",
-   "data_type": "Real network（公式の指定ではない）",
+   "path": "real/tokyo_waterfront_bridges.csv",
+   "data_type": "Real network（橋のまとまりは加工）",
    "license": "ODbL 1.0",
-   "bytes": 2478,
-   "records": 35,
-   "sha256": "5b15eed576ed4ad9abb0ee742e5430defb6e71271306ad785b5594bb3a5d89d9"
+   "bytes": 30752,
+   "records": 290,
+   "sha256": "cdbfcdb6be2a8be563cb03f713271351d6a23d62162ac6f969434eccb768fbc4"
+  },
+  {
+   "path": "real/tokyo_waterfront_places.csv",
+   "data_type": "Real network（研究のための代表地点。教材の作成者が選んだ）",
+   "license": "CC BY 4.0（N02 の駅の位置）・ODbL 1.0（OSM のノード・公園）",
+   "bytes": 1512,
+   "records": 10,
+   "sha256": "d0d449cc3fd4f7ceeb3f6c0f2715619edf4b129cba0af005757eb73e4f559251"
+  },
+  {
+   "path": "real/tokyo_waterfront_facilities.csv",
+   "data_type": "Real network（教育用の仮想的な避難先の候補。公式の指定ではない）",
+   "license": "ODbL 1.0",
+   "bytes": 18983,
+   "records": 257,
+   "sha256": "02c65dc5a012aa9fab69f76a14d8798918fcdddcb3d3de358cd94449c21b3469"
   },
   {
    "path": "real/tokyo_rail_stations.csv",

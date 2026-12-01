@@ -1,7 +1,8 @@
 """【教員用・配布しない】実データの小さな抜粋を作る（取得済みの元ファイルを読む。ネットワークには接続しない）
 
   python3 scripts/prepare_real_data.py rail  <N02 の GeoJSON のフォルダ>
-  python3 scripts/prepare_real_data.py roads <Overpass の JSON のフォルダ>（macro.json・detail.json）
+  python3 scripts/prepare_real_data.py roads <Overpass の JSON のフォルダ>（macro.json）
+  python3 scripts/prepare_real_data.py waterfront <Overpass の JSON のフォルダ>（waterfront.json・q_waterfront.txt）
 
 元ファイルの取得方法・取得日・SHA-256 は data/dataset_sources.md に記録する。
 """
@@ -344,5 +345,295 @@ def prepare_roads(src):
     print("facilities", collections.Counter(f["kind"] for f in fac))
 
 
+# ---------------------------------------------------------------- 東京湾岸詳細道路ネットワーク（2026-12-01 追加）
+WF_BBOX = (35.625, 139.750, 35.685, 139.825)       # 南・西・北・東（Overpass の bbox (35.625,139.750,35.685,139.825)）
+WF_ROADS = {"trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link",
+            "unclassified", "residential", "living_street", "pedestrian"}
+# 代表地点：駅は国土数値情報 N02（tokyo_rail_stations.csv）の駅の位置、晴海は駅がないため OSM の公園（晴海第三公園）の重心
+WF_PLACES = [("東雲", "江東区", "station", "東雲"), ("豊洲", "江東区", "station", "豊洲"), ("有明", "江東区", "station", "有明"),
+             ("辰巳", "江東区", "station", "辰巳"), ("晴海", "中央区", "osm_park", "晴海第三公園（ｻｳｽﾄﾘﾄﾝﾊﾟｰｸ）"),
+             ("勝どき", "中央区", "station", "勝どき"), ("月島", "中央区", "station", "月島"), ("築地", "中央区", "station", "築地"),
+             ("銀座", "中央区", "station", "銀座"), ("新富町", "中央区", "station", "新富町")]
+
+
+def _uf_find(parent, x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]
+        x = parent[x]
+    return x
+
+
+def _components(nodes, pairs, directed=False):
+    """(弱連結の成分のリスト) または directed=True なら強連結の成分のリスト"""
+    if not directed:
+        parent = {n: n for n in nodes}
+        for a, b in pairs:
+            ra, rb = _uf_find(parent, a), _uf_find(parent, b)
+            if ra != rb:
+                parent[ra] = rb
+        comps = collections.defaultdict(set)
+        for n in nodes:
+            comps[_uf_find(parent, n)].add(n)
+        return sorted(comps.values(), key=len, reverse=True)
+    adj = collections.defaultdict(list)
+    for a, b in pairs:
+        adj[a].append(b)
+    index, low, on, stack, comps, counter = {}, {}, set(), [], [], [0]
+    for root in nodes:                                     # Tarjan（反復）
+        if root in index:
+            continue
+        work = [(root, iter(adj[root]))]
+        index[root] = low[root] = counter[0]; counter[0] += 1
+        stack.append(root); on.add(root)
+        while work:
+            v, it = work[-1]
+            w = next(it, None)
+            if w is not None:
+                if w not in index:
+                    index[w] = low[w] = counter[0]; counter[0] += 1
+                    stack.append(w); on.add(w)
+                    work.append((w, iter(adj[w])))
+                elif w in on:
+                    low[v] = min(low[v], index[w])
+                continue
+            work.pop()
+            if work:
+                low[work[-1][0]] = min(low[work[-1][0]], low[v])
+            if low[v] == index[v]:
+                comp = set()
+                while True:
+                    x = stack.pop(); on.discard(x); comp.add(x)
+                    if x == v:
+                        break
+                comps.append(comp)
+    return sorted(comps, key=len, reverse=True)
+
+
+def build_waterfront(raw, bbox):
+    """OSM の JSON → (pts, edges, info)。build_roads と同じ方法（交差点・端点だけをノード、形状点の長さの合計）で、属性を多く残す"""
+    s, w, n, e = bbox
+    pts = {el["id"]: (el["lat"], el["lon"]) for el in raw["elements"] if el["type"] == "node"}
+    ways, excluded = [], collections.Counter()
+    for el in raw["elements"]:
+        if el["type"] != "way" or "highway" not in el.get("tags", {}):
+            continue
+        t = el["tags"]
+        if t["highway"] not in WF_ROADS:
+            excluded[t["highway"]] += 1
+            continue
+        part = []
+        for nd in el["nodes"] + [None]:
+            if nd is not None and nd in pts and s <= pts[nd][0] <= n and w <= pts[nd][1] <= e:
+                part.append(nd)
+            else:
+                if len(part) >= 2:
+                    ways.append((el["id"], t, part))
+                part = []
+    use = collections.Counter()
+    for _, _, ns in ways:
+        for i, nd in enumerate(ns):
+            use[nd] += 2 if i in (0, len(ns) - 1) else 1
+    key = {nd for nd, c in use.items() if c >= 2}
+    edges, shape_points = [], 0
+    for wid, t, ns in ways:
+        hw = t["highway"]
+        no = ("no", "private")
+        motor = hw != "pedestrian" and t.get("access") not in no and t.get("motor_vehicle") not in no and t.get("motorcar") not in no
+        foot_osm = t.get("foot") != "no" and t.get("access") not in no             # OSM のタグどおり（厳密）
+        foot_assumed = t.get("access") not in no                                   # 並行する歩道を歩けるという仮定（foot=no の車道も）
+        ow = t.get("oneway", "no")
+        if t.get("junction") == "roundabout" and ow == "no":
+            ow = "yes"
+        if hw == "pedestrian":
+            ow = "no"
+        dirs = [1] if ow in FORWARD else [-1] if ow == "-1" else [1, -1]
+        seg, length = ns[0], 0.0
+        for a, b in zip(ns, ns[1:]):
+            length += hav(*pts[a], *pts[b])
+            if b in key:
+                for d in dirs:
+                    u, v = (seg, b) if d == 1 else (b, seg)
+                    if u != v:
+                        edges.append({"from": u, "to": v, "length_m": round(length, 1), "road_type": hw, "name": t.get("name", ""),
+                                      "ref": t.get("ref", ""), "oneway": len(dirs) == 1, "bridge": t.get("bridge") not in (None, "no"),
+                                      "bridge_name": t.get("bridge:name", ""), "tunnel": t.get("tunnel") not in (None, "no"),
+                                      "layer": t.get("layer", ""), "maxspeed": t.get("maxspeed", ""), "access": t.get("access", ""),
+                                      "motor_vehicle": t.get("motor_vehicle", ""), "foot_tag": t.get("foot", ""),
+                                      "foot_osm": foot_osm, "foot": foot_assumed, "motor": motor, "osm_way_id": wid})
+                seg, length = b, 0.0
+            else:
+                shape_points += 1
+    all_nodes = sorted({ed["from"] for ed in edges} | {ed["to"] for ed in edges})
+    weak = _components(all_nodes, [(ed["from"], ed["to"]) for ed in edges if ed["motor"] or ed["foot"]])
+    keep = weak[0]
+    kept = [ed for ed in edges if ed["from"] in keep and ed["to"] in keep]
+    used_all = {ed["from"] for ed in edges} | {ed["to"] for ed in edges}
+    info = {"ways": len(ways), "nodes_before": len(all_nodes), "edges_before": len(edges), "nodes": len(keep), "edges": len(kept),
+            "weak_components_before": len(weak), "largest_weak_component_before": len(weak[0]),
+            "isolated_nodes_before": sum(1 for c in weak if len(c) == 1), "shape_points_merged": shape_points,
+            "excluded_highway_ways": dict(excluded.most_common())}
+    assert used_all >= keep
+    return pts, kept, info
+
+
+def _bridge_groups(raw, pts, edges):
+    """橋の辺のグループ（同じ橋の短い辺をまとめる）。名前は bridge:name → 近くの名前のある歩道橋（30 m 以内、同じ橋の歩道）→ 道路の名前"""
+    br = [ed for ed in edges if ed["bridge"]]
+    key = lambda ed: (ed["bridge_name"] or ed["name"], ed["road_type"].replace("_link", ""))      # noqa: E731
+    parent = {i: i for i in range(len(br))}
+    by_node = collections.defaultdict(list)
+    for i, ed in enumerate(br):
+        by_node[ed["from"]].append(i)
+        by_node[ed["to"]].append(i)
+    for ids in by_node.values():
+        for i in ids:
+            for j in ids:
+                if key(br[i]) == key(br[j]):
+                    ri, rj = _uf_find(parent, i), _uf_find(parent, j)
+                    if ri != rj:
+                        parent[ri] = rj
+    groups = collections.defaultdict(list)
+    for i in range(len(br)):
+        groups[_uf_find(parent, i)].append(br[i])
+    named_foot = []                                       # 名前のある歩道の橋（勝鬨橋などは、車道に橋の名前がなく、歩道に付いている）
+    for el in raw["elements"]:
+        t = el.get("tags", {})
+        if el["type"] == "way" and t.get("highway") in ("footway", "path", "pedestrian") and t.get("bridge") not in (None, "no"):
+            nm = t.get("bridge:name") or t.get("name", "")
+            if nm.endswith("橋") or "橋 (" in nm or "ブリッジ" in nm:
+                cs = [pts[x] for x in el["nodes"] if x in pts]
+                if cs:
+                    named_foot.append((nm, cs))
+    out = []
+    for k, (gid, eds) in enumerate(sorted(groups.items(), key=lambda kv: min((ed["from"], ed["to"]) for ed in kv[1]))):
+        nodes_ = [pts[x] for ed in eds for x in (ed["from"], ed["to"])]
+        la, lo = sum(p[0] for p in nodes_) / len(nodes_), sum(p[1] for p in nodes_) / len(nodes_)
+        label, source = "", ""
+        bn = sorted({ed["bridge_name"] for ed in eds if ed["bridge_name"]})
+        if bn:
+            label, source = bn[0], "bridge:name"
+        else:
+            best = None
+            for nm, cs in named_foot:
+                d = min(min(hav(p[0], p[1], c[0], c[1]) for c in cs) for p in nodes_)
+                if d <= 30 and (best is None or d < best[0]):
+                    best = (d, nm)
+            if best:
+                label, source = best[1], f"近くの歩道の橋の名前（{best[0]:.0f} m）"
+            else:
+                label, source = (eds[0]["name"] or "（名前なし）"), "道路の名前"
+        out.append({"bridge_id": f"wb{k:03d}", "label": label.split(" (")[0], "label_source": source,
+                    "road_names": ";".join(sorted({ed["name"] for ed in eds if ed["name"]})), "road_types": ";".join(sorted({ed["road_type"] for ed in eds})),
+                    "osm_way_ids": ";".join(str(x) for x in sorted({ed["osm_way_id"] for ed in eds})), "n_edges": len(eds),
+                    "motor": any(ed["motor"] for ed in eds), "lat": f"{la:.7f}", "lon": f"{lo:.7f}", "_edges": eds})
+    return out
+
+
+def prepare_waterfront(src):
+    src = Path(src)
+    raw_path = src / "waterfront.json"
+    raw = json.loads(raw_path.read_text(encoding="utf-8"))
+    pts, edges, info = build_waterfront(raw, WF_BBOX)
+    prefix = "tokyo_waterfront_roads"
+    used = sorted({ed["from"] for ed in edges} | {ed["to"] for ed in edges})
+    order = sorted(edges, key=lambda d: (d["from"], d["to"], d["osm_way_id"], d["length_m"]))
+    eid_of = {}
+    for i, ed in enumerate(order):
+        eid_of[id(ed)] = f"w{i:05d}"
+    bridges = _bridge_groups(raw, pts, edges)
+    bridge_of = {id(ed): b["bridge_id"] for b in bridges for ed in b["_edges"]}
+    with open(OUT / f"{prefix}_nodes.csv", "w", newline="", encoding="utf-8") as fp:
+        wr = csv.writer(fp)
+        wr.writerow(["node_id", "lat", "lon", "x_m", "y_m"])
+        for nd in used:
+            la, lo = pts[nd]
+            x, y = xy(la, lo)
+            wr.writerow([f"n{nd}", f"{la:.7f}", f"{lo:.7f}", x, y])
+    cols = ["edge_id", "from", "to", "length_m", "road_type", "name", "ref", "oneway", "bridge", "bridge_id", "tunnel", "layer", "maxspeed",
+            "access", "motor_vehicle", "foot_tag", "foot_osm", "foot", "motor", "osm_way_id"]
+    with open(OUT / f"{prefix}_edges.csv", "w", newline="", encoding="utf-8") as fp:
+        wr = csv.DictWriter(fp, fieldnames=cols, extrasaction="ignore")
+        wr.writeheader()
+        for ed in order:
+            wr.writerow(dict(ed, edge_id=eid_of[id(ed)], bridge_id=bridge_of.get(id(ed), ""),
+                             **{"from": f"n{ed['from']}", "to": f"n{ed['to']}"}))
+    with open(OUT / "tokyo_waterfront_bridges.csv", "w", newline="", encoding="utf-8") as fp:
+        wr = csv.DictWriter(fp, fieldnames=["bridge_id", "label", "label_source", "road_names", "road_types", "n_edges", "motor", "edge_ids",
+                                            "osm_way_ids", "lat", "lon"])
+        wr.writeheader()
+        for b in bridges:
+            wr.writerow(dict({k: v for k, v in b.items() if k != "_edges"}, edge_ids=";".join(sorted(eid_of[id(ed)] for ed in b["_edges"]))))
+    # 公園（教育用の仮想的な避難先の候補。公式の指定ではない）
+    foot_nodes = sorted({ed["from"] for ed in edges if ed["foot"]} | {ed["to"] for ed in edges if ed["foot"]})
+    fac = []
+    for el in raw["elements"]:
+        t = el.get("tags", {})
+        kind = "assembly_point" if t.get("emergency") == "assembly_point" else "park" if t.get("leisure") == "park" else None
+        if kind is None:
+            continue
+        if el["type"] == "node":
+            la, lo = el["lat"], el["lon"]
+        else:
+            cs = [pts[x] for x in el.get("nodes", []) if x in pts]
+            if not cs:
+                continue
+            la, lo = sum(c[0] for c in cs) / len(cs), sum(c[1] for c in cs) / len(cs)
+        if not (WF_BBOX[0] <= la <= WF_BBOX[2] and WF_BBOX[1] <= lo <= WF_BBOX[3]):
+            continue
+        best = min(foot_nodes, key=lambda x: (hav(la, lo, *pts[x]), x))
+        fac.append({"facility_id": f"{el['type'][0]}{el['id']}", "kind": kind, "name": t.get("name", ""), "node_id": f"n{best}",
+                    "snap_m": round(hav(la, lo, *pts[best]), 1), "lat": f"{la:.7f}", "lon": f"{lo:.7f}"})
+    fac = [f for f in fac if f["snap_m"] <= 300]          # 道路網から 300 m 以上離れた公園（島・埋立地の端など）は除く
+    with open(OUT / "tokyo_waterfront_facilities.csv", "w", newline="", encoding="utf-8") as fp:
+        wr = csv.DictWriter(fp, fieldnames=["facility_id", "kind", "name", "node_id", "snap_m", "lat", "lon"])
+        wr.writeheader()
+        wr.writerows(sorted(fac, key=lambda f: f["facility_id"]))
+    # 代表地点（地域の名前 → 最も近い車両・徒歩のノード）
+    stations = list(csv.DictReader(open(OUT / "tokyo_rail_stations.csv", encoding="utf-8")))
+    parks = {f["name"]: f for f in fac}
+    motor_nodes = sorted({ed["from"] for ed in edges if ed["motor"]} & {ed["to"] for ed in edges if ed["motor"]})
+    places = []
+    for name, ward, kind, ref in WF_PLACES:
+        if kind == "station":
+            cands = [r for r in stations if r["name"] == ref]
+            la, lo = sum(float(r["lat"]) for r in cands) / len(cands), sum(float(r["lon"]) for r in cands) / len(cands)
+            src_txt = f"国土数値情報 N02 の「{ref}」駅（{len(cands)} 路線の平均）"
+        else:
+            p = parks[ref]
+            la, lo = float(p["lat"]), float(p["lon"])
+            src_txt = f"OpenStreetMap の公園「{ref}」の重心（駅がないため）"
+        dn = min(motor_nodes, key=lambda x: (hav(la, lo, *pts[x]), x))
+        wn = min(foot_nodes, key=lambda x: (hav(la, lo, *pts[x]), x))
+        places.append({"place": name, "ward": ward, "lat": f"{la:.6f}", "lon": f"{lo:.6f}", "source": src_txt,
+                       "drive_node": f"n{dn}", "drive_snap_m": round(hav(la, lo, *pts[dn]), 1),
+                       "walk_node": f"n{wn}", "walk_snap_m": round(hav(la, lo, *pts[wn]), 1)})
+    with open(OUT / "tokyo_waterfront_places.csv", "w", newline="", encoding="utf-8") as fp:
+        wr = csv.DictWriter(fp, fieldnames=list(places[0]))
+        wr.writeheader()
+        wr.writerows(places)
+    meta = dict(OSM_META, name="東京湾岸詳細道路ネットワーク（Tokyo Waterfront Road Network）",
+                area="江東区（東雲・豊洲・有明・辰巳）と中央区（晴海・勝どき・月島・築地・銀座・新富町）とその周辺。南 35.625・西 139.750・北 35.685・東 139.825",
+                bbox_south_west_north_east=list(WF_BBOX), overpass_bbox="(35.625,139.750,35.685,139.825)",
+                api=(src / "waterfront.json.endpoint").read_text().strip(),
+                query=(src / "q_waterfront.txt").read_text().strip(),
+                retrieved_at_utc=(src / "waterfront.json.retrieved_at").read_text().strip(), osm_base_timestamp=raw["osm3s"]["timestamp_osm_base"],
+                raw_bytes=raw_path.stat().st_size, raw_sha256=sha256(raw_path),
+                query_highway_types="取得はすべての highway と leisure=park・emergency=assembly_point。教材には車道（trunk〜living_street と各 link）と"
+                                    "歩行者専用道路（pedestrian）だけを使った。歩道（footway）・敷地内の道路（service）・階段・自転車道・"
+                                    "高速道路・首都高速道路（motorway）は含まない（規模を 1 万ノード以下にするため）",
+                processing=["範囲の外のノードで道路を切った（行政区の境界では切らない）",
+                            "交差点・端点だけをノードにし、途中の形状点の間の Haversine 距離の合計を辺の長さ [m] にした（形状点の座標は残していない）",
+                            "OSM で同じノードを共有する道路だけを接続した（橋・トンネル・高架は、共有ノードがなければ接続しない）",
+                            "oneway=yes/-1・ロータリーを有向の辺で表した。access・motor_vehicle・motorcar が no / private の道路は車両不可、pedestrian は車両不可",
+                            "foot_osm は OSM のタグどおり（foot=no は不可）。foot は「車道に並行する歩道を歩ける」という仮定（foot=no の車道も歩ける。access が no / private なら不可）",
+                            "徒歩・車両のどちらかで通れる辺の弱連結の最大の部分だけを残した（災害の後の分断は、閉塞を加えて調べる。閉塞の後に最大の部分だけを残す処理はしない）",
+                            "橋の辺は、同じ名前・道路種別で端点を共有する辺を 1 つの橋（bridge_id）にまとめた"],
+                counts=info)
+    (OUT / f"{prefix}_metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(prefix, info)
+    print("bridges", len(bridges), "facilities", collections.Counter(f["kind"] for f in fac), "places", len(places))
+
+
 if __name__ == "__main__":
-    {"rail": prepare_rail, "roads": prepare_roads}.get(sys.argv[1], lambda s: sys.exit("rail / roads"))(sys.argv[2])
+    {"rail": prepare_rail, "roads": prepare_roads, "waterfront": prepare_waterfront}.get(
+        sys.argv[1], lambda s: sys.exit("rail / roads / waterfront"))(sys.argv[2])
