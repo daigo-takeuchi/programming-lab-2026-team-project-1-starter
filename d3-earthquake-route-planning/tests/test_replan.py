@@ -29,6 +29,29 @@ class TestReplan(unittest.TestCase):
         ev3 = [{"event_id": "x", "event_time": 0, "known_time": 0, "type": "close", "edge_id": "zz"}]     # graph にない辺は無視
         self.assertEqual(student.replan_route(g, {"node": "m", "time": 0}, "t", ev3, TIME), ["c"])
 
+    def test_planner_argument(self):
+        dy = tiny("dynamic")
+        calls = []
+
+        def planner(g, s, t, w):
+            calls.append((s, t, sorted(g["edges"])))
+            return ["fake"]
+        self.assertEqual(student.replan_route(dy["graph"], {"node": "M", "time": 12.0}, "T", dy["events"], TIME, planner=planner), ["fake"])
+        self.assertEqual(calls[0][:2], ("M", "T"))
+        self.assertNotIn("d2", calls[0][2])                 # planner には閉塞を反映したグラフを渡す
+        self.assertIn("d4", calls[0][2])                    # 未来の閉塞（d4 は時刻 30）は反映しない
+        bfs_planner = lambda g, s, t, w: student.reconstruct_path(g, student.bfs(g, s)[1], s, t)      # noqa: E731
+        self.assertEqual(student.replan_route(dy["graph"], {"node": "S", "time": 0.0}, "T", dy["events"], TIME, planner=bfs_planner), ["d1", "d2"])
+        self.assertEqual(student.replan_route(dy["graph"], {"node": "M", "time": 12.0}, "T", dy["events"], TIME), dy["expected"]["plan_at_M_time_12"])
+
+    def test_actual_closure_blocks_even_if_unknown(self):
+        g = graph({"a": edge("s", "m", 1), "b": edge("m", "t", 1), "c": edge("s", "t", 10), "d": edge("m", "s", 1)})
+        ev = [{"event_id": "1", "event_time": 0.0, "known_time": 999.0, "type": "close", "edge_id": "b"}]
+        trip = disasterenv.simulate_trip(g, "s", "t", ev, "replan", student.replan_route, TIME)
+        self.assertNotIn("b", trip["path"])                 # 情報が届く前でも、実際に閉塞した道路は通らない
+        self.assertEqual((trip["reached"], trip["violations"], trip["time_s"], trip["path"]), (True, 0, 12.0, ["a", "d", "c"]))   # 移動した時間はリセットしない
+        self.assertEqual(trip["traveled_m"], 120.0)
+
     def test_simulation_strategies(self):
         dy = tiny("dynamic")
         fixed = disasterenv.simulate_trip(dy["graph"], "S", "T", dy["events"], "fixed", student.replan_route, TIME)

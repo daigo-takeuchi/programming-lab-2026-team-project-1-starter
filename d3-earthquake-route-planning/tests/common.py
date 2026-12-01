@@ -1,7 +1,9 @@
-"""テストで共通に使うデータ（【教員提供コード】）"""
+"""テストで共通に使うデータ（【教員提供コード】）。探索の完成したコードは入れない（期待値は tests/cases/expected_cases.json）"""
 
+import json
 import math
 import random
+from pathlib import Path
 
 import disasterdata
 import disastergraph
@@ -40,25 +42,18 @@ def random_graph(n, seed, p=0.25, parallel=0.1):
     return graph(edges, [f"v{i}" for i in range(n)])
 
 
-def bellman_ford(g, source, weight=TIME):
-    """テスト用：Dijkstra の期待値を別のアルゴリズムで計算する"""
-    dist = {v: math.inf for v in g["nodes"]}
-    dist[source] = 0.0
-    for _ in range(len(dist)):
-        for e in g["edges"].values():
-            if dist[e["from"]] + weight(e) < dist[e["to"]]:
-                dist[e["to"]] = dist[e["from"]] + weight(e)
-    return dist
+CASES_FILE = Path(__file__).resolve().parent / "cases" / "expected_cases.json"
 
 
-def reachable(g, source):
-    """テスト用：到達できるノード（深さ優先）"""
-    seen, stack = {source}, [source]
-    while stack:
-        u = stack.pop()
-        for eid in g["out"][u]:
-            v = g["edges"][eid]["to"]
-            if v not in seen:
-                seen.add(v)
-                stack.append(v)
-    return seen
+def load_cases():
+    """期待値（教員が単純経路の全列挙など、学生の課題とは別の方法で計算したもの）。None は到達できない（math.inf）"""
+    return json.loads(CASES_FILE.read_text(encoding="utf-8"))
+
+
+def case_graph(case):
+    return disastergraph.make_graph({v: {"x_m": 0.0, "y_m": 0.0, "lat": None, "lon": None, "name": v} for v in case["nodes"]}, case["edges"])
+
+
+def inf(d):
+    """期待値の None → math.inf"""
+    return {k: (math.inf if v is None else v) for k, v in d.items()}

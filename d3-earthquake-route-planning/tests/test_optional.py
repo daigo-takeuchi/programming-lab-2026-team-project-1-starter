@@ -1,43 +1,14 @@
-"""選択課題（ルート A・B・C・D・共通）。未実装ならスキップされる"""
+"""選択課題（ルート A・B・C・D・共通）。未実装ならスキップされる（A* は 2026-12-01 の改訂で必須に移した：test_astar_bellman_ford）"""
 
 import copy
 import math
 import unittest
 
-import disasterdata
-import disastergraph
-from tests.common import LENGTH, TIME, bellman_ford, edge, graph, random_graph, tiny
+from tests.common import LENGTH, TIME, edge, graph, tiny
 from tests.notebook_tasks import student
 
 
 class TestRouteA(unittest.TestCase):
-    def test_astar_matches_dijkstra(self):
-        b = tiny("basic")
-        self.assertEqual(student.a_star(b["graph"], "A", "F", TIME, lambda n: 0.0)[:2], (b["expected"]["time_path_A_F"], 55.0))
-        self.assertEqual(student.a_star(b["graph"], "A", "G", TIME, lambda n: 0.0)[:2], (None, math.inf))
-        g = graph({"x1": edge("s", "g", 10), "x2": edge("s", "a", 1), "x3": edge("a", "g", 1)})
-        self.assertEqual(student.a_star(g, "s", "g", TIME, lambda n: 0.0)[:2], (["x2", "x3"], 2.0))
-        with self.assertRaises(KeyError):
-            student.a_star(g, "z", "g", TIME, lambda n: 0.0)
-        for seed in range(6):
-            rg = random_graph(14, seed)
-            exp = bellman_ford(rg, "v0")
-            for t in ["v5", "v9"]:
-                p, c, _ = student.a_star(rg, "v0", t, TIME, lambda n: 0.0)
-                self.assertEqual(c, exp[t]) if math.isinf(exp[t]) else self.assertAlmostEqual(c, exp[t])
-
-    def test_astar_real_admissible(self):
-        road = disasterdata.load_tokyo_roads("drive")
-        vmax = max(disasterdata.SPEED_KMH.values()) / 3.6
-        nodes = sorted(road["nodes"])
-        s, t = nodes[10], nodes[5000]
-        tn = road["nodes"][t]
-        h = lambda n: disastergraph.haversine_m(road["nodes"][n]["lat"], road["nodes"][n]["lon"], tn["lat"], tn["lon"]) / vmax   # noqa: E731
-        p0, c0, x0 = student.a_star(road, s, t, TIME, lambda n: 0.0)
-        p1, c1, x1 = student.a_star(road, s, t, TIME, h)
-        self.assertAlmostEqual(c0, c1)
-        self.assertLessEqual(x1, x0)
-
     def test_alternatives(self):
         b = tiny("basic")
         rs = student.find_alternative_routes(b["graph"], "A", "F", TIME, 3)

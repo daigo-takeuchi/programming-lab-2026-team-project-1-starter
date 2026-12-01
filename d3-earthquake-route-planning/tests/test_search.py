@@ -4,52 +4,77 @@ import copy
 import math
 import unittest
 
-from tests.common import LENGTH, TIME, bellman_ford, edge, graph, random_graph, reachable, tiny
+from tests.common import LENGTH, TIME, case_graph, edge, graph, inf, load_cases, random_graph, tiny
 from tests.notebook_tasks import student
+
+CASES = load_cases()
+
+
+def valid_pred(test, g, dist, pred, source, weight=None):
+    """pred の辺が向き・距離と矛盾しないこと（weight が None なら BFS のホップ数）"""
+    for v in g["nodes"]:
+        if v == source or math.isinf(dist[v]):
+            test.assertIsNone(pred[v], v)
+            continue
+        e = g["edges"][pred[v]]
+        test.assertEqual(e["to"], v)
+        step = 1 if weight is None else weight(e)
+        test.assertAlmostEqual(dist[e["from"]] + step, dist[v])
 
 
 class TestBFS(unittest.TestCase):
     def test_tiny(self):
         b = tiny("basic")
-        self.assertEqual(sorted(student.bfs_reachable(b["graph"], "A")), b["expected"]["reachable_from_A"])
-        self.assertEqual(sorted(student.bfs_reachable(b["graph"], "E")), b["expected"]["reachable_from_E"])
-        self.assertEqual(student.bfs_reachable(b["graph"], "F"), {"F"})
+        hops, pred = student.bfs(b["graph"], "A")
+        self.assertEqual(hops, inf(b["expected"]["hops_from_A"]))
+        self.assertEqual(sorted(v for v, h in student.bfs(b["graph"], "E")[0].items() if h != math.inf), b["expected"]["reachable_from_E"])
+        self.assertEqual((pred["A"], pred["G"], pred["B"]), (None, None, "e01"))
+        h = tiny("hops")
+        self.assertEqual(student.bfs(h["graph"], "S")[0], inf(h["expected"]["hops_from_S"]))
+        self.assertEqual(student.bfs(h["graph"], "S")[1]["T"], "h1")                  # 最小ホップ（重みは見ない）
 
-    def test_directed_random(self):
-        for seed in range(10):
-            g = random_graph(15, seed, p=0.12)
+    def test_against_enumeration(self):
+        for case in CASES["nonneg"]:
+            g = case_graph(case)
             before = copy.deepcopy(g)
-            for s in ["v0", "v3", "v7"]:
-                self.assertEqual(student.bfs_reachable(g, s), reachable(g, s))
+            for s in case["sources"]:
+                hops, pred = student.bfs(g, s)
+                self.assertEqual(hops, inf(case["hops"][s]), (case["seed"], s))
+                valid_pred(self, g, hops, pred, s)
             self.assertEqual(g, before)
 
-    def test_missing_source(self):
+    def test_fifo_order(self):
+        g = graph({"e1": edge("S", "X", 1), "e2": edge("S", "A", 1), "e3": edge("A", "B", 1), "e4": edge("B", "T", 1), "e5": edge("X", "T", 1)})
+        self.assertEqual(student.bfs(g, "S")[0]["T"], 2)
+
+    def test_cycle_terminates_and_missing_source(self):
+        g = graph({"a": edge("x", "y", 1), "b": edge("y", "x", 1), "c": edge("y", "z", 1), "d": edge("z", "y", 1)})
+        self.assertEqual(student.bfs(g, "x")[0], {"x": 0, "y": 1, "z": 2})
         with self.assertRaises(KeyError):
-            student.bfs_reachable(tiny("basic")["graph"], "Z")
+            student.bfs(tiny("basic")["graph"], "Z")
 
 
 class TestDijkstra(unittest.TestCase):
     def test_tiny(self):
         b = tiny("basic")
         dist, pred = student.dijkstra(b["graph"], "A", TIME)
-        self.assertEqual(dist, {k: (math.inf if v is None else v) for k, v in b["expected"]["time_dist"].items()})
+        self.assertEqual(dist, inf(b["expected"]["time_dist"]))
         self.assertIsNone(pred["A"])
         self.assertIsNone(pred["G"])
         self.assertEqual(pred["D"], "e09")                 # 並列辺のうち速い方
         self.assertEqual(student.dijkstra(b["graph"], "A", LENGTH)[0]["F"], 600.0)
 
-    def test_random_against_bellman_ford(self):
-        for seed in range(12):
-            g = random_graph(14, seed)
-            for w in (TIME, lambda e: e["time_s"] + 3 * e["risk"]):
-                dist, pred = student.dijkstra(g, "v0", w)
-                exp = bellman_ford(g, "v0", w)
-                self.assertEqual(set(dist), set(g["nodes"]))
-                for v in g["nodes"]:
-                    self.assertAlmostEqual(dist[v], exp[v])
-                    if v != "v0" and math.isfinite(exp[v]):
-                        self.assertEqual(g["edges"][pred[v]]["to"], v)
-                        self.assertAlmostEqual(dist[g["edges"][pred[v]]["from"]] + w(g["edges"][pred[v]]), dist[v])
+    def test_against_enumeration(self):
+        for case in CASES["nonneg"]:
+            g = case_graph(case)
+            for s in case["sources"]:
+                for key, w in (("time", TIME), ("mix", lambda e: e["time_s"] + 3 * e["risk"])):
+                    dist, pred = student.dijkstra(g, s, w)
+                    exp = inf(case[key][s])
+                    self.assertEqual(set(dist), set(g["nodes"]))
+                    for v in g["nodes"]:
+                        self.assertAlmostEqual(dist[v], exp[v]) if math.isfinite(exp[v]) else self.assertEqual(dist[v], math.inf)
+                    valid_pred(self, g, dist, pred, s, w)
 
     def test_parallel_edges_and_source(self):
         g = graph({"slow": edge("a", "b", 10), "fast": edge("a", "b", 3), "back": edge("b", "a", 1)})
@@ -64,6 +89,8 @@ class TestDijkstra(unittest.TestCase):
         self.assertEqual(b["graph"], before)
         with self.assertRaises(ValueError):
             student.dijkstra(b["graph"], "A", lambda e: -1.0)
+        with self.assertRaises(ValueError):
+            student.dijkstra(tiny("negative")["graph"], "S", TIME)
         with self.assertRaises(KeyError):
             student.dijkstra(b["graph"], "Z", TIME)
 
@@ -78,6 +105,9 @@ class TestPath(unittest.TestCase):
         self.assertEqual(student.reconstruct_path(g, pt, "A", "A"), [])
         with self.assertRaises(ValueError):
             student.reconstruct_path(g, {"A": "e02", "B": "e01", "C": None}, "C", "A")
+        h = tiny("hops")
+        self.assertEqual(student.reconstruct_path(h["graph"], student.bfs(h["graph"], "S")[1], "S", "T"), h["expected"]["bfs_path_S_T"])
+        self.assertIn(student.reconstruct_path(h["graph"], student.dijkstra(h["graph"], "S", TIME)[1], "S", "T"), h["expected"]["optimal_paths_S_T"])
 
     def test_paths_are_valid_random(self):
         for seed in range(8):

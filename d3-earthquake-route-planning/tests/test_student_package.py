@@ -35,16 +35,22 @@ class TestStudentPackage(unittest.TestCase):
         for path in self.files:
             self.assertFalse(path.startswith(("solutions/", "scripts/", "docs/", "textbook/", "dist/")), path)
             self.assertNotIn("__pycache__", path)
-        self.assertIn("CLAUDE.md", self.files)                     # D3 の CLAUDE.md は学生向け（生成 AI の利用方針）
-        claude = self.files["CLAUDE.md"].decode("utf-8")
-        self.assertNotIn("solutions", claude)
+        self.assertNotIn("CLAUDE.md", self.files)                  # 教員の開発用（導入スクリプトも配布しないファイルとして扱う）
+        guide = self.files["AI_LEARNING_GUIDE.md"].decode("utf-8")   # 学生向けの生成 AI の利用方針
+        self.assertNotIn("solutions", guide)
+        for name in ("README.md", "TASKS.md"):
+            self.assertIn("AI_LEARNING_GUIDE.md", self.files[name].decode("utf-8"))
         for old in ["starter.py", "routing.py", "road_network.py", "disaster.py", "benchmark.py", "textbook/__init__.py",
-                    "data/sample_tokyo_network.json"]:
+                    "data/sample_tokyo_network.json", "data/real/ryogoku_detail_roads_edges.csv", "data/real/ryogoku_detail_facilities.csv"]:
             self.assertNotIn(old, self.files)                    # 旧教材（完成コードを含む）は入れない
         self.assertNotIn("tests/test_student_package.py", self.files)
+        common = self.files["tests/common.py"].decode("utf-8")
+        for word in ("def bellman_ford", "def bfs", "def dijkstra", "heapq", "deque"):     # 配布するテストに完成した探索のコードを入れない
+            self.assertNotIn(word, common)
         for required in ["README.md", "TASKS.md", "requirements.txt", ".gitignore", "D3_earthquake_route_planning_starter.ipynb",
                          "disasterdata.py", "disastergraph.py", "disasterrules.py", "disasterenv.py", "data/dataset_sources.md",
                          "data/licenses/README.md", "data/real/tokyo_major_roads_edges.csv", "data/official/keishicho_earthquake_rules.json",
+                         "data/real/tokyo_waterfront_roads_edges.csv", "data/real/tokyo_waterfront_bridges.csv", "tests/cases/expected_cases.json",
                          "tests/notebook_tasks.py", "tests/common.py"]:
             self.assertIn(required, self.files)
         for path in self.files:                                  # 再配布の条件を確認できなかったデータは入れない
