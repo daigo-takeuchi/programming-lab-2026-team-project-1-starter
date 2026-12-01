@@ -10,6 +10,7 @@
 | 2026-12-01 | 初回の指示：生成 AI による自然言語指示 → ロボット動作計画・安全な実行（単一 Notebook、必須 12・選択 6） |
 | 2026-12-01 | 教員の追加指示で方針を変更：SNN・非スパイキング神経回路・古典／現代制御の比較を追加。初回の Mutation testing（35/66 件）は中止 |
 | 2026-12-01 | 教員の決定：**単一 Notebook＋Stage 分割**（管理スクリプトの main_notebook で全課題を検証するため）。共通必須コア 7・ルート A/B/E/F |
+| 2026-12-01 | 教員レビュー：構成・難易度（★4/★3/★4）・既知の制約を受け入れ。E＋F は選択的な発展の構成。assistant_authored の実物のレビュー用ページを作成（final_report.md の最後の節） |
 
 ## 2. 学生の当初の希望と研究テーマの再定義
 
@@ -24,7 +25,7 @@
 | --- | --- |
 | メイン Notebook | `F5_generative_ai_robotics_starter.ipynb`：230 セル（コード 77）、Stage 0〜5、学生実装課題 30（Level 1：7、Level 2：19、Level 3：4）、動作確認 17 か所 |
 | 教員提供モジュール | robotdata・robotenv・robotsafety・robotbackend・robotllm・robotbench・robotcheck・robotviz・robotmujoco・robotcontrol・robotneuro（11、計 2,564 行） |
-| データ | 命令（候補 52・Benchmark 138・Small 31・Robustness 33・E2E 21）、シーン 6、語彙辞書、LLM の模擬応答、制御のゲイン、模倣学習（学習 600・評価 360） |
+| データ | 命令（候補 52・Benchmark 138・Small 31・Robustness 33・E2E 22）、シーン 6、語彙辞書、LLM の模擬応答、制御のゲイン、模倣学習（学習 600・評価 360） |
 | 学生用テスト | 153 テスト（tests/ の 8 ファイル） |
 | 参照実装 | solutions/（Git 管理外）。30 関数・560 行（最長 validate_action_sequence 61 行） |
 

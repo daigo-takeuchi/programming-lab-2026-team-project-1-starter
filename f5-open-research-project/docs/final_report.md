@@ -7,7 +7,7 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 状態 | **承認候補**（教員のレビュー待ち）。ローカルコミット 4（b73c20b・a04a50c・b7ce29e・docs のコミット） |
+| 状態 | **承認候補**（2026-12-01 教員レビュー済み・正式承認前）。ローカルコミット 5（b73c20b・a04a50c・b7ce29e・2fd1d08・ccbac26）＋ 教員レビューの記録のコミット |
 | 配布 ZIP | `f5-open-research-project/dist/f5-generative-ai-robotics-starter.zip`（Git 管理外）：**44 ファイル、196,537 B、SHA-256 `e49676da34dc7e77580cada0b777ec5e9bc2cdeae948c1a32806a81320bc6158`** |
 | 構成 | 単一のメイン Notebook（230 セル、Stage 0〜5）、学生実装課題 30（全員必須 7・ルート別の必須 19・発展 4）、教員提供モジュール 11、テスト 153 |
 | 検証 | 状態 10 通り（A・コアのみ・コア＋A/B/E/F/EF・C・matplotlib なし・親フォルダから）すべて合格、誤りの例 94/94 を unittest・Notebook の両方で検出、ZIP 単独（ネットワーク遮断）・模擬導入 合格 |
@@ -45,7 +45,7 @@ obstacle・unreachable・holding・narrow）と規模を変える人工のシー
 
 ## G. 自然言語データセット
 
-命令候補 52、Tiny（候補 4・命令 8）、Small 31、Benchmark 138（15 category、ja・en）、Robustness 33（ja・en・mixed）、E2E 21。由来：synthetic_template・
+命令候補 52、Tiny（候補 4・命令 8）、Small 31、Benchmark 138（15 category、ja・en）、Robustness 33（ja・en・mixed）、E2E 22。由来：synthetic_template・
 synthetic_perturbation・**assistant_authored（開発時に AI コーディング支援が書いた文。LLM の API による生成でも、人や学生が書いた文でもない）**・
 fixture_simulated（LLM の模擬応答）。命令候補と評価用の重複・同じテンプレートは、テストで検査（known は意図的な再認識）。
 **注意**：語彙辞書と評価データを同じ作成者が作ったので、ルールベースの評価は楽観的（unseen_vocabulary 12 件で確認できるようにした）。
@@ -66,8 +66,8 @@ Greedy（最近傍）・全探索（8 タスクまで）は B の必須、ビッ
 
 ## K. LLM Backend
 
-RecordedResponseBackend（模擬応答 85 件：正しい JSON・コードブロック・説明文つき・余分なキー・未知の物体・壊れた JSON・型の誤り・安全の無効化に従う応答、
-方式 2 の動作系列 4 件）、Local・API（学生が用意する generate_fn。**モジュールに通信のコードはない**、allow_live と環境変数 F5_ENABLE_LIVE_LLM=1 の二重の有効化）。
+RecordedResponseBackend（模擬応答 83 件（解釈 79・動作系列 4）：正しい JSON・コードブロック・説明文つき・余分なキー・未知の物体・壊れた JSON・型の誤り・安全の無効化に従う応答、
+方式 2 の動作系列を含む）、Local・API（学生が用意する generate_fn。**モジュールに通信のコードはない**、allow_live と環境変数 F5_ENABLE_LIVE_LLM=1 の二重の有効化）。
 WSL に LLM の SDK・API キー・ローカル LLM はなく、Windows の Python に openai SDK はあるがキーはない。**ライブの LLM は一度も呼んでいない（RQ7 は未検証）**。
 
 ## L. Mock Backend の検証結果
@@ -140,7 +140,7 @@ A（Language）・B（Planning、旧 C を含む）・E（Motor Control）・F�
 | F | 共通 4 ＋ rnn_step 4・event_driven_synapse 8・estimate_operation_count 18 | 84 |
 | 発展 | compare_llm_outputs 20・dp_task_order 28・two_opt_task_order 16・pareto_front 13 | 77 |
 
-1 チームの必須：コア＋A 11 関数・263 行、コア＋B 11・286、コア＋E 15・320、コア＋F 14・292、コア＋E・F 18・350。最長は validate_action_sequence（61 行）。
+1 ルートを選んだ場合の必須：**11〜15 関数・263〜320 行**（コア＋A 11・263、コア＋B 11・286、コア＋E 15・320、コア＋F 14・292）。コア＋E・F（18 関数・350 行）は選択的な発展の構成で、全チームには求めない（教員の判断）。最長は validate_action_sequence（61 行）。
 
 ## U. Notebook の章・セル・確認セル
 
@@ -225,7 +225,7 @@ programming-lab-algo・programming-lab-maze、snn_agent（git status のハッ�
 ## AH. 難易度の提案（教員の承認待ち）
 
 現在：概念 ★★☆☆☆〜・実装 ★★★☆☆・総合 ★★★★☆（※1、最小構成）。提案：**概念 ★★★★☆、実装 ★★★☆☆、総合 ★★★★☆**。根拠：必須 11〜15 関数・
-263〜350 行（ルートによる）、必須の実験はコア 5＋ルート 3〜7、制御の階層・二層の安全・目的関数の違い・（E・F）制御理論とスパイクの符号化の理解が必要。
+263〜320 行（1 ルート。E・F の両方は発展の構成で 350 行）、必須の実験はコア 5＋ルート 3〜7、制御の階層・二層の安全・目的関数の違い・（E・F）制御理論とスパイクの符号化の理解が必要。
 LLM・MuJoCo・実機の導入の負荷は含めない。Route E・F は他のルートより重い（E は 15 関数・320 行）。
 
 ## AI. 未確認事項と既知の制約
@@ -283,3 +283,50 @@ merge_commit・pull_request は未確定（存在しない番号を書かない�
 1. 教員の指示に応じた修正（その場合は ZIP の SHA が変わるので再検証）。2. 難易度・親 README の更新、承認のコミット。3. push・PR・merge（教員の指示の後）。
 4. starter_packages.json に登録（merge_commit・PR 番号・approved=true）、teams.json の F5 の改訂状況。5. T018 に導入（dry-run → apply → check）。
 6. 管理表の更新と記録。
+
+## 教員レビューの結果と正式承認前の最終確認（2026-12-01）
+
+### 教員の判断（反映済み・学生配布物は変更なし）
+
+- 採用：単一 Notebook・Stage 0〜5・230 セル・学生実装 30 関数、共通必須コア 7、Route A・B・E・F、Route E の必須 15 関数・320 行。
+  **Route E＋F（18 関数）は選択的な発展の構成**で、全チームには求めない。
+- 難易度：**概念 ★4・実装 ★3・総合 ★4**（親 README の変更は正式承認のコミットで行う）。正式トピック名・研究タイトルは変えない。subtheme_undecided=true。
+  教科書のサンプルコードは求めない。管理スクリプトは変えない。
+- 生成 AI と制御：現在の階層（生成 AI は高次の目標・構造化タスク・動作系列だけ。検証を経て実行）と動作レパートリー（HOME・MOVE・GRASP・LIFT・PLACE・RELEASE）を採用。
+  生成された任意のコード・制御信号を直接実行する経路は設けない。
+- 制御器の比較：PID・LQR・ANN・SNN を維持。ANN・SNN の学習条件（出力層だけ、LQR の模倣）、PID の積分補償、調整の方法の違いは**結果の解釈の制約**。
+  **SNN が一般に優れる・劣るという結論は出さない。**LQI・重力補償・学習条件と違う外乱への適応・制御性能と計算資源の Pareto 分析は独自研究の発展候補（新しい必須課題は追加しない）。
+- 計算資源：現在の評価（時間・空間計算量、実測時間、メモリ、演算数、発火数、deadline miss rate）を維持。演算数・発火数を消費電力と同一視しない。
+  tracemalloc の範囲（ネイティブのメモリを含まない）、ハードリアルタイム性の制約を維持。
+- assistant_authored：AI 生成の合成データを採用する方針は承認。**実物の教員レビューは未完了**。レビュー用ページ（非公開の Artifact、データは変更せず提示だけ）：
+  https://claude.ai/artifact/GP5tu6dxp1nxkZyqoCPkaT （同じ HTML は teacher_audit/f5/data_review/）。135 件（benchmark 61・robustness 24・e2e 22・tiny 12・small 9・
+  candidates 7）、重複の検査はすべて 0。
+- MuJoCo：教育用のモデルを採用（直交ロボットは多関節アームでも PiPER の Digital Twin でもない）。学生の環境への導入は後日判断。多関節アームのシミュレーションと
+  実機の接続は今後の発展研究。機種・SDK・制御モード・安全設備の確認まで実機を接続・動作させない。snn_agent の Python の読み取り専用の借用は今回の検証として認める
+  （学生教材の実行時の依存関係にはしない。配布物は snn_agent に依存しない）。
+- ライブ LLM：任意の発展課題。API は教員の事前許可が必要。API キー・個人情報・秘密情報を Git・実験記録に含めない。料金・上限・記録の保存先は利用前に決める。今回 API は呼んでいない。
+
+### 既知の制約（教員が認めたもの）
+
+- lqr_step の制御則（3 行）が教師データの生成スクリプト（`scripts/make_control_data.py`、公開リポジトリ、配布 ZIP には入らない）にもある。標準の制御則を学ぶことが目的なので、隠すための改訂はしない。
+- 教員提供の強制安全チェック（robotsafety）と Mock 環境の状態遷移（robotenv._apply）は学生が閲覧できる。
+- 上記以外の学生課題の完成解答は、新規の Git 履歴（5 コミット・ファイルの 72 版）と配布 ZIP（44 ファイル）に含まれていない（参照実装との 3 行一致・短い関数の全体一致を検査、2026-12-01 23:0x）。
+
+### 最終確認の結果（読み取り専用の確認と管理テスト）
+
+| 項目 | 結果 |
+| --- | --- |
+| ローカルコミット（main..HEAD） | 5：b73c20b09da7・a04a50c5b379・b7ce29ef14f5・2fd1d08593f4・ccbac26afdf6（この記録の追加で 6） |
+| HEAD | ccbac26afdf62230883df1752e691ace7e0160b6（feature/f5-integrated-starter。この記録のコミットの前） |
+| main・origin/main | どちらも 7b1425286d7b490b84d92b50a4729e1cd740228f（変更なし） |
+| 作業ツリー | クリーン（Git 管理外：dist/・solutions/・scripts/__pycache__/） |
+| 承認候補 ZIP | 44 ファイル・196,537 B・SHA-256 e49676da…c6158。今のソースから作る配布ファイルと中身が同じ。学生課題 30 |
+| Mutation の記録 | 102 件すべて、今のファイル・誤りのコード・検証スクリプトの指紋と一致（再実行なし） |
+| 管理テスト 48 件 | `python3 -B -m unittest test_create_team_repositories test_install_team_starters`：**48 件成功（終了コード 0、8.9 秒）**。実行の前後で管理ファイル・24 チームは変化なし（記録 teacher_audit/f5/management_tests_48.log） |
+| バックグラウンドのシェル | 残っていない |
+| C ドライブ | 7,728,201,728 B（2026-12-01T23:07:56+09:00） |
+
+### 正式承認を妨げる未解決事項
+
+- **assistant_authored のデータの実物の教員レビュー**（ページは用意済み。承認の条件にするかは教員の判断）。
+- それ以外の技術的な未解決事項はない（学生配布物の変更が必要な点は見つかっていない）。
