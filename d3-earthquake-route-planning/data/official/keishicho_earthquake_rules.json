@@ -1,0 +1,55 @@
+{
+ "title": "大震災発生時の交通規制（東京都内）の構造化ルール表",
+ "data_type": "Official regulatory（公式の規制の内容を、教材の作成者が構造化したもの。警視庁が作成した表ではない）",
+ "authority": "警視庁（東京都公安委員会）",
+ "sources": [
+  {"url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/saigai/shinsai_kisei/kisei/index.html", "title": "大震災発生時の交通規制", "page_date": "記載なし", "checked": "2026-12-01"},
+  {"url": "https://www.keishicho.metro.tokyo.lg.jp/faq/koutuanzen/sinnsaikoutukisei.html", "title": "よくある質問（大震災発生時の交通規制）", "page_date": "記載なし", "checked": "2026-12-01"},
+  {"url": "https://www.keishicho.metro.tokyo.lg.jp/kurashi/saigai/shinsai_kisei/emergency.html", "title": "大震災発生時に運転者がとるべき措置など", "page_date": "2026-05-22 更新", "checked": "2026-12-01"},
+  {"url": "https://www.npa.go.jp/bureau/traffic/seibi2/saigaiji/syaryoujisyuku/earthquake.html", "title": "首都直下地震発生時等の車両使用自粛（警察庁）", "page_date": "記載なし", "checked": "2026-12-01"}
+ ],
+ "attribution": "出典：警視庁ホームページ（上記の各ページの URL）の内容をもとに、教材の作成者が構造化・加工して作成。警視庁が作成したものではない",
+ "trigger": "東京都内（23 区）で震度 6 弱以上の地震が発生した場合",
+ "phases": {
+  "1": "第一次交通規制：大震災の発生直後から実施",
+  "2": "第二次交通規制：被害状況・道路状況を勘案して実施（緊急自動車専用路は緊急交通路となり、必要な路線が緊急交通路に指定される）"
+ },
+ "vehicle_classes": {
+  "car": "一般車両",
+  "emergency": "緊急自動車（警察・消防・自衛隊など。人命救助・消火活動などに従事）",
+  "disaster_response": "災害応急対策に従事する車両（災害対策基本法に基づく標章を掲示した車両など。緊急自動車を除く）",
+  "walk": "徒歩（車両の交通規制の対象外として扱う）"
+ },
+ "rules": [
+  {"regulation_id": "P1-RING7-INFLOW", "phase": 1, "restriction_type": "prohibit_inflow",
+   "official_text": "環状七号線内側方向へ流入する車両の通行は禁止", "target": "環状七号線から内側（都心方向）へ流入する辺",
+   "affected_modes": ["car"], "exempt_modes": ["emergency", "disaster_response"],
+   "scenario_assumption": "公式ページに例外の記載はない。緊急自動車と災害応急対策車両は対象外とする（教育用の仮定）。環状七号線に沿った移動と、外側へ向かう移動は規制しない",
+   "mapping_method": "辺の終点が環七より内側（zone=inside7）で、始点が内側でない辺", "mapping_confidence": "medium"},
+  {"regulation_id": "P1-RING8-SUPPRESS", "phase": 1, "restriction_type": "suppress_inflow",
+   "official_text": "環状八号線では都心方向へ流入する車両の通行は抑制", "target": "環状八号線から都心方向へ流入する辺",
+   "affected_modes": ["car"], "exempt_modes": ["emergency", "disaster_response"], "delay_s": 600,
+   "scenario_assumption": "「抑制」は禁止ではない。教材では、一般車両が流入する辺に 600 秒の遅れを加えて近似する（数値は教育用の仮定）",
+   "mapping_method": "始点が環八または環八の外側、終点が環八より内側の辺（環八のない方位では適用しない）", "mapping_confidence": "low"},
+  {"regulation_id": "P1-EMERGENCY-ONLY", "phase": 1, "restriction_type": "emergency_only",
+   "official_text": "緊急自動車専用路：国道4号・国道17号・国道20号・国道246号・目白通り及び新目白通り・外堀通り・高速自動車国道・首都高速道路等。人命救助・消火活動等に従事する緊急自動車及び道路点検車などの車両以外は通行できない",
+   "routes": [{"name": "国道4号", "osm": {"ref": "4", "highway": ["trunk", "trunk_link"]}}, {"name": "国道17号", "osm": {"ref": "17", "highway": ["trunk", "trunk_link"]}},
+              {"name": "国道20号", "osm": {"ref": "20", "highway": ["trunk", "trunk_link"]}}, {"name": "国道246号", "osm": {"ref": "246", "highway": ["trunk", "trunk_link"]}},
+              {"name": "目白通り・新目白通り", "osm": {"name": ["目白通り", "新目白通り"]}}, {"name": "外堀通り", "osm": {"name": ["外堀通り"]}},
+              {"name": "高速自動車国道・首都高速道路等", "osm": "教材の道路網に含めていない（motorway を取得していない）"}],
+   "affected_modes": ["car", "disaster_response"], "exempt_modes": ["emergency"],
+   "scenario_assumption": "公式ページに各路線の区間の記載はない（路線図 PDF は未確認）。教材では、環七より内側（zone=inside7、または環七から内側へ入る辺）の区間だけに適用する。道路点検車は表さない",
+   "mapping_method": "OSM の ref（国道は trunk の ref）または name が一致し、終点が環七より内側の辺", "mapping_confidence": "low"},
+  {"regulation_id": "P2-EMERGENCY-ROUTES", "phase": 2, "restriction_type": "emergency_route",
+   "official_text": "緊急交通路では、災害応急対策に従事する車両（緊急自動車のほか災害対策基本法に基づく標章を掲示している車両等）以外は通行できない。第一次交通規制の緊急自動車専用路は緊急交通路となる",
+   "candidate_routes_official": "公式ページに 36 路線（国道 12・都道 24）の一覧がある（よくある質問では 31 路線と記載。ページ間で一致しない）",
+   "candidate_national_routes": ["1", "6", "14", "15", "16", "17", "20", "122", "139", "246", "254", "357"],
+   "scenario_default_routes": ["1", "15", "357"],
+   "affected_modes": ["car"], "exempt_modes": ["emergency", "disaster_response"],
+   "scenario_assumption": "第二次交通規制で**どの路線が指定されるかは被害状況による**ので、教材ではシナリオとして一部の国道を選ぶ（既定は 1・15・357 号と、第一次の緊急自動車専用路）。適用範囲は環八より内側（環八のない方位は環七より内側）とする近似",
+   "mapping_method": "trunk の ref が選んだ国道の番号と一致し、終点が環八より内側の辺", "mapping_confidence": "low"}
+ ],
+ "not_modeled": ["交差点での右左折の禁止", "警察官の現場の指示・規制の変更", "高速道路・首都高速道路の通行止め（道路網に含めていない）", "道路点検車",
+                 "規制の開始・解除の正確な時刻", "多摩地域の規制"],
+ "driver_instructions_summary": "大震災の発生後は新たに自動車を使用しない。運転中は道路の左側に停止する。環状七号線内側の道路を通行中の自動車は道路外の場所に移動する（emergency.html）"
+}

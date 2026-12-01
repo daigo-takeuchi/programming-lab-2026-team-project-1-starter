@@ -100,12 +100,16 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 | --- | --- | --- | --- | --- |
 | D1 | 携帯電話基地局・アンテナの最適配置 | `d1-cell-tower-placement/` | 全探索・Greedy 法 | [README](d1-cell-tower-placement/README.md) |
 | D2 | 配送ルートの最適化 | `d2-delivery-route-optimization/` | 全探索・最近傍法・2-opt・Dijkstra 法、時間指定・容量（統合 Notebook [`D2_delivery_route_optimization_starter.ipynb`](d2-delivery-route-optimization/D2_delivery_route_optimization_starter.ipynb)） | [README](d2-delivery-route-optimization/README.md) |
-| D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 | `d3-earthquake-route-planning/` | BFS・Dijkstra 法・A* | [README](d3-earthquake-route-planning/README.md) |
+| D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 | `d3-earthquake-route-planning/` | BFS・Dijkstra 法・A*・Bellman–Ford 法の比較、交通規制とリスクを考えた経路・動的な再計画（統合 Notebook [`D3_earthquake_route_planning_starter.ipynb`](d3-earthquake-route-planning/D3_earthquake_route_planning_starter.ipynb)） | [README](d3-earthquake-route-planning/README.md) |
 
 **D2 について：** D2「配送ルートの最適化」（Delivery Route Optimization）は、1 つの Notebook（[`d2-delivery-route-optimization/D2_delivery_route_optimization_starter.ipynb`](d2-delivery-route-optimization/D2_delivery_route_optimization_starter.ipynb)）で進める自己完結型の教材です。教科書のサンプルコードは不要で、必須の課題・実験はインターネットに接続せずに実行できます。
 距離行列・全探索・最近傍法・2-opt・Dijkstra 法・時間指定・積載容量を実装し（必須 10 関数）、Synthetic data と実データ（米国の Amazon の実配送ルート〔CC BY-NC 4.0〕、東京都中央区 日本橋周辺の実道路〔OpenStreetMap、ODbL〕に架空の注文を置く Tokyo Delivery Challenge）で、正しさ・計算時間・解の品質を比べます。
 発展ルートでは、フードデリバリーと動的な注文、ドローン（実測飛行のエネルギー）、レストランの配膳ロボット・複数車両を選べます。チーム独自の研究は必須です。日本国内の実配送の記録は、公開されていて再配布できるものが見つからなかったため含まれていません。
 始め方は [D2 の README](d2-delivery-route-optimization/README.md)、課題は [TASKS.md](d2-delivery-route-optimization/TASKS.md) を読んでください。
+
+**D3 について：** D3「東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索」は、1 つの Notebook（[`d3-earthquake-route-planning/D3_earthquake_route_planning_starter.ipynb`](d3-earthquake-route-planning/D3_earthquake_route_planning_starter.ipynb)）で進める自己完結型の教材です（副題：首都直下地震を想定した交通ネットワーク・避難経路・動的再計画）。教科書のサンプルコードは不要で、必須の課題・実験はインターネットに接続せずに実行できます。
+東京都区部の実在の主要道路（OpenStreetMap、ODbL）と鉄道（国土数値情報 N02、CC BY 4.0）、警視庁が公表している大震災発生時の交通規制を教材の作成者が構造化した規則を使い、BFS・Dijkstra 法・道路閉塞・移動手段ごとの交通規制・リスク調整・再計画を実装して比べます（必須 10 関数）。閉塞・リスクは教育用の Synthetic なシナリオで、過去の災害の観測データは含まれていません。
+**教育・研究用のシミュレーションであり、実際の災害時の避難ナビゲーションや安全の判断には使えません。** 始め方は [D3 の README](d3-earthquake-route-planning/README.md)、課題は [TASKS.md](d3-earthquake-route-planning/TASKS.md) を読んでください。
 
 ### Team E：AI・計算・ロボティクス
 
@@ -167,7 +171,7 @@ F4「パートナーシップの安定性と意思決定」の家事分担・外
 | C5 | EC サイトの商品検索・在庫管理 ※8 | ★★☆☆☆ | ★★★☆☆ | ★★★☆☆ |
 | D1 | 携帯電話基地局・アンテナの最適配置 | ★★★☆☆ | ★★☆☆☆ | ★★★☆☆ |
 | D2 | 配送ルートの最適化 ※11 | ★★★☆☆ | ★★★☆☆ | ★★★☆☆ |
-| D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 | ★★★★☆ | ★★☆☆☆ | ★★★★☆ |
+| D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 ※12 | ★★★★☆ | ★★★☆☆ | ★★★★☆ |
 | E1 | 自律移動ロボットの経路探索アルゴリズム | ★★★☆☆ | ★★☆☆☆ | ★★★☆☆ |
 | E2 | CPU・GPU・TPU による計算性能とアルゴリズムの関係 | ★★★☆☆ | ★★☆☆☆ | ★★★★☆ |
 | E3 | 神経回路モデリング — ANN・SNN 比較と Spiking Manifesto の実装 | ★★★★★ | ★★★☆☆ | ★★★★★ |
@@ -190,6 +194,7 @@ F4「パートナーシップの安定性と意思決定」の家事分担・外
 ※9 A2 は Core Research の代わりに、必須の 7 関数（Level 1 の 3・Level 2 の 4）・実験 1〜5・チーム独自の研究（必須）を基準にしています。改訂でマージソート・クイックソート（再帰と分割統治）の実装、操作回数・安定性・補助メモリの実験、独自研究を必須にしたため、実装難易度と総合負荷を ★★☆☆☆ から ★★★☆☆ に上げています（2026-11-30 教員承認）。
 ※10 F3 は Core Research の代わりに、必須の 12 関数（推薦・マッチング 6、Life Quest 4、統合 2）・実験 1〜6（と 2b）・チーム独自の研究（必須、Life・Career・Social の発展ルートから選ぶ）を基準にしています。改訂で数理モデル（関係継続の確率モデル）を中心とする構成から、推薦・マッチングの実装と生活のシミュレーションを中心とする構成に変えたため、概念難易度を ★★★★☆ から ★★★☆☆ に下げ、実装難易度を ★★☆☆☆ から ★★★☆☆ に上げています。総合負荷は、実験と独自研究の範囲が広いため ★★★★☆ のままとしています（2026-12-01 教員承認）。
 ※11 D2 は Core Research の代わりに、必須の 10 関数（距離・ルート評価・最近傍法・全探索・2-opt・Dijkstra 法・経路の復元・時刻表・容量）・実験 1〜5（Synthetic・日本橋の実道路・Amazon の実配送）・チーム独自の研究（必須、フードデリバリー・ドローン・配膳ロボット・複数車両などから選ぶ）を基準にしています。改訂で Dijkstra 法・時間指定・容量を必須にし、独自研究を必須にした一方、性能比較の実験のコードは教材が用意するようにしたため、総合負荷を ★★★★☆ から ★★★☆☆ にしています（概念・実装は ★★★☆☆ のまま。2026-12-01 教員承認）。
+※12 D3 は Core Research の代わりに、必須の 12 関数（BFS・Dijkstra 法・経路の復元とコスト・A*・Bellman–Ford 法・道路閉塞・交通規制・リスク調整・目的地の選択・再計画・戦略の評価）・実験 1〜8（4 手法の比較、東京都区部の実道路と警視庁の交通規制をもとにした規則の Tokyo Earthquake Challenge、東京湾岸詳細道路ネットワークの Tokyo Waterfront Earthquake Challenge を含む）・チーム独自の研究（必須）を基準にしています。2026-12-01 の改訂（学生の希望による Bellman–Ford 法の追加と A* の必須化。Bellman–Ford 法は 50 ノード以下の人工のグラフだけで使う）で、必須の関数が 10 から 12 に、必須の参照実装が約 120 行から約 190 行に、必須の実験が 6 から 8 に増えました。4 手法の比較・徒歩のネットワーク（Strict・Proxy）の解釈・災害時の再計画の理解が必要なため、概念難易度を ★★★☆☆ から ★★★★☆、総合負荷を ★★★☆☆ から ★★★★☆ にしています（実装難易度は ★★★☆☆ のまま。選択の RQ11 は必須の負荷に含めない。2026-12-01 教員承認）。
 
 ### この表の読み方
 
@@ -209,7 +214,7 @@ cd programming-lab-2026-team-project-1-starter/a3-stack-implementations   # 担�
 python3 starter.py
 ```
 
-トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・D2・F3 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・D2・F3 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
+トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・D2・D3・F3 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・D2・D3・F3 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
 
 ## 6. Google Colab Notebook の利用方法
 
@@ -266,7 +271,7 @@ python3 -m unittest discover -s tests -v
 各トピックのコードは `from textbook.fixed_stack import FixedStack` のように import します。この配置にすれば、コードを変更せずに実行できます。
 トピックごとに必要なファイルの一覧・コピーのコマンド例・確認方法は、各トピックの `README.md` の「教科書サンプルコードの準備（GitHub から clone した場合）」にあります。
 
-教科書のコードを使わないトピック（A1・A2・B1・B2・C2・C4・C5・D1・D2・F3・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
+教科書のコードを使わないトピック（A1・A2・B1・B2・C2・C4・C5・D1・D2・D3・F3・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
 
 ## 12. 著作権上の注意
 

@@ -1,0 +1,30 @@
+{
+ "source": "OpenStreetMap（Overpass API、overpass-api.de）",
+ "attribution": "© OpenStreetMap contributors（https://www.openstreetmap.org/copyright）",
+ "license": "Open Database License (ODbL) 1.0（https://opendatacommons.org/licenses/odbl/1-0/）",
+ "limitations": "OpenStreetMap の情報は、実際の通行の可否・交通規制・災害時の状態を保証しない。右左折の禁止・時間帯の規制・道路の幅は反映していない。実際の災害時の案内・安全の判断には使わない。",
+ "area": "東京都区部とその周辺の主要道路（南 35.53・西 139.56・北 35.82・東 139.92）",
+ "retrieved_at_utc": "2026-11-30T22:45:37Z",
+ "osm_base_timestamp": "2026-11-30T22:43:46Z",
+ "raw_sha256": "db38a85452805a98ef2fe12de600318721be956b937e6cc14197f0d5816a0f27",
+ "query_highway_types": "取得は trunk・primary・secondary（と各 link）。教材には trunk・primary（と link）だけを使った（規模を 1 万ノード以下にするため）。高速道路・首都高速道路（motorway）は含まない",
+ "processing": [
+  "範囲の外のノードで道路を切った",
+  "交差点・端点だけをノードにし、形状点の間の Haversine 距離の合計を辺の長さ [m] にした",
+  "OSM で同じノードを共有する道路だけを接続した（立体交差・高架・地下の道路は、共有ノードがなければ接続しない）",
+  "oneway=yes/-1・ロータリーを有向の辺で表した。access・motor_vehicle が no / private の道路は車両不可",
+  "車両で互いに行き来できる最大の部分（強連結成分）だけを残した",
+  "zone：環状七号線（ref 318）・環状八号線（ref 311）のノードからの方位ごとの距離（1 度ごとの中央値、近くの方位の線形補間）より内側かどうかで判定した近似（湾岸部では、環七の両端を結ぶ線で補間）"
+ ],
+ "ring_coverage_deg": {
+  "ring7": 286,
+  "ring8": 152
+ },
+ "counts": {
+  "ways": 9290,
+  "nodes_before": 8926,
+  "edges_before": 11939,
+  "nodes": 8079,
+  "edges": 11014
+ }
+}

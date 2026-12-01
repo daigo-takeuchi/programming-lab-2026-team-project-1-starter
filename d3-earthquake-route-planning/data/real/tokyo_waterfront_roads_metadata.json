@@ -1,0 +1,58 @@
+{
+ "source": "OpenStreetMap（Overpass API、overpass-api.de）",
+ "attribution": "© OpenStreetMap contributors（https://www.openstreetmap.org/copyright）",
+ "license": "Open Database License (ODbL) 1.0（https://opendatacommons.org/licenses/odbl/1-0/）",
+ "limitations": "OpenStreetMap の情報は、実際の通行の可否・交通規制・災害時の状態を保証しない。右左折の禁止・時間帯の規制・道路の幅は反映していない。実際の災害時の案内・安全の判断には使わない。",
+ "name": "東京湾岸詳細道路ネットワーク（Tokyo Waterfront Road Network）",
+ "area": "江東区（東雲・豊洲・有明・辰巳）と中央区（晴海・勝どき・月島・築地・銀座・新富町）とその周辺。南 35.625・西 139.750・北 35.685・東 139.825",
+ "bbox_south_west_north_east": [
+  35.625,
+  139.75,
+  35.685,
+  139.825
+ ],
+ "overpass_bbox": "(35.625,139.750,35.685,139.825)",
+ "api": "https://overpass-api.de/api/interpreter",
+ "query": "[out:json][timeout:240][maxsize:536870912];(way[\"highway\"](35.625,139.750,35.685,139.825);way[\"leisure\"=\"park\"](35.625,139.750,35.685,139.825);node[\"emergency\"=\"assembly_point\"](35.625,139.750,35.685,139.825);node[\"leisure\"=\"park\"](35.625,139.750,35.685,139.825););out body;>;out skel qt;",
+ "retrieved_at_utc": "2026-12-01T03:34:27Z",
+ "osm_base_timestamp": "2026-12-01T03:33:20Z",
+ "raw_bytes": 12726644,
+ "raw_sha256": "0f44a1ac7c91b5d696065ee732f958b1a4839f21594d183e142fd44fab725c81",
+ "query_highway_types": "取得はすべての highway と leisure=park・emergency=assembly_point。教材には車道（trunk〜living_street と各 link）と歩行者専用道路（pedestrian）だけを使った。歩道（footway）・敷地内の道路（service）・階段・自転車道・高速道路・首都高速道路（motorway）は含まない（規模を 1 万ノード以下にするため）",
+ "processing": [
+  "範囲の外のノードで道路を切った（行政区の境界では切らない）",
+  "交差点・端点だけをノードにし、途中の形状点の間の Haversine 距離の合計を辺の長さ [m] にした（形状点の座標は残していない）",
+  "OSM で同じノードを共有する道路だけを接続した（橋・トンネル・高架は、共有ノードがなければ接続しない）",
+  "oneway=yes/-1・ロータリーを有向の辺で表した。access・motor_vehicle・motorcar が no / private の道路は車両不可、pedestrian は車両不可",
+  "foot_osm は OSM のタグどおり（foot=no は不可）。foot は「車道に並行する歩道を歩ける」という仮定（foot=no の車道も歩ける。access が no / private なら不可）",
+  "徒歩・車両のどちらかで通れる辺の弱連結の最大の部分だけを残した（災害の後の分断は、閉塞を加えて調べる。閉塞の後に最大の部分だけを残す処理はしない）",
+  "橋の辺は、同じ名前・道路種別で端点を共有する辺を 1 つの橋（bridge_id）にまとめた"
+ ],
+ "counts": {
+  "ways": 4501,
+  "nodes_before": 6345,
+  "edges_before": 13433,
+  "nodes": 5559,
+  "edges": 11429,
+  "weak_components_before": 102,
+  "largest_weak_component_before": 5559,
+  "isolated_nodes_before": 6,
+  "shape_points_merged": 17733,
+  "excluded_highway_ways": {
+   "footway": 12936,
+   "service": 2015,
+   "steps": 1690,
+   "path": 473,
+   "motorway_link": 186,
+   "motorway": 152,
+   "cycleway": 131,
+   "construction": 21,
+   "corridor": 19,
+   "proposed": 14,
+   "rest_area": 4,
+   "elevator": 4,
+   "platform": 1,
+   "raceway": 1
+  }
+ }
+}

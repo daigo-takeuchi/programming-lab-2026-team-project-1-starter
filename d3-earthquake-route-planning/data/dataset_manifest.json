@@ -1,0 +1,134 @@
+{
+ "created": "2026-12-01",
+ "note": "出典・加工は dataset_sources.md。2026-12-01 の改訂で両国周辺のデータを東京湾岸詳細道路ネットワークに置き換えた。2026-12-01 の追加改訂で東京湾岸の仮想歩道辺の判定を追加",
+ "files": [
+  {
+   "path": "tiny/tiny_graphs.json",
+   "data_type": "Synthetic",
+   "license": "教材の作成者",
+   "bytes": 35724,
+   "records": null,
+   "sha256": "534f104555127ae808762ce6ce8016817935a5e786def637608acd354fe9da27"
+  },
+  {
+   "path": "scenarios/synthetic_hazard.json",
+   "data_type": "Synthetic",
+   "license": "教材の作成者",
+   "bytes": 1312,
+   "records": null,
+   "sha256": "c92b51e44c670cad7548f9f665efff60607e75aa89b53266ceaf745b82b228b4"
+  },
+  {
+   "path": "official/keishicho_earthquake_rules.json",
+   "data_type": "Official regulatory（構造化）",
+   "license": "警視庁ホームページの利用条件（出典・加工の明示）",
+   "bytes": 7144,
+   "records": null,
+   "sha256": "d77825823c5223192a0503b3f0d711e286ec32d8f406ac14e658633987eb307c"
+  },
+  {
+   "path": "real/tokyo_major_roads_nodes.csv",
+   "data_type": "Real network",
+   "license": "ODbL 1.0",
+   "bytes": 486157,
+   "records": 8079,
+   "sha256": "b3fc8fe6c87fa49b278fd2429ed688db0bec6ab37112a5ce055ea4aa21379f0e"
+  },
+  {
+   "path": "real/tokyo_major_roads_edges.csv",
+   "data_type": "Real network",
+   "license": "ODbL 1.0",
+   "bytes": 1025274,
+   "records": 11014,
+   "sha256": "0932d4bed467ff1e1223b0d01e76fd7968db3611984e5869be2c25698428376f"
+  },
+  {
+   "path": "real/tokyo_major_roads_metadata.json",
+   "data_type": "Real network（メタデータ）",
+   "license": "ODbL 1.0",
+   "bytes": 2129,
+   "records": null,
+   "sha256": "0fbbba42c211feb6eea239959b8e3164511fe6b2b2f20d4ff3826ea02913963d"
+  },
+  {
+   "path": "real/tokyo_waterfront_roads_nodes.csv",
+   "data_type": "Real network",
+   "license": "ODbL 1.0",
+   "bytes": 278460,
+   "records": 5559,
+   "sha256": "94f7e2f5a65723d8997106f6567ad482fe65415cb89beabfe2cbc437cb4a1042"
+  },
+  {
+   "path": "real/tokyo_waterfront_roads_edges.csv",
+   "data_type": "Real network",
+   "license": "ODbL 1.0",
+   "bytes": 1187774,
+   "records": 11429,
+   "sha256": "150171ce7169736ed903d84a19f8c4f40ec658e4f185e059ccebcfcacdd5875a"
+  },
+  {
+   "path": "real/tokyo_waterfront_roads_metadata.json",
+   "data_type": "Real network（メタデータ）",
+   "license": "ODbL 1.0",
+   "bytes": 3672,
+   "records": null,
+   "sha256": "32bb31d4fd2204d7d0316cc1f604ba4dd25a504c1b4b0a49b8af707b6e3cecc6"
+  },
+  {
+   "path": "real/tokyo_waterfront_bridges.csv",
+   "data_type": "Real network（橋のまとまりは加工）",
+   "license": "ODbL 1.0",
+   "bytes": 30752,
+   "records": 290,
+   "sha256": "cdbfcdb6be2a8be563cb03f713271351d6a23d62162ac6f969434eccb768fbc4"
+  },
+  {
+   "path": "real/tokyo_waterfront_places.csv",
+   "data_type": "Real network（研究のための代表地点。教材の作成者が選んだ）",
+   "license": "CC BY 4.0（N02 の駅の位置）・ODbL 1.0（OSM のノード・公園）",
+   "bytes": 1512,
+   "records": 10,
+   "sha256": "d0d449cc3fd4f7ceeb3f6c0f2715619edf4b129cba0af005757eb73e4f559251"
+  },
+  {
+   "path": "real/tokyo_waterfront_facilities.csv",
+   "data_type": "Real network（教育用の仮想的な避難先の候補。公式の指定ではない）",
+   "license": "ODbL 1.0",
+   "bytes": 18983,
+   "records": 257,
+   "sha256": "02c65dc5a012aa9fab69f76a14d8798918fcdddcb3d3de358cd94449c21b3469"
+  },
+  {
+   "path": "real/tokyo_waterfront_proxy_sidewalks.csv",
+   "data_type": "Real network から判定した近似（仮想歩道辺の根拠。実際の歩道を保証しない）",
+   "license": "ODbL 1.0",
+   "bytes": 136012,
+   "records": 676,
+   "sha256": "22e4574cc2e80318d0500f8a88307939db12a016d15b5850e4b7433cae9f2fdf"
+  },
+  {
+   "path": "real/tokyo_rail_stations.csv",
+   "data_type": "Real network",
+   "license": "CC BY 4.0",
+   "bytes": 73480,
+   "records": 793,
+   "sha256": "56fbdf048cccbb6acf227951c39eb2d01e867c5f65efb7cd73ab808bcd149065"
+  },
+  {
+   "path": "real/tokyo_rail_links.csv",
+   "data_type": "Real network",
+   "license": "CC BY 4.0",
+   "bytes": 39992,
+   "records": 764,
+   "sha256": "4564dca913b4b77a0015a7b14dee0b638e5151cc843dbce7393af650d3d544b7"
+  },
+  {
+   "path": "real/tokyo_rail_metadata.json",
+   "data_type": "Real network（メタデータ）",
+   "license": "CC BY 4.0",
+   "bytes": 1230,
+   "records": null,
+   "sha256": "e70ebd37d9148502102e43c5403d719008035d0444f68faac3a677a589a8334e"
+  }
+ ]
+}
