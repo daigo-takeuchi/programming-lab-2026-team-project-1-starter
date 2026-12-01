@@ -40,10 +40,11 @@ ALLOWLIST = [
     "data/real/tokyo_major_roads_nodes.csv", "data/real/tokyo_major_roads_edges.csv", "data/real/tokyo_major_roads_metadata.json",
     "data/real/tokyo_waterfront_roads_nodes.csv", "data/real/tokyo_waterfront_roads_edges.csv", "data/real/tokyo_waterfront_roads_metadata.json",
     "data/real/tokyo_waterfront_bridges.csv", "data/real/tokyo_waterfront_places.csv", "data/real/tokyo_waterfront_facilities.csv",
+    "data/real/tokyo_waterfront_proxy_sidewalks.csv",
     "data/real/tokyo_rail_stations.csv", "data/real/tokyo_rail_links.csv", "data/real/tokyo_rail_metadata.json",
     "tests/__init__.py", "tests/common.py", "tests/notebook_tasks.py", "tests/cases/expected_cases.json", "tests/test_data.py", "tests/test_bench.py",
     "tests/test_search.py", "tests/test_astar_bellman_ford.py", "tests/test_cross.py", "tests/test_closures_rules.py",
-    "tests/test_risk_destination.py", "tests/test_replan.py", "tests/test_optional.py",
+    "tests/test_risk_destination.py", "tests/test_replan.py", "tests/test_optional.py", "tests/test_walk_network.py",
 ]
 DATA_GLOBS = []
 

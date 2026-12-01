@@ -38,7 +38,7 @@ class TestData(unittest.TestCase):
             a, b = road["nodes"][e["from"]], road["nodes"][e["to"]]
             self.assertGreaterEqual(e["length_m"] + 0.2, disastergraph.haversine_m(a["lat"], a["lon"], b["lat"], b["lon"]))
         walk = disasterdata.load_tokyo_roads("walk")
-        self.assertGreater(len(walk["edges"]), len(road["edges"]))        # 一方通行の逆向きも歩ける
+        self.assertGreater(len(walk["edges"]), len(road["edges"]))        # 一方通行の逆向きも歩ける（徒歩は Strict）
         self.assertEqual({z for n in road["nodes"].values() for z in [n["zone"]]} >= {"inside7", "ring7", "ring8", "outside8"}, True)
 
     def test_waterfront(self):
@@ -60,8 +60,8 @@ class TestData(unittest.TestCase):
         self.assertTrue(all((e["to"], e["from"], e["osm_way_id"]) not in pairs for e in oneway[:500]))   # 一方通行は逆向きの辺がない（車両）
         self.assertTrue(all({"bridge_id", "tunnel", "layer", "maxspeed"} <= set(e) for e in list(g["edges"].values())[:50]))
         self.assertGreater(len(w["edges"]), len(g["edges"]))
-        strict = disasterdata.load_waterfront_roads("walk", strict_foot=True)
-        self.assertLess(len(strict["edges"]), len(w["edges"]))           # foot=no の車道を歩けない（厳密）
+        strict = disasterdata.load_waterfront_roads("walk", walk_model="strict")
+        self.assertLess(len(strict["edges"]), len(w["edges"]))           # Proxy は Strict ＋ 仮想歩道辺
 
     def test_waterfront_bridges_places_facilities(self):
         g = disasterdata.load_waterfront_roads("drive")

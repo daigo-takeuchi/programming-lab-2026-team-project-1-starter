@@ -321,12 +321,12 @@ def main():
             print("内訳（Notebook）:", dict(sorted(__import__("collections").Counter(r["notebook"] for r in results).items())))
 
         if not only:
-            print("\n== 4b. 誤りの例（教員提供のモジュール disasterbench） ==")
+            print("\n== 4b. 誤りの例（教員提供のモジュール disasterbench・disasterdata の徒歩のネットワーク） ==")
             for name, (path, old, new, description) in mistakes.TEACHER_MUTATIONS.items():
                 folder = make_copy(base, f"teacher_{name}", files, reference.SOLUTIONS, patch=(path, old, new))
-                code, out, sec = run([sys.executable, "-m", "unittest", "tests.test_bench"], folder, timeout=180)
+                code, out, sec = run(unittest_cmd, folder, timeout=180)
                 kind = classify_unittest(code, out)
-                print(f"{'検出' if kind in UNITTEST_DETECTED else '見逃し'}  {name:<30} {description}  unittest(test_bench)={kind}")
+                print(f"{'検出' if kind in UNITTEST_DETECTED else '見逃し'}  {name:<30} {description}  unittest={kind} {unittest_summary(out)}")
                 ok &= kind in UNITTEST_DETECTED
         if args.json:
             Path(args.json).write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
