@@ -81,7 +81,7 @@ Notebook 第7章の候補（A〜J）から選ぶか、チームで新しいテ�
 - 各自が自分の PC にリポジトリを `git clone` し、`.venv` は各自で作る（`.venv` はコミットしない）。
 - **同じ Notebook を複数人で同時に編集しない**（Git で衝突しやすい）。最初は Notebook の編集の担当を決め、統合担当者を決める。
 - 独自研究の段階では、機能ごとに別の `.py` ファイルや別の Notebook に分けてよい。
-- 作業は branch（例：`feature/merge-sort`、`experiment/pivot-strategy`）で行い、Pull Request で確認してから統合する。
+- 小さな変更は main に直接 push してもかまいません。複数人が並行して作業するときや大きな変更では、branch（例：`feature/merge-sort`、`experiment/pivot-strategy`）で作業し、Pull Request で共有・確認してから統合する方法がおすすめです。
 - コミットする前に Notebook の実行結果を消す。統合した後は「再起動」→「すべて実行」で確かめる。
 
 ## 7. 想定作業時間（設計上の見積もり。学生による実測ではありません）

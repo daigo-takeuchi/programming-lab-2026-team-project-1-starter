@@ -72,7 +72,7 @@ Research Question・社会的背景・仮説・比較対象・独立変数・従
 
 - **全員が何らかの形で実装・実験に関わるようにしましょう。** 各自が `git clone` し、`.venv` は各自で作る。
 - **同じ Notebook を複数人で同時に編集しない**（Git で衝突しやすい）。最初は編集の担当と統合担当者を決める。独自研究の段階では、機能ごとに `.py` や別の Notebook に分けてよい。
-- branch と Pull Request を使う。コミットする前に Notebook の実行結果を消す。
+- main への直接 push でも、branch と Pull Request を使う方法でもかまいません（並行して作業するときは branch と Pull Request がおすすめ）。コミットする前に Notebook の実行結果を消す。
 
 ## 6. 想定作業時間（設計上の見積もり。学生による実測ではありません）
 

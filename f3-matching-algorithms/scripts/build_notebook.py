@@ -168,7 +168,7 @@ Match Engine（共通：特徴量・類似度・Top-K 推薦・希望順位・Gr
 Kernel を再起動したら「すべて実行」。テストは Notebook を保存（Ctrl+S）してから `python -m unittest discover -s tests -v`。
 
 **全員が何らかの形で実装・実験に関わるようにしましょう。** 同じ Notebook を複数人で同時に編集すると Git で衝突しやすいので、担当セルと統合担当者を決め、
-branch を分け、Pull Request で確認してから統合します。独自研究の段階では、機能ごとに別の `.py` ファイルや Notebook に分けてかまいません。
+小さな変更は main に直接 push してもかまいません。並行して作業するときは、branch を分け、Pull Request で確認してから統合する方法がおすすめです。独自研究の段階では、機能ごとに別の `.py` ファイルや Notebook に分けてかまいません。
 
 | 担当の例（3〜4 人） | 内容 |
 | --- | --- |

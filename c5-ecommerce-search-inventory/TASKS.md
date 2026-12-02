@@ -83,7 +83,7 @@ Notebook 第9章の候補（A〜I）から選ぶか、教員の承認を得て�
 - 各自が自分の PC にリポジトリを `git clone` し、`.venv` は各自で作る（`.venv` はコミットしない）。
 - **同じ Notebook を複数人で同時に編集しない**（Git で衝突しやすい）。担当セルを決め、統合担当者を決める。
 - 独立した発展機能は、別の `.py` ファイルや別の Notebook に分けてよい。
-- 作業は branch（例：`feature/category-index`、`experiment/workload-mix`）で行い、Pull Request で確認してから統合する。
+- 小さな変更は main に直接 push してもかまいません。複数人が並行して作業するときや大きな変更では、branch（例：`feature/category-index`、`experiment/workload-mix`）で作業し、Pull Request で共有・確認してから統合する方法がおすすめです。
 - コミットする前に Notebook の実行結果を消す。統合した後は「再起動」→「すべて実行」で確かめる。
 - 実験の結果と考察は、チーム全員で共有する。
 
