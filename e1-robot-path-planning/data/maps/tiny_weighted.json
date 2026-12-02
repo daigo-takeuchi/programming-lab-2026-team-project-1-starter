@@ -1,0 +1,17 @@
+{
+ "name": "tiny_weighted",
+ "kind": "tiny",
+ "resolution": 1.0,
+ "origin": [
+  0.0,
+  0.0
+ ],
+ "description": "8 近傍：BFS は 5 手・コスト 3+2√2、Dijkstra は 5 手・コスト 5",
+ "source": "synthetic",
+ "queries": [],
+ "rows": [
+  ".....",
+  "S#...",
+  "....G"
+ ]
+}

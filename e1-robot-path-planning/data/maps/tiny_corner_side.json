@@ -1,0 +1,16 @@
+{
+ "name": "tiny_corner_side",
+ "kind": "tiny",
+ "resolution": 1.0,
+ "origin": [
+  0.0,
+  0.0
+ ],
+ "description": "片側が障害物の斜め移動は禁止。S→右→G の 2 手（コスト 2）",
+ "source": "synthetic",
+ "queries": [],
+ "rows": [
+  "S.",
+  "#G"
+ ]
+}

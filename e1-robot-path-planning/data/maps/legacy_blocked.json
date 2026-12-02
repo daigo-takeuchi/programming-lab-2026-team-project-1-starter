@@ -1,0 +1,20 @@
+{
+ "name": "legacy_blocked",
+ "kind": "legacy",
+ "resolution": 0.2,
+ "origin": [
+  0.0,
+  0.0
+ ],
+ "description": "旧 E1 の blocked_map.txt（4 近傍・コスト 1 の教材）を変換",
+ "source": "synthetic（旧 E1 の教材の地図を変換）",
+ "queries": [],
+ "rows": [
+  "##########",
+  "#S..#....#",
+  "#...#....#",
+  "#...#..G.#",
+  "#...#....#",
+  "##########"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "tiny_narrow",
+ "kind": "tiny",
+ "resolution": 0.1,
+ "origin": [
+  0.0,
+  0.0
+ ],
+ "description": "幅 1 セル（0.1 m）の通路。質点なら通れるが、半径 0.05 m 以上の円は通れない（接触も衝突）",
+ "source": "synthetic",
+ "queries": [],
+ "rows": [
+  "#######",
+  "#S...G#",
+  "#######"
+ ]
+}

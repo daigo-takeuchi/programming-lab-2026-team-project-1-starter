@@ -1,0 +1,17 @@
+{
+ "name": "tiny_blocked",
+ "kind": "tiny",
+ "resolution": 1.0,
+ "origin": [
+  0.0,
+  0.0
+ ],
+ "description": "壁で分断。到達不能",
+ "source": "synthetic",
+ "queries": [],
+ "rows": [
+  "S.#..",
+  "..#.G",
+  "..#.."
+ ]
+}
