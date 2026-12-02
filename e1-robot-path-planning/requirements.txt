@@ -1,0 +1,5 @@
+# E1 経路計画 Starter：必須の課題と実験は Python の標準ライブラリだけで動く（Python 3.10 以上）
+# Notebook を VS Code・Jupyter で実行するためのカーネル
+ipykernel
+# 図の表示（任意。なくても、図の代わりに文字の地図と表で課題を進められる）
+matplotlib

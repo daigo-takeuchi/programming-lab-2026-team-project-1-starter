@@ -115,7 +115,7 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 
 | Topic | テーマ名 | ディレクトリ | 主なアルゴリズム | README |
 | --- | --- | --- | --- | --- |
-| E1 | 自律移動ロボットの経路探索アルゴリズム | `e1-robot-path-planning/` | BFS・DFS・A* | [README](e1-robot-path-planning/README.md) |
+| E1 | 自律移動ロボットの経路探索アルゴリズム | `e1-robot-path-planning/` | Occupancy Grid・Configuration Space・線分の衝突判定・BFS・Dijkstra 法・A*、研究ルート別に RRT・RRT*／動的な再計画／ユニサイクルと経路の追従（統合 Notebook [`E1_robot_path_planning_starter.ipynb`](e1-robot-path-planning/E1_robot_path_planning_starter.ipynb)） | [README](e1-robot-path-planning/README.md) |
 | E2 | CPU・GPU・TPU による計算性能とアルゴリズムの関係 | `e2-computing-performance/` | 探索・ソート・行列積 | [README](e2-computing-performance/README.md) |
 | E3 | 神経回路モデリング — ANN・SNN 比較と Spiking Manifesto の実装 | `e3-ann-snn-comparison/` | ANN・LIF ニューロン・Look-Up Table | [README](e3-ann-snn-comparison/README.md) |
 
@@ -214,7 +214,7 @@ cd programming-lab-2026-team-project-1-starter/a3-stack-implementations   # 担�
 python3 starter.py
 ```
 
-トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・D2・D3・F3・F5 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・D2・D3・F3・F5 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
+トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・D2・D3・E1・F3・F5 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・D2・D3・E1・F3・F5 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
 
 ## 6. Google Colab Notebook の利用方法
 
@@ -271,7 +271,7 @@ python3 -m unittest discover -s tests -v
 各トピックのコードは `from textbook.fixed_stack import FixedStack` のように import します。この配置にすれば、コードを変更せずに実行できます。
 トピックごとに必要なファイルの一覧・コピーのコマンド例・確認方法は、各トピックの `README.md` の「教科書サンプルコードの準備（GitHub から clone した場合）」にあります。
 
-教科書のコードを使わないトピック（A1・A2・B1・B2・C2・C4・C5・D1・D2・D3・F3・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
+教科書のコードを使わないトピック（A1・A2・B1・B2・C2・C4・C5・D1・D2・D3・E1・F3・F5）では、配置しなくても `starter.py` または統合 Notebook と unittest を実行できます。
 
 ## 12. 著作権上の注意
 
