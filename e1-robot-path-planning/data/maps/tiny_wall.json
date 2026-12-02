@@ -1,0 +1,17 @@
+{
+ "name": "tiny_wall",
+ "kind": "tiny",
+ "resolution": 1.0,
+ "origin": [
+  0.0,
+  0.0
+ ],
+ "description": "壁を回り込む。4 近傍で 6 手",
+ "source": "synthetic",
+ "queries": [],
+ "rows": [
+  "S.#..",
+  "..#..",
+  "....G"
+ ]
+}

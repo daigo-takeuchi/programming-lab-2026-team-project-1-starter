@@ -1,0 +1,17 @@
+{
+ "name": "tiny_open",
+ "kind": "tiny",
+ "resolution": 1.0,
+ "origin": [
+  0.0,
+  0.0
+ ],
+ "description": "障害物なし。4 近傍 4 手・8 近傍 2 手（コスト 2√2）",
+ "source": "synthetic",
+ "queries": [],
+ "rows": [
+  "S..",
+  "...",
+  "..G"
+ ]
+}

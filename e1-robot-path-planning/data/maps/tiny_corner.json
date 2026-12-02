@@ -1,0 +1,16 @@
+{
+ "name": "tiny_corner",
+ "kind": "tiny",
+ "resolution": 1.0,
+ "origin": [
+  0.0,
+  0.0
+ ],
+ "description": "角の斜めのすり抜け（corner cutting）を禁止すると到達不能",
+ "source": "synthetic",
+ "queries": [],
+ "rows": [
+  "S#",
+  "#G"
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "seed": 20261202,
+ "generator": "教員用の生成スクリプト（配布しない）",
+ "origin": "すべて人工（synthetic）。実測の環境データ・公開ベンチマークは含まない",
+ "maps": {
+  "tiny_open": {
+   "kind": "tiny",
+   "height": 3,
+   "width": 3,
+   "resolution_m": 1.0,
+   "density": 0.0,
+   "description": "障害物なし。4 近傍 4 手・8 近傍 2 手（コスト 2√2）",
+   "queries": 0,
+   "sha256": "26d942926fbbeacf2a5634791004195c5f2a94ab551fb5c6135dca376bc50784"
+  },
+  "tiny_wall": {
+   "kind": "tiny",
+   "height": 3,
+   "width": 5,
+   "resolution_m": 1.0,
+   "density": 0.1333,
+   "description": "壁を回り込む。4 近傍で 6 手",
+   "queries": 0,
+   "sha256": "682beb0a96ecc6d26bcd9d6edbe43f366d422029e051b3eff5c3cc633ae448fb"
+  },
+  "tiny_blocked": {
+   "kind": "tiny",
+   "height": 3,
+   "width": 5,
+   "resolution_m": 1.0,
+   "density": 0.2,
+   "description": "壁で分断。到達不能",
+   "queries": 0,
+   "sha256": "107d35ed3d914371a8361b807a5cbf481d94d8a7948ee1dd5e9ae949402c4ca2"
+  },
+  "tiny_corner": {
+   "kind": "tiny",
+   "height": 2,
+   "width": 2,
+   "resolution_m": 1.0,
+   "density": 0.5,
+   "description": "角の斜めのすり抜け（corner cutting）を禁止すると到達不能",
+   "queries": 0,
+   "sha256": "8682b96a1d94845f79225e31606865b27e29e7c6c5e352513f3e36003f760936"
+  },
+  "tiny_corner_side": {
+   "kind": "tiny",
+   "height": 2,
+   "width": 2,
+   "resolution_m": 1.0,
+   "density": 0.25,
+   "description": "片側が障害物の斜め移動は禁止。S→右→G の 2 手（コスト 2）",
+   "queries": 0,
+   "sha256": "731500765196f8ec4d0fb1122da722d1883213d13903de64012a0808eb48761b"
+  },
+  "tiny_weighted": {
+   "kind": "tiny",
+   "height": 3,
+   "width": 5,
+   "resolution_m": 1.0,
+   "density": 0.0667,
+   "description": "8 近傍：BFS は 5 手・コスト 3+2√2、Dijkstra は 5 手・コスト 5",
+   "queries": 0,
+   "sha256": "6b1fb20188bffecbd1ddfaaf900b7a3c4d8ed69a55448c9fb246065161df4e5d"
+  },
+  "tiny_narrow": {
+   "kind": "tiny",
+   "height": 3,
+   "width": 7,
+   "resolution_m": 0.1,
+   "density": 0.7619,
+   "description": "幅 1 セル（0.1 m）の通路。質点なら通れるが、半径 0.05 m 以上の円は通れない（接触も衝突）",
+   "queries": 0,
+   "sha256": "cb2eb06335aa4ba2de1810f47c7c5011ae539472fef73153c8b84571a7faf791"
+  },
+  "room": {
+   "kind": "small",
+   "height": 20,
+   "width": 30,
+   "resolution_m": 0.1,
+   "density": 0.2967,
+   "description": "部屋の中に机などの障害物 4 つ",
+   "queries": 0,
+   "sha256": "148bf52b952e6c1bc58f1a08cf8595cbc4cc5b7ae9a8513db424bde4f2f2c7bf"
+  },
+  "corridor": {
+   "kind": "small",
+   "height": 12,
+   "width": 40,
+   "resolution_m": 0.1,
+   "density": 0.3292,
+   "description": "上下 2 本の廊下を 3 つの扉（幅 0.3 m）でつなぐ",
+   "queries": 0,
+   "sha256": "7922fbd16f0e3f360d627a51525eb7b8c9d261b71adc91c68a3112efb4dbc6a8"
+  },
+  "warehouse": {
+   "kind": "small",
+   "height": 30,
+   "width": 40,
+   "resolution_m": 0.1,
+   "density": 0.3467,
+   "description": "棚の列（通路の幅 0.3 m）",
+   "queries": 0,
+   "sha256": "09d6bf398afba475645d3e6273d80e2776e32b1cc2f0b3f8ad2de490c6af923b"
+  },
+  "multi_obstacle": {
+   "kind": "small",
+   "height": 25,
+   "width": 35,
+   "resolution_m": 0.1,
+   "density": 0.2754,
+   "description": "大きさの違う長方形の障害物 14 個（乱数、seed 固定）",
+   "queries": 0,
+   "sha256": "4c1ac03ee8736b3303fec9dab36640cd9ad93618d4e08ff25db05140ca32fca8"
+  },
+  "legacy_simple": {
+   "kind": "legacy",
+   "height": 7,
+   "width": 10,
+   "resolution_m": 0.2,
+   "density": 0.5143,
+   "description": "旧 E1 の simple_map.txt（4 近傍・コスト 1 の教材）を変換",
+   "queries": 0,
+   "sha256": "d00c82f87827bbf1eeec986443d9001f2a846db53ac52db725f6f9f237f0580f"
+  },
+  "legacy_maze": {
+   "kind": "legacy",
+   "height": 11,
+   "width": 21,
+   "resolution_m": 0.2,
+   "density": 0.5628,
+   "description": "旧 E1 の maze_map.txt（4 近傍・コスト 1 の教材）を変換",
+   "queries": 0,
+   "sha256": "47d4cf7a0419ffc4d509f23cc2e0250bb6d9cc74060b148c0fa050ec101e9818"
+  },
+  "legacy_blocked": {
+   "kind": "legacy",
+   "height": 6,
+   "width": 10,
+   "resolution_m": 0.2,
+   "density": 0.5333,
+   "description": "旧 E1 の blocked_map.txt（4 近傍・コスト 1 の教材）を変換",
+   "queries": 0,
+   "sha256": "963c83b6ce9050a86d91b8da7a21741faa940d5ec11671eeab899c4e23767074"
+  },
+  "office": {
+   "kind": "realistic",
+   "height": 40,
+   "width": 60,
+   "resolution_m": 0.1,
+   "density": 0.2058,
+   "description": "人工のオフィス（部屋・机・廊下・幅 0.8 m の扉）。開始・目標は障害物から 0.25 m 以上離れたセル",
+   "queries": 4,
+   "sha256": "4a92911532334bb72cf5f16db50000d12b971fa3dc7775c78d533a7988bf007b"
+  },
+  "warehouse_large": {
+   "kind": "realistic",
+   "height": 50,
+   "width": 70,
+   "resolution_m": 0.1,
+   "density": 0.3666,
+   "description": "人工の倉庫（棚の列・通路の幅 0.3 m・柱）。開始・目標は障害物から 0.25 m 以上離れたセル",
+   "queries": 4,
+   "sha256": "786d89aa0a89d66e25a1731d96fa61b979d866ba7f47b85a895281ea18256123"
+  },
+  "hospital": {
+   "kind": "realistic",
+   "height": 40,
+   "width": 60,
+   "resolution_m": 0.1,
+   "density": 0.1767,
+   "description": "人工の病棟（病室・扉の幅 0.4 m・廊下の台車などの障害物 10 個）。開始・目標は障害物から 0.25 m 以上離れたセル",
+   "queries": 4,
+   "sha256": "a7fd642805dca7f4559457d108a018c653238f0cfe04c63537fd643090f6548f"
+  },
+  "arm_cell": {
+   "kind": "arm",
+   "height": 30,
+   "width": 40,
+   "resolution_m": 0.1,
+   "density": 0.0833,
+   "description": "Route D（発展）：2 リンクのアームの作業空間（障害物 2 つ。アームの根元は (2.0, 0.3) m）",
+   "queries": 0,
+   "sha256": "3dca818832572ad29cbdcf760e3d3d58f04717ad12db51fc9571c45d0b642712"
+  }
+ },
+ "scenarios": {
+  "dyn_appear": {
+   "description": "時刻 6 に、まっすぐの経路の上に壁（5 セル）が出現する",
+   "events": 1,
+   "hidden": 0,
+   "sha256": "27c0bc9dc01415d0b1f9ab90bb2dfcf919a157af187b81ff80b063549cce98b6"
+  },
+  "dyn_closure": {
+   "description": "上の通路が時刻 4 に閉鎖される。下の通路を回る必要がある",
+   "events": 1,
+   "hidden": 0,
+   "sha256": "ed020fd84e0bec9dc6d22509f413a73a694e23d361f393297f7508455da447c9"
+  },
+  "dyn_moving": {
+   "description": "2×2 セルの障害物が、列 9〜10 を上下に往復する（1 ステップに 1 セル。初めの計画のまま進むと時刻 8 にぶつかる）",
+   "events": 119,
+   "hidden": 0,
+   "sha256": "b4c3e377ae4d7f31659969aaf50eb3a0cc74d6ba7275fc8b58f7865d56361447"
+  },
+  "dyn_hidden": {
+   "description": "地図にない静的な壁 2 枚（初めの地図では自由に見える）。観測して初めて分かる",
+   "events": 0,
+   "hidden": 19,
+   "sha256": "c23d6f2808e3b747477604b34114d1c98e378b16afae6c5e8db07eec16675dca"
+  },
+  "dyn_dead_end": {
+   "description": "唯一の通り道が時刻 3 に閉じる。到達不能（安全に停止するのが正しい振る舞い）",
+   "events": 1,
+   "hidden": 0,
+   "sha256": "7b72759871dc46d0cde9039faa2cc06f9fce7ae11371d4a3683a06cddf040052"
+  }
+ }
+}
