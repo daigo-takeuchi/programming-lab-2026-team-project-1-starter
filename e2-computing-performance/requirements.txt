@@ -1,19 +1,10 @@
-# E2 の依存ライブラリ
-#
-# ■ ローカル（Core Research の .py と Notebook の CPU 部分）に必要なもの
-numpy>=1.24
-matplotlib>=3.7
-#
-# ■ 任意（なくても starter.py・unittest・Notebook は動き、該当部分をスキップする）
-#   PyTorch・JAX は CPU / GPU（CUDA のバージョン）/ TPU で正しいインストール方法が違うため、
-#   ここでは自動インストールしない。Google Colab にはランタイムに合ったものが標準で入っている。
-#   ローカルの CPU だけで試す場合の例：
-#     pip install torch --index-url https://download.pytorch.org/whl/cpu
-#     pip install jax
-# torch
-# jax
-#
-# ■ Notebook をローカルで開く・検証する場合
-# jupyter
-# nbclient
-# ipykernel
+# E2 CPU・GPU 計算性能 Starter（Python 3.10 以上）
+# 必須：配列の計算・実験
+numpy
+# Notebook を VS Code・Jupyter で実行するためのカーネル（Google Colab では不要）
+ipykernel
+# 図の表示（任意。なくても、図の代わりに数値の表で課題・実験を進められる）
+matplotlib
+# GPU（任意）：PyTorch は Google Colab に最初から入っていることが多い。
+# 自分の PC には入れなくてよい（GPU がなくても課題・CPU の実験・理論のモデルはすべて実行できる）。
+# CUDA Toolkit・CuPy・PyTorch の GPU 版を自分の PC に入れる必要はない。
