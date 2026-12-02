@@ -13,7 +13,9 @@ from tests.common import E2TestCase, student
 class TestReduce(E2TestCase):
     def test_sequential(self):
         self.assertEqual(self.call_unchanged(student.sequential_reduce, [1.0, 2.0, 3.0, 4.0]), (10.0, 3))
-        self.assertEqual(student.sequential_reduce([]), (0.0, 0))
+        empty = student.sequential_reduce([])
+        self.assertEqual(empty, (0.0, 0))
+        self.assertIs(type(empty[0]), float, "空のときの total は 0.0（float）。仕様は (0.0, 0)")
         self.assertEqual(student.sequential_reduce([2.5]), (2.5, 0))
         self.assertEqual(student.sequential_reduce(np.array([1, 2, 3])), (6, 2))
 
@@ -26,7 +28,9 @@ class TestReduce(E2TestCase):
         self.assertEqual(self.call_unchanged(student.tree_reduce, [1, 2, 3, 4, 5]), (15, 4, 3))
         self.assertEqual(student.tree_reduce(list(range(8))), (28, 7, 3))
         self.assertEqual(student.tree_reduce([7.5]), (7.5, 0, 0))
-        self.assertEqual(student.tree_reduce([]), (0.0, 0, 0))
+        empty = student.tree_reduce([])
+        self.assertEqual(empty, (0.0, 0, 0))
+        self.assertIs(type(empty[0]), float, "空のときの total は 0.0（float）。仕様は (0.0, 0, 0)")
         self.assertEqual([student.tree_reduce([1.0] * n)[1:] for n in (2, 3, 6, 7, 9)], [(1, 1), (2, 2), (5, 3), (6, 3), (8, 4)])
 
     def test_tree_pairing_order(self):
