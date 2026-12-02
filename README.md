@@ -117,7 +117,7 @@ A1 が探索アルゴリズムそのものを調べるのに対し、C5 は探�
 | --- | --- | --- | --- | --- |
 | E1 | 自律移動ロボットの経路探索アルゴリズム | `e1-robot-path-planning/` | Occupancy Grid・Configuration Space・線分の衝突判定・BFS・Dijkstra 法・A*、研究ルート別に RRT・RRT*／動的な再計画／ユニサイクルと経路の追従（統合 Notebook [`E1_robot_path_planning_starter.ipynb`](e1-robot-path-planning/E1_robot_path_planning_starter.ipynb)） | [README](e1-robot-path-planning/README.md) |
 | E2 | CPU・GPU・TPU による計算性能とアルゴリズムの関係 | `e2-computing-performance/` | スタック・キュー・線形探索・二分探索・BFS・DFS・基本ソート 6 種・Reduction・行列積・時間計算量と領域計算量・CPU/GPU の実測、研究ルート別に行列積とブロック化／疎行列とグラフ／Scan と動的計画法／メモリアクセス（統合 Notebook [`E2_cpu_gpu_computational_complexity_starter.ipynb`](e2-computing-performance/E2_cpu_gpu_computational_complexity_starter.ipynb)） | [README](e2-computing-performance/README.md) |
-| E3 | 神経回路モデリング — ANN・SNN 比較と Spiking Manifesto の実装 | `e3-ann-snn-comparison/` | ANN・LIF ニューロン・Look-Up Table | [README](e3-ann-snn-comparison/README.md) |
+| E3 | 神経回路モデリング — ANN・SNN 比較と Spiking Manifesto の実装 | `e3-ann-snn-comparison/` | ANN の層・LIF ニューロン・スパイクのイベント表現・Spiking Manifesto 型の anchor pair の比較と Look-Up Table、研究ルート別に複数の LUT と量子化／疎なスパイク伝達／Hopfield ネットワーク／Reservoir computing（統合 Notebook [`E3_spiking_neural_network_starter.ipynb`](e3-ann-snn-comparison/E3_spiking_neural_network_starter.ipynb)） | [README](e3-ann-snn-comparison/README.md) |
 
 ### Team F：自由研究
 
@@ -174,7 +174,7 @@ F4「パートナーシップの安定性と意思決定」の家事分担・外
 | D3 | 東京圏での大地震発生時の交通規制・道路閉鎖を考慮した経路探索 ※12 | ★★★★☆ | ★★★☆☆ | ★★★★☆ |
 | E1 | 自律移動ロボットの経路探索アルゴリズム ※13 | ★★★★☆ | ★★★☆☆ | ★★★★☆ |
 | E2 | CPU・GPU・TPU による計算性能とアルゴリズムの関係 ※14 | ★★★★☆ | ★★★★☆ | ★★★★☆ |
-| E3 | 神経回路モデリング — ANN・SNN 比較と Spiking Manifesto の実装 | ★★★★★ | ★★★☆☆ | ★★★★★ |
+| E3 | 神経回路モデリング — ANN・SNN 比較と Spiking Manifesto の実装 ※15 | ★★★★☆ | ★★★☆☆ | ★★★★☆ |
 | F1 | キャリア・ライフイベント・世代間資源継承の意思決定と最適化（担当する 1 テーマ） | ★★☆☆☆ | ★★☆☆☆ | ★★★☆☆ |
 | F2 | 資産形成と早期リタイア（FIRE）のシミュレーション | ★★☆☆☆ | ★☆☆☆☆ | ★★★☆☆ |
 | F3 | 出会いとマッチングのアルゴリズム ― AI・推薦システム・ソーシャルネットワーク ※10 | ★★★☆☆ | ★★★☆☆ | ★★★★☆ |
@@ -197,6 +197,7 @@ F4「パートナーシップの安定性と意思決定」の家事分担・外
 ※12 D3 は Core Research の代わりに、必須の 12 関数（BFS・Dijkstra 法・経路の復元とコスト・A*・Bellman–Ford 法・道路閉塞・交通規制・リスク調整・目的地の選択・再計画・戦略の評価）・実験 1〜8（4 手法の比較、東京都区部の実道路と警視庁の交通規制をもとにした規則の Tokyo Earthquake Challenge、東京湾岸詳細道路ネットワークの Tokyo Waterfront Earthquake Challenge を含む）・チーム独自の研究（必須）を基準にしています。2026-12-01 の改訂（学生の希望による Bellman–Ford 法の追加と A* の必須化。Bellman–Ford 法は 50 ノード以下の人工のグラフだけで使う）で、必須の関数が 10 から 12 に、必須の参照実装が約 120 行から約 190 行に、必須の実験が 6 から 8 に増えました。4 手法の比較・徒歩のネットワーク（Strict・Proxy）の解釈・災害時の再計画の理解が必要なため、概念難易度を ★★★☆☆ から ★★★★☆、総合負荷を ★★★☆☆ から ★★★★☆ にしています（実装難易度は ★★★☆☆ のまま。選択の RQ11 は必須の負荷に含めない。2026-12-01 教員承認）。
 ※13 E1 は Core Research の代わりに、統合 Starter v1.0 の共通必須コア 8 関数（近傍・障害物の膨張（Configuration Space）・線分の衝突判定・経路の復元・BFS・Dijkstra 法・A*・経路の評価）・実験 C1〜C5 と、選んだ研究ルート（A：RRT・RRT*、B：動的な再計画、C：ユニサイクルと経路の追従）の必須の関数と比較実験（1 ルートで合計 12〜14 関数、参照実装 約 230〜310 行）・チーム独自の研究（必須）を基準にしています。座標系・ロボットの大きさ・連続空間の衝突判定・ヒューリスティックの許容性・サンプリングに基づく計画・観測と再計画・運動学の制約の理解が必要なため、概念難易度を ★★★☆☆ から ★★★★☆、実装難易度を ★★☆☆☆ から ★★★☆☆、総合負荷を ★★★☆☆ から ★★★★☆ に上げています。全ルートの実装は求めません。Route D（2 リンクのアーム）と平滑化・Pareto 分析は選択の発展で、実機・外部のシミュレータは扱いません（2026-12-02 教員承認）。
 ※14 E2 は Core Research の代わりに、統合 Starter v1.0 の共通必須 18 課題（スタック・キュー・線形探索・二分探索・グラフの表現・BFS・DFS・基本ソート 6 種〔Bubble・Selection・Insertion・Merge・Quick・Heap〕・Reduction 2 種・行列積・演算量の見積もり・Roofline）・実験 C1〜C10 と、選んだ研究ルート（A：行列積のブロック化と畳み込み、B：疎行列とグラフ、C：Scan と動的計画法、D：メモリアクセスとデータ配置）の必須の 4〜5 課題（1 チームで合計 22〜23 課題、参照実装 約 390〜410 行）・チーム独自の研究（必須）を基準にしています。時間計算量と領域計算量に加えて、CPU と GPU の計算の特性（並列性・メモリ帯域・転送）と実測の性能の比較（同じセッションの中での比較、初回と 2 回目以降・同期・転送の区別）の理解が必要なため、概念・実装・総合をいずれも ★★★★☆ にしています。性能評価は Google Colab を標準とし、GPU が使えない場合も必須の課題は CPU で進められます（GPU の実験は理由を表示してスキップ）。GPU が CPU より速いことは評価の条件にしません。Route E（量子計算・SNN）は発展の任意、GCP は学科の許可制による任意の発展です（2026-12-02 教員承認）。
+※15 E3 は Core Research の代わりに、統合 Starter v1.0 の共通必須 9 関数（ANN の全結合層・LIF ニューロンの 1 ステップ・密な表とイベント列の相互変換・発火の順序・anchor pair の比較・ビット列から番号・LUT の行の選択・潜時の変換）・実験 C1〜C5 と、選んだ研究ルート（A：Spiking Manifesto 型の複数の LUT と量子化、B：疎なスパイク伝達とイベント駆動の計算量、C：Hopfield ネットワークと連想記憶、D：Reservoir computing と時系列の読み出し）の必須の 4〜5 関数（1 チームで合計 13〜14 関数）・チーム独自の研究（必須）を基準にしています。ANN と SNN の違い（状態を持たない層の変換と、膜電位・スパイクによる時間方向の状態更新）、イベント表現・計算量・メモリの見積もり、Spiking Manifesto の LUT による計算（学習なしの情報表現・計算方式として扱う）の理解が必要なため、概念難易度と総合負荷を ★★★★★ から ★★★★☆ にし（必修を Core＋1 ルートに限定したため）、実装難易度は ★★★☆☆ としています。全ルートの実装は求めません。高度な SNN の学習則（Izhikevich モデル・STDP・遅延・Recurrent LUT）は発展の選択課題です。Google Colab の CPU を標準とし、GPU は任意の発展実験で、GPU の速さや消費エネルギーの実測は学習の前提にしません（2026-12-02 教員承認）。
 
 ### この表の読み方
 
@@ -216,11 +217,11 @@ cd programming-lab-2026-team-project-1-starter/a3-stack-implementations   # 担�
 python3 starter.py
 ```
 
-トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・D2・D3・E1・E2・F3・F5 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・D2・D3・E1・E2・F3・F5 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
+トピックによっては `benchmark.py`・`experiments.py` などもあります。A1・A2・B1・C2・C4・C5・D2・D3・E1・E2・E3・F3・F5 は統合 Notebook（`*.ipynb`）を中心に進めます（A1・A2・C2・C4・C5・D2・D3・E1・E2・E3・F3・F5 には `starter.py` がありません）。詳しくは各トピックの `README.md` を参照してください。
 
 ## 6. Google Colab Notebook の利用方法
 
-`notebooks/` があるトピック（E3・F1・F2・F4・G1・G2）では、Notebook を Google Colab またはローカルの Jupyter / VSCode で開けます。
+`notebooks/` があるトピック（F1・F2・F4・G1・G2）では、Notebook を Google Colab またはローカルの Jupyter / VSCode で開けます。
 Notebook の最初の「準備」セルで、トピックの `.py` を import できるように設定します。手順は各トピックの `README.md` と Notebook の説明を参照してください。
 Colab で実行するときも、教科書サンプルコードを `textbook/` に配置する必要があります。
 
