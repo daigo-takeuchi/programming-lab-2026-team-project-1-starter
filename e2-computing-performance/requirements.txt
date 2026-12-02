@@ -1,0 +1,10 @@
+# E2 CPU・GPU 計算性能 Starter（Python 3.10 以上）
+# 必須：配列の計算・実験
+numpy
+# Notebook を VS Code・Jupyter で実行するためのカーネル（Google Colab では不要）
+ipykernel
+# 図の表示（任意。なくても、図の代わりに数値の表で課題・実験を進められる）
+matplotlib
+# GPU（任意）：PyTorch は Google Colab に最初から入っていることが多い。
+# 自分の PC には入れなくてよい（GPU がなくても課題・CPU の実験・理論のモデルはすべて実行できる）。
+# CUDA Toolkit・CuPy・PyTorch の GPU 版を自分の PC に入れる必要はない。
