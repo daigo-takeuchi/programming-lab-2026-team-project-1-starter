@@ -285,9 +285,11 @@ python3 -m unittest discover -s tests -v
 
 ## 13. GitHub を用いたチーム開発
 
-- 作業はブランチを作って行い、Pull Request でレビューしてから `main` に取り込む。
+- 各チームは、教員がチームごとに用意する専用の GitHub private repository を使います（URL は準備ができた後に教員から案内します）。この Starter リポジトリは教材の配布元で、通常のチーム開発では直接 clone する必要はありません。
+- 最初は `main` ブランチに直接 push するシンプルな方法でもかまいません。慣れてきたら、Branch・Issue・Pull Request・Review も活用してみましょう（複数人が並行して作業するときにおすすめです）。どちらの方法を使うかはチームで決めてかまいません。
 - commit message には、何を変更したかを具体的に書く。
-- commit 前に `python3 -m unittest discover -s tests -v` を実行し、テストが通ることを確認する。
+- commit の前に `python3 -m unittest discover -s tests -v` などで動作を確かめることをおすすめします。まだ合格していないテストがあってもかまいません（結果はそのまま記録します）。
+- 他のメンバーの成果を無断で消さない、force push や履歴の書き換えをしない。
 - `git status` で、教科書のコード・`.venv/`・`__pycache__/`・秘密情報などが含まれていないことを確認する。
 
 詳しくは各トピックの `README.md` を参照してください。
@@ -302,3 +304,12 @@ G1 および G2 は、通常の課題一覧には含まれない補遺・発展�
 | G2 | 国際紛争の抑止と協調戦略のシミュレーション | `g2-conflict-cooperation-simulation/` | ゲーム理論・状態遷移・モンテカルロ法・BFS/DFS・全探索・Greedy 法 | [README](g2-conflict-cooperation-simulation/README.md) |
 
 G1・G2 のデータはすべて教育用の架空の値で、現実の経済・国際関係を予測するものではありません。
+
+## 15. Starter 教材の版
+
+| 版 | 内容 | 承認 |
+| --- | --- | --- |
+| v1.0 | 15 テーマの Integrated Starter（課題・コード・テスト・データ） | 各テーマの PR #1〜#15（2026-11〜12） |
+| v1.1 | **教育的表現の改訂（Pedagogical Wording Revision）**。学生向けの README.md・TASKS.md・AI_LEARNING_GUIDE.md と Notebook の説明文だけを改訂（共通の節「このチーム課題への取り組み方」、発表の案内、柔軟な Git/GitHub の進め方、配点の案と未承認の評価の約束の削除）。**技術的な仕様の追加ではありません**：コードセル・Python のファイル・テスト・データ・課題の数と必修・発展・選択の区分は v1.0 と同じです | 2026-12-03 教員承認 |
+
+各テーマの版ごとの配布 ZIP の SHA-256 は、教員の管理情報（starter_packages.json）に記録しています。

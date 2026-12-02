@@ -29,3 +29,8 @@ Notebook の動作確認に加えて unittest の成功を必須とします（�
 | Google Colab（GPU、Tesla T4） | 合格（GPU 上の計算が CPU・純 Python の結果と一致。GPU の速さは条件にしない） |
 
 未検証：macOS、T4 以外の GPU、日本語のフォントを入れた状態での図の表示（任意の手順）。
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：26 ファイル、133,130 バイト、SHA-256 `ae2b2a3df4368b3ea8ef500969c1e7bbf32624d8bf511e336079358cfd217569`。v1.0 の ZIP（SHA-256 `3d7d73f562af5fbfb8690e519284c1c9327a957162b0be60b841e04a94461154`）の記録は上のとおり保持。

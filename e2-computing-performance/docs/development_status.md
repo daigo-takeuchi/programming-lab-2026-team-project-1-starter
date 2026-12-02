@@ -27,3 +27,8 @@ Notebook の動作確認に加えて unittest の成功を必須とします（�
 | 未検証 | macOS、T4 以外の GPU |
 
 GPU がない場合は、GPU の実験は理由を表示してスキップします（値を作らない）。
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・AI_LEARNING_GUIDE.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：29 ファイル、142,027 バイト、SHA-256 `f7c53423f042a67c9e37bd388a7bcb72c2003be6bc8fe9dfd5e20d4675bb8961`。v1.0 の ZIP（SHA-256 `d6f074619418d20a1df35bbfa99bc413cf4590f2a25692ba81240e742518e92f`）の記録は上のとおり保持。

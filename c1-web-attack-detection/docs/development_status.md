@@ -36,3 +36,8 @@ Windows ネイティブ、Google Colab、Python 3.11・3.13（3.9・3.10 は構�
 ## 6. 次にやること（教員）
 
 `implementation_plan.md` の「教員の残作業」を参照。
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：13 ファイル、80,635 バイト、SHA-256 `d464ff2e5f21dbdc4d8718f45d137a0855179389185444cc4639af36883efd23`。v1.0 の ZIP（SHA-256 `6c69cafaa84c5256558b7d4f917908b8148f7d0c35a25d25b9bbbc8af0758ed0`）の記録は上のとおり保持。

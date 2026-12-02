@@ -21,3 +21,8 @@
 ## 再開するとき
 
 `CLAUDE.md` → このファイル → `docs/algorithm_design.md`。
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：38 ファイル、79,282 バイト、SHA-256 `3a9b6a3616adeec71f1799479883cb6b087e038c142360d63bb8fb654a5d0a0f`。v1.0 の ZIP（SHA-256 `1c5f6781e12d40829c16ff98795ba9585f50d92833b0b038e007bfa89049caa2`）の記録は上のとおり保持。

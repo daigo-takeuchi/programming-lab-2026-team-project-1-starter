@@ -19,3 +19,8 @@
 | 親フォルダから・matplotlib なし | どちらも [OK] 44・例外 0（matplotlib なしでは図の代わりに文字で表示） |
 | 誤りの例 23 種 | unittest・Notebook の両方で全件検出（無限ループは時間切れで検出） |
 | 配布 ZIP | 23 ファイル、SHA-256 `e126c4ef236edfd6f1ccf0feedcece1556058911a8210df9d95c7db439a2a469`。リポジトリの外に展開し、未実装・必須だけ・全部の 3 状態で確認（Windows ネイティブ Python 3.12.4 の unittest も 3 状態で成功） |
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：23 ファイル、53,264 バイト、SHA-256 `6774f27108f33f61e3db61e96cdd9961032f8e16387d19125dab99f46d54da88`。v1.0 の ZIP（SHA-256 `e126c4ef236edfd6f1ccf0feedcece1556058911a8210df9d95c7db439a2a469`）の記録は上のとおり保持。
