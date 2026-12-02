@@ -313,6 +313,29 @@ check("ann_forward：出力 3 個・入力 1 個", ann_forward, ([2.0], [[1.0], 
 check_raises("ann_forward：W の行の長さが入力と違う", ann_forward, ([1.0, 2.0], [[1.0]], [0.0]))
 check_raises("ann_forward：b の長さが W の行の数と違う", ann_forward, ([1.0], [[1.0]], [0.0, 0.0]))
 ''')
+    md(TEACHER + """　**多層（2 層）の ANN：`ann_forward` を 2 回つなぐ**（新しい課題ではありません。あなたの `ann_forward` をそのまま使います）
+
+入力 x（3 個）→ 中間層 h = ReLU(W1·x + b1)（4 個）→ 出力 y = ReLU(W2·h + b2)（2 個）。W1 は 4 行 × 3 列、W2 は 2 行 × 4 列です。
+- **層ごとの変換**：各層は「重み付き和 → 活性化関数」。前の層の出力が次の層の入力になります。深い ANN（DNN）は、これを何層も重ねて、
+  下の層で単純な特徴、上の層でそれらを組み合わせた特徴を表す（**階層的な特徴表現**）と考えられています。
+- **活性化関数（ReLU）の役割**：ReLU がなければ、2 層をつないでも 1 つの行列とベクトルの積と同じ（線形のまま）です。ReLU が負の値を 0 にすることで、層を重ねる意味が生まれます。
+- **層の番号は時間ではありません。** この ANN は状態を持たず、同じ x にはいつも同じ y を返します（時間方向の状態更新は C5・Route C・D で扱います）。
+- 重みは与えた値で、学習（誤差逆伝播法）はしません。
+""")
+    code('''
+x = [0.2, 0.5, 0.8]                                                         # 入力：3 個
+W1 = [[0.5, -0.2, 0.1], [-0.3, 0.8, -0.6], [0.4, 0.4, 0.4], [-0.5, -0.5, 0.2]]   # 4 行 × 3 列（中間層 4 個）
+b1 = [0.1, 0.05, -0.3, 0.0]
+W2 = [[1.0, -1.0, 0.5, 0.3], [-0.4, 0.6, 1.0, -0.2]]                        # 2 行 × 4 列（出力 2 個）
+b2 = [0.0, 0.1]
+h = run_if_implemented(ann_forward, x, W1, b1)
+if h is not None:
+    y = ann_forward(h, W2, b2)
+    print(f"形：x {len(x)} → h {len(h)}（W1：{len(W1)} 行 × {len(W1[0])} 列） → y {len(y)}（W2：{len(W2)} 行 × {len(W2[0])} 列）")
+    print("中間層 h =", [round(v, 4) for v in h], "／ ReLU で 0 になった中間ユニット:", [i for i, v in enumerate(h) if v == 0.0])
+    print("出力 y =", [round(v, 4) for v in y])
+    print("同じ x をもう一度入れた出力:", [round(v, 4) for v in ann_forward(ann_forward(x, W1, b1), W2, b2)], "（状態を持たないので同じ）")
+''')
     md("""
 ## 1.2 LIF ニューロン（Leaky Integrate-and-Fire）
 
@@ -642,6 +665,7 @@ check_raises("latency_transform：行の数が 2^C でない", latency_transform
 | III 章：surrogate gradient・誤差逆伝播による学習 | 扱わない（概念の紹介のみ） | 固定した LUT の forward の計算だけ |
 
 **この教材の LUT は、原典の学習済みの AI モデルの再現ではありません。** 原典が述べる大規模なアーキテクチャ（Deep SNN・SNN Transformer など）も扱いません。
+**LUT による計算**（与えられた表から行を選んで足す）と、**機械学習で表の値（入力から出力への写像）を獲得すること**は別のことです。この教材は前者だけを扱います（Route A の実験 A4 の `LabelLUT` は、学習データで各行に現れたラベルの票を数えるだけで、勾配による学習ではありません）。
 """)
     md(TEACHER + "　**原典 Fig. 16 に対応する独自のデモ：3×3 の二値画像 → 9 ビット → LUT の番号**。画像を左上から右へ、行ごとに読んで 9 ビットにし、"
        "あなたの `bits_to_index` で 0〜511 の番号にします（未実装なら [スキップ]）。`MY_IMAGE` を書きかえて、番号の変化を見てください。")
@@ -824,10 +848,14 @@ print("ANN の乗算・加算は O(N·D)、LUT は O(L·(C + D))。LUT の保存
                    "最後の入力が同じでも、それより前の入力（履歴）が違うと、LIF ニューロンの内部状態（膜電位）と出力（発火）が変わるかを見る",
                    "時刻 20 の入力は同じ。履歴 B（前半に強い入力）のほうが時刻 20 の膜電位は高い？ 低い？ tau を小さくすると違いは？",
                    "履歴（A：入力なし／B：前半に入力）、時定数 tau（20・5・1）",
-                   "閾値 1、時刻 20 の入力 0.5、30 ステップ",
+                   "閾値 1、dt 1、R 1、v0 0、30 ステップ。時刻 20 の入力（probe）**16.0**、履歴 B の入力 0.9（時刻 5〜13）。"
+                   "入力・膜電位は**単位のない量**（教材用の無次元の値）",
                    ["時刻 20 の膜電位の違いは、何によって生まれたか（漏れと積分の役割）",
-                    "tau を小さくすると履歴の影響はどうなったか。「記憶が残る時間」と時定数の関係を説明する",
-                    "ANN の 1 層（ann_forward）は、同じ入力に対していつも同じ出力を返す。内部状態を持つモデルとの違いは？（Route C・D につながる）"])
+                    "tau を小さくしたとき、**時刻 19 の膜電位（内部状態）の差**と、**時刻 20 の発火（出力）の差**はそれぞれどうなったか。"
+                    "tau は「漏れ（記憶の減衰）」と「1 回の入力の効き方 (dt/tau)·R·I」の両方を変えることに注意して説明する",
+                    "発火（出力）が同じでも、膜電位（内部状態）が違うことはあるか。表から例を探す",
+                    "ANN の 1 層（ann_forward）は、同じ入力に対していつも同じ出力を返す。内部状態を持つモデルとの違いは？（Route C・D につながる）",
+                    "実験 C5-A・C5-B の結果から、「内部状態に履歴が残る」「膜電位の違いとして見える」「発火の違いとして現れる」の 3 つを区別して説明する"])
     code('''
 cur_a, cur_b = snndata.history_pair(probe_amplitude=16.0)   # 最後の入力を強くする（tau=20 で、履歴があるときだけ閾値を超える強さ）
 rows = []
@@ -845,5 +873,51 @@ for tau in (20.0, 5.0, 1.0):
 if rows:
     snnviz.table(rows, ["tau", "A：t=19 の v", "B：t=19 の v", "A：t=20 の v", "B：t=20 の v", "A：t=20 の発火", "B：t=20 の発火"])
     snnviz.plot_series(series, "時刻", "膜電位（リセット後）", title="C5：同じ最後の入力・違う履歴")
+''')
+    md("""
+**結果の読み方（C5）**：次の 3 つを区別します。
+1. **内部状態に履歴が残る**：履歴 B の入力は時刻 13 で終わりますが、漏れ（減衰）のために膜電位は少しずつしか 0 に戻りません。
+2. **内部状態の違いが膜電位の違いとして見える**：時刻 19 の膜電位は A が 0、B が 0 より大きい値です（表の「t=19 の v」）。
+3. **その違いが発火（出力）の違いとして現れる**かどうかは、**閾値との関係で決まります**。膜電位が違っても、両方とも閾値に届かない、または両方とも届くなら、発火は同じです。
+
+- **probe の 16.0 は、現象を見せるために選んだ値です。** tau=20 の離散時間の更新（dt=1）では、B だけが発火するのは probe が**約 15.35 以上 20 未満**のときだけです
+  （時刻 19 の B の膜電位 0.2446 と、更新式 v_new = v + (dt/tau)(−v + R·I)、閾値の判定 v_new ≥ 1 から計算した境界。A は probe ≥ 20 で発火）。
+  「履歴のあるニューロンだけが発火する」ことは**一般的な性質ではありません**。一般に成り立つのは「最後の入力が同じでも、履歴によって内部状態が違い得る」ことです。
+- **tau は 2 つのことを同時に変えます**：漏れの速さ（記憶の減衰）と、1 回の入力で増える量 (dt/tau)·R·I（probe 16.0 では tau=20 で 0.8、tau=5 で 3.2、tau=1 で 16）。
+  tau=5 では時刻 19 の膜電位は A 0・B 約 0.20 で**内部状態の違いは残っています**が、probe だけで閾値を超えるので両方とも発火し、出力の違いは見えません。
+  「時定数が短いと履歴の影響が完全に消える」とは言えません。記憶の減衰だけを見るには、下の C5-A のように tau と probe を固定して比べます。
+""")
+    md(TEACHER + "　**実験 C5-A：履歴の入力から probe までの待ち時間を変える**（tau=20・probe 16.0 は固定。履歴あり・なしで初期状態・パラメータ・probe は同じ）。内部状態の**減衰**を見ます。")
+    code('''
+rows = []
+p20 = dict(snnmodels.DEFAULT_LIF, tau=20.0)
+for probe_time in (15, 20, 22, 23, 30, 50):          # 履歴 B の最後の入力は時刻 13。待ち時間 = probe_time − 13
+    cur_a, cur_b = snndata.history_pair(n_steps=probe_time + 5, probe_time=probe_time, probe_amplitude=16.0)
+    ta = run_if_implemented(snnmodels.simulate_lif, cur_a, lif_step, p20)
+    tb = run_if_implemented(snnmodels.simulate_lif, cur_b, lif_step, p20)
+    if ta is None or tb is None:
+        rows = []
+        break
+    t = probe_time
+    rows.append([t - 13, round(ta["v"][t - 1], 4), round(tb["v"][t - 1], 4), round(tb["v"][t - 1] - ta["v"][t - 1], 4), ta["spikes"][t], tb["spikes"][t]])
+if rows:
+    snnviz.table(rows, ["待ち時間（ステップ）", "A：probe の直前の v", "B：probe の直前の v", "差（B − A）", "A：probe で発火", "B：probe で発火"])
+    print("差（内部状態の違い）は待ち時間とともに小さくなるが、0 にはならない。発火の違いは、差が閾値までの距離を埋められる間だけ現れる")
+''')
+    md(TEACHER + "　**実験 C5-B：probe の強さを変える**（tau=20・probe の時刻 20 は固定）。内部状態と**発火の閾値の関係**を見ます。")
+    code('''
+rows = []
+p20 = dict(snnmodels.DEFAULT_LIF, tau=20.0)
+for amp in (8.0, 15.0, 16.0, 19.9, 20.0, 24.0):
+    cur_a, cur_b = snndata.history_pair(probe_amplitude=amp)
+    ta = run_if_implemented(snnmodels.simulate_lif, cur_a, lif_step, p20)
+    tb = run_if_implemented(snnmodels.simulate_lif, cur_b, lif_step, p20)
+    if ta is None or tb is None:
+        rows = []
+        break
+    rows.append([amp, round(ta["v"][19], 4), round(tb["v"][19], 4), ta["spikes"][20], tb["spikes"][20]])
+if rows:
+    snnviz.table(rows, ["probe", "A：t=19 の v", "B：t=19 の v", "A：t=20 の発火", "B：t=20 の発火"])
+    print("t=19 の膜電位（内部状態）は probe の強さによらず A と B で違う。発火の違いが出るのは、probe が一部の範囲（約 15.35〜20）にあるときだけ")
 ''')
     think(b, q)

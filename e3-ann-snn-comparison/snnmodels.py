@@ -205,7 +205,7 @@ def cost_model(counts, coefficients):
 
 # ---------------------------------------------------------------------- 神経回路の時間発展（Route B）
 
-def run_network(W_or_adj, external, lif_step, propagate, params=None):
+def run_network(W_or_adj, external, lif_step, propagate, params=None, record_v=False):
     """N 個の LIF ニューロンの回路を、時刻ごとに全ニューロンの状態を更新する方式（clock-driven）で動かす
 
     external : T 行 × N 列の外部入力電流
@@ -213,12 +213,14 @@ def run_network(W_or_adj, external, lif_step, propagate, params=None):
                （学生の propagate_dense、または propagate_sparse_events を包んだ関数を渡す）
     シナプスの遅延は 1 ステップ（時刻 t の発火は、時刻 t+1 の入力になる）。
     戻り値 {"events": [(t, n)], "synaptic_ops": 伝達で数えた回数の合計, "neuron_updates": T·N}
+    record_v=True なら "v_history"（各ステップの後の全ニューロンの膜電位、T 行 × N 列。リセット後の値）も返す（記憶量 O(T·N)）。
     """
     p = dict(DEFAULT_LIF, **(params or {}))
     n = len(external[0]) if external else 0
     v = [p["v0"]] * n
     spikes = [0] * n
     events, ops_total = [], 0
+    v_history = [] if record_v else None
     for t, ext in enumerate(external):
         syn, ops = propagate(W_or_adj, spikes)
         ops_total += ops
@@ -229,7 +231,12 @@ def run_network(W_or_adj, external, lif_step, propagate, params=None):
                 new_spikes[i] = 1
                 events.append((t, i))
         spikes = new_spikes
-    return {"events": events, "synaptic_ops": ops_total, "neuron_updates": len(external) * n}
+        if record_v:
+            v_history.append(list(v))
+    out = {"events": events, "synaptic_ops": ops_total, "neuron_updates": len(external) * n}
+    if record_v:
+        out["v_history"] = v_history
+    return out
 
 
 # ---------------------------------------------------------------------- Hopfield（Route C）

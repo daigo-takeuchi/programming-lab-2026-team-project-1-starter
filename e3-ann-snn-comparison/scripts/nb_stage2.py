@@ -555,7 +555,7 @@ if route("B"):
     W = snndata.random_network(N, 0.1, seed=9, weight_range=(-0.4, 0.8))
     rng = random.Random(10)
     external = [[2.4 if rng.random() < 0.05 else 0.0 for _ in range(N)] for _ in range(T)]
-    P_NET = dict(snnmodels.DEFAULT_LIF, tau=2.0)      # 外からの 1 回の入力で発火できる強さ・時定数（回路の中の伝達でも発火が起こる）
+    P_NET = dict(snnmodels.DEFAULT_LIF, tau=2.0)      # 外からの 1 回の入力（2.4）だけで閾値を超える強さ・時定数。回路の中の伝達は主に膜電位を変える
     try:
         adj = matrix_to_adjacency_list(W)
         dense = snnmodels.run_network(W, external, lif_step, lambda W_, s: propagate_dense(W_, s), P_NET)
@@ -567,6 +567,52 @@ if route("B"):
         print("シナプスの処理の量：密", dense["synaptic_ops"], "／ 疎", sparse["synaptic_ops"], "／ ニューロンの状態の更新", dense["neuron_updates"])
         snnviz.raster(sparse["events"], N, T, title="B：回路の発火（clock-driven、疎な伝達）")
 ''')
+    md("""
+**読み方の注意**：この条件では、外部入力 1 回（2.4）で膜電位が (dt/tau)·2.4 = 1.2 増えて閾値 1 を超えるので、**発火のほとんどは外部入力の時刻に起こります**。
+回路の中の伝達（再帰結合）は、主に膜電位を上げ下げするだけで、伝達だけで発火することはまれです。そのため「密と疎でイベント列が同じ」ことは、
+伝達の計算の正しさの**弱い確認**にしかなりません（伝達の正しさは、上の動作確認と unittest で別に確かめています）。違いがよく見えるのは処理の量（シナプスの処理の回数）です。
+""")
+    md(TEACHER + "　**対照実験 B5：再帰結合あり（今の W）となし（W = 0）**。外部入力・初期状態・乱数の種・パラメータは同じです。"
+       "外部入力のあとに入力のない 20 ステップを加え、入力が終わった後の活動も見ます。")
+    code('''
+if route("B"):
+    N, T, TAIL = 60, 80, 20
+    W = snndata.random_network(N, 0.1, seed=9, weight_range=(-0.4, 0.8))
+    W_zero = [[0.0] * N for _ in range(N)]                                  # 再帰結合なし
+    rng = random.Random(10)
+    external = [[2.4 if rng.random() < 0.05 else 0.0 for _ in range(N)] for _ in range(T)]
+    external += [[0.0] * N for _ in range(TAIL)]                            # 入力のない 20 ステップ
+    P_NET = dict(snnmodels.DEFAULT_LIF, tau=2.0)
+    try:
+        out = {}
+        for name, M in (("再帰結合あり（W）", W), ("再帰結合なし（W = 0）", W_zero)):
+            adj = matrix_to_adjacency_list(M)
+            out[name] = snnmodels.run_network(adj, external, lif_step,
+                                              lambda A_, s: propagate_sparse_events(A_, [i for i, v in enumerate(s) if v], N), P_NET, record_v=True)
+    except NotImplementedError:
+        print("[スキップ] lif_step または Route B の関数が未実装です")
+    else:
+        rows, series = [], {}
+        for name, r in out.items():
+            vh = r["v_history"]
+            during = sum(1 for t, _ in r["events"] if t < T)
+            rows.append([name, len(r["events"]), during, len(r["events"]) - during, r["synaptic_ops"],
+                         round(sum(sum(row) for row in vh[:T]) / (T * N), 4), round(min(min(row) for row in vh), 3)])
+            series[name] = [sum(row) / N for row in vh]
+        snnviz.table(rows, ["条件", "発火の数", "入力中", "入力の後", "シナプスの処理", "膜電位の平均（入力中）", "膜電位の最小"])
+        (n1, r1), (n0, r0) = out.items()
+        e1, e0 = set(r1["events"]), set(r0["events"])
+        print("W のときだけの発火:", sorted(e1 - e0), "／ W = 0 のときだけの発火:", sorted(e0 - e1))
+        dv = [sum(abs(a - b) for a, b in zip(x, y)) / N for x, y in zip(r1["v_history"], r0["v_history"])]
+        print(f"膜電位の差 |v(W) − v(W=0)| の平均：入力中 {sum(dv[:T]) / T:.4f}、入力の後（最初の 3 ステップ） {sum(dv[T:T + 3]) / 3:.4f}")
+        snnviz.plot_series(series, "時刻", "全ニューロンの膜電位の平均", title="B5：再帰結合あり・なし（時刻 80 で外部入力が終わる）")
+''')
+    md("""
+**B5 の読み方**：2 つの条件の発火の違い（「W のときだけ」「W = 0 のときだけ」の発火）は、再帰結合の**正味の効果**を示します。
+ただし、発火は外部入力とシナプス入力の**合計**が閾値を超えるかどうかで決まる（非線形）ので、1 つ 1 つの発火の原因を「外部入力」か「再帰」に一意に分けられるとは限りません。
+また、ある時刻の違いが後の時刻に伝わるので、違いの数を「再帰が生んだ発火の数」とそのまま読むことはできません。発火の数がほとんど同じでも、**膜電位（内部状態）は条件によって違います**。
+この結果は、この回路・この入力の強さの場合の結果で、再帰結合が一般に活動を強めない、という意味ではありません（パラメータを変えて確かめることができます）。
+""")
     think(b, q)
 
     # ==================================================================

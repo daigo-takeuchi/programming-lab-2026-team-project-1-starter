@@ -188,6 +188,12 @@ class TestModels(unittest.TestCase):
         r = snnmodels.run_network(W, ext, toy_integrator, toy_propagate)
         self.assertEqual(r["events"], [(0, 0), (1, 1)])          # 遅延 1：0 の発火が時刻 1 に 1 へ届く
         self.assertEqual((r["synaptic_ops"], r["neuron_updates"]), (12, 6))
+        self.assertNotIn("v_history", r)
+        r = snnmodels.run_network(W, ext, toy_integrator, toy_propagate, record_v=True)
+        self.assertEqual(r["v_history"], [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]])   # 発火した時刻はリセット後の値（0）
+        self.assertEqual(r["events"], [(0, 0), (1, 1)])
+        r = snnmodels.run_network([[0.0]], [[0.5], [0.25], [0.0]], toy_integrator, toy_propagate, record_v=True)
+        self.assertEqual(r["v_history"], [[0.5], [0.75], [0.75]])
 
     def test_recall_trace_toy(self):
         def upd(s, W, order):
@@ -236,7 +242,40 @@ class TestModels(unittest.TestCase):
         self.assertEqual(len(F[0]), 12)
 
 
+class TestNotebookCountsPreserved(unittest.TestCase):
+    """回帰テスト（A-1）：テストの実行で、Notebook の動作確認の集計（snncheck._counts）が変わらないこと"""
+
+    def test_counts_unchanged_by_check_tests(self):
+        saved = dict(snncheck._counts)
+        try:
+            snncheck._counts.update({"OK": 7, "NG": 2, "未実装": 3, "エラー": 1})      # Notebook で動作確認をした後の状態のつもり
+            before = dict(snncheck._counts)
+            suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestCheckAndEnv)
+            with redirect_stdout(io.StringIO()):
+                result = unittest.TextTestRunner(stream=io.StringIO(), verbosity=0).run(suite)
+            self.assertTrue(result.wasSuccessful())
+            self.assertGreater(result.testsRun, 0)
+            self.assertEqual(snncheck._counts, before)
+            with redirect_stdout(io.StringIO()) as buf:
+                self.assertEqual(snncheck.summary(), before)
+            self.assertIn("[OK] 7 / [NG] 2 / [未実装] 3 / [エラー] 1", buf.getvalue())
+        finally:
+            snncheck._counts.clear()
+            snncheck._counts.update(saved)
+
+
 class TestCheckAndEnv(unittest.TestCase):
+    """snncheck の集計（_counts）は Notebook のカーネルと共有される。Notebook の中で run_tests(globals()) を実行しても
+    学生の集計が消えたり増えたりしないように、各テストの前に保存して 0 から始め、後で元に戻す（テストの状態を独立させる）"""
+
+    def setUp(self):
+        self._saved_counts = dict(snncheck._counts)
+        snncheck.reset()
+
+    def tearDown(self):
+        snncheck._counts.clear()
+        snncheck._counts.update(self._saved_counts)
+
     def test_close(self):
         self.assertTrue(snncheck.close([1.0, [2.0]], [1.0 + 1e-13, [2.0]]))
         self.assertFalse(snncheck.close([1.0], [1.1]))
