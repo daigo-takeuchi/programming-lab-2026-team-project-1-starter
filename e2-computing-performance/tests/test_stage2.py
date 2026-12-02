@@ -55,6 +55,27 @@ class TestReduce(E2TestCase):
             self.assertAlmostEqual(s, math.fsum(xs), places=9)
 
 
+class _TaggedFloat(float):
+    """テスト専用：行列の要素の値と位置の名前（例 ("A", i, p)）を持つ float。
+
+    掛け算 x * y が行われるたびに (A の要素の名前, B の要素の名前) を記録し、結果は普通の float を返す。
+    観測するのは**積和の論理的な順序**で、CPU の物理的なメモリアクセス・キャッシュミス・実行時間ではない。
+    要素を float(...) で普通の float に変えてから掛けた場合は記録されない（そのときは順序を確かめない）。
+    """
+
+    def __new__(cls, value, tag, log):
+        obj = super().__new__(cls, value)
+        obj.tag, obj.log = tag, log
+        return obj
+
+    def __mul__(self, other):
+        if isinstance(other, _TaggedFloat):
+            self.log.append(tuple(sorted((self.tag, other.tag))))
+        return float(self) * float(other)
+
+    __rmul__ = __mul__
+
+
 class TestMatmul(E2TestCase):
     def test_hand(self):
         self.assertEqual(self.call_unchanged(student.matmul_naive, [[1, 2], [3, 4]], [[5, 6], [7, 8]]), [[19.0, 22.0], [43.0, 50.0]])
@@ -63,6 +84,26 @@ class TestMatmul(E2TestCase):
         self.assertIsInstance(r[0][0], float)
         with self.assertRaises(ValueError):
             student.matmul_naive([[1, 2]], [[1, 2]])
+
+    def test_product_order_ijp(self):
+        """matmul_naive は仕様のループの順序 i → j → p で積和をする：各 C[i][j] について p = 0, 1, …, k−1 の積を続けて足す。
+
+        i → p → j などの別の順序でも C の値は同じになるので、結果だけを見るテストでは区別できない。
+        ここでは掛け算の順序を記録して、(i, j) ごとに p が 0〜k−1 と続くこと、(i, j) が i → j の順に進むことを確かめる。
+        変数名・一時変数・B の要素の読み方（先に列を取り出す、転置しておくなど）は問わない。
+        """
+        m, k, n = 2, 3, 4
+        log = []
+        A = [[_TaggedFloat(1 + i * k + p, ("A", i, p), log) for p in range(k)] for i in range(m)]
+        B = [[_TaggedFloat(2 + p * n + j, ("B", p, j), log) for j in range(n)] for p in range(k)]
+        C = student.matmul_naive(A, B)
+        self.assertEqual(C, [[float(sum((1 + i * k + p) * (2 + p * n + j) for p in range(k))) for j in range(n)] for i in range(m)])
+        if log:
+            expected = [(("A", i, p), ("B", p, j)) for i in range(m) for j in range(n) for p in range(k)]
+            self.assertEqual(
+                log, expected,
+                "積和の順序が仕様の i → j → p（各 C[i][j] について p を 0〜k−1 と続けて足す）と違います。"
+                "C の値が同じでも、ループの順序（メモリの読み方）が違う実装は課題の仕様に合いません")
 
     def test_vs_numpy(self):
         for m, k, n in ((1, 1, 1), (3, 5, 2), (7, 4, 6), (2, 9, 1)):

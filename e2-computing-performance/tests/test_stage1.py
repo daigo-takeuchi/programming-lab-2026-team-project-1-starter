@@ -310,6 +310,21 @@ EMPTY = {"bubble_sort": {"comparisons": 0, "swaps": 0, "passes": 0}, "selection_
          "quick_sort": {"comparisons": 0, "swaps": 0, "max_depth": 0}, "heap_sort": {"comparisons": 0, "swaps": 0, "build_comparisons": 0}}
 
 
+class _WriteCountingList(list):
+    """テスト専用：a[index] = value（__setitem__）の呼び出しの回数を数える list。
+
+    数えるのは Python のレベルの**論理的な書き込みの回数**で、CPU の物理的なメモリアクセス・キャッシュミス・実行時間ではない。
+    """
+
+    def __init__(self, data):
+        super().__init__(data)
+        self.writes = 0
+
+    def __setitem__(self, index, value):
+        self.writes += 1
+        super().__setitem__(index, value)
+
+
 class TestSorts(E2TestCase):
     def run_sort(self, name, data):
         a = list(data)
@@ -329,6 +344,25 @@ class TestSorts(E2TestCase):
                     a, stats = self.run_sort(name, data)
                     self.assertEqual(a, sorted(data))
                     self.assertEqual(stats, expected[name])
+
+    def test_insertion_shift_writes(self):
+        """insertion_sort は仕様の「ずらし」で挿入する：大きい要素を a[j] = a[j−1] で 1 回ずつ書いてずらし、最後に a[j] = tmp を 1 回書く。
+
+        したがって配列への書き込みは、多くても shifts + (n − 1) 回（最後の書き込みを省く正しい書き方は、もっと少なくてもよい）。
+        隣どうしの交換（a[j], a[j−1] = a[j−1], a[j]）で挿入すると、並べた結果・比較・移動の回数は同じでも、
+        1 回の移動に 2 回書くので、この上限を超える。最終結果だけを見るテストでは、この 2 つの方式は区別できない。
+        """
+        for data in ([5, 4, 3, 2, 1, 0], [2, 9, 1, 8, 0, 7, 3, 3, 6], list(range(12, 0, -1)), [1, 2, 3]):
+            with self.subTest(data=data):
+                a = _WriteCountingList(data)
+                stats = student.insertion_sort(a)
+                self.assertEqual(list(a), sorted(data))
+                self.assertEqual(stats["shifts"], inversions(data))
+                limit = stats["shifts"] + len(data) - 1
+                self.assertLessEqual(
+                    a.writes, limit,
+                    f"配列への書き込みが {a.writes} 回で、仕様の「ずらし」の上限 {limit} 回（shifts + n − 1）を超えています。"
+                    "隣どうしの交換ではなく、a[j] = a[j − 1] でずらし、最後に a[j] = tmp を書いてください")
 
     def test_empty_and_single(self):
         for name in SORT_NAMES:
