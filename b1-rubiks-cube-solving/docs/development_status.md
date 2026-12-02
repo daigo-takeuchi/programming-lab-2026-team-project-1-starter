@@ -23,3 +23,8 @@
 
 `CLAUDE.md` → このファイル → `docs/algorithm_design.md` の順に読む。
 変更後の確認：`scripts/build_notebook.py` → `python3 -m unittest discover -s tests` → `scripts/run_reference_check.py --notebook`（約 2 分）→ `scripts/build_student_package.py --force`。
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：19 ファイル、80,266 バイト、SHA-256 `c7d10d63352793563297a08a38d5b326a44b593add23b8a5a7066060076d5ee4`。v1.0 の ZIP（SHA-256 `9809247bed2fa9750fce38f3ff2c96e73628023fc4db567ff1557df4bfecb8a4`）の記録は上のとおり保持。

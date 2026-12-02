@@ -35,3 +35,8 @@ Windows ネイティブでの Notebook の実行、Python 3.13・3.14、VS Code 
 ## 次の工程（教員の確認後）
 
 push → PR → main へのマージ → マージ後の ZIP の SHA-256 の再確認 → `starter_packages.json` への登録（承認） → T008・T009 への導入。
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：21 ファイル、73,739 バイト、SHA-256 `61c8205005f07c7cb3e373f059f9d8e517bff963a38c8a512ec126d366c89627`。v1.0 の ZIP（SHA-256 `216e94a415f360db8b0456a335642168bda86a89f6ad1ca6f885b1e04a987dbc`）の記録は上のとおり保持。

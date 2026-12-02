@@ -95,3 +95,8 @@
 4. 加工した OSM のデータ（nihonbashi_*）は ODbL で公開する（教材の公開リポジトリと配布 ZIP の中で、帰属表示とライセンスを明記済み）。
 5. 日本国内の実配送の記録・実測の交通データは未取得（`japan_dataset_audit.md`）。xROAD・交通量 API を使う場合は、教員が規約を確認して登録する必要がある。
 6. Windows ネイティブでの Notebook の実行、Python 3.13・3.14、学生による試行は未確認。
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：34 ファイル、261,715 バイト、SHA-256 `f3ca11c03a3066048dcc562eb9c0b79fc726871909cb8f2a657918b2c0d15cee`。v1.0 の ZIP（SHA-256 `dfd2f60e11f3421ef05c0a93a528cfdce2b327d50ad2eda3e550a14b5d1bc481`）の記録は上のとおり保持。

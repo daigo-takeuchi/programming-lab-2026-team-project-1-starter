@@ -31,3 +31,8 @@
 | 参照実装 | solutions/（Git 管理外）。30 関数・560 行（最長 validate_action_sequence 61 行） |
 
 詳細・検証の結果・JSON 候補は `docs/final_report.md`。
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・AI_LEARNING_GUIDE.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：44 ファイル、200,104 バイト、SHA-256 `26f31fa2285e6fff559955eb92ae84ad6036b5148a318bdcc531db640bc06f31`。v1.0 の ZIP（SHA-256 `e49676da34dc7e77580cada0b777ec5e9bc2cdeae948c1a32806a81320bc6158`）の記録は上のとおり保持。

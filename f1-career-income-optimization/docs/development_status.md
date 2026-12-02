@@ -44,3 +44,8 @@ $PY -m unittest tests.test_career_model tests.test_income_analysis tests.test_op
 ## 教員の残作業
 
 `docs/final_validation_report.md` 7 章。
+
+## v1.1（教育的表現の改訂、2026-12-03 教員承認）
+
+- 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
+- 配布 ZIP（v1.1）：17 ファイル、105,334 バイト、SHA-256 `2cc9b071711690c4cad223d5819d423ec9b3d43f59c6f2498c6f96eba20779b4`。v1.0 の ZIP（SHA-256 `7fe5dc0dfde8fff8605e4c99442b219ae1f7fa1b124d7144019b4caeb08033c1`）の記録は上のとおり保持。
