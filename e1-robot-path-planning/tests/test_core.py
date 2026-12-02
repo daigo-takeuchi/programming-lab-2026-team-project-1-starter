@@ -304,6 +304,17 @@ class TestDijkstra(SearchMixin, unittest.TestCase):
         r = student.dijkstra_path(g, s, t, 4)
         self.assertEqual((r["cost"], r["expanded"]), (6.0, 9))
 
+    def test_equal_cost_not_reinserted(self):
+        """同じコストで届いたセルは更新しない（ng < dist。仕様の第1.5章）。tiny_open・4 近傍・(0,0) → (2,2)、手で数えた値
+        ヒープの長さ（取り出し・隣の追加の後）：1 → 2 → 3（(0,1) の後）→ 3（(1,0) の後：(1,1) は既にコスト 2 なので入れない）→ … 最大 3。
+        同じコストでも入れ直すと、(1,1)・(1,2)・(2,1) が重なってヒープが長くなる。経路は最短であれば形は問わない"""
+        g, s, t, _ = pathdata.load_map("tiny_open")
+        r = student.dijkstra_path(g, (0, 0), (2, 2), 4)
+        self.assertEqual((r["cost"], r["expanded"], r["generated"]), (4.0, 8, 9))
+        self.assertEqual(r["max_frontier"], 3)
+        self.assertTrue(path_is_valid(g, r["path"], (0, 0), (2, 2), 4))
+        self.assertTrue(close(path_cost(r["path"]), 4.0))
+
     def test_realistic(self):
         for name in pathdata.list_maps("realistic"):
             g, _, _, meta = pathdata.load_map(name)
