@@ -1,0 +1,247 @@
+{
+ "manifest_version": 1,
+ "material": "F-1 Life Planning Programming Starter",
+ "note": "教材に収録した公的データ（Small Dataset）の管理情報。Tiny Dataset（_tiny.csv）は人工データのため含めない。取得していないデータにはファイル名・SHA-256 を記録しない（not_acquired）。",
+ "datasets": [
+  {
+   "dataset_id": "f1a_wage_census_2025",
+   "research_route": "F-1A",
+   "source_agency": "厚生労働省",
+   "source_title": "令和7年賃金構造基本統計調査 一般労働者 産業大分類：学歴、年齢階級別きまって支給する現金給与額、所定内給与額及び年間賞与その他特別給与額（産業計）",
+   "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040420843&fileKind=4",
+   "source_table_id": "e-Stat statInfId=000040420843",
+   "reference_period": "令和7年（2025年）調査",
+   "downloaded_at": "2026-11-27T02:55:45",
+   "license": "政府標準利用規約（第2.0版）準拠の e-Stat 利用規約（CC BY 4.0 互換）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "f1a/wage_census_2025_education_age.xlsx",
+     "sha256": "83b686102ce2ec947018b9604727029ac01c00a37650c63fd3ce6fc97d5ab3bc",
+     "bytes": 1542010
+    }
+   ],
+   "raw_sha256": "83b686102ce2ec947018b9604727029ac01c00a37650c63fd3ce6fc97d5ab3bc",
+   "processed_path": "data/f1a/salary_by_age_small.csv",
+   "processed_sha256": "f3a2cdb991b5b91f1ef0ed518d9e559c0424cb7d4ab21c027f8f1b20394f64ab",
+   "row_count": 84,
+   "column_count": 12,
+   "preprocessing_script": "scripts/preprocess_f1a.py",
+   "preprocessing_version": "v1.0",
+   "added_in": "v1.0",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "年齢階級別の横断統計（同じ人の生涯の賃金の推移ではない）。男女計・産業計の平均。月額と年間賞与は別の列。"
+  },
+  {
+   "dataset_id": "f1b_family_income_expenditure_2025",
+   "research_route": "F-1B",
+   "source_agency": "総務省統計局",
+   "source_title": "家計調査（家計収支編）2025年 二人以上の世帯 詳細結果表 世帯主の年齢階級別",
+   "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409533&fileKind=0",
+   "source_table_id": "e-Stat statInfId=000040409533",
+   "reference_period": "2025年（年平均・1か月当たり）",
+   "downloaded_at": "2026-11-27T02:55:46",
+   "license": "政府標準利用規約（第2.0版）準拠の e-Stat 利用規約（CC BY 4.0 互換）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "f1b/family_income_expenditure_2025_age.xlsx",
+     "sha256": "83e9dd4c9114ab29c310fdb86fcc8f12b29c8d0042c1979df24ce0cf2cecb868",
+     "bytes": 152857
+    }
+   ],
+   "raw_sha256": "83e9dd4c9114ab29c310fdb86fcc8f12b29c8d0042c1979df24ce0cf2cecb868",
+   "processed_path": "data/f1b/household_expenses_small.csv",
+   "processed_sha256": "4416f5415c447f40c1520cc8e6708cb73d072b8ca394b17759c08fe93446456b",
+   "row_count": 156,
+   "column_count": 8,
+   "preprocessing_script": "scripts/preprocess_f1b.py",
+   "preprocessing_version": "v1.0",
+   "added_in": "v1.0",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "二人以上の世帯の平均（世帯人員が年齢階級で違う）。月額。教育は消費支出に含まれる。"
+  },
+  {
+   "dataset_id": "f1b_time_use_2021",
+   "research_route": "F-1B",
+   "source_agency": "総務省統計局",
+   "source_title": "令和3年社会生活基本調査 第12-1表・第12-2表 共働きか否か，末子の年齢，行動の種類別総平均時間－週全体，子供がいる世帯の夫・妻（夫婦と子供の世帯）",
+   "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032262877&fileKind=0 ; https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032262878&fileKind=0",
+   "source_table_id": "e-Stat statInfId=000032262877（夫）, 000032262878（妻）",
+   "reference_period": "令和3年（2021年）調査",
+   "downloaded_at": "2026-12-03T15:11:01",
+   "license": "政府標準利用規約（第2.0版）準拠の e-Stat 利用規約（CC BY 4.0 互換）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "f1b/time_use_2021_husband_with_children.xlsx",
+     "sha256": "30b06ec71e173d6e314c6cf06f967b75084826e149114ef1a3722acf3a5abef4",
+     "bytes": 26101
+    },
+    {
+     "file": "f1b/time_use_2021_wife_with_children.xlsx",
+     "sha256": "f3707803df76ae06eaac8039b1a812dd6c1beb8c2e6982763ffcbca9ed7c99c2",
+     "bytes": 26224
+    }
+   ],
+   "raw_sha256": "30b06ec71e173d6e314c6cf06f967b75084826e149114ef1a3722acf3a5abef4",
+   "processed_path": "data/f1b/time_use_small.csv",
+   "processed_sha256": "49b51f1acc00c34169bf1421b655a3aa612fb541832de7f295105509051a0ce3",
+   "row_count": 112,
+   "column_count": 25,
+   "preprocessing_script": "scripts/preprocess_f1b_time_use.py",
+   "preprocessing_version": "2026-12-03.1",
+   "added_in": "v1.2-candidate",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "夫婦と子供の世帯の夫・妻の総平均時間（行動しなかった人を含む平均）。分／日（週全体平均）。実際に使った時間で、必要な時間ではない。2021年はコロナ禍の影響を受けた時期。(再掲) 行は is_regrouped=1。"
+  },
+  {
+   "dataset_id": "f1c_land_price_2025_tokyo",
+   "research_route": "F-1C",
+   "source_agency": "国土交通省",
+   "source_title": "国土数値情報（地価公示データ）令和7年 東京都（L01-25_13）",
+   "source_url": "https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_13_GML.zip",
+   "source_table_id": "国土数値情報 L01（製品仕様書 第3.3版）。市区町村名は行政区域コード表（AdminiBoundary_CD.xlsx、令和6年1月1日現在）",
+   "reference_period": "2025年1月1日時点（過去の価格は2020年・2015年の1月1日時点）",
+   "downloaded_at": "2026-12-03T15:11:03",
+   "license": "オープンデータ（CC BY 4.0。国土数値情報ダウンロードサイト利用規約・公共データ利用規約 第1.0版）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "f1c/L01-25_13_GML.zip",
+     "sha256": "092cff8c25f53ddd5a38bde1c2045a6e23c489907dc485be51f6f82b6a20dddd",
+     "bytes": 2212321
+    },
+    {
+     "file": "f1c/AdminiBoundary_CD.xlsx",
+     "sha256": "a2e7d3d88315682946f641dcd442b726169b4ca50188b4b5f2dbfd08463de3ff",
+     "bytes": 245492
+    }
+   ],
+   "raw_sha256": "092cff8c25f53ddd5a38bde1c2045a6e23c489907dc485be51f6f82b6a20dddd",
+   "processed_path": "data/f1c/land_price_points_small.csv",
+   "processed_sha256": "72e64709f3c5f674a957e4825193731a7c8b760064298904130c12a17967e509",
+   "row_count": 1661,
+   "column_count": 17,
+   "preprocessing_script": "scripts/preprocess_f1c_land_price.py",
+   "preprocessing_version": "2026-12-03.1",
+   "added_in": "v1.2-candidate",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "住宅地の標準地の1㎡当たりの鑑定評価による価格（取引価格・販売価格ではない。建物を含まない）。東京都のみ。座標・地番は含めない。"
+  },
+  {
+   "dataset_id": "f1c_residential_price_index",
+   "research_route": "F-1C",
+   "source_agency": "国土交通省",
+   "source_title": "不動産価格指数（住宅）最新データ（令和8年11月30日公表）",
+   "source_url": "https://www.mlit.go.jp/totikensangyo/content/001473668.xlsx",
+   "source_table_id": "国土交通省 不動産価格指数（住宅）（https://www.mlit.go.jp/totikensangyo/totikensangyo_tk5_000085.html）",
+   "reference_period": "2008年4月〜2026年4月（月次）",
+   "downloaded_at": "2026-12-03T15:11:02",
+   "license": "公共データ利用規約（第1.0版）（国土交通省ウェブサイトの著作権・利用規約。CC BY 4.0 互換）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "f1c/residential_property_price_index.xlsx",
+     "sha256": "c9e579bcb91ad4ff328f3212923defc0741ee4b820281e11e23b5e99e3e8d7c1",
+     "bytes": 874506
+    }
+   ],
+   "raw_sha256": "c9e579bcb91ad4ff328f3212923defc0741ee4b820281e11e23b5e99e3e8d7c1",
+   "processed_path": "data/f1c/housing_price_index_small.csv",
+   "processed_sha256": "c72f3e61b40e1516e79bfe3c014bfd69e78d42680a04ca1d5614a5803c1990b7",
+   "row_count": 1302,
+   "column_count": 15,
+   "preprocessing_script": "scripts/preprocess_f1c_price_index.py",
+   "preprocessing_version": "2026-12-03.1",
+   "added_in": "v1.2-candidate",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "2010年平均=100の指数（価格そのものではない）。全国・南関東圏・東京都のみ。最新の数か月は改定されることがある。東京都の2008年3月以前の値（第三者の出典表示が必要）は含めない。"
+  },
+  {
+   "dataset_id": "f1d_household_assets_2024",
+   "research_route": "F-1D",
+   "source_agency": "総務省統計局",
+   "source_title": "令和6年全国家計構造調査 表番号4-4 世帯主の年齢階級，資産・負債の種類別1世帯当たり資産現在高・負債現在高",
+   "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040488257&fileKind=0",
+   "source_table_id": "e-Stat statInfId=000040488257",
+   "reference_period": "令和6年（2024年）調査",
+   "downloaded_at": "2026-11-27T02:55:47",
+   "license": "政府標準利用規約（第2.0版）準拠の e-Stat 利用規約（CC BY 4.0 互換）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "f1d/household_assets_2024_age.xlsx",
+     "sha256": "c72cb9aa1937ab2b56a3cac497e2802267e061f42cda04955ff73735e08148c2",
+     "bytes": 448882
+    }
+   ],
+   "raw_sha256": "c72cb9aa1937ab2b56a3cac497e2802267e061f42cda04955ff73735e08148c2",
+   "processed_path": "data/f1d/household_assets_small.csv",
+   "processed_sha256": "23fe30058986ea342418223bf10ce719b9d1db432924c2860c8154c33e2f7549",
+   "row_count": 39,
+   "column_count": 10,
+   "preprocessing_script": "scripts/preprocess_f1d.py",
+   "preprocessing_version": "v1.0",
+   "added_in": "v1.0",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "世帯主の年齢階級別の平均（分布の偏りが大きく、中央値ではない）。相続の実態を表すものではない。"
+  },
+  {
+   "dataset_id": "f1d_learning_cost_2023",
+   "research_route": "F-1D",
+   "source_agency": "文部科学省",
+   "source_title": "令和5年度子供の学習費調査 1 学校種別の学習費",
+   "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040233659&fileKind=0",
+   "source_table_id": "e-Stat statInfId=000040233659",
+   "reference_period": "2023年度",
+   "downloaded_at": "2026-11-27T02:55:47",
+   "license": "政府標準利用規約（第2.0版）準拠の e-Stat 利用規約（CC BY 4.0 互換）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "f1d/learning_cost_2023_school_type.xlsx",
+     "sha256": "7e0c952cd65e0e769f3e9a1e7091b42e4460dfe9dd32b3db8b63d20d8b4a0f73",
+     "bytes": 15545
+    }
+   ],
+   "raw_sha256": "7e0c952cd65e0e769f3e9a1e7091b42e4460dfe9dd32b3db8b63d20d8b4a0f73",
+   "processed_path": "data/f1d/learning_cost_small.csv",
+   "processed_sha256": "32d887bf505be3726fa21d43af0347672d18a4b04555fdc7fd1b8376ab4367a8",
+   "row_count": 8,
+   "column_count": 9,
+   "preprocessing_script": "scripts/preprocess_f1d.py",
+   "preprocessing_version": "v1.0",
+   "added_in": "v1.0",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "幼稚園〜高等学校のみ（専門学校・大学の学費を含まない）。子供1人当たりの年間平均。"
+  }
+ ],
+ "not_acquired": [
+  {
+   "dataset_id": "f1c_reinfolib_transaction_prices",
+   "research_route": "F-1C",
+   "processed_path": "data/f1c/housing_prices_small.csv",
+   "status": "not_acquired",
+   "source_agency": "国土交通省",
+   "source_title": "不動産情報ライブラリ 不動産取引価格情報",
+   "source_url": "https://www.reinfolib.mlit.go.jp/realEstatePrices/",
+   "license": "公共データ利用規約（第1.0版）（再配布可。出典・加工の旨の記載が必要）",
+   "reason": "公開されている取得手段は Web 画面の操作と API（利用申請・API キーが必要）だけ。Web 画面の内部の仕組みの解析は利用規約 第6条で禁止のため、スクリプトからは取得しない。教員が Web 画面で取得した CSV を scripts/preprocess_f1c.py で加工する。",
+   "raw_sha256": null,
+   "processed_sha256": null
+  },
+  {
+   "dataset_id": "f1c_mortgage_rates",
+   "research_route": "F-1C",
+   "status": "not_acquired",
+   "source_agency": "住宅金融支援機構",
+   "source_title": "【フラット３５】借入金利の推移",
+   "source_url": "https://www.flat35.com/kinri/kinri_suii.html",
+   "license": "未確認（同機構サイトの利用条件を確認していない）",
+   "reason": "公開形式が PDF のみで、再配布条件を確認できなかった。教材では金利を学生が決めるシナリオの値として扱う。",
+   "raw_sha256": null,
+   "processed_sha256": null
+  }
+ ]
+}

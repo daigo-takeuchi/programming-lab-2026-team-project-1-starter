@@ -201,14 +201,14 @@ Notebook を開き直したときは、第1章と第3章のセルを実行して
 | --- | --- | --- |
 | Mini Dataset | Notebook の中 | 手で確かめられる数件の人工データ |
 | Tiny Dataset | `data/*/..._tiny.csv`（6 ファイル） | 教材のために作った**人工データ（仮定値）**。境界条件を含む。Level 1・2 で使う |
-| Small Dataset | `data/*/..._small.csv`（4 ファイル） | **政府の公開統計を加工したデータ**（出典は `data/dataset_sources.md`）。Level 3 で使う |
+| Small Dataset | `data/*/..._small.csv`（7 ファイル） | **政府の公開統計・公的データを加工したデータ**（出典は `data/dataset_sources.md`）。Level 3 で使う |
 | Benchmark Dataset | ファイルなし | 第8章で、プログラムの中で作る大きな人工データ |
 
 - CSV は `data/` の中の、テーマごとのフォルダ（`f1a/`〜`f1d/`）に置きます。**フォルダの名前や場所を変えないでください。**
 - **公開統計（Small Dataset）がなくても、Level 1・2 はすべて実行できます。**
 - 人工データは実在の人・家族・住宅ではありません。公開統計は**平均値**で、特定の人や家族の将来を表しません。
 - 公開統計の空欄は「統計がない・該当しない」を表します。0 ではありません。
-- F-1C の実際の不動産取引価格データ（`data/f1c/housing_prices_small.csv`）は、授業で用意された場合だけあります。ない場合は人工データで演習します。
+- F-1C の実際の不動産取引価格データ（`data/f1c/housing_prices_small.csv`）は、授業で用意された場合だけあります。ない場合も、地価公示（`land_price_points_small.csv`）と不動産価格指数（`housing_price_index_small.csv`）で、実際の価格のデータを使った発展課題ができます。
 - CSV を表計算ソフトで開いて上書き保存しないでください（数値の形式が変わることがあります）。
 
 ## 11. よくあるエラーと対処

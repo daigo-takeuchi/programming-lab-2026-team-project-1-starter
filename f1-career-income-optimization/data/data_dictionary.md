@@ -19,6 +19,9 @@ Notebook の Mini Dataset（第4〜7章）は、同じ意味の項目に同じ�
 | `f1b/household_expenses_small.csv` | 公開統計 | 156 | 8 | なし | 総務省統計局「家計調査（家計収支編）」2025 年（同上） | 二人以上の世帯を抜き出し、円 → 万円、縦長の形式 |
 | `f1d/household_assets_small.csv` | 公開統計 | 39 | 10 | なし | 総務省統計局「令和6年全国家計構造調査」（同上） | 主な資産・負債を抜き出し、千円 → 万円 |
 | `f1d/learning_cost_small.csv` | 公開統計 | 8 | 9 | 2 個（高等学校の学校給食費：調査対象外） | 文部科学省「令和5年度子供の学習費調査」（同上） | 学校種別の学習費を抜き出し、円 → 万円 |
+| `f1b/time_use_small.csv` | 公開統計 | 112 | 25 | なし | 総務省統計局「令和3年社会生活基本調査」（同上） | 第12-1・12-2表の夫・妻を縦に並べ、主な行動の列を抜き出し（単位は原表のまま 分／日） |
+| `f1c/land_price_points_small.csv` | 公的データ | 1,661 | 17 | `change_rate_pct` 14 個（新設・選定替え）、`station_distance_m` 1 個、`price_per_m2_2020` 71 個・`price_per_m2_2015` 443 個（その年に調査対象でない） | 国土交通省「国土数値情報（地価公示データ）」令和7年・東京都（CC BY 4.0） | 住宅地の標準地を抜き出し、主な属性の列を選んだ（単位は原表のまま 円／㎡） |
+| `f1c/housing_price_index_small.csv` | 公的データ | 1,302 | 15 | なし | 国土交通省「不動産価格指数（住宅）」（公共データ利用規約 第1.0版） | 全国・南関東圏・東京都、2008 年 4 月以降の指数とサンプル数を縦長に |
 
 - 出典の詳しい情報（公式 URL・統計表名・取得日・利用条件・出典の書き方）は `dataset_sources.md` にあります。
 - **空欄は 0 ではありません。** `load_csv()` で読み込むと、数値の列の空欄は `None` になります。計算の前に、空欄の扱いを決めてください。
@@ -37,6 +40,9 @@ f1a/salary_by_age_small.csv        all,学歴計,～19歳,,19,19,22.53,20.83,14.
 f1b/household_expenses_small.csv   ～34歳,household_size,世帯人員,3.28,人,2025,二人以上の世帯,family_income_expenditure_2025
 f1d/household_assets_small.csv     all,総世帯,30歳未満,25.9,1.32,315.7,219.7,327.9,2024,national_survey_family_income_2024
 f1d/learning_cost_small.csv        幼稚園,public,公立,18.4646,6.9362,1.5235,10.0049,2023年度,learning_cost_survey_2023
+f1b/time_use_small.csv             12-1,husband,夫,all,総数,総数,0,13418,466,74,94,46,378,2,25,2,20,18,634,490,316,37910,分／日（週全体平均・総平均時間）,2021,survey_time_use_2021
+f1c/land_price_points_small.csv    13101-000-001,2025,13101,千代田区,3960000,10,1,969,住宅,半蔵門,500,60,400,3160000,2430000,円／㎡,ksj_land_price_l01_2025
+f1c/housing_price_index_small.csv  2008-04,japan,全国,seasonally_adjusted,季節調整,108.41,12344,112.2,3497,110.24,5427,101.62,3420,2010年平均=100,mlit_residential_property_price_index
 ```
 
 ## モデル上の限界（データごと）
@@ -48,6 +54,9 @@ f1d/learning_cost_small.csv        幼稚園,public,公立,18.4646,6.9362,1.5235
 | `household_expenses_small.csv` | 二人以上の世帯の平均。世帯人員は年齢階級で違う。月額なので年額にするには 12 倍する。教育費は消費支出に含まれる |
 | `household_assets_small.csv` | 平均値は資産の多い世帯の影響で大きくなりがち。年齢階級の違う値は**別々の世帯**の平均で、親子のデータではない |
 | `learning_cost_small.csv` | 子供 1 人・1 年あたりの平均。在学年数や進学先は自分で仮定する |
+| `time_use_small.csv` | 夫婦と子供の世帯の夫・妻の**総平均時間**（その行動をしなかった人も含む）。実際に使った時間で、必要な時間ではない。分／日（週全体の平均）なので、時間／週にするには × 7 ÷ 60。2021 年調査（新型コロナウイルス感染症の影響がある時期） |
+| `land_price_points_small.csv` | 標準的な住宅地 1 ㎡の鑑定評価の価格（取引価格・販売価格ではない）。**建物の価格を含まない**。東京都の地点だけ |
+| `housing_price_index_small.csv` | 指数（2010 年平均 = 100）で、価格そのものではない。地域・種類の平均の変化で、1 つの物件の変化ではない。最新の値は改定されることがある |
 
 ---
 
@@ -195,6 +204,61 @@ f1d/learning_cost_small.csv        幼稚園,public,公立,18.4646,6.9362,1.5235
 | `out_of_school_cost` | 小数 | 万円／年 | 学校外活動費 |
 | `survey_year` | 文字列 | ― | 調査年度（2023年度） |
 | `source` | 文字列 | ― | 出典の識別名 |
+
+### F-1B `f1b/time_use_small.csv`（112 行）
+
+出典：総務省統計局「令和3年社会生活基本調査」第12-1表・第12-2表「共働きか否か，末子の年齢，行動の種類別総平均時間－週全体」
+（子供がいる世帯の夫・妻、夫婦と子供の世帯）（e-Stat）を加工して作成。
+
+| 列 | 型 | 単位 | 意味 |
+| --- | --- | --- | --- |
+| `table_no` | 文字列 | ― | 原表の表番号（12-1 = 夫、12-2 = 妻） |
+| `spouse_code`・`spouse` | 文字列 | ― | `husband`（夫）・`wife`（妻） |
+| `work_status_code`・`work_status` | 文字列 | ― | `all`（総数）、`dual_earner`（夫が有業で妻も有業＝共働き）、`dual_employee`（うち夫も妻も雇用されている）、`husband_only_earner`（夫が有業で妻が無業） |
+| `youngest_child_age` | 文字列 | ― | 末子の年齢（総数、０歳、１～２歳、…、18歳以上、再掲の区分） |
+| `is_regrouped` | 整数 | ― | 1 = 原表の「(再掲)」の行（３歳未満・６歳未満・６～９歳・10～14歳・15歳以上）。合計に使うときは 0 の行だけ |
+| `population_thousand` | 整数 | 千人 | 15 歳以上推定人口 |
+| `sleep`・`personal_care`・`meals` | 整数 | 分／日 | 睡眠・身の回りの用事・食事 |
+| `commuting`・`work`・`schoolwork` | 整数 | 分／日 | 通勤・通学、仕事、学業 |
+| `housework`・`caring_nursing`・`childcare`・`shopping` | 整数 | 分／日 | 家事、介護・看護、育児、買い物 |
+| `primary_activities`・`secondary_activities`・`tertiary_activities` | 整数 | 分／日 | 1 次活動（睡眠・身の回り・食事）・2 次活動（仕事・家事など）・3 次活動（自由時間の活動）の合計。3 つの合計はほぼ 1,440 分 |
+| `sample_size` | 整数 | 人 | 集計に使った人数（調査の標本） |
+| `unit` | 文字列 | ― | 分／日（週全体平均・総平均時間） |
+| `survey_year`・`source` | 整数・文字列 | ― | 調査年（2021）・出典の識別名 |
+
+### F-1C `f1c/land_price_points_small.csv`（1,661 行）
+
+出典：「国土数値情報（地価公示データ）」令和7年・東京都（国土交通省、CC BY 4.0）を加工して作成。用途区分が「住宅地」の標準地だけ。
+市区町村名は国土数値情報の「行政区域コード」表で引いた。地番・座標は含めない。
+
+| 列 | 型 | 単位 | 意味（原データの属性） |
+| --- | --- | --- | --- |
+| `point_id` | 文字列 | ― | 標準地番号（行政区域コード-用途区分-連番、L01_001〜003） |
+| `survey_year` | 整数 | 年 | 地価公示の年（2025 年 1 月 1 日時点の価格） |
+| `municipality_code`・`municipality` | 文字列 | ― | 行政区域コード（5 桁）・市区町村名 |
+| `price_per_m2` | 整数 | 円／㎡ | 地価公示価格（L01_008）。1 ㎡あたりの土地の価格 |
+| `change_rate_pct` | 小数 | % | 対前年変動率（L01_009）。**空欄**＝今年新しく選ばれた地点（前年の価格がない） |
+| `selection_status` | 整数 | ― | 選定状況（L01_010）：1 継続、2 標準地番号の変更、4 新設・選定替え |
+| `land_area_m2` | 整数 | ㎡ | 地積（L01_027） |
+| `current_use` | 文字列 | ― | 利用の現況（L01_028。住宅、店舗など。複数はカンマ区切り） |
+| `nearest_station` | 文字列 | ― | 最寄り駅名（L01_048） |
+| `station_distance_m` | 整数 | m | 最寄り駅までの道路距離（L01_050）。空欄＝記載なし |
+| `building_coverage_pct`・`floor_area_ratio_pct` | 整数 | % | 建蔽率・容積率の上限（L01_057・058） |
+| `price_per_m2_2020`・`price_per_m2_2015` | 整数 | 円／㎡ | 2020 年・2015 年の公示価格（L01_099・L01_094）。**空欄**＝その年は調査対象でない（原データの 0） |
+| `unit`・`source` | 文字列 | ― | 円／㎡・出典の識別名 |
+
+### F-1C `f1c/housing_price_index_small.csv`（1,302 行）
+
+出典：「不動産価格指数（住宅）」（国土交通省）を加工して作成。3 地域 × 2 系列 × 217 か月（2008 年 4 月〜2026 年 4 月）。
+
+| 列 | 型 | 単位 | 意味 |
+| --- | --- | --- | --- |
+| `month` | 文字列 | 年月 | YYYY-MM |
+| `region_code`・`region` | 文字列 | ― | `japan`（全国）、`south_kanto`（南関東圏）、`tokyo`（東京都） |
+| `adjustment_code`・`adjustment` | 文字列 | ― | `seasonally_adjusted`（季節調整）、`original`（原系列） |
+| `residential_total`・`residential_land`・`detached_house`・`condominium` | 小数 | 指数（2010 年平均 = 100） | 住宅総合・住宅地・戸建住宅・マンション（区分所有）。小数第 2 位に四捨五入 |
+| `..._samples` | 整数 | 件 | 指数の計算に使ったサンプル数 |
+| `base`・`source` | 文字列 | ― | 基準（2010年平均=100）・出典の識別名 |
 
 ### F-1C `f1c/housing_prices_small.csv`（教員が用意した場合だけ）
 

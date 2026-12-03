@@ -5,7 +5,7 @@
 | 種類 | ファイル名の終わり | 内容 |
 | --- | --- | --- |
 | 人工データ（Tiny Dataset） | `_tiny.csv` | 教材のために作った**仮定値**。実際の統計・物件・人物ではありません。Level 1・2 で使います |
-| 公開統計を加工したデータ（Small Dataset） | `_small.csv` | 政府の公開統計から必要な項目を取り出したもの。Level 3 で使います（なくても Level 1・2 は進められます） |
+| 公開統計を加工したデータ（Small Dataset） | `_small.csv` | 政府の公開統計・公的データから必要な項目を取り出したもの。Level 3 で使います（なくても Level 1・2 は進められます） |
 
 | フォルダ | ファイル | 行数 | 種類 |
 | --- | --- | ---: | --- |
@@ -14,7 +14,10 @@
 | `f1b/` | `work_options_tiny.csv` | 6 | 人工（勤務形態） |
 | `f1b/` | `household_scenarios_tiny.csv` | 25 | 人工（世帯の条件） |
 | `f1b/` | `household_expenses_small.csv` | 156 | 公開統計（家計調査） |
+| `f1b/` | `time_use_small.csv` | 112 | 公開統計（社会生活基本調査：夫・妻の生活時間） |
 | `f1c/` | `housing_options_tiny.csv` | 30 | 人工（住宅候補） |
+| `f1c/` | `land_price_points_small.csv` | 1,661 | 公的データ（地価公示：東京都の住宅地 1 ㎡の価格） |
+| `f1c/` | `housing_price_index_small.csv` | 1,302 | 公的データ（不動産価格指数：住宅価格の変化） |
 | `f1d/` | `family_members_tiny.csv` | 24 | 人工（12 家族 × 親子） |
 | `f1d/` | `transfer_scenarios_tiny.csv` | 32 | 人工（資金移転のシナリオ） |
 | `f1d/` | `household_assets_small.csv` | 39 | 公開統計（全国家計構造調査） |
@@ -36,3 +39,11 @@
 | `f1b/household_expenses_small.csv` | 総務省統計局「家計調査（家計収支編）2025年」 | 二人以上の世帯の世帯主の年齢階級別の支出を抜き出し、万円／月に換算 |
 | `f1d/household_assets_small.csv` | 総務省統計局「令和6年全国家計構造調査」 | 世帯主の年齢階級別の資産・負債を抜き出し、万円に換算 |
 | `f1d/learning_cost_small.csv` | 文部科学省「令和5年度子供の学習費調査」 | 学校種別の学習費を抜き出し、万円に換算 |
+| `f1b/time_use_small.csv` | 総務省統計局「令和3年社会生活基本調査」（2026年12月3日に利用） | 夫婦と子供の世帯の夫・妻の行動の種類別の平均時間を抜き出し（分／日のまま） |
+
+次の 2 つは国土交通省の公的データを加工しました（2026年12月3日に取得。出典と利用条件は `dataset_sources.md`）。
+
+| ファイル | 出典 | 加工内容 |
+| --- | --- | --- |
+| `f1c/land_price_points_small.csv` | 「国土数値情報（地価公示データ）」令和7年（国土交通省） | 東京都の住宅地の標準地を抜き出し（円／㎡のまま） |
+| `f1c/housing_price_index_small.csv` | 「不動産価格指数（住宅）」（国土交通省） | 全国・南関東圏・東京都の 2008 年 4 月以降の指数を抜き出し |

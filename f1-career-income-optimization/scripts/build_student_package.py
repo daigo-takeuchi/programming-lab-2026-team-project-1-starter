@@ -56,6 +56,11 @@ ALLOWLIST = [
     "data/f1b/household_expenses_small.csv",
     "data/f1d/household_assets_small.csv",
     "data/f1d/learning_cost_small.csv",
+    # Small Dataset（リアルデータ拡充 2026-12-03。再配布条件は data/real_data_manifest.json・data/dataset_sources.md で確認）
+    "data/f1b/time_use_small.csv",                 # e-Stat（政府標準利用規約 第2.0版）
+    "data/f1c/land_price_points_small.csv",        # 国土数値情報 地価公示（CC BY 4.0 / PDL1.0）
+    "data/f1c/housing_price_index_small.csv",      # 国土交通省ウェブサイト（PDL1.0。2008年3月以前の東京都の値は含めない）
+    # data/real_data_manifest.json は教材作成側の管理情報（前処理スクリプト名を含む）なので配布物に含めない
     # F-1C の取引価格データ（housing_prices_small.csv）は、再配布条件を確認するまで含めない
 ]
 FORBIDDEN_WORDS = ("/home/", "/mnt/", "C:\\Users", "solutions/", "reference_solutions", "student_mistakes",
