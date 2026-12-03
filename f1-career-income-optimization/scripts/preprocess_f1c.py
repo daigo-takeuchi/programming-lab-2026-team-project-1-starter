@@ -2,7 +2,7 @@
 
 **状態：実データで検証済み**（2026-12-03。教員が Web 画面から手動で取得した 1 都 3 県・2025 年第3〜4四半期の
 「中古マンション等」「土地建物」の CSV 8 個、計 35,818 行。結果は teacher_audit/f1/real_data_extension/
-final_f1_real_data_release_readiness_report.md）。
+final_f1_real_data_release_audit_report.md）。
 
 原データの取得（教員が手動で行う。teacher_audit/f1/real_data_extension/F1C_MANUAL_DATA_DOWNLOAD_GUIDE.md）:
   https://www.reinfolib.mlit.go.jp/realEstatePrices/ の「ダウンロード」ボタンで CSV を保存し、
@@ -16,7 +16,7 @@ final_f1_real_data_release_readiness_report.md）。
   - 「土地建物」のファイルに「宅地(土地)」（土地だけの取引）が含まれることがある → 種類で除く。
   - 「面積（㎡）」の意味は種類で違う：中古マンション等は住戸の面積、宅地(土地と建物)は**土地**の面積（建物の床面積は「延床面積（㎡）」）。
     → 混ぜずに `floor_area`（中古マンション等＝面積、土地と建物＝延床面積）と `land_area`（土地と建物だけ）に分ける。
-    （公式の項目定義のページは自動では読めなかった。教員が Web 画面の「制度と用語」で確認する）
+    （公式の「制度と用語」の項目の説明と照合済み、2026-12-03：専有部分の床面積・土地の実測／公簿面積・建物の延床面積）
   - 範囲・打ち切りの表記：面積「2,000㎡以上」、延床面積「10㎡未満」、最寄駅「30分～60分」「1H～1H30」「2H～」→ 数値にしない（空欄＋原文）。
 
 出力:
