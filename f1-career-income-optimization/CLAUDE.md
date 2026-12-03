@@ -14,7 +14,7 @@
 ## プロジェクトの目的
 
 プログラミング演習Ⅰ（AI 専門学校、留学生を含む Python 初学者）のチーム開発課題 F-1
-「キャリア・ライフイベント・世代間資源継承の意思決定と最適化」（Decision-Making and Optimization of Career Paths, Life Events, and Intergenerational Resource Transfer）の教材。v1.0（Phase 5 完了）。
+「キャリア・ライフイベント・世代間資源継承の意思決定と最適化」（Decision-Making and Optimization of Career Paths, Life Events, and Intergenerational Resource Transfer）の教材。v1.0（Phase 5 完了）→ v1.1（教育的表現の改訂）→ **v1.2（リアルデータ発展演習、2026-12-03 正式リリース、PR #17・merge `f50dee7`）**。現状は `docs/development_status.md` の「v1.2」の節。
 身近な社会的問題を題材に、リスト・辞書・for/if・関数・CSV・線形探索・二分探索・ソート・全探索・計算量を学ぶ。
 **経済学や金融の専門知識の習得が目的ではない。** 特定の進路・家族形態・住宅・相続方法を推奨しない。
 
@@ -97,7 +97,8 @@ Markdown・コメント・docstring・TODO・ヒント・文書・グラフの�
 - 学生が計算すべき集計値・累積値・探索結果を前処理で計算済みにしない。欠損値・秘匿値を 0 にしない。
 - 公開統計は出典と「加工して作成」の旨を記載（e-Stat は政府標準利用規約 第2.0版、CC BY 4.0 互換）。再配布条件が未確認のデータは配布物に入れない。
 - 公開統計の取得は `scripts/download_datasets.py`（e-Stat のファイルダウンロード、登録不要）→ `data/raw/`（Git 管理外）→ `preprocess_f1a/b/d.py`（Excel は `xlsx_reader.py`、標準ライブラリ）。
-  F-1C の不動産取引価格は Web 画面の操作でしか取れない（内部 URL を呼ばない）ため教員が手動取得し、`preprocess_f1c.py`（未検証）で変換する。
+  F-1C の不動産取引価格は Web 画面の操作でしか取れない（内部 URL を呼ばない）ため教員が手動取得し、`preprocess_f1c.py` で変換する（2026-12-03 に実データ 35,818 行で検証済み。Real-Small 2,000 件・Real-Extended 29,356 件。`--check` で原本からの再加工がバイト単位で一致、`validate_real_data.py --raw` で照合。原本は Git 管理外の `teacher_private/f1_real_data/raw/`）。
+  列の意味は不動産情報ライブラリ「制度と用語」と照合済み。外れ値は削除せず `price_outlier`、範囲の表記（2,000㎡以上など）は数値にしない。
 - 公開統計は男女計だけを使う（性別の区分を使わない）。年額の計算（月額 × 12 + 賞与）や純資産（資産 − 負債）は学生が行う。
 - 不動産取引価格データには家賃・通勤時間がない。実測値のように追加しない。F-1D は個人の追跡データを使わず、集計統計をパラメータにする。
 - e-Stat API・不動産情報ライブラリ API はユーザ登録・API キーが必要。**Claude が登録・キー発行をしない**（教員が行う）。
@@ -121,7 +122,9 @@ Markdown・コメント・docstring・TODO・ヒント・文書・グラフの�
 ## Git
 
 - 作業ブランチ：`feature/f1-integrated-starter`（main `c911693` から作成）。Phase 1：`fff67e5`、Phase 2・3：`e5bffc6`、Phase 4・5：v1.0。コミット・push は教員の指示があるときだけ。
-- v1.0 の検証：テスト 100 件、参照実装 128 件 [OK]、誤り 17 種類の検出。未実施・未検証：F-1C の実データと `preprocess_f1c.py`、Windows ネイティブ・Colab の実機、教員・学生の試行。
+- v1.0 の検証：テスト 100 件、参照実装 128 件 [OK]、誤り 17 種類の検出。v1.2 の検証：テスト 158 件 × 3 回、別冊 Notebook の参照実装による実行（エラー 0）。未実施・未検証：Windows ネイティブ・Colab の実機、教員・学生の試行。
+- v1.2 の配布：正式 ZIP `dist/v1.2/`（フル版、新規チーム用）と、v1.1 のチームに 8 ファイルを追加するだけのアドオン `dist/v1.2-addon/`（`scripts/build_addon_package.py`・`scripts/install_addon.py`）。
+  別冊 `F1_real_data_extension.ipynb` は `scripts/build_extension_notebook.py` から生成（ipynb を直接編集しない）。T015・T016 にはアドオンを PR で配布済み（2026-12-03）。
 - 承認なしに行わない：push、マージ、`reset --hard`、`git clean`、stash、履歴の書き換え、force push、ブランチの削除、リモート設定・公開範囲の変更。
 - Git 管理外：`solutions/`（教員用参照実装）、`dist/`、`data/raw/`、`data/interim/`、`results/`、仮想環境、秘密情報。
 - 親リポジトリの `.gitignore` は `*.log` と `textbook/**/*.py` を除外している。`textbook/` の教科書コードは再配布未確認のため追跡しない。
