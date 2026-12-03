@@ -62,6 +62,9 @@ SOURCES = [
      "url": "https://nlftp.mlit.go.jp/ksj/gml/codelist/AdminiBoundary_CD.xlsx",
      "survey": "国土数値情報 コードリスト", "agency": "国土交通省",
      "table": "行政区域コード（令和6年1月1日現在）"},
+    {"theme": "f1c", "file": "housing_land_survey_2023_rent_by_floor_area.xlsx", "stat_inf_id": "000040210078", "kind": 0,
+     "survey": "住宅・土地統計調査（令和5年）", "agency": "総務省統計局",
+     "table": "第130表 住宅の建て方(5区分)、延べ面積(6区分)別住宅の１か月当たり家賃(19区分)別民営借家(専用住宅)数及び１か月当たり家賃－全国、都道府県、市区"},
 ]
 
 

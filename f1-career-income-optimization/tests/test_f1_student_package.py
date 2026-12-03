@@ -36,6 +36,8 @@ EXPECTED_FILES = {
     # リアルデータ拡充（2026-12-03、v1.2 候補）で追加。既存の期待値は変更していない（追加のみ）
     "data/f1b/time_use_small.csv", "data/f1c/land_price_points_small.csv",
     "data/f1c/housing_price_index_small.csv",
+    # 追加改善（2026-12-03、v1.2 候補 2）で追加。既存の期待値は変更していない（追加のみ）
+    "F1_real_data_extension.ipynb", "data/f1c/rent_by_floor_area_small.csv",
 }
 LEGACY = {"career_model.py", "income_analysis.py", "optimization.py", "scenarios.py", "experiments.py",
           "presentation_charts.py", "starter.py"}

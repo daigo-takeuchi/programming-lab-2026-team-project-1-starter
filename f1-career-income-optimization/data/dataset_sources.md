@@ -20,6 +20,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `f1b/time_use_small.csv` | 社会生活基本調査（総務省統計局） | 第12-1表・第12-2表「共働きか否か，末子の年齢，行動の種類別総平均時間－週全体，子供がいる世帯の夫／妻（夫婦と子供の世帯）」（主要統計表） | 令和3年（2021） | https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032262877&fileKind=0 （夫）、https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032262878&fileKind=0 （妻） | 夫・妻の表を縦に並べ、主な行動の列（仕事・家事・介護・看護・育児など）を抜き出し。単位は原表のまま（分／日） |
 | `f1c/land_price_points_small.csv` | 国土数値情報（地価公示データ）（国土交通省） | L01-25_13（東京都、製品仕様書 第3.3版）。市区町村名は国土数値情報「行政区域コード」表 | 令和7年（2025）1 月 1 日 | https://nlftp.mlit.go.jp/ksj/gml/data/L01/L01-25/L01-25_13_GML.zip （データセットのページ：https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html ） | 用途区分「住宅地」の標準地 1,661 地点の主な属性を抜き出し。単位は原データのまま（円／㎡）。地番・座標は含めない |
+| `f1c/rent_by_floor_area_small.csv` | 住宅・土地統計調査（総務省統計局） | 第130表 住宅の建て方(5区分)、延べ面積(6区分)別住宅の１か月当たり家賃(19区分)別民営借家(専用住宅)数及び１か月当たり家賃－全国、都道府県、市区 | 令和5年（2023）10 月 1 日現在 | https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040210078&fileKind=0 | 全国・南関東 4 都県・東京都の区市・3 県の政令市を抜き出し、戸数・家賃不詳の戸数・平均家賃を残した（家賃の階級別の戸数は含めない） |
 | `f1c/housing_price_index_small.csv` | 不動産価格指数（住宅）（国土交通省） | 最新データ（令和8年11月30日公表） | 2008 年 4 月〜2026 年 4 月（月次） | https://www.mlit.go.jp/totikensangyo/content/001473668.xlsx （公表ページ：https://www.mlit.go.jp/totikensangyo/totikensangyo_tk5_000085.html ） | 全国・南関東圏・東京都の季節調整・原系列の指数とサンプル数を抜き出し、縦長の形式に |
 
 - 学生が行う計算（年額への変換、純資産、累積など）は、加工の段階では行っていません。
@@ -54,4 +55,4 @@
 | データ | 公式の取得先 | 状態 |
 | --- | --- | --- |
 | 不動産取引価格情報（国土交通省） | 不動産情報ライブラリ https://www.reinfolib.mlit.go.jp/realEstatePrices/ | 含まれていない。授業で用意された場合だけ `f1c/housing_prices_small.csv` がある（出典：国土交通省　不動産情報ライブラリ（https://www.reinfolib.mlit.go.jp/）を加工して作成） |
-| 住宅ローンの金利（住宅金融支援機構【フラット３５】など） | https://www.flat35.com/kinri/kinri_suii.html | 含まれていない（公開の形式が PDF で、再配布の条件を確認できなかった）。金利は自分たちで決めるシナリオの値として扱い、根拠を書く |
+| 住宅ローンの金利（住宅金融支援機構【フラット３５】など） | https://www.flat35.com/kinri/kinri_suii.html | 含まれていない（PDF のみ。同機構のサイトポリシーで、引用など著作権法上認められた場合を除き無断転載・改変ができない）。日本銀行の貸出約定平均金利には住宅ローン別の系列がない。金利は自分たちで決めるシナリオの値として扱い、公式の値を参考にした場合は出典（ページ名・URL・確認日）を書いて引用する |

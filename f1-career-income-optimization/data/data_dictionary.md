@@ -19,8 +19,9 @@ Notebook の Mini Dataset（第4〜7章）は、同じ意味の項目に同じ�
 | `f1b/household_expenses_small.csv` | 公開統計 | 156 | 8 | なし | 総務省統計局「家計調査（家計収支編）」2025 年（同上） | 二人以上の世帯を抜き出し、円 → 万円、縦長の形式 |
 | `f1d/household_assets_small.csv` | 公開統計 | 39 | 10 | なし | 総務省統計局「令和6年全国家計構造調査」（同上） | 主な資産・負債を抜き出し、千円 → 万円 |
 | `f1d/learning_cost_small.csv` | 公開統計 | 8 | 9 | 2 個（高等学校の学校給食費：調査対象外） | 文部科学省「令和5年度子供の学習費調査」（同上） | 学校種別の学習費を抜き出し、円 → 万円 |
-| `f1b/time_use_small.csv` | 公開統計 | 112 | 25 | なし | 総務省統計局「令和3年社会生活基本調査」（同上） | 第12-1・12-2表の夫・妻を縦に並べ、主な行動の列を抜き出し（単位は原表のまま 分／日） |
+| `f1b/time_use_small.csv` | 公開統計 | 112 | 25 | `schoolwork` 1 個（原表の「-」：該当数値なし） | 総務省統計局「令和3年社会生活基本調査」（同上） | 第12-1・12-2表の夫・妻を縦に並べ、主な行動の列を抜き出し（単位は原表のまま 分／日） |
 | `f1c/land_price_points_small.csv` | 公的データ | 1,661 | 17 | `change_rate_pct` 14 個（新設・選定替え）、`station_distance_m` 1 個、`price_per_m2_2020` 71 個・`price_per_m2_2015` 443 個（その年に調査対象でない） | 国土交通省「国土数値情報（地価公示データ）」令和7年・東京都（CC BY 4.0） | 住宅地の標準地を抜き出し、主な属性の列を選んだ（単位は原表のまま 円／㎡） |
+| `f1c/rent_by_floor_area_small.csv` | 公開統計 | 2,160 | 16 | 家賃の平均 208 個・戸数 195 個など（原表の「-」：該当なし・全戸が家賃不詳） | 総務省統計局「令和5年住宅・土地統計調査」（e-Stat 利用規約） | 第130表から全国・南関東 4 都県・東京都の区市・3 県の政令市を抜き出し（円／月のまま） |
 | `f1c/housing_price_index_small.csv` | 公的データ | 1,302 | 15 | なし | 国土交通省「不動産価格指数（住宅）」（公共データ利用規約 第1.0版） | 全国・南関東圏・東京都、2008 年 4 月以降の指数とサンプル数を縦長に |
 
 - 出典の詳しい情報（公式 URL・統計表名・取得日・利用条件・出典の書き方）は `dataset_sources.md` にあります。
@@ -42,6 +43,7 @@ f1d/household_assets_small.csv     all,総世帯,30歳未満,25.9,1.32,315.7,219
 f1d/learning_cost_small.csv        幼稚園,public,公立,18.4646,6.9362,1.5235,10.0049,2023年度,learning_cost_survey_2023
 f1b/time_use_small.csv             12-1,husband,夫,all,総数,総数,0,13418,466,74,94,46,378,2,25,2,20,18,634,490,316,37910,分／日（週全体平均・総平均時間）,2021,survey_time_use_2021
 f1c/land_price_points_small.csv    13101-000-001,2025,13101,千代田区,3960000,10,1,969,住宅,半蔵門,500,60,400,3160000,2430000,円／㎡,ksj_land_price_l01_2025
+f1c/rent_by_floor_area_small.csv   00000,全国,national,total,総数,0,総数,,,15639600,187700,64819,65496,戸・円／月（共益費・管理費を含まない）,2023,housing_land_survey_2023_table130
 f1c/housing_price_index_small.csv  2008-04,japan,全国,seasonally_adjusted,季節調整,108.41,12344,112.2,3497,110.24,5427,101.62,3420,2010年平均=100,mlit_residential_property_price_index
 ```
 
@@ -56,6 +58,7 @@ f1c/housing_price_index_small.csv  2008-04,japan,全国,seasonally_adjusted,季�
 | `learning_cost_small.csv` | 子供 1 人・1 年あたりの平均。在学年数や進学先は自分で仮定する |
 | `time_use_small.csv` | 夫婦と子供の世帯の夫・妻の**総平均時間**（その行動をしなかった人も含む）。実際に使った時間で、必要な時間ではない。分／日（週全体の平均）なので、時間／週にするには × 7 ÷ 60。2021 年調査（新型コロナウイルス感染症の影響がある時期） |
 | `land_price_points_small.csv` | 標準的な住宅地 1 ㎡の鑑定評価の価格（取引価格・販売価格ではない）。**建物の価格を含まない**。東京都の地点だけ |
+| `rent_by_floor_area_small.csv` | 民営借家（専用住宅）に**今住んでいる世帯**の家賃の平均（新しく借りるときの募集家賃ではない）。共益費・管理費を含まない。標本調査の推定値なので、戸数（`rental_units`）の少ない区分の平均は不安定 |
 | `housing_price_index_small.csv` | 指数（2010 年平均 = 100）で、価格そのものではない。地域・種類の平均の変化で、1 つの物件の変化ではない。最新の値は改定されることがある |
 
 ---
@@ -259,6 +262,23 @@ f1c/housing_price_index_small.csv  2008-04,japan,全国,seasonally_adjusted,季�
 | `residential_total`・`residential_land`・`detached_house`・`condominium` | 小数 | 指数（2010 年平均 = 100） | 住宅総合・住宅地・戸建住宅・マンション（区分所有）。小数第 2 位に四捨五入 |
 | `..._samples` | 整数 | 件 | 指数の計算に使ったサンプル数 |
 | `base`・`source` | 文字列 | ― | 基準（2010年平均=100）・出典の識別名 |
+
+### F-1C `f1c/rent_by_floor_area_small.csv`（2,160 行）
+
+出典：総務省統計局「令和5年住宅・土地統計調査」住宅及び世帯に関する基本集計 第130表（e-Stat）を加工して作成。
+民営借家（専用住宅）。60 地域 × 建て方 6 区分 × 延べ面積 6 階級＋総数。
+
+| 列 | 型 | 単位 | 意味 |
+| --- | --- | --- | --- |
+| `region_code`・`region` | 文字列 | ― | 地域コード（5 桁）・地域名 |
+| `region_level` | 文字列 | ― | `national` 全国、`prefecture` 都県、`major_city` 大都市（特別区部・政令市）、`ward` 東京都の区、`city` 東京都の市 |
+| `building_type_code`・`building_type` | 文字列 | ― | `total` 総数、`detached` 一戸建、`row_house` 長屋建、`apartment_wooden` 共同住宅（木造）、`apartment_non_wooden` 共同住宅（非木造）、`other` その他 |
+| `floor_area_code`・`floor_area_class` | 文字列 | ― | 延べ面積の階級（0 総数、1 29㎡以下 … 6 150㎡以上） |
+| `floor_area_min_m2`・`floor_area_max_m2` | 整数 | ㎡ | 階級の下限・上限（ない側は空欄） |
+| `rental_units` | 整数 | 戸 | 民営借家（専用住宅）の数（推定値。10 戸単位など丸めがある）。空欄＝原表の「-」 |
+| `rent_unknown_units` | 整数 | 戸 | 家賃が「不詳」の戸数 |
+| `avg_rent_yen_incl_zero`・`avg_rent_yen_excl_zero` | 整数 | 円／月 | 1 か月当たり家賃の平均（家賃 0 円を含む／含まない）。**空欄**＝該当なし、または全戸が家賃不詳。`excl_zero` だけ空欄＝全戸が家賃 0 円 |
+| `unit`・`survey_year`・`source` | ― | ― | 単位の説明・調査年（2023）・出典の識別名 |
 
 ### F-1C `f1c/housing_prices_small.csv`（教員が用意した場合だけ）
 

@@ -87,6 +87,7 @@ AIを活用する際には、生成されたコードを理解し、テストや
 | ファイル・フォルダ | 内容 |
 | --- | --- |
 | `F1_life_planning_starter.ipynb` | 演習の Notebook（第0〜9章） |
+| `F1_real_data_extension.ipynb` | リアルデータ発展演習（Level 3・任意の別冊）。上の Notebook に実装した関数の `def` だけを読み込んで使う |
 | `TASKS.md` | 課題の進め方・成果物・評価 |
 | `requirements.txt` | グラフ表示に使うライブラリ（任意） |
 | `data/` | CSV ファイル（`README.md`・`data_dictionary.md`・`dataset_sources.md` に説明と出典） |
@@ -201,7 +202,7 @@ Notebook を開き直したときは、第1章と第3章のセルを実行して
 | --- | --- | --- |
 | Mini Dataset | Notebook の中 | 手で確かめられる数件の人工データ |
 | Tiny Dataset | `data/*/..._tiny.csv`（6 ファイル） | 教材のために作った**人工データ（仮定値）**。境界条件を含む。Level 1・2 で使う |
-| Small Dataset | `data/*/..._small.csv`（7 ファイル） | **政府の公開統計・公的データを加工したデータ**（出典は `data/dataset_sources.md`）。Level 3 で使う |
+| Small Dataset | `data/*/..._small.csv`（8 ファイル） | **政府の公開統計・公的データを加工したデータ**（出典は `data/dataset_sources.md`）。Level 3 で使う |
 | Benchmark Dataset | ファイルなし | 第8章で、プログラムの中で作る大きな人工データ |
 
 - CSV は `data/` の中の、テーマごとのフォルダ（`f1a/`〜`f1d/`）に置きます。**フォルダの名前や場所を変えないでください。**

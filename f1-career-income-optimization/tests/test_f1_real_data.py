@@ -36,7 +36,7 @@ class TestRealDataFiles(unittest.TestCase):
         m = json.loads((PROJECT_DIR / "data" / "real_data_manifest.json").read_text(encoding="utf-8"))
         ids = [d["dataset_id"] for d in m["datasets"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(ids), 7)
+        self.assertEqual(len(ids), 8)          # v1.0 の 4 件 + v1.2 候補の 3 件 + 候補 2 の家賃 1 件
         for d in m["datasets"]:
             self.assertTrue((PROJECT_DIR / d["processed_path"]).exists(), d["processed_path"])
             self.assertEqual(len(d["processed_sha256"]), 64)
@@ -85,6 +85,19 @@ class TestNotebookConnection(unittest.TestCase):
             lines = [ln.strip() for ln in source(cells[0]).splitlines() if ln.strip()]
             self.assertTrue(all(ln.startswith("#") for ln in lines), t)
             self.assertGreaterEqual(sum("TODO" in ln for ln in lines), 3, t)
+
+    def test_extension_notebook_defines_no_student_function(self):
+        """別冊の発展演習 Notebook は学生実装課題の関数を定義しない（def の読み込みだけ。解答を含めない）"""
+        import re
+        task_names = set()
+        for c in self.cells:
+            if c["cell_type"] == "code" and "【学生実装課題" in source(c):
+                task_names.update(re.findall(r"^def (\w+)\(", source(c), re.M))
+        self.assertEqual(len(task_names), 28)
+        ext = json.loads((PROJECT_DIR / "F1_real_data_extension.ipynb").read_text(encoding="utf-8"))["cells"]
+        defined = {n for c in ext if c["cell_type"] == "code" for n in re.findall(r"^\s*def (\w+)\(", source(c), re.M)}
+        self.assertFalse(defined & task_names)
+        self.assertTrue(all(not c.get("outputs") for c in ext if c["cell_type"] == "code"))
 
     def test_student_tasks_unchanged(self):
         stubs = [c for c in self.cells if c["cell_type"] == "code" and "【学生実装課題" in source(c)]

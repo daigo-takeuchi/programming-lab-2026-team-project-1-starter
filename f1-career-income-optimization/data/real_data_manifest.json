@@ -90,7 +90,7 @@
    "row_count": 112,
    "column_count": 25,
    "preprocessing_script": "scripts/preprocess_f1b_time_use.py",
-   "preprocessing_version": "2026-12-03.1",
+   "preprocessing_version": "2026-12-03.2",
    "added_in": "v1.2-candidate",
    "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
    "limitations": "夫婦と子供の世帯の夫・妻の総平均時間（行動しなかった人を含む平均）。分／日（週全体平均）。実際に使った時間で、必要な時間ではない。2021年はコロナ禍の影響を受けた時期。(再掲) 行は is_regrouped=1。"
@@ -124,7 +124,7 @@
    "row_count": 1661,
    "column_count": 17,
    "preprocessing_script": "scripts/preprocess_f1c_land_price.py",
-   "preprocessing_version": "2026-12-03.1",
+   "preprocessing_version": "2026-12-03.2",
    "added_in": "v1.2-candidate",
    "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
    "limitations": "住宅地の標準地の1㎡当たりの鑑定評価による価格（取引価格・販売価格ではない。建物を含まない）。東京都のみ。座標・地番は含めない。"
@@ -153,10 +153,39 @@
    "row_count": 1302,
    "column_count": 15,
    "preprocessing_script": "scripts/preprocess_f1c_price_index.py",
-   "preprocessing_version": "2026-12-03.1",
+   "preprocessing_version": "2026-12-03.2",
    "added_in": "v1.2-candidate",
    "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
    "limitations": "2010年平均=100の指数（価格そのものではない）。全国・南関東圏・東京都のみ。最新の数か月は改定されることがある。東京都の2008年3月以前の値（第三者の出典表示が必要）は含めない。"
+  },
+  {
+   "dataset_id": "f1c_rent_by_floor_area_2023",
+   "research_route": "F-1C",
+   "source_agency": "総務省統計局",
+   "source_title": "令和5年住宅・土地統計調査 住宅及び世帯に関する基本集計 第130表 住宅の建て方(5区分)、延べ面積(6区分)別住宅の１か月当たり家賃(19区分)別民営借家(専用住宅)数及び１か月当たり家賃－全国、都道府県、市区",
+   "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040210078&fileKind=0",
+   "source_table_id": "e-Stat statInfId=000040210078",
+   "reference_period": "2023年10月1日現在",
+   "downloaded_at": "2026-12-03T15:47:08",
+   "license": "政府標準利用規約（第2.0版）準拠の e-Stat 利用規約（CC BY 4.0 互換）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "f1c/housing_land_survey_2023_rent_by_floor_area.xlsx",
+     "sha256": "9564ad5946d9e36c3dd0105f95ffdc0e8f58f9f6f99bdc24aeb03ee83aff73be",
+     "bytes": 4602301
+    }
+   ],
+   "raw_sha256": "9564ad5946d9e36c3dd0105f95ffdc0e8f58f9f6f99bdc24aeb03ee83aff73be",
+   "processed_path": "data/f1c/rent_by_floor_area_small.csv",
+   "processed_sha256": "63fec090898077ec3918efc5f47f1a45f44c256fe656eb338d69adf117eb0ec0",
+   "row_count": 2160,
+   "column_count": 16,
+   "preprocessing_script": "scripts/preprocess_f1c_rent.py",
+   "preprocessing_version": "2026-12-03.2",
+   "added_in": "v1.2-candidate-2",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "民営借家（専用住宅）の1か月当たり家賃の平均（共益費・管理費を含まない）。標本調査による推定値で、戸数の少ない区分の平均は不安定。現在の住人の家賃で、新しく借りる場合の募集家賃ではない。全国・南関東4都県・東京都の区市・3県の政令市のみ。"
   },
   {
    "dataset_id": "f1d_household_assets_2024",
@@ -227,7 +256,7 @@
    "source_title": "不動産情報ライブラリ 不動産取引価格情報",
    "source_url": "https://www.reinfolib.mlit.go.jp/realEstatePrices/",
    "license": "公共データ利用規約（第1.0版）（再配布可。出典・加工の旨の記載が必要）",
-   "reason": "公開されている取得手段は Web 画面の操作と API（利用申請・API キーが必要）だけ。Web 画面の内部の仕組みの解析は利用規約 第6条で禁止のため、スクリプトからは取得しない。教員が Web 画面で取得した CSV を scripts/preprocess_f1c.py で加工する。",
+   "reason": "公開されている取得手段は Web 画面（JavaScript）の「ダウンロード」ボタンと API（利用申請・API キーが必要）だけ。Web 画面の内部の仕組みをスクリプトから使うことは利用約款 第6条（リバースエンジニアリング等）に抵触するおそれがあるため、自動取得しない。教員が Web 画面で手動取得した CSV を scripts/preprocess_f1c.py で加工する（実データで未検証）。",
    "raw_sha256": null,
    "processed_sha256": null
   },
@@ -238,8 +267,8 @@
    "source_agency": "住宅金融支援機構",
    "source_title": "【フラット３５】借入金利の推移",
    "source_url": "https://www.flat35.com/kinri/kinri_suii.html",
-   "license": "未確認（同機構サイトの利用条件を確認していない）",
-   "reason": "公開形式が PDF のみで、再配布条件を確認できなかった。教材では金利を学生が決めるシナリオの値として扱う。",
+   "license": "再配布不可（同機構サイトポリシー「私的使用または引用等著作権法上認められた行為を除き、住宅金融支援機構に無断で転載等を行うことはできません」、無断改変不可。2026-12-03 確認）",
+   "reason": "【フラット３５】の金利は PDF のみで、サイトポリシーで無断転載・改変が禁止されているため収録しない。日本銀行の貸出約定平均金利には住宅ローン別の系列がない（住宅ローンは「長期」に含まれる一般の貸出金利）。教材では金利を学生が決めるシナリオの値として扱い、学生が出典を明記して引用する。",
    "raw_sha256": null,
    "processed_sha256": null
   }
