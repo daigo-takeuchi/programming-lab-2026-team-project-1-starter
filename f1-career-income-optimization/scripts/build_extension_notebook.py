@@ -67,7 +67,7 @@ md("""
 | 1 | 共通 | ― | 学生実装関数の読み込みと簡単な確認 |
 | 2 | F-1A | 賃金構造基本統計調査（2025） | `summarize_careers`、`find_payback_age` |
 | 3 | F-1B | 家計調査（2025）、社会生活基本調査（2021） | `generate_work_pairs`、`find_feasible_plans`、`rank_plans`、`annual_balance`、`free_hours` |
-| 4 | F-1C | 地価公示（2025）、不動産価格指数、住宅・土地統計調査（2023）、不動産取引価格（ある場合） | `sort_by_price`、`count_affordable`、`affordable_ids_binary`、`cumulative_rent`、`ownership_cost` |
+| 4 | F-1C | 地価公示（2025）、不動産取引価格（2025年第3〜4四半期、1都3県）、不動産価格指数、住宅・土地統計調査（2023） | `sort_by_price`、`count_affordable`、`affordable_ids_binary`、`cumulative_rent`、`ownership_cost` |
 | 5 | F-1D | 全国家計構造調査（2024）、子供の学習費調査（2023） | `generate_transfer_scenarios`、`find_feasible_transfers` |
 | 6 | 共通 | ― | データとモデルの限界、出典の書き方 |
 
@@ -87,9 +87,11 @@ md("""
 code('''
 # 【教員提供コード】共通の設定（標準ライブラリだけで動く。グラフは matplotlib がある場合だけ）
 import ast
+import builtins
 import csv
 import json
 import math
+import random
 import statistics
 import time
 from pathlib import Path
@@ -156,11 +158,11 @@ price_index_small = load_csv(DATA / "f1c/housing_price_index_small.csv",
 rent_small = load_csv(DATA / "f1c/rent_by_floor_area_small.csv",
                       ["rental_units", "rent_unknown_units", "avg_rent_yen_incl_zero", "avg_rent_yen_excl_zero",
                        "floor_area_min_m2", "floor_area_max_m2", "survey_year"])
-transactions_path = DATA / "f1c/housing_prices_small.csv"     # 不動産取引価格（授業で用意された場合だけある）
-transactions = load_csv(transactions_path, ["trade_year", "trade_quarter", "building_year", "area_is_censored",
-                                            "duplicate_count", "price_outlier", "price_per_m2_yen"],
-                        ["price", "area_m2", "total_floor_area_m2", "station_minutes"]) \\
-    if transactions_path.exists() else []
+TX_INT = ["trade_year", "trade_quarter", "building_year", "land_area_is_censored", "duplicate_count", "price_outlier",
+          "price_per_floor_m2_yen", "station_minutes"]
+TX_FLOAT = ["price", "floor_area", "land_area"]
+transactions = load_csv(DATA / "f1c/housing_prices_small.csv", TX_INT, TX_FLOAT)          # 不動産取引価格 Real-Small
+transactions_ext = load_csv(DATA / "f1c/housing_prices_extended.csv", TX_INT, TX_FLOAT)   # Real-Extended（性能の比較用）
 assets_small = load_csv(DATA / "f1d/household_assets_small.csv", ["survey_year"],
                         ["head_mean_age", "household_size", "financial_assets", "financial_liabilities",
                          "housing_land_assets"])
@@ -168,8 +170,9 @@ learning_small = load_csv(DATA / "f1d/learning_cost_small.csv", [],
                           ["total_cost", "school_education_cost", "school_lunch_cost", "out_of_school_cost"])
 for name, rows in [("賃金", salary_small), ("家計支出", expense_small), ("生活時間", time_use_small),
                    ("地価公示", land_small), ("価格指数", price_index_small), ("家賃", rent_small),
-                   ("不動産取引価格", transactions), ("資産", assets_small), ("学習費", learning_small)]:
-    print(f"{name:<8} {len(rows):>5} 行" + ("（未収録：授業で用意された場合だけ）" if name == "不動産取引価格" and not rows else ""))
+                   ("取引価格", transactions), ("取引価格（拡張）", transactions_ext), ("資産", assets_small),
+                   ("学習費", learning_small)]:
+    print(f"{name:<8} {len(rows):>5} 行")
 ''')
 
 md(f"""
@@ -180,6 +183,9 @@ md(f"""
 - Notebook 全体は実行しません（データの読み込みや出力のセルは実行されない）。読み込むのは下の一覧にある 28 個の関数の定義だけです。
 - 同じ名前の関数が複数のセルにあるときは、**下にあるセルの定義**を使います（Notebook を上から実行したときと同じ）。
 - 関数の中で `raise NotImplementedError` が残っているものは「未実装」として読み込みません。その関数を使う実験は飛ばします。
+- 関数の中で、この Notebook にない名前（自作の補助関数・定数・`import` したモジュールなど）や、読み込めない関数を使っているときは、理由を表示して読み込みません。必要な定義を 1.3 のセルに貼り付けてください。
+- 文法の誤り（SyntaxError）があるセルは読めません。どのセルの何行目かを表示します。
+- **注意**：これは安全のための仕組み（サンドボックス）ではありません。読み込んだ関数は、呼び出すとこの環境で実行されます。自分たちのチームの Notebook だけを読み込んでください。
 - 基本課題の Notebook の名前や場所を変えた場合は、`STUDENT_NOTEBOOK` を書き換えます。
 - 別の方法：基本課題の Notebook を使わず、1.3 のセルに自分たちの関数を貼り付けてもかまいません（そちらが優先されます）。
 """)
@@ -190,36 +196,92 @@ STUDENT_FUNCTIONS = {STUDENT_FUNCTIONS!r}
 
 
 def load_student_functions(path, names=STUDENT_FUNCTIONS):
-    """path の Notebook から、names にある関数の def だけを読み込む。戻り値：(関数の辞書, 状態の辞書)"""
+    """path の Notebook から、names にある関数の def だけを読み込む。戻り値：(関数の辞書, 状態の辞書)
+
+    注意：これは安全のための仕組み（サンドボックス）ではありません。読み込んだ関数を呼ぶと、その中身がこの環境で実行されます。
+    自分たちのチームの Notebook だけを読み込んでください。
+    """
     path = Path(path)
     status = dict.fromkeys(names, "見つからない")
     if not path.exists():
         print(f"[注意] {{path}} がありません。STUDENT_NOTEBOOK を確認するか、1.3 のセルに関数を貼り付けてください。")
         return {{}}, status
-    nb = json.loads(path.read_text(encoding="utf-8"))
-    found = {{}}
-    for cell in nb.get("cells", []):
-        if cell.get("cell_type") != "code":
-            continue
+    try:
+        nb = json.loads(path.read_text(encoding="utf-8"))
+        cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        print(f"[注意] {{path}} を Notebook として読めません（{{type(e).__name__}}）。Jupyter で開けるか確かめてください。")
+        return {{}}, status
+    found, broken = {{}}, []
+    for number, cell in enumerate(cells, start=1):
         src = "".join(cell["source"]) if isinstance(cell["source"], list) else cell["source"]
+        # %matplotlib・!pip などの Jupyter の特別な行は Python の文法ではないので、空行にして読む（行番号は変えない）
+        src = "\\n".join("" if ln.lstrip().startswith(("%", "!")) else ln for ln in src.splitlines())
         try:
             tree = ast.parse(src)
-        except SyntaxError:
-            continue                                   # %matplotlib などの特別な行を含むセルは読まない
+        except SyntaxError as e:
+            broken.append(f"コードのセル {{number}} 個目の {{e.lineno}} 行目（{{e.msg}}）")
+            continue
         for node in tree.body:
             if isinstance(node, ast.FunctionDef) and node.name in names:
-                found[node.name] = node                # 下のセルの定義で上書き
-    namespace = {{"HOURS_PER_WEEK": HOURS_PER_WEEK, "math": math}}
+                found[node.name] = node                # 下のセルの定義で上書き（上から実行したときと同じ）
+    if broken:
+        status.update({{n: "見つからない（文法の誤りがあるセルの中かもしれない）" for n in names}})
+    namespace = {{"HOURS_PER_WEEK": HOURS_PER_WEEK, "math": math}}    # 基本課題の Notebook と同じ共通の定数・モジュール
     for name, node in found.items():
-        defaults = node.args.defaults + [d for d in node.args.kw_defaults if d is not None]
-        if node.decorator_list or not all(isinstance(d, ast.Constant) for d in defaults):
-            status[name] = "読み込まない（デコレータ、または定数以外の既定値がある）"
+        if node.decorator_list:
+            status[name] = "読み込まない（デコレーター @... が付いている）"
+            continue
+        try:                                           # 既定値は数・文字列・None・タプルなどの値だけ（式は実行しない）
+            for d in node.args.defaults + [d for d in node.args.kw_defaults if d is not None]:
+                ast.literal_eval(d)
+        except (ValueError, TypeError, SyntaxError):
+            status[name] = "読み込まない（引数の既定値に変数・関数の呼び出しがある。数・文字列・None にする）"
             continue
         if any(isinstance(n, ast.Raise) and "NotImplementedError" in ast.unparse(n) for n in ast.walk(node)):
             status[name] = "未実装"
             continue
+        for a in ast.walk(node):                       # 型注釈は使わない（読み込みのときに評価せず、名前の確認にも含めない）
+            if isinstance(a, ast.arg):
+                a.annotation = None
+            elif isinstance(a, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                a.returns = None
+            elif isinstance(a, ast.AnnAssign):
+                a.annotation = ast.Constant(None)
+        status[name] = "定義あり"
+    defined = {{n for n in names if status[n] == "定義あり"}}
+    known = set(dir(builtins)) | set(namespace) | defined
+    for name in sorted(defined):                       # 関数の中で使う名前が、ここで全部そろうかを確かめる
+        node = found[name]
+        local = {{a.arg for a in ast.walk(node) if isinstance(a, ast.arg)}}
+        local |= {{n.id for n in ast.walk(node) if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load)}}
+        local |= {{(al.asname or al.name).split(".")[0] for n in ast.walk(node)
+                  if isinstance(n, (ast.Import, ast.ImportFrom)) for al in n.names}}
+        local |= {{n.name for n in ast.walk(node) if isinstance(n, (ast.FunctionDef, ast.ClassDef))}}
+        used = {{n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}}
+        missing = sorted(used - local - known)
+        if missing:
+            others = [m for m in missing if m in names]
+            helpers = [m for m in missing if m not in names]
+            why = [f"使っている関数 {{', '.join(others)}} が未実装・読み込めない"] if others else []
+            why += [f"この Notebook にない名前 {{', '.join(helpers)}}（自作の補助関数・定数・import）"] if helpers else []
+            status[name] = "読み込まない（" + "／".join(why) + "。1.3 に必要な定義を貼り付ける）"
+    changed = True
+    while changed:                                     # 読み込まない関数を使う関数も読み込まない
+        changed = False
+        for name in sorted(n for n in names if status[n] == "定義あり"):
+            bad = sorted(n.id for n in ast.walk(found[name]) if isinstance(n, ast.Name) and n.id in names
+                         and n.id != name and status[n.id] != "定義あり")
+            if bad:
+                status[name] = f"読み込まない（使っている関数 {{', '.join(bad)}} が読み込めない）"
+                changed = True
+    for name in sorted(n for n in names if status[n] == "定義あり"):
+        node = found[name]
         exec(compile(ast.Module(body=[node], type_ignores=[]), f"<{{path.name}}:{{name}}>", "exec"), namespace)
         status[name] = "読み込み済み"
+    if broken:
+        print("[注意] 文法の誤り（SyntaxError）があって読めなかったセル：" + "、".join(broken))
+        print("       基本課題の Notebook でそのセルを直して保存してから、このセルをもう一度実行してください。")
     functions = {{n: namespace[n] for n in names if status[n] == "読み込み済み"}}
     return functions, status
 
@@ -250,7 +312,8 @@ def ready(*names):
     """names の関数がすべて使えるとき True。足りなければ理由を表示して False（その実験は飛ばす）"""
     missing = [n for n in names if not callable(globals().get(n))]
     if missing:
-        print(f"[未実装] {', '.join(missing)} が使えないため、この実験は飛ばします。基本課題で実装すると実行できます。")
+        print(f"[未実装] {', '.join(missing)} が使えないため、この実験は飛ばします。"
+              "基本課題で実装すると実行できます（読み込めない理由は 1.2 の一覧を見てください）。")
         return False
     return True
 
@@ -583,7 +646,7 @@ md("""
 | 地価公示（`land_small`） | 東京都の住宅地 1,661 地点 | 土地 1 ㎡の鑑定評価の価格（**建物を含まない**。取引価格ではない） | 探索・並べ替え（4.1） |
 | 不動産価格指数（`price_index_small`） | 全国・南関東圏・東京都の月次指数 | 2010 年平均 = 100 の変化の割合（価格そのものではない） | 価値の変化のシナリオ（4.4） |
 | 住宅・土地統計調査（`rent_small`） | 民営借家の延べ面積別の家賃 | 今住んでいる世帯の家賃の平均（共益費・管理費を含まない。募集家賃ではない） | 賃貸の費用（4.3） |
-| 不動産取引価格（`transactions`） | 不動産情報ライブラリ | 実際の取引の総額 | **授業で用意された場合だけ**（4.2） |
+| 不動産取引価格（`transactions`・`transactions_ext`） | 1 都 3 県の中古マンション等・土地と建物（2025 年第3〜4四半期） | **過去に実際に取引された**総額（現在の売出価格・将来の予測ではない） | 探索・地域と種類の比較・規模による性能の比較（4.2）、購入価格の仮定（4.4） |
 | 住宅ローン金利 | **収録していない**（再配布の条件のため） | ― | 自分たちで決めるシナリオの値（4.4） |
 
 ### 4.1 地価公示で予算内の地点を探す（課題5〜7 の関数）
@@ -615,27 +678,138 @@ if land_options and ready("sort_by_price", "count_affordable", "affordable_ids_b
 ''')
 
 md("""
-### 4.2 不動産取引価格（授業で用意された場合だけ）
+### 4.2 不動産取引価格で予算内の取引を探す（課題5〜7 の関数）
 
-`data/f1c/housing_prices_small.csv` がある場合は、実際の取引価格（総額、万円）で同じ探索を行います。
-`price_outlier = 1` の行（㎡単価が極端な取引）を含めるかどうかはチームで決めて書きます。面積が「2000㎡以上」などの行は面積が空欄です。
+`transactions`（Real-Small、2,000 件）と `transactions_ext`（Real-Extended、約 2.9 万件）は、国土交通省「不動産情報ライブラリ」の
+不動産取引価格情報（東京都・神奈川県・埼玉県・千葉県、2025 年第3〜4四半期、中古マンション等と土地と建物）を加工したものです。
+Real-Small は Real-Extended から、都県 × 種類 × 四半期の割合を保って無作為に選んだもの（シード固定）です。
+
+| 列 | 意味 | 注意 |
+| --- | --- | --- |
+| `price` | 取引価格の総額（万円） | **過去に実際に取引された価格**。現在の売出価格でも、将来の価格の予測でもない |
+| `floor_area` | 床面積（㎡） | 中古マンション等＝住戸の面積、土地と建物＝建物の延床面積（`floor_area_basis`）。**種類で意味が違う** |
+| `land_area` | 土地の面積（㎡） | 土地と建物だけ。中古マンション等は空欄。「2,000㎡以上」は空欄（`land_area_is_censored` = 1） |
+| `station_minutes` | 最寄駅までの時間（分） | **通勤時間ではない**。30 分以上は範囲（`station_minutes_raw`。例「30分～60分」）で、数値は空欄 |
+| `price_outlier` | 1 ＝ 床面積 1 ㎡あたりの価格が種類ごとの上下 0.5％ | 削除していない。含めるかどうかはチームで決めて理由を書く |
+| `duplicate_count` | 全列が同じ行の数 | 別の取引か重複かは分からない |
+
+- 取引の事情等（競売・関係者間の取引など）がある取引と、住宅以外の利用目的の取引は除いてあります（`data/data_dictionary.md`）。
+- このデータで分かるのは「この予算で、過去にどんな取引があったか」です。**「将来この家を買えるか」の予測ではありません。**
+  将来の購入の可能性は、4.4 の長期の家計のモデルで、金利などの仮定を置いて考えます。
+- 家賃・通勤時間・ローン金利は含まれていません。実測値のように作り足さないでください。
 """)
 code('''
-# 【教員提供コード】F-1C：不動産取引価格（ある場合だけ）
+# 【教員提供コード】F-1C：不動産取引価格の分布と、地域・種類の比較（Real-Small、中央値）
+TYPE_LABEL = {"condo": "中古マンション等", "house_with_land": "土地と建物"}
+PREFS = ["東京都", "神奈川県", "埼玉県", "千葉県"]
 if not transactions:
-    print("不動産取引価格のデータはありません（教員が不動産情報ライブラリから取得した場合だけ配布されます）。4.1 の地価公示で進めます。")
+    print("不動産取引価格のデータ（data/f1c/housing_prices_small.csv）がありません。4.1 の地価公示で進めます。")
 else:
-    types = sorted({r["property_type"] for r in transactions})
-    print("種類:", types)
-    for t in types:
-        describe([r["price"] for r in transactions if r["property_type"] == t], t, "万円")
-    trade_options = [{"housing_id": r["record_id"], "purchase_price": r["price"]} for r in transactions
-                     if r["price_outlier"] != 1]
-    if ready("sort_by_price", "count_affordable"):
-        ts = sort_by_price(trade_options)
-        for budget in (3000, 5000, 8000):
-            print(f"予算 {budget} 万円以下の取引：{count_affordable([o['purchase_price'] for o in ts], budget)} 件")
+    print(f"Real-Small {len(transactions)} 件、Real-Extended {len(transactions_ext)} 件")
+    print("都県      種類              件数   価格（万円）  床面積（㎡）  床 1 ㎡あたり（円）")
+    for pref in PREFS:
+        for tcode, label in TYPE_LABEL.items():
+            rows = [r for r in transactions if r["prefecture"] == pref and r["property_type_code"] == tcode]
+            if rows:
+                print(f"{pref:<6} {label:<10} {len(rows):>6} {statistics.median(r['price'] for r in rows):>12,.0f}"
+                      f" {statistics.median(r['floor_area'] for r in rows):>12,.0f}"
+                      f" {statistics.median(r['price_per_floor_m2_yen'] for r in rows):>18,.0f}")
+    if HAS_PLT:
+        plt.figure(figsize=(6.5, 3.5))
+        for tcode in TYPE_LABEL:
+            plt.hist([r["price"] for r in transactions if r["property_type_code"] == tcode and r["price"] <= 20000],
+                     bins=50, alpha=0.6, label=tcode)
+        plt.xlabel("transaction price (10k yen, up to 20,000)"); plt.ylabel("records"); plt.legend()
+        plt.title("Real estate transactions 2025Q3-Q4 (MLIT, processed)"); plt.show()
 ''')
+code('''
+# 【教員提供コード】F-1C：取引価格 → 課題5〜7 の入力に変換し、線形探索と二分探索の結果を比べる
+TX_PREFECTURE = "東京都"          # 東京都・神奈川県・埼玉県・千葉県、または None（すべて）
+TX_TYPE = "condo"                 # condo（中古マンション等）・house_with_land（土地と建物）、または None（両方）
+INCLUDE_OUTLIERS = False          # price_outlier = 1 の行を含めるか（チームで決めて理由を書く）
+
+
+def to_options(rows, prefecture=None, type_code=None, include_outliers=False):
+    """取引のリスト → 課題5〜7 の入力（housing_id・purchase_price を持つ新しい辞書）。元のリストは変えない"""
+    return [{"housing_id": r["record_id"], "purchase_price": r["price"], "floor_area": r["floor_area"],
+             "station_minutes": r["station_minutes"], "municipality": r["municipality"]}
+            for r in rows
+            if (prefecture is None or r["prefecture"] == prefecture)
+            and (type_code is None or r["property_type_code"] == type_code)
+            and (include_outliers or r["price_outlier"] != 1)]
+
+
+tx_options = to_options(transactions, TX_PREFECTURE, TX_TYPE, INCLUDE_OUTLIERS)
+print(f"候補 {len(tx_options)} 件（{TX_PREFECTURE or 'すべての都県'}、{TX_TYPE or '両方の種類'}、"
+      f"外れ値を{'含む' if INCLUDE_OUTLIERS else '除く'}）")
+if tx_options and ready("sort_by_price", "count_affordable", "affordable_ids_binary"):
+    t0 = time.perf_counter()
+    tx_sorted = sort_by_price(tx_options)
+    print(f"sort_by_price：{len(tx_sorted)} 件 {time.perf_counter() - t0:.3f} 秒")
+    tx_prices = [o["purchase_price"] for o in tx_sorted]
+    print("価格の並びが sorted() と同じ:", tx_prices == sorted(o["purchase_price"] for o in tx_options))
+    for budget in (3000, 5000, 8000):
+        linear = sorted(o["housing_id"] for o in tx_options if o["purchase_price"] <= budget)
+        binary = sorted(affordable_ids_binary(tx_sorted, budget))
+        k = count_affordable(tx_prices, budget)
+        near = sum(1 for o in tx_sorted[:k] if o["station_minutes"] is not None and o["station_minutes"] <= 10)
+        print(f"予算 {budget:>5} 万円以下：{k:>4} 件（線形探索と一致: {linear == binary}）、うち駅まで 10 分以内 {near} 件")
+''')
+code('''
+# 【教員提供コード】F-1C：同じ予算で、地域・種類ごとに何件の取引があったかを比べる（sort_by_price・count_affordable）
+REGION_BUDGET = 5000              # 万円（シナリオの値）
+if transactions and ready("sort_by_price", "count_affordable"):
+    print(f"予算 {REGION_BUDGET} 万円以下の取引の件数と割合（Real-Small、外れ値を除く）")
+    for pref in PREFS:
+        parts = []
+        for tcode, label in TYPE_LABEL.items():
+            prices = [o["purchase_price"] for o in sort_by_price(to_options(transactions, pref, tcode))]
+            k = count_affordable(prices, REGION_BUDGET) if prices else 0
+            parts.append(f"{label} {k:>4} / {len(prices):<4}（{k / len(prices):.0%}）" if prices else f"{label} ―")
+        print(f"  {pref:<5} " + "   ".join(parts))
+''')
+code('''
+# 【教員提供コード】F-1C：データの規模を変えて、並べ替えと探索の時間を比べる（Real-Extended）
+SORT_LIMIT = 2.0                  # 秒。sort_by_price の 1 回がこれを超えたら、それより大きい規模では測らない
+SIZES = [250, 500, 1000, 2000, 4000, 8000, 16000]
+N_BUDGETS = 200                   # 予算を変えて探す回数
+SCALE = []
+if transactions_ext and ready("sort_by_price", "count_affordable"):
+    pool = to_options(transactions_ext, include_outliers=True)
+    rng = random.Random(0)        # シード固定：毎回同じ順番・同じ予算
+    rng.shuffle(pool)
+    budgets = [rng.randint(500, 20000) for _ in range(N_BUDGETS)]
+    print(f"     N  sort_by_price   sorted()   線形探索×{N_BUDGETS}  二分探索×{N_BUDGETS}  件数が一致")
+    measure_student = True
+    for n in [m for m in SIZES if m < len(pool)] + [len(pool)]:
+        sub = pool[:n]
+        t_student = None
+        if measure_student:
+            t0 = time.perf_counter(); sort_by_price(sub); t_student = time.perf_counter() - t0
+            measure_student = t_student <= SORT_LIMIT
+        t0 = time.perf_counter(); prices = sorted(o["purchase_price"] for o in sub); t_builtin = time.perf_counter() - t0
+        t0 = time.perf_counter(); lin = [sum(1 for p in prices if p <= b) for b in budgets]; t_lin = time.perf_counter() - t0
+        t0 = time.perf_counter(); bins = [count_affordable(prices, b) for b in budgets]; t_bin = time.perf_counter() - t0
+        SCALE.append({"n": n, "student_sort": t_student, "sorted": t_builtin, "linear": t_lin, "binary": t_bin})
+        shown = "（省略）" if t_student is None else f"{t_student:.4f} 秒"
+        print(f"{n:>6}  {shown:>13}  {t_builtin:.4f} 秒  {t_lin:.4f} 秒  {t_bin:.4f} 秒  {lin == bins}")
+    print(f"sort_by_price は 1 回が {SORT_LIMIT} 秒を超えたら、それより大きい N では測っていません（省略）。")
+    if HAS_PLT and SCALE:
+        plt.figure(figsize=(6, 3.5))
+        for key in ("student_sort", "sorted", "linear", "binary"):
+            pts = [(s["n"], s[key]) for s in SCALE if s[key]]
+            plt.loglog([p[0] for p in pts], [p[1] for p in pts], marker="o", label=key)
+        plt.xlabel("N (records)"); plt.ylabel("seconds"); plt.legend(); plt.title("Scaling on real transactions"); plt.show()
+''')
+md(f"""
+{THINK}
+
+1. 同じ予算でも、都県・種類によって取引の件数の割合が違います。床面積や駅までの時間の違いも合わせて、何が言えて何が言えないかを書いてください。
+2. `INCLUDE_OUTLIERS` を変えると、予算内の件数や中央値はどう変わりましたか。どちらを選ぶか、理由を書いてください。
+3. N を 2 倍にしたとき、`sort_by_price`・`sorted()`・線形探索・二分探索の時間はおよそ何倍になりましたか。計算量（O(N²)・O(N log N)・O(N)・O(log N)）と合っていますか。
+4. 「予算 5,000 万円以下の取引が過去に X 件あった」ことと、「自分たちが将来 5,000 万円の住宅を買える」ことは、何が違いますか。4.4 の長期の家計のモデルとどうつなげますか。
+5. Real-Small の中央値を Real-Extended で計算し直し、どのくらい違うかを確かめてください（抽出による誤差）。
+""")
 
 md("""
 ### 4.3 家賃の統計から賃貸の費用を作る（課題2）
@@ -671,7 +845,7 @@ if monthly_rent_man is not None and ready("cumulative_rent"):
 md("""
 ### 4.4 購入と賃貸の長期比較：価格の変化と金利のシナリオ
 
-- 購入価格：取引価格のデータがあれば中央値、なければ「地価公示の土地代の中央値 ＋ `BUILDING_COST`（建物の費用、**シナリオの値**）」。
+- 購入価格：4.2 で選んだ都県・種類（`TX_PREFECTURE`・`TX_TYPE`）の**過去の取引価格の中央値**を、購入するときの価格の**仮定**として使う（データがなければ「地価公示の土地代の中央値 ＋ `BUILDING_COST`（建物の費用、**シナリオの値**）」）。将来の価格の予測ではない。
 - 価値の変化：**土地**の部分は不動産価格指数（住宅地）の年平均の変化率から、低い・中央・高いのシナリオを作る（過去の変化が続くとは限らない）。
   **建物**の部分は `BUILDING_LIFE` 年で価値が 0 になるまで毎年同じ額ずつ減ると仮定する（シナリオの値。税法上の耐用年数は建物が使える年数そのものではない）。
 - 金利：**シナリオの値**（`INTEREST_RATES`）。元利均等返済の利息の合計は下の教員提供の関数で計算します（基本課題の `ownership_cost` はローンを考えない）。
@@ -721,9 +895,10 @@ if HAS_PLT and idx:
         plt.plot([int(y) for y in a], list(a.values()), label=reg)
     plt.ylabel("index (2010 = 100)"); plt.title(f"Residential property price index: {INDEX_SERIES}"); plt.legend(); plt.show()
 
-if transactions:
-    base_price = statistics.median(r["price"] for r in transactions if r["price_outlier"] != 1)
-    price_note = "取引価格の中央値"
+tx_selected = [o["purchase_price"] for o in to_options(transactions, TX_PREFECTURE, TX_TYPE)] if transactions else []
+if tx_selected:
+    base_price = statistics.median(tx_selected)
+    price_note = f"過去の取引価格の中央値（{TX_PREFECTURE or 'すべての都県'}、{TX_TYPE or '両方の種類'}、外れ値を除く）"
 elif land_options:
     base_price = statistics.median(o["purchase_price"] for o in land_options) + BUILDING_COST
     price_note = f"地価公示の土地代の中央値（{LAND_AREA} ㎡）＋ 建物 {BUILDING_COST}（仮定）"
@@ -752,11 +927,12 @@ if base_price and monthly_rent_man is not None and ready("ownership_cost", "cumu
 md(f"""
 {THINK}
 
-1. 地価公示（土地だけ・鑑定評価）、取引価格（ある場合）、価格指数（変化の割合）は、それぞれ何を表し、何を表しませんか。
-2. 金利・価格の変化・期間のうち、比較の結論を最も大きく変えたのはどれですか。結論が変わる境目を調べてください。
-3. 家賃は「今住んでいる世帯の平均」です。新しく借りる場合とどう違う可能性がありますか。
-4. 利息を期間で均等に割り振る近似の誤差を、自分たちで月ごとの残高を計算して確かめてください（発展）。
-5. このモデルに入っていない費用（固定資産税、修繕積立金、仲介手数料、家賃の更新料・値上がりなど）を 1 つ選び、入れると結論が変わるかを調べてください。
+1. 地価公示（土地だけ・鑑定評価）、取引価格（過去の取引）、価格指数（変化の割合）は、それぞれ何を表し、何を表しませんか。
+2. `TX_PREFECTURE`・`TX_TYPE` を変えて購入価格の仮定を変えると、比較の結論はどう変わりますか。
+3. 金利・価格の変化・期間のうち、比較の結論を最も大きく変えたのはどれですか。結論が変わる境目を調べてください。
+4. 家賃は「今住んでいる世帯の平均」です。新しく借りる場合とどう違う可能性がありますか。
+5. 利息を期間で均等に割り振る近似の誤差を、自分たちで月ごとの残高を計算して確かめてください（発展）。
+6. このモデルに入っていない費用（固定資産税、修繕積立金、仲介手数料、家賃の更新料・値上がりなど）を 1 つ選び、入れると結論が変わるかを調べてください。
 """)
 
 # ======================================================================
@@ -808,7 +984,7 @@ md("""
 | 地価公示 | 土地 1 ㎡の鑑定評価。建物・取引の事情を含まない。東京都のみ |
 | 不動産価格指数 | 変化の割合。1 つの物件の価格の変化ではない。最新月は改定される |
 | 住宅・土地統計調査 | 今住んでいる世帯の家賃の平均。募集家賃ではない。戸数の少ない区分は不安定 |
-| 不動産取引価格 | 取引の事情（親族間など）を含むことがある。面積の打ち切り（2000㎡以上など） |
+| 不動産取引価格 | アンケートの回答に基づく過去の取引（全取引ではない。現在の売出価格・将来の予測ではない）。取引の事情等がある取引・住宅以外の利用目的は除いた。面積の意味が種類で違う。駅までの時間は通勤時間ではない。1 都 3 県・2025 年第3〜4四半期だけ |
 | 全国家計構造調査・子供の学習費調査 | 平均値。別々の世帯の平均で親子のデータではない |
 | 住宅ローン金利 | 収録していない。シナリオの値 |
 

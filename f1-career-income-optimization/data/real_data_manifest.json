@@ -244,22 +244,137 @@
    "added_in": "v1.0",
    "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
    "limitations": "幼稚園〜高等学校のみ（専門学校・大学の学費を含まない）。子供1人当たりの年間平均。"
+  },
+  {
+   "dataset_id": "f1c_reinfolib_transactions_small",
+   "research_route": "F-1C",
+   "source_agency": "国土交通省",
+   "source_title": "不動産情報ライブラリ 不動産取引価格情報（中古マンション等、宅地(土地と建物)）",
+   "source_url": "https://www.reinfolib.mlit.go.jp/realEstatePrices/",
+   "source_table_id": "不動産取引価格情報 CSV（東京都・神奈川県・埼玉県・千葉県）",
+   "reference_period": "取引時期 2025年第3四半期～第4四半期",
+   "downloaded_at": "2026-12-03T16:36:28",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0。複製・加工・再配布・商用利用可。出典「国土交通省　不動産情報ライブラリ」と、加工した旨の記載が必要。加工した情報を国が作成したかのように示さない。2026-12-03 確認）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "transactions/Chiba Prefecture_20253_20254_中古マンション.csv",
+     "sha256": "84d84660226f8285c3fd3c07e48298e13a6f602d3143559c71c875b549ab9bd7",
+     "bytes": 271985
+    },
+    {
+     "file": "transactions/Chiba Prefecture_20253_20254_土地建物.csv",
+     "sha256": "b93f343eddcfd7f11022685e26559f0134c0667b2bd6b9da870a0e684d1a245c",
+     "bytes": 794439
+    },
+    {
+     "file": "transactions/Kanagawa Prefecture_20253_20254_中古マンション.csv",
+     "sha256": "1d75e4cceeffbce1546c9fe995f2a1fca3c18fd4e8c9e335c6f57e4d5c11b3b9",
+     "bytes": 747152
+    },
+    {
+     "file": "transactions/Kanagawa Prefecture_20253_20254_土地建物.csv",
+     "sha256": "4475d95275b9f257cacb40d6d9f2458ed673032ce8793db4bc04b9ff7a672849",
+     "bytes": 971556
+    },
+    {
+     "file": "transactions/Saitama Prefecture_20253_20254_中古マンション.csv",
+     "sha256": "c0ec4bfe5832418abb6c0df98cc3de313e0ef150c917b1058c485f66e13b094a",
+     "bytes": 300499
+    },
+    {
+     "file": "transactions/Saitama Prefecture_20253_20254_土地建物.csv",
+     "sha256": "d60fc1b3d58e2d91d8e121f0eda69d50e79eb721512c85c82689139ab4f3acfe",
+     "bytes": 872866
+    },
+    {
+     "file": "transactions/Tokyo_20253_20254_中古マンション.csv",
+     "sha256": "75d98f6d5c497ff6a0a34848271e2b0c43299f6f787ea6b2845deb2cc56a57fd",
+     "bytes": 1580014
+    },
+    {
+     "file": "transactions/Tokyo_20253_20254_土地建物.csv",
+     "sha256": "6ad4a121623374be12712842cc68f048ac1c7d7e04470a811593f7812611482d",
+     "bytes": 1757521
+    }
+   ],
+   "raw_sha256": "84d84660226f8285c3fd3c07e48298e13a6f602d3143559c71c875b549ab9bd7",
+   "processed_path": "data/f1c/housing_prices_small.csv",
+   "processed_sha256": "347fd432c9f13bccdc8b01bcbd33be2d5252250323e4a43f6d8c0ae29915bff9",
+   "row_count": 2000,
+   "column_count": 26,
+   "preprocessing_script": "scripts/preprocess_f1c.py",
+   "preprocessing_version": "2026-12-03.3",
+   "added_in": "v1.2",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "アンケートの回答を個別の物件が特定できないよう加工した過去の取引の価格（現在の売出価格・将来の価格ではない。全取引を網羅しない）。取引の事情等（競売・関係者間など）と住宅以外の利用目的の取引を除いた。面積の意味は種類で違う（floor_area は中古マンション等＝面積、土地と建物＝延床面積）。最寄駅の距離（分）は通勤時間ではない。家賃・ローン金利は含まない。"
+  },
+  {
+   "dataset_id": "f1c_reinfolib_transactions_extended",
+   "research_route": "F-1C",
+   "source_agency": "国土交通省",
+   "source_title": "不動産情報ライブラリ 不動産取引価格情報（中古マンション等、宅地(土地と建物)）",
+   "source_url": "https://www.reinfolib.mlit.go.jp/realEstatePrices/",
+   "source_table_id": "不動産取引価格情報 CSV（東京都・神奈川県・埼玉県・千葉県）",
+   "reference_period": "取引時期 2025年第3四半期～第4四半期",
+   "downloaded_at": "2026-12-03T16:36:28",
+   "license": "公共データ利用規約（第1.0版）（PDL1.0。複製・加工・再配布・商用利用可。出典「国土交通省　不動産情報ライブラリ」と、加工した旨の記載が必要。加工した情報を国が作成したかのように示さない。2026-12-03 確認）",
+   "redistribution_allowed": true,
+   "raw_files": [
+    {
+     "file": "transactions/Chiba Prefecture_20253_20254_中古マンション.csv",
+     "sha256": "84d84660226f8285c3fd3c07e48298e13a6f602d3143559c71c875b549ab9bd7",
+     "bytes": 271985
+    },
+    {
+     "file": "transactions/Chiba Prefecture_20253_20254_土地建物.csv",
+     "sha256": "b93f343eddcfd7f11022685e26559f0134c0667b2bd6b9da870a0e684d1a245c",
+     "bytes": 794439
+    },
+    {
+     "file": "transactions/Kanagawa Prefecture_20253_20254_中古マンション.csv",
+     "sha256": "1d75e4cceeffbce1546c9fe995f2a1fca3c18fd4e8c9e335c6f57e4d5c11b3b9",
+     "bytes": 747152
+    },
+    {
+     "file": "transactions/Kanagawa Prefecture_20253_20254_土地建物.csv",
+     "sha256": "4475d95275b9f257cacb40d6d9f2458ed673032ce8793db4bc04b9ff7a672849",
+     "bytes": 971556
+    },
+    {
+     "file": "transactions/Saitama Prefecture_20253_20254_中古マンション.csv",
+     "sha256": "c0ec4bfe5832418abb6c0df98cc3de313e0ef150c917b1058c485f66e13b094a",
+     "bytes": 300499
+    },
+    {
+     "file": "transactions/Saitama Prefecture_20253_20254_土地建物.csv",
+     "sha256": "d60fc1b3d58e2d91d8e121f0eda69d50e79eb721512c85c82689139ab4f3acfe",
+     "bytes": 872866
+    },
+    {
+     "file": "transactions/Tokyo_20253_20254_中古マンション.csv",
+     "sha256": "75d98f6d5c497ff6a0a34848271e2b0c43299f6f787ea6b2845deb2cc56a57fd",
+     "bytes": 1580014
+    },
+    {
+     "file": "transactions/Tokyo_20253_20254_土地建物.csv",
+     "sha256": "6ad4a121623374be12712842cc68f048ac1c7d7e04470a811593f7812611482d",
+     "bytes": 1757521
+    }
+   ],
+   "raw_sha256": "84d84660226f8285c3fd3c07e48298e13a6f602d3143559c71c875b549ab9bd7",
+   "processed_path": "data/f1c/housing_prices_extended.csv",
+   "processed_sha256": "3afa7cf63024f7e257f198076eebaf8700537d91a8db3a0f55a811788ae98983",
+   "row_count": 29356,
+   "column_count": 26,
+   "preprocessing_script": "scripts/preprocess_f1c.py",
+   "preprocessing_version": "2026-12-03.3",
+   "added_in": "v1.2",
+   "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
+   "limitations": "アンケートの回答を個別の物件が特定できないよう加工した過去の取引の価格（現在の売出価格・将来の価格ではない。全取引を網羅しない）。取引の事情等（競売・関係者間など）と住宅以外の利用目的の取引を除いた。面積の意味は種類で違う（floor_area は中古マンション等＝面積、土地と建物＝延床面積）。最寄駅の距離（分）は通勤時間ではない。家賃・ローン金利は含まない。"
   }
  ],
  "not_acquired": [
-  {
-   "dataset_id": "f1c_reinfolib_transaction_prices",
-   "research_route": "F-1C",
-   "processed_path": "data/f1c/housing_prices_small.csv",
-   "status": "not_acquired",
-   "source_agency": "国土交通省",
-   "source_title": "不動産情報ライブラリ 不動産取引価格情報",
-   "source_url": "https://www.reinfolib.mlit.go.jp/realEstatePrices/",
-   "license": "公共データ利用規約（第1.0版）（再配布可。出典・加工の旨の記載が必要）",
-   "reason": "公開されている取得手段は Web 画面（JavaScript）の「ダウンロード」ボタンと API（利用申請・API キーが必要）だけ。Web 画面の内部の仕組みをスクリプトから使うことは利用約款 第6条（リバースエンジニアリング等）に抵触するおそれがあるため、自動取得しない。教員が Web 画面で手動取得した CSV を scripts/preprocess_f1c.py で加工する（実データで未検証）。",
-   "raw_sha256": null,
-   "processed_sha256": null
-  },
   {
    "dataset_id": "f1c_mortgage_rates",
    "research_route": "F-1C",

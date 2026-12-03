@@ -36,7 +36,7 @@ class TestRealDataFiles(unittest.TestCase):
         m = json.loads((PROJECT_DIR / "data" / "real_data_manifest.json").read_text(encoding="utf-8"))
         ids = [d["dataset_id"] for d in m["datasets"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(ids), 8)          # v1.0 の 4 件 + v1.2 候補の 3 件 + 候補 2 の家賃 1 件
+        self.assertEqual(len(ids), 10)         # v1.0 の 4 件 + v1.2 候補の 3 件 + 候補 2 の家賃 1 件 + 不動産取引価格 2 件
         for d in m["datasets"]:
             self.assertTrue((PROJECT_DIR / d["processed_path"]).exists(), d["processed_path"])
             self.assertEqual(len(d["processed_sha256"]), 64)
@@ -45,7 +45,14 @@ class TestRealDataFiles(unittest.TestCase):
         for d in m["not_acquired"]:
             self.assertIsNone(d["processed_sha256"])
             self.assertIsNone(d["raw_sha256"])
-        self.assertFalse((PROJECT_DIR / "data" / "f1c" / "housing_prices_small.csv").exists())
+        tx = {d["dataset_id"]: d for d in m["datasets"] if d["dataset_id"].startswith("f1c_reinfolib_transactions")}
+        self.assertEqual(set(tx), {"f1c_reinfolib_transactions_small", "f1c_reinfolib_transactions_extended"})
+        for d in tx.values():                  # 教員が手動で取得した原本 8 ファイル（SHA-256 つき）から作った
+            self.assertEqual(d["added_in"], "v1.2")
+            self.assertEqual(len(d["raw_files"]), 8)
+            self.assertTrue(all(len(f["sha256"]) == 64 for f in d["raw_files"]))
+            self.assertIn("不動産情報ライブラリ", d["license"])
+        self.assertNotIn("f1c_reinfolib_transaction_prices", [d["dataset_id"] for d in m["not_acquired"]])
 
     def test_existing_small_datasets_unchanged(self):
         """v1.0・v1.1 の Small Dataset（e-Stat 由来 4 ファイル）は変更していない（manifest の v1.0 の SHA-256 と一致）"""
@@ -116,8 +123,10 @@ class TestNotebookConnection(unittest.TestCase):
             if c.cell_type == "code":
                 for o in c.get("outputs", []):
                     out.append(o.get("text", "") if o.get("output_type") == "stream"
-                               else "".join(o.get("data", {}).get("text/plain", "")))
-        text = "\n".join(out)
+                               else "".join(o.get("data", {}).get("text/plain", "")) + "\n")
+        # 1 回の print が複数の stream 出力に分かれることがある（ipykernel の送信のタイミング）。
+        # "\n" でつなぐと行の途中に改行が入るので、stream はそのままつなぐ（Jupyter の表示と同じ）
+        text = "".join(out)
         self.assertIn("f1b/time_use_small.csv: 112 行", text)
         self.assertIn("f1c/land_price_points_small.csv: 1661 行", text)
         self.assertIn("f1c/housing_price_index_small.csv: 1302 行", text)

@@ -19,6 +19,8 @@
 | `f1c/` | `land_price_points_small.csv` | 1,661 | 公的データ（地価公示：東京都の住宅地 1 ㎡の価格） |
 | `f1c/` | `housing_price_index_small.csv` | 1,302 | 公的データ（不動産価格指数：住宅価格の変化） |
 | `f1c/` | `rent_by_floor_area_small.csv` | 2,160 | 公開統計（住宅・土地統計調査：延べ面積別の家賃） |
+| `f1c/` | `housing_prices_small.csv` | 2,000 | 公的データ（不動産取引価格：1 都 3 県・2025 年第3〜4四半期の過去の取引。Real-Small） |
+| `f1c/` | `housing_prices_extended.csv` | 29,356 | 同上（Real-Extended。データの規模による性能の比較用） |
 | `f1d/` | `family_members_tiny.csv` | 24 | 人工（12 家族 × 親子） |
 | `f1d/` | `transfer_scenarios_tiny.csv` | 32 | 人工（資金移転のシナリオ） |
 | `f1d/` | `household_assets_small.csv` | 39 | 公開統計（全国家計構造調査） |
@@ -27,7 +29,7 @@
 - 各ファイルの行数・列数・列の意味・単位・入力例・欠損・限界は `data_dictionary.md`、公開統計の出典と利用条件は `dataset_sources.md` を見てください。
 - 公開統計の平均値は、特定の人や家族の将来を予測するものではありません。
 - 公開統計の CSV の空欄は「統計がない・秘匿・該当なし」を表します。0 ではありません。
-- F-1C の実際の不動産取引価格（`f1c/housing_prices_small.csv`）は、授業で用意された場合だけあります。
+- F-1C の不動産取引価格（`f1c/housing_prices_small.csv`・`f1c/housing_prices_extended.csv`）は**過去に実際に取引された価格**です。現在の売出価格や将来の価格ではありません。家賃・通勤時間は含まれません。
 
 ## 公開統計の出典（Small Dataset）
 

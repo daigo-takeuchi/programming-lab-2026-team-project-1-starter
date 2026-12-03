@@ -1,7 +1,7 @@
 """【教員用】学生配布用のフォルダと ZIP を作る
 
 - **許可リスト方式**：下の ALLOWLIST に書いたファイルだけをコピーする。それ以外（旧教材の .py・notebooks・旧 README、
-  solutions/（参照実装・誤りの例）、教員用スクリプト、テスト、docs、原データ data/raw/、F-1C の取引価格データ、
+  solutions/（参照実装・誤りの例）、教員用スクリプト、テスト、docs、原データ data/raw/・取引価格の原本と全件、
   仮想環境、キャッシュ、チェックポイントなど）は、何もしなくても含まれない。
 - シンボリックリンクや、プロジェクトの外を指すパスはコピーしない（エラーにする）。
 - Notebook は配布用のコピーで、実行結果・実行カウント・教員用のメタデータを消す（教員用の Notebook は変更しない）。
@@ -64,7 +64,10 @@ ALLOWLIST = [
     "data/f1c/housing_price_index_small.csv",      # 国土交通省ウェブサイト（PDL1.0。2008年3月以前の東京都の値は含めない）
     "data/f1c/rent_by_floor_area_small.csv",       # e-Stat 住宅・土地統計調査 令和5年 第130表（政府標準利用規約 第2.0版）
     # data/real_data_manifest.json は教材作成側の管理情報（前処理スクリプト名を含む）なので配布物に含めない
-    # F-1C の取引価格データ（housing_prices_small.csv）は、再配布条件を確認するまで含めない
+    # 不動産取引価格（v1.2。教員が手動で取得した原本から scripts/preprocess_f1c.py で作成。公共データ利用規約 第1.0版、
+    # 2026-12-03 に再配布・加工・出典の条件を確認。原本と全件（teacher_private）は含めない）
+    "data/f1c/housing_prices_small.csv",           # Real-Small（2,000 行、層別無作為抽出）
+    "data/f1c/housing_prices_extended.csv",        # Real-Extended（29,356 行、学生用の規則に合う全行）
 ]
 FORBIDDEN_WORDS = ("/home/", "/mnt/", "C:\\Users", "solutions/", "reference_solutions", "student_mistakes",
                    "build_notebook", "run_reference_check", "c1-web-attack-detection")

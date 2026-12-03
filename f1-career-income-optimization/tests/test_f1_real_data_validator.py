@@ -125,24 +125,36 @@ class ValidatorRejectsBadData(unittest.TestCase):
         self.edit("f1b/time_use_small.csv", 0, "sleep", "500")
         self.assert_rejected("processed_sha256 が一致")
 
-    def test_transaction_prices_checked_when_present(self):
-        path = self.base / "data" / "f1c" / "housing_prices_small.csv"
-        cols = ["record_id", "property_type", "prefecture", "municipality_code", "municipality", "district",
-                "nearest_station", "station_minutes", "station_minutes_raw", "price", "area_m2", "area_is_censored",
-                "total_floor_area_m2", "floor_plan", "building_year", "structure", "trade_year", "trade_quarter",
-                "price_per_m2_yen", "price_outlier", "duplicate_count", "source"]
-        row = dict.fromkeys(cols, "")
-        row.update(record_id="T000001", property_type="中古マンション等", price="-10", area_m2="50",
-                   area_is_censored="0", trade_year="2024", trade_quarter="5", price_per_m2_yen="1",
-                   duplicate_count="1", source="reinfolib_transaction_price")
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, cols, lineterminator="\n")
-            w.writeheader()
-            w.writerow(row)
+    def test_transaction_negative_price_and_bad_quarter(self):
+        self.edit("f1c/housing_prices_small.csv", 0, "price", "-10")
+        self.edit("f1c/housing_prices_small.csv", 1, "trade_quarter", "5")
         code, out = run_validator(self.base)
         self.assertEqual(code, 1)
-        self.assertIn("housing_prices_small.csv：price が範囲内", out)
-        self.assertIn("housing_prices_small.csv：trade_quarter が範囲内", out)
+        self.assertIn("[NG] data/f1c/housing_prices_small.csv：price が範囲内", out)
+        self.assertIn("[NG] data/f1c/housing_prices_small.csv：trade_quarter が範囲内", out)
+
+    def test_transaction_condo_with_land_area(self):
+        """中古マンション等に土地の面積を作ったら失敗する（面積の意味を混ぜない）"""
+        with open(self.base / "data" / "f1c" / "housing_prices_extended.csv", encoding="utf-8") as f:
+            idx = next(i for i, r in enumerate(csv.DictReader(f)) if r["property_type_code"] == "condo")
+        self.edit("f1c/housing_prices_extended.csv", idx, "land_area", "60")
+        self.assert_rejected("housing_prices_extended.csv：中古マンション等は floor_area＝面積（住戸）")
+
+    def test_transaction_unit_price_mismatch(self):
+        self.edit("f1c/housing_prices_extended.csv", 3, "price_per_floor_m2_yen", "1")
+        self.assert_rejected("housing_prices_extended.csv：price_per_floor_m2_yen ＝ price")
+
+    def test_transaction_small_not_subset_of_extended(self):
+        self.edit("f1c/housing_prices_small.csv", 0, "district", "存在しない町")
+        self.assert_rejected("Small の全行が Extended に同じ内容で含まれる")
+
+    def test_transaction_station_range_text_unknown(self):
+        self.edit("f1c/housing_prices_small.csv", 0, "station_minutes_raw", "約45分")
+        self.assert_rejected("housing_prices_small.csv：station_minutes_raw の値")
+
+    def test_transaction_file_missing(self):
+        (self.base / "data" / "f1c" / "housing_prices_extended.csv").unlink()
+        self.assert_rejected("data/f1c/housing_prices_extended.csv がある")
 
 
 if __name__ == "__main__":

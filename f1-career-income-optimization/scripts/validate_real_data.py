@@ -12,7 +12,8 @@
 - 加工済み CSV：存在、読み込み、列名、行数、数値の型（有限の値。nan・inf を認めない）、変数ごとの値の範囲
   （価格・指数は正、時間は 0 以上かつ 1 日 1,440 分以下、負債・資産は 0 以上、変動率は負も認めるなど、定義に合わせる）、
   空欄（0 に置き換えていない）、秘匿・不詳の扱い、区分の値、単位、キーの重複、年月の形式と範囲。
-- 不動産取引価格（data/f1c/housing_prices_small.csv）は、教員が取得して加工した場合だけ検証する。
+- 不動産取引価格（data/f1c/housing_prices_small.csv・housing_prices_extended.csv）：列・範囲・面積の意味（種類ごと）・
+  Small が Extended の部分集合であること。--raw では原本の行数・学生用の規則の件数との一致と、前処理の再現性。
 - manifest：processed_sha256・行数・列数が実際のファイルと一致する。取得していないデータに SHA-256 を書かない。
 - --raw：原データの SHA-256 が download_log.csv と一致し、原表の代表値が加工済み CSV と一致する。
   前処理スクリプトを一時ディレクトリで実行し直し、同じ SHA-256 になることを確かめる（再現性）。
@@ -43,6 +44,21 @@ sys.path.insert(0, str(SCRIPTS))
 
 PREPROCESS_VERSION = "2026-12-03.2"
 
+TRANSACTION_RAW_FILES = [f"transactions/{p}_20253_20254_{k}.csv"
+                         for p in ("Chiba Prefecture", "Kanagawa Prefecture", "Saitama Prefecture", "Tokyo")
+                         for k in ("中古マンション", "土地建物")]
+_TX_COMMON = {
+    "research_route": "F-1C", "source_agency": "国土交通省",
+    "source_title": "不動産情報ライブラリ 不動産取引価格情報（中古マンション等、宅地(土地と建物)）",
+    "source_url": "https://www.reinfolib.mlit.go.jp/realEstatePrices/",
+    "source_table_id": "不動産取引価格情報 CSV（東京都・神奈川県・埼玉県・千葉県）",
+    "reference_period": "取引時期 2025年第3四半期～第4四半期",
+    "raw_files": TRANSACTION_RAW_FILES, "downloaded_at": "2026-12-03T16:36:28",
+    "license": "公共データ利用規約（第1.0版）（PDL1.0。複製・加工・再配布・商用利用可。出典「国土交通省　不動産情報ライブラリ」と、加工した旨の記載が必要。加工した情報を国が作成したかのように示さない。2026-12-03 確認）",
+    "redistribution_allowed": True, "preprocessing_script": "scripts/preprocess_f1c.py", "added_in": "v1.2", "preprocessing_version": "2026-12-03.3",
+    "limitations": "アンケートの回答を個別の物件が特定できないよう加工した過去の取引の価格（現在の売出価格・将来の価格ではない。全取引を網羅しない）。"
+                   "取引の事情等（競売・関係者間など）と住宅以外の利用目的の取引を除いた。面積の意味は種類で違う（floor_area は中古マンション等＝面積、"
+                   "土地と建物＝延床面積）。最寄駅の距離（分）は通勤時間ではない。家賃・ローン金利は含まない。"}
 DATASETS = [
     {"dataset_id": "f1a_wage_census_2025", "research_route": "F-1A", "processed_path": "data/f1a/salary_by_age_small.csv",
      "source_agency": "厚生労働省", "source_title": "令和7年賃金構造基本統計調査 一般労働者 産業大分類：学歴、年齢階級別きまって支給する現金給与額、所定内給与額及び年間賞与その他特別給与額（産業計）",
@@ -111,15 +127,11 @@ DATASETS = [
      "license": "政府標準利用規約（第2.0版）準拠の e-Stat 利用規約（CC BY 4.0 互換）", "redistribution_allowed": True,
      "preprocessing_script": "scripts/preprocess_f1d.py", "added_in": "v1.0",
      "limitations": "幼稚園〜高等学校のみ（専門学校・大学の学費を含まない）。子供1人当たりの年間平均。"},
+    {"dataset_id": "f1c_reinfolib_transactions_small", "processed_path": "data/f1c/housing_prices_small.csv", **_TX_COMMON},
+    {"dataset_id": "f1c_reinfolib_transactions_extended", "processed_path": "data/f1c/housing_prices_extended.csv",
+     **_TX_COMMON},
 ]
 NOT_ACQUIRED = [
-    {"dataset_id": "f1c_reinfolib_transaction_prices", "research_route": "F-1C",
-     "processed_path": "data/f1c/housing_prices_small.csv", "status": "not_acquired",
-     "source_agency": "国土交通省", "source_title": "不動産情報ライブラリ 不動産取引価格情報",
-     "source_url": "https://www.reinfolib.mlit.go.jp/realEstatePrices/",
-     "license": "公共データ利用規約（第1.0版）（再配布可。出典・加工の旨の記載が必要）",
-     "reason": "公開されている取得手段は Web 画面（JavaScript）の「ダウンロード」ボタンと API（利用申請・API キーが必要）だけ。Web 画面の内部の仕組みをスクリプトから使うことは利用約款 第6条（リバースエンジニアリング等）に抵触するおそれがあるため、自動取得しない。教員が Web 画面で手動取得した CSV を scripts/preprocess_f1c.py で加工する（実データで未検証）。",
-     "raw_sha256": None, "processed_sha256": None},
     {"dataset_id": "f1c_mortgage_rates", "research_route": "F-1C", "status": "not_acquired",
      "source_agency": "住宅金融支援機構", "source_title": "【フラット３５】借入金利の推移",
      "source_url": "https://www.flat35.com/kinri/kinri_suii.html",
@@ -196,17 +208,30 @@ SPEC = {
         "rows": 8, "ranges": {c: (0, None, True) for c in ("total_cost", "school_education_cost", "school_lunch_cost",
                                                            "out_of_school_cost")}},
 }
-# 教員が取得・加工した場合だけ検証する（未取得なら何もしない）
-TRANSACTIONS = "data/f1c/housing_prices_small.csv"
+# 不動産取引価格（v1.2。Small は Extended から層別無作為抽出）
+TRANSACTIONS_SMALL = "data/f1c/housing_prices_small.csv"
+TRANSACTIONS_EXTENDED = "data/f1c/housing_prices_extended.csv"
+TRANSACTION_COLUMNS = [
+    "record_id", "property_type", "property_type_code", "prefecture", "municipality_code", "municipality", "district",
+    "nearest_station", "station_minutes", "station_minutes_raw", "price", "floor_area", "floor_area_basis",
+    "land_area", "land_area_is_censored", "floor_plan", "building_year", "structure", "renovation", "period",
+    "trade_year", "trade_quarter", "price_per_floor_m2_yen", "price_outlier", "duplicate_count", "source"]
 TRANSACTION_SPEC = {
-    "number": ["price", "trade_year", "trade_quarter"],
+    "number": ["price", "floor_area", "trade_year", "trade_quarter", "price_per_floor_m2_yen", "duplicate_count"],
     "int_or_blank": ["trade_year", "trade_quarter", "building_year", "price_outlier", "duplicate_count",
-                     "area_is_censored", "price_per_m2_yen"],
-    "ranges": {"price": (0, None, False), "area_m2": (0, None, False), "total_floor_area_m2": (0, None, False),
+                     "land_area_is_censored", "price_per_floor_m2_yen", "station_minutes"],
+    "ranges": {"price": (0, None, False), "floor_area": (0, 5000, False), "land_area": (0, 100000, False),
                "station_minutes": (0, 600, True), "trade_quarter": (1, 4, True), "trade_year": (2005, 2030, True),
-               "building_year": (1868, 2030, True), "price_per_m2_yen": (0, None, False), "duplicate_count": (1, None, True)},
-    "key": ["record_id"], "enum": {"area_is_censored": {"0", "1"}, "price_outlier": {"0", "1", ""}},
+               "building_year": (1868, 2030, True), "price_per_floor_m2_yen": (0, None, False),
+               "duplicate_count": (1, None, True)},
+    "key": ["record_id"],
+    "enum": {"property_type": {"中古マンション等", "宅地(土地と建物)"}, "property_type_code": {"condo", "house_with_land"},
+             "floor_area_basis": {"面積（住戸）", "延床面積"}, "land_area_is_censored": {"0", "1", ""},
+             "price_outlier": {"0", "1"}, "source": {"reinfolib_transaction_price"},
+             "station_minutes_raw": {"", "30分～60分", "1H～1H30", "1H30～2H", "2H～"}},
 }
+TRANSACTION_ROWS = {TRANSACTIONS_SMALL: 2000, TRANSACTIONS_EXTENDED: 29356}
+
 
 def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -281,11 +306,17 @@ def validate_processed(rep):
     for rel, spec in SPEC.items():
         if rep.check((BASE / rel).exists(), f"{rel} がある"):
             check_table(rep, rel, spec)
-    if (BASE / TRANSACTIONS).exists():
-        _, tr = check_table(rep, TRANSACTIONS, TRANSACTION_SPEC)
-        rep.check(all((r["area_m2"] == "") == (r["area_is_censored"] == "1") for r in tr),
-                  "transactions：面積が空欄の行だけ area_is_censored = 1")
-        rep.check({r["source"] for r in tr} == {"reinfolib_transaction_price"}, "transactions：出典の識別名")
+    tables = {}
+    for rel in (TRANSACTIONS_SMALL, TRANSACTIONS_EXTENDED):
+        if rep.check((BASE / rel).exists(), f"{rel} がある"):
+            header, rows = check_table(rep, rel, {**TRANSACTION_SPEC, "rows": TRANSACTION_ROWS[rel]})
+            rep.check(header == TRANSACTION_COLUMNS, f"{rel}：列名と順序")
+            tables[rel] = rows
+            validate_transactions(rep, rel, rows)
+    if len(tables) == 2:
+        ext = {tuple(r.items()) for r in tables[TRANSACTIONS_EXTENDED]}
+        rep.check(all(tuple(r.items()) in ext for r in tables[TRANSACTIONS_SMALL]),
+                  "transactions：Small の全行が Extended に同じ内容で含まれる（record_id も同じ）")
     # 個別の意味の検証
     _, tu = read_rows("data/f1b/time_use_small.csv")
     combos = {(r["spouse_code"], r["work_status_code"]) for r in tu}
@@ -341,6 +372,29 @@ def validate_processed(rep):
                   for r in rent), "rent：延べ面積の階級の下限 < 上限")
 
 
+def validate_transactions(rep, rel, rows):
+    """不動産取引価格の意味の検証（面積の意味・単位・時期の形式・計算した列）"""
+    name = Path(rel).name
+    condo = [r for r in rows if r["property_type_code"] == "condo"]
+    house = [r for r in rows if r["property_type_code"] == "house_with_land"]
+    rep.check(all(r["property_type"] == "中古マンション等" and r["floor_area_basis"] == "面積（住戸）"
+                  and r["land_area"] == "" and r["land_area_is_censored"] == "" for r in condo),
+              f"{name}：中古マンション等は floor_area＝面積（住戸）、land_area は空欄（土地の面積を作らない）")
+    rep.check(all(r["property_type"] == "宅地(土地と建物)" and r["floor_area_basis"] == "延床面積"
+                  and (r["land_area"] == "") == (r["land_area_is_censored"] == "1") for r in house),
+              f"{name}：土地と建物は floor_area＝延床面積、land_area が空欄の行だけ land_area_is_censored = 1")
+    rep.check(all(r["period"] == f"{r['trade_year']}Q{r['trade_quarter']}" for r in rows),
+              f"{name}：period が trade_year・trade_quarter と一致（YYYYQn）")
+    rep.check(all(abs(float(r["price"]) * 10000 / float(r["floor_area"]) - int(r["price_per_floor_m2_yen"])) <= 1
+                  for r in rows), f"{name}：price_per_floor_m2_yen ＝ price（万円）× 10,000 ÷ floor_area（±1 円）")
+    rep.check(all((r["station_minutes"] == "") != (r["station_minutes_raw"] == "") or
+                  (r["station_minutes"] == "" and r["station_minutes_raw"] == "") for r in rows),
+              f"{name}：最寄駅の時間は数値か原文（範囲表記）のどちらか一方")
+    rep.check(not any(k in rows[0] for k in ("rent", "monthly_rent", "commute_minutes", "interest_rate")) if rows else True,
+              f"{name}：家賃・通勤時間・金利の列を作っていない")
+    rep.check(bool(condo) and bool(house), f"{name}：2 種類を含む（中古マンション等 {len(condo)}、土地と建物 {len(house)}）")
+
+
 def _is_number(s):
     try:
         float(s)
@@ -359,6 +413,8 @@ def validate_manifest(rep):
               f"manifest：データセットの一覧が DATASETS と一致し、重複がない（{len(ids)} 件）")
     for d in m["datasets"]:
         path = BASE / d["processed_path"]
+        if not rep.check(path.exists(), f"manifest：{d['dataset_id']} のファイル {d['processed_path']} がある"):
+            continue
         header, rows = read_rows(d["processed_path"])
         rep.check(d["processed_sha256"] == sha256_file(path), f"manifest：{d['dataset_id']} の processed_sha256 が一致")
         rep.check(d["row_count"] == len(rows) and d["column_count"] == len(header),
@@ -442,17 +498,37 @@ def validate_raw(rep):
         rep.check(row["rental_units"] == raw[4] and row["avg_rent_yen_incl_zero"] == raw[25]
                   and row["avg_rent_yen_excl_zero"] == raw[26],
                   f"rent 代表値：{region} {bcode} {acode} の戸数・家賃が原表と一致（{row['avg_rent_yen_excl_zero']} 円）")
+    # 不動産取引価格：原本の行数と、前処理の件数の照合
+    import importlib
+    pre = importlib.import_module("preprocess_f1c")
+    full, skipped, inputs = pre.load_raw(R / "transactions", (2025, 3), set(pre.DEFAULT_TYPES))
+    rep.check(sum(i["rows"] for i in inputs) == 35818 and len(inputs) == 8,
+              f"transactions：原本 {len(inputs)} ファイル {sum(i['rows'] for i in inputs)} 行（期待 8 ファイル 35,818 行）")
+    rep.check(skipped == {"種類が対象外（宅地(土地)）": 2422}, f"transactions：前処理で除いた行 {dict(skipped)}")
+    _, ext = read_rows(TRANSACTIONS_EXTENDED, PROJECT_DIR)
+    n_rule = sum(r["student_include"] for r in full)
+    rep.check(sum(int(r["duplicate_count"]) for r in ext) == n_rule,
+              f"transactions：Extended の duplicate_count の合計 ＝ 学生用の規則に合う原本の行数（{n_rule}）")
+    for f in inputs:                                       # 原本のファイルごとに、最初の対象行が Extended にある
+        r0 = next((r for r in full if r["source_file"] == f["file"] and r["student_include"]), None)
+        hit = r0 and any(e["municipality_code"] == r0["municipality_code"] and e["district"] == r0["district"]
+                         and float(e["price"]) == r0["price"] and e["floor_area"] == r0["floor_area"]
+                         and e["period"] == r0["period"] for e in ext)
+        rep.check(bool(hit), f"transactions 代表値：{f['file']} の最初の対象行（{r0 and r0['municipality']} "
+                             f"{r0 and r0['price']} 万円・{r0 and r0['floor_area']} ㎡）が Extended にある")
     # 再現性：前処理を一時ディレクトリで実行し直す
     for script, outs in [("preprocess_f1b_time_use.py", ["f1b/time_use_small.csv"]),
                          ("preprocess_f1c_land_price.py", ["f1c/land_price_points_small.csv"]),
                          ("preprocess_f1c_price_index.py", ["f1c/housing_price_index_small.csv"]),
-                         ("preprocess_f1c_rent.py", ["f1c/rent_by_floor_area_small.csv"])]:
+                         ("preprocess_f1c_rent.py", ["f1c/rent_by_floor_area_small.csv"]),
+                         ("preprocess_f1c.py", ["f1c/housing_prices_small.csv", "f1c/housing_prices_extended.csv"])]:
         with tempfile.TemporaryDirectory() as tmp:
             proj = Path(tmp) / "proj"
             shutil.copytree(SCRIPTS, proj / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
             (proj / "data").mkdir()
             env = dict(os.environ, F1_RAW_DIR=str(R))
-            res = subprocess.run([sys.executable, str(proj / "scripts" / script)], cwd=proj / "scripts", env=env,
+            extra = ["--since", "2025Q3", "--full-output", str(Path(tmp) / "full.csv")] if script == "preprocess_f1c.py" else []
+            res = subprocess.run([sys.executable, str(proj / "scripts" / script), *extra], cwd=proj / "scripts", env=env,
                                  capture_output=True, text=True)
             ok = res.returncode == 0 and all(sha256_file(proj / "data" / o) == sha256_file(DATA_DIR / o) for o in outs)
             rep.check(ok, f"再現性：{script} を実行し直すと同じ SHA-256 になる")
@@ -471,7 +547,7 @@ def write_manifest():
         item["raw_sha256"] = item["raw_files"][0]["sha256"]
         item.update({"processed_path": d["processed_path"], "processed_sha256": sha256_file(PROJECT_DIR / d["processed_path"]),
                      "row_count": len(rows), "column_count": len(header),
-                     "preprocessing_script": d["preprocessing_script"], "preprocessing_version": PREPROCESS_VERSION
+                     "preprocessing_script": d["preprocessing_script"], "preprocessing_version": d.get("preprocessing_version", PREPROCESS_VERSION)
                      if d["added_in"] != "v1.0" else "v1.0",
                      "added_in": d["added_in"], "data_kind": "公的機関から取得した統計・公的データを加工したもの（実測値・集計値）",
                      "limitations": d["limitations"]})

@@ -261,7 +261,8 @@ class TestExecution(unittest.TestCase):
         nb.cells = [c for c, ch in zip(nb.cells, chapters) if keep(ch)]
         NotebookClient(nb, timeout=300, kernel_name="python3",
                        resources={"metadata": {"path": str(workdir)}}).execute()
-        return "\n".join(o.get("text", "") for c in nb.cells if c.cell_type == "code" for o in c.outputs)
+        # stream 出力はそのままつなぐ（1 回の print が複数の出力に分かれても行の途中に改行を入れない）
+        return "".join(o.get("text", "") for c in nb.cells if c.cell_type == "code" for o in c.outputs)
 
     def test_run_all_unimplemented(self):
         text = self.execute()

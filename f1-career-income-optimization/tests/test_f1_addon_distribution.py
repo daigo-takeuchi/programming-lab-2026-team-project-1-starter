@@ -116,7 +116,7 @@ class TestAddonInstall(AddonTestBase):
         self.assertEqual(git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip(), "addon/f1-real-data-v1.2")
         diff = git(repo, "diff", "--name-status", "main", "HEAD").splitlines()
         self.assertTrue(diff and all(line.startswith("A\t") for line in diff), diff)
-        self.assertEqual(len(diff), 6)
+        self.assertEqual(len(diff), 8)                                      # 追加のみ（v1.2 最終候補で 6 → 8 件）
         for p, h in before.items():                                         # 学生の編集を含む既存ファイルは同じ
             self.assertEqual(sha(repo / p), h, p)
         self.assertIn("チームのメモ", (repo / "F1_life_planning_starter.ipynb").read_text(encoding="utf-8"))
@@ -152,7 +152,7 @@ class TestAddonInstall(AddonTestBase):
         head = git(repo, "rev-parse", "HEAD")
         res = self.install(repo, "--apply", "--branch", "addon/second")
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
-        self.assertIn("追加 0 件、同じ内容のため飛ばす 6 件", res.stdout)
+        self.assertIn("追加 0 件、同じ内容のため飛ばす 8 件", res.stdout)
         self.assertEqual(git(repo, "rev-parse", "HEAD"), head)
 
     def test_tampered_zip_refused(self):
@@ -189,7 +189,8 @@ class TestAddonInstall(AddonTestBase):
         nb = nbformat.read(repo / "F1_real_data_extension.ipynb", as_version=4)
         NotebookClient(nb, timeout=600, kernel_name="python3",
                        resources={"metadata": {"path": str(repo)}}).execute()
-        text = "\n".join(o.get("text", "") for c in nb.cells if c.cell_type == "code" for o in c.get("outputs", []))
+        # stream 出力はそのままつなぐ（1 回の print が複数の出力に分かれても行の途中に改行を入れない）
+        text = "".join(o.get("text", "") for c in nb.cells if c.cell_type == "code" for o in c.get("outputs", []))
         self.assertIn("家賃        2160 行", text)
         self.assertIn("[未実装]", text)
         self.assertIn("未実装        free_hours", text)

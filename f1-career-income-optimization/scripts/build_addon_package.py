@@ -20,7 +20,7 @@ from build_student_package import (FORBIDDEN_WORDS, NOTEBOOK_NAME, PROJECT_DIR, 
                                    checked_source, clean_notebook, verify_extension)
 
 ADDON_NAME = "f1-real-data-addon"
-ADDON_VERSION = "v1.2-addon-candidate"
+ADDON_VERSION = "v1.2-addon-final-candidate"
 BASE_VERSION = {"version": "v1.1", "package_sha256": "2cc9b071711690c4cad223d5819d423ec9b3d43f59c6f2498c6f96eba20779b4"}
 # 学生 repository での置き場所: 教材リポジトリでのコピー元
 FILES = {
@@ -30,6 +30,8 @@ FILES = {
     "data/f1c/land_price_points_small.csv": "data/f1c/land_price_points_small.csv",
     "data/f1c/housing_price_index_small.csv": "data/f1c/housing_price_index_small.csv",
     "data/f1c/rent_by_floor_area_small.csv": "data/f1c/rent_by_floor_area_small.csv",
+    "data/f1c/housing_prices_small.csv": "data/f1c/housing_prices_small.csv",          # v1.2 最終候補で追加
+    "data/f1c/housing_prices_extended.csv": "data/f1c/housing_prices_extended.csv",    # v1.2 最終候補で追加
 }
 # v1.1 の配布物に含まれていて、アドオンが**変更してはいけない**主なファイル（インストール時に確認する）
 PROTECTED = ["F1_life_planning_starter.ipynb", "README.md", "TASKS.md", "requirements.txt", "data/README.md",
