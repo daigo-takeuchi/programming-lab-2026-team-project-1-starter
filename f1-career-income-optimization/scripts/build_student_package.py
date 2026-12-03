@@ -1,7 +1,7 @@
 """【教員用】学生配布用のフォルダと ZIP を作る
 
 - **許可リスト方式**：下の ALLOWLIST に書いたファイルだけをコピーする。それ以外（旧教材の .py・notebooks・旧 README、
-  solutions/（参照実装・誤りの例）、教員用スクリプト、テスト、docs、原データ data/raw/、F-1C の取引価格データ、
+  solutions/（参照実装・誤りの例）、教員用スクリプト、テスト、docs、原データ data/raw/・取引価格の原本と全件、
   仮想環境、キャッシュ、チェックポイントなど）は、何もしなくても含まれない。
 - シンボリックリンクや、プロジェクトの外を指すパスはコピーしない（エラーにする）。
 - Notebook は配布用のコピーで、実行結果・実行カウント・教員用のメタデータを消す（教員用の Notebook は変更しない）。
@@ -34,12 +34,14 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 PACKAGE_NAME = "f1-life-planning-starter"
 NOTEBOOK_NAME = "F1_life_planning_starter.ipynb"
+EXTENSION_NOTEBOOK = "F1_real_data_extension.ipynb"   # リアルデータ発展演習（別冊。学生実装関数の def を読み込んで使う）
 N_TASKS = 28              # 学生実装課題の関数の数
 
 ALLOWLIST = [
     "README.md",
     "TASKS.md",
     NOTEBOOK_NAME,
+    EXTENSION_NOTEBOOK,
     "requirements.txt",
     "data/README.md",
     "data/data_dictionary.md",
@@ -56,7 +58,16 @@ ALLOWLIST = [
     "data/f1b/household_expenses_small.csv",
     "data/f1d/household_assets_small.csv",
     "data/f1d/learning_cost_small.csv",
-    # F-1C の取引価格データ（housing_prices_small.csv）は、再配布条件を確認するまで含めない
+    # Small Dataset（リアルデータ拡充 2026-12-03。再配布条件は data/real_data_manifest.json・data/dataset_sources.md で確認）
+    "data/f1b/time_use_small.csv",                 # e-Stat（政府標準利用規約 第2.0版）
+    "data/f1c/land_price_points_small.csv",        # 国土数値情報 地価公示（CC BY 4.0 / PDL1.0）
+    "data/f1c/housing_price_index_small.csv",      # 国土交通省ウェブサイト（PDL1.0。2008年3月以前の東京都の値は含めない）
+    "data/f1c/rent_by_floor_area_small.csv",       # e-Stat 住宅・土地統計調査 令和5年 第130表（政府標準利用規約 第2.0版）
+    # data/real_data_manifest.json は教材作成側の管理情報（前処理スクリプト名を含む）なので配布物に含めない
+    # 不動産取引価格（v1.2。教員が手動で取得した原本から scripts/preprocess_f1c.py で作成。公共データ利用規約 第1.0版、
+    # 2026-12-03 に再配布・加工・出典の条件を確認。原本と全件（teacher_private）は含めない）
+    "data/f1c/housing_prices_small.csv",           # Real-Small（2,000 行、層別無作為抽出）
+    "data/f1c/housing_prices_extended.csv",        # Real-Extended（29,356 行、学生用の規則に合う全行）
 ]
 FORBIDDEN_WORDS = ("/home/", "/mnt/", "C:\\Users", "solutions/", "reference_solutions", "student_mistakes",
                    "build_notebook", "run_reference_check", "c1-web-attack-detection")
@@ -92,6 +103,23 @@ def clean_notebook(data):
     return (json.dumps(nb, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
 
 
+def verify_extension(data, main_nb):
+    """発展演習 Notebook：実行結果がなく、学生実装課題の関数を定義していない（解答を含めない）"""
+    ext = json.loads(data.decode("utf-8"))
+    task_names = set()
+    for cell in main_nb["cells"]:
+        if cell["cell_type"] == "code" and "【学生実装課題" in "".join(cell["source"]):
+            task_names.update(re.findall(r"^def (\w+)\(", "".join(cell["source"]), re.M))
+    for cell in ext["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        if cell["outputs"] or cell["execution_count"] is not None:
+            raise SystemExit(f"{EXTENSION_NOTEBOOK} に実行結果が残っています")
+        defined = set(re.findall(r"^\s*def (\w+)\(", "".join(cell["source"]), re.M))
+        if defined & task_names:
+            raise SystemExit(f"{EXTENSION_NOTEBOOK} が学生実装課題の関数を定義しています: {sorted(defined & task_names)}")
+
+
 def verify(files):
     """配布物の内容を確かめる。問題があればエラーにする。"""
     nb = json.loads(files[NOTEBOOK_NAME].decode("utf-8"))
@@ -110,6 +138,8 @@ def verify(files):
                 raise SystemExit("練習のセルが未完成の状態になっていません: " + text.splitlines()[0])
     if n_stubs != N_TASKS:
         raise SystemExit(f"学生実装課題の関数の数が {n_stubs} です（{N_TASKS} のはず）")
+    if EXTENSION_NOTEBOOK in files:
+        verify_extension(files[EXTENSION_NOTEBOOK], nb)
     all_text = "\n".join(b.decode("utf-8") for b in files.values())
     for word in FORBIDDEN_WORDS:
         if word in all_text:
@@ -150,7 +180,7 @@ def main():
         if "/raw/" in rel_path or rel_path.startswith(("solutions/", "scripts/", "tests/", "docs/")):
             raise SystemExit(f"配布しないフォルダのファイルが許可リストにあります: {rel_path}")
         data = checked_source(rel_path).read_bytes()
-        files[rel_path] = clean_notebook(data) if rel_path == NOTEBOOK_NAME else data
+        files[rel_path] = clean_notebook(data) if rel_path.endswith(".ipynb") else data
     n_checked = verify(files)
 
     if package_dir.exists():

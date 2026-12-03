@@ -7,12 +7,15 @@
 """
 
 import csv
+import os
 import re
 import sys
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = PROJECT_DIR / "data" / "raw"
+# 原データの場所。既定は data/raw/（Git 管理外）。教員専用領域に置いた場合は環境変数 F1_RAW_DIR で指定する
+# 例：F1_RAW_DIR=~/Programming_Lab_2026/teacher_private/f1_real_data/raw
+RAW_DIR = Path(os.path.expanduser(os.environ.get("F1_RAW_DIR", str(PROJECT_DIR / "data" / "raw"))))
 DATA_DIR = PROJECT_DIR / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -68,5 +71,5 @@ def write_csv(rel_path, columns, rows):
 def require_raw(rel_path):
     path = RAW_DIR / rel_path
     if not path.exists():
-        raise SystemExit(f"原データ data/raw/{rel_path} がありません。先に scripts/download_datasets.py を実行してください。")
+        raise SystemExit(f"原データ {path} がありません。先に scripts/download_datasets.py を実行してください。")
     return path

@@ -275,7 +275,7 @@ md("""
 | --- | --- | ---: | --- | --- |
 | Mini Dataset | Notebook の中（リストと辞書） | 2〜6 件 | 人工データ | STEP 1〜4。**手で計算して確かめられる** |
 | Tiny Dataset | `data/f1a/*_tiny.csv` など | 6〜32 件 | 人工データ（乱数のシードを固定） | STEP 3〜4。境界条件や制約違反を含む |
-| Small Dataset | `data/f1a/*_small.csv` など | 8〜156 行 | **公開統計を加工したもの**（出典あり） | STEP 5（Level 3）。**なくても基本課題は進められる** |
+| Small Dataset | `data/f1a/*_small.csv` など | 8〜1,661 行 | **公開統計・公的データを加工したもの**（出典あり） | STEP 5（Level 3）。**なくても基本課題は進められる** |
 | Benchmark Dataset | ファイルなし（プログラムの中で作る） | 数千〜数万件 | 人工データ | STEP 4・第8章。実行時間の比較 |
 
 - Mini と Tiny は、同じ意味の項目に**同じキー名（列名）**を使っています（例：初期資産は `initial_assets`、移転期間は `duration_years`）。
@@ -305,7 +305,10 @@ data/
 ├── f1b/  work_options_tiny.csv                 （F-1B：勤務形態、人工）
 │         household_scenarios_tiny.csv          （F-1B：世帯の条件、人工）
 │         household_expenses_small.csv          （F-1B：家計調査を加工）
+│         time_use_small.csv                    （F-1B：社会生活基本調査を加工）
 ├── f1c/  housing_options_tiny.csv              （F-1C：住宅候補、人工）
+│         land_price_points_small.csv           （F-1C：地価公示（国土数値情報）を加工）
+│         housing_price_index_small.csv         （F-1C：不動産価格指数（住宅）を加工）
 │         housing_prices_small.csv              （F-1C：不動産取引価格。教員が用意した場合だけ）
 └── f1d/  family_members_tiny.csv               （F-1D：家族の構成、人工）
           transfer_scenarios_tiny.csv           （F-1D：資金移転のシナリオ、人工）
@@ -825,6 +828,12 @@ def theme_chapter(t):
         code(t["bridge"]["teacher_code"])
     md(textwrap.dedent(t["bridge"]["tasks"]).strip())
     code(t["bridge"]["scaffold"])
+    for ex in t.get("real_data_extras", []):      # 公的データを使う追加の発展演習（任意）
+        md(f"### {ex['title']}\n\n{LEVEL3}（任意。独自機能の候補にもなります）\n\n" + textwrap.dedent(ex["explain"]).strip())
+        md(TEACHER + " データの読み込みと確認だけを行います。モデルの入力への変換や計算は学生が行います。")
+        code(ex["load_code"])
+        md(textwrap.dedent(ex["tasks"]).strip())
+        code(ex["scaffold"])
     md(f"### その他の発展課題\n\n{LEVEL3}\n\n" + textwrap.dedent(t["step5_tasks"]).strip())
 
     md(f"### モデルの妥当性と限界\n\n" + LIMITS_INTRO + "\n\n" + textwrap.dedent(t["limits"]).strip())
@@ -1465,6 +1474,7 @@ F1B = {
     | Mini Dataset | Notebook の中の `work_options`・`household`・`CARE_SPLITS` | 3 + 1 + 6 | 人工データ（仮定値） | 利用可 |
     | Tiny Dataset | `data/f1b/work_options_tiny.csv`、`data/f1b/household_scenarios_tiny.csv` | 6 + 25 | 人工データ（黒字・赤字、時間制約をちょうど満たす・違反する世帯を含む） | 利用可 |
     | Small Dataset | `data/f1b/household_expenses_small.csv` | 156 | 総務省「家計調査」2025 年（二人以上の世帯、世帯主の年齢階級別）を加工 | 利用可 |
+    | Small Dataset | `data/f1b/time_use_small.csv` | 112 | 総務省「令和3年社会生活基本調査」（夫婦と子供の世帯の夫・妻、共働きか否か・末子の年齢別の生活時間）を加工 | 利用可（5.9） |
     | Benchmark Dataset | プログラムの中で生成 | 可変 | 人工データ | 第8章 |
     """,
     "mini_code": '''
@@ -1941,12 +1951,9 @@ F1B = {
 
     - 単位は**万円／月**です（世帯人員などは「人」）。この教材の年額（万円／年）と比べるには、**自分で 12 倍**します。
     - 平均値は、特定の家族の生活を表すものではありません。「教育」などの費目は、子どもがいない世帯も含めた平均です。
-    - 生活時間（家事・育児の時間）の公開統計（総務省「社会生活基本調査」）は、今回の教材には含めていません。
-      使う場合は、調査年・対象（個人か世帯か）・単位（1 日か 1 週間か）をそろえ、**仮想の世帯のパラメータ**として使います。
-    - **発展課題（社会生活基本調査の利用）**：公式の取得先は政府統計の総合窓口 e-Stat（https://www.e-stat.go.jp/ 、政府統計コード 00200533、
-      最新は令和3年調査）。行動の種類別（睡眠・身の回りの用事・食事、家事、育児、介護・看護など）の**1 日あたりの平均時間（分）**が公開されています。
-      週あたりの時間（× 7 ÷ 60）に直して、`BASIC_HOURS`（教材の仮定値 77 時間／週）や必要な育児時間の仮定と比べます。
-      平均には、その行動をしない人（例：子どもがいない人）も含まれることに注意します。
+    - 生活時間（家事・育児の時間）の公開統計として、`data/f1b/time_use_small.csv`（総務省「令和3年社会生活基本調査」）も使えます（下の「生活時間の公開統計を使う演習」）。
+      単位は**分／日（週全体の平均）**です。週あたりの時間（× 7 ÷ 60）に直して、`BASIC_HOURS`（教材の仮定値 77 時間／週）や
+      必要な育児時間の仮定と比べます。平均には、その行動をしなかった人も含まれます（総平均時間）。
     - 出典：総務省統計局「家計調査（家計収支編）」2025 年（政府統計の総合窓口(e-Stat)、https://www.e-stat.go.jp/）を加工して作成。
     """,
     "small_code": small_loader("expense_small", "f1b/household_expenses_small.csv", ["survey_year"], ["value"],
@@ -2008,6 +2015,61 @@ F1B = {
         # TODO 4：annual_balance() で勤務形態の組合せごとの年間収支を求め、比べる
         ''',
     },
+    "real_data_extras": [{
+        "title": "生活時間の公開統計を使う演習（社会生活基本調査）",
+        "explain": """
+        `data/f1b/time_use_small.csv` は、総務省統計局「令和3年社会生活基本調査」の第12-1表・第12-2表
+        （**夫婦と子供の世帯**の夫・妻について、共働きか否か・末子の年齢別の、行動の種類別の平均時間）を取り出したものです。
+
+        | | 課題4・6 の入力 | 生活時間の統計 `time_use_small` |
+        | --- | --- | --- |
+        | 時間の単位 | **時間／週**（`weekly_work_hours`、`required_childcare_hours` など） | **分／日**（週全体の平均。月〜日曜の平均） |
+        | 対象 | 仮想の世帯の 2 人 | 実際の夫・妻の**平均**（`spouse` が夫か妻か） |
+        | 育児・介護の時間 | 世帯に**必要な**時間（仮定値） | 実際に**使った**時間の平均（`childcare`、`caring_nursing`） |
+        | 区分 | ― | `work_status`（共働きか否か）、`youngest_child_age`（末子の年齢） |
+
+        - 「総平均時間」は、その行動をしなかった人も含めた平均です。0 分の人と長い時間の人が混ざっています。
+        - `is_regrouped` が 1 の行は「(再掲)」（例：３歳未満 = ０歳 + １～２歳）です。合計や平均を作るときは **0 の行だけ**を使い、二重に数えないようにします。
+        - 実際に使った時間は、**必要な時間**とは違います（時間が足りない世帯では、少なく出ることがあります）。
+        - 出典：総務省統計局「令和3年社会生活基本調査」（政府統計の総合窓口(e-Stat)、https://www.e-stat.go.jp/）を加工して作成。
+        """,
+        "load_code": small_loader("time_use_small", "f1b/time_use_small.csv",
+                                  ["is_regrouped", "survey_year"],
+                                  ["population_thousand", "sleep", "personal_care", "meals", "commuting", "work",
+                                   "schoolwork", "housework", "caring_nursing", "childcare", "shopping",
+                                   "primary_activities", "secondary_activities", "tertiary_activities", "sample_size"],
+                                  "data/f1b/time_use_small.csv が配布物に含まれていない場合があります",
+                                  show_filter='r["work_status_code"] == "dual_earner" and r["is_regrouped"] == 0') + '''
+    # 共働き世帯の夫・妻の仕事・家事・育児の時間（分／日。週あたりへの変換は行わない）
+    for r in time_use_small:
+        if r["work_status_code"] == "dual_earner" and r["is_regrouped"] == 0:
+            print(f'{r["spouse"]} 末子 {r["youngest_child_age"]:<6} 仕事 {r["work"]:>5} 家事 {r["housework"]:>5}'
+                  f' 介護・看護 {r["caring_nursing"]:>4} 育児 {r["childcare"]:>5} （分／日）')
+    ''',
+        "tasks": """
+        **手順**（すべてを実装する必要はありません。独自機能にしてもかまいません）
+
+        1. **単位の変換**：選んだ区分（例：共働き・末子 ０歳）の夫と妻の `childcare`・`housework`・`work` を、**時間／週**（× 7 ÷ 60）に直す。
+        2. **仮定値との比較**：Tiny Dataset の `required_childcare_hours` や、勤務形態の `weekly_work_hours` と比べ、仮定が統計の平均とどれくらい違うかを表にする。
+        3. **シナリオの作成**：末子の年齢ごとの育児時間（夫 + 妻）を、`household` と同じキーを持つ**仮想の世帯の必要時間のシナリオ**として作り、課題6 の `find_feasible_plans()` で実行可能な計画の数を比べる。
+        4. **考察**：夫と妻の時間の差を、モデルの分担（`CARE_SPLITS`）の候補とどう対応づけたか、平均を「必要な時間」とみなす仮定の限界とあわせて書く。
+
+        > 注意：`CARE_SPLITS` の候補は 2 人の合計が**最大 30 時間／週**です。末子が小さい区分では統計の育児時間がこれより長いため、
+        > そのままでは実行可能な計画が 0 件になります。分担の候補を広げる・外部サービスを考えるなど、**モデルの側を見直す**ことも考察に含めます。
+        > また、「共働き」は**ふだんの**就業状態による区分です。末子 ０歳の共働きの妻の仕事時間は平均 29 分／日で、育児休業中の人が多く含まれると考えられます。
+        > 観測された育児時間を「必要な育児時間」とみなすのは**モデルの仮定**です（調査は 15 分ごとに主な行動 1 つだけを記録するため、ほかの行動をしながらの育児は数えられていません）。
+        > 実行可能解がないことも、1 つの研究結果です。探索範囲の拡張・外部の育児資源を比べる実験は、別の Notebook `F1_real_data_extension.ipynb` にあります。
+
+        > 統計の平均は、特定の家族の時間の使い方を表しません。「平均的な分担」を「望ましい分担」とみなさないでください。
+        """,
+        "scaffold": '''
+        # 【発展課題：Level 3】F-1B 生活時間の演習（チームで書く。完成コードは提供しません）
+        # TODO 1：time_use_small から区分を選び、is_regrouped == 0 の行だけを使う
+        # TODO 2：分／日を時間／週に変換する（× 7 ÷ 60）
+        # TODO 3：末子の年齢ごとの育児時間を、必要時間のシナリオ（仮想の世帯）にする
+        # TODO 4：find_feasible_plans() で、シナリオごとの実行可能な計画の数を比べる
+        ''',
+    }],
     "limits": """
     | 観点 | このモデルでの扱い | 注意すること |
     | --- | --- | --- |
@@ -2027,6 +2089,7 @@ F1B = {
     - 外部サービスの利用（費用と時間の交換）を分担の候補に加えた全探索
     - 収支と自由時間の両方を考えた計画の比較（重み付き和、パレート最適）
     - 家計調査（Small Dataset）にもとづく生活費を使った収支の判定
+    - 社会生活基本調査の育児・家事の時間（末子の年齢別）にもとづく必要時間のシナリオ比較
     """,
 }
 
@@ -2093,6 +2156,9 @@ F1C = {
     "data": """
     | Mini Dataset | Notebook の中の `housing_options` | 5 | 人工データ（仮定値。同じ価格 2 件） | 利用可 |
     | Tiny Dataset | `data/f1c/housing_options_tiny.csv` | 30 | 人工データ（3,000 万円ちょうどの物件 4 件、通勤 60 分超を含む） | 利用可 |
+    | Small Dataset | `data/f1c/land_price_points_small.csv` | 1,661 | 国土交通省「国土数値情報（地価公示）」令和7年・東京都の住宅地の標準地を加工（**1 ㎡あたりの土地の価格**） | 利用可（6.9） |
+    | Small Dataset | `data/f1c/housing_price_index_small.csv` | 1,302 | 国土交通省「不動産価格指数（住宅）」2008 年 4 月〜（全国・南関東圏・東京都、月次）を加工 | 利用可（6.9） |
+    | Small Dataset | `data/f1c/rent_by_floor_area_small.csv` | 2,160 | 総務省「令和5年住宅・土地統計調査」民営借家の建て方・延べ面積別の 1 か月当たり家賃を加工 | 利用可（`F1_real_data_extension.ipynb`） |
     | Small Dataset | `data/f1c/housing_prices_small.csv` | ― | 国土交通省「不動産情報ライブラリ」の不動産取引価格情報（教員が用意した場合だけ） | 未作成 |
     | Benchmark Dataset | プログラムの中で生成 | 可変 | 人工データ | 6.8・第8章 |
     """,
@@ -2506,6 +2572,12 @@ F1C = {
       実データで探索するときは、**実際にある列**（取引価格、面積、取引時期など）だけで条件を作ります。
     - 人工の住宅候補（Tiny）と、実際の取引価格（Small）は、**別の種類のデータ**として扱います。
     - 出典を表示する場合の例：「出典：国土交通省　不動産情報ライブラリ（https://www.reinfolib.mlit.go.jp/）を加工して作成」
+
+    取引価格のデータがない場合でも、次の 2 つの公的データで、実際の価格を使った探索・感度分析ができます（下の演習）。
+
+    - `data/f1c/land_price_points_small.csv`：地価公示（令和7年 1 月 1 日時点）の東京都の**住宅地**の標準地 1,661 地点。
+      **1 ㎡あたりの土地の価格（円／㎡）**と、最寄り駅までの道路距離（m）などの実際の値があります。建物の価格は含みません。
+    - `data/f1c/housing_price_index_small.csv`：不動産価格指数（住宅。2010 年平均 = 100）。住宅価格の**変化の割合**を調べるためのデータです（価格そのものではありません）。
     """,
     "small_code": small_loader("prices_small", "f1c/housing_prices_small.csv", [], ["price", "floor_area"],
                                "教員が不動産情報ライブラリから取得した場合だけ用意されます"),
@@ -2562,12 +2634,101 @@ F1C = {
         # TODO 3：実在する列だけで条件を追加する（通勤時間・家賃は作らない）
         ''',
     },
+    "real_data_extras": [{
+        "title": "地価公示のデータで探索する演習（国土数値情報）",
+        "explain": """
+        `data/f1c/land_price_points_small.csv` は、国土交通省「国土数値情報（地価公示）」令和7年の東京都のデータから、
+        **住宅地**の標準地（1,661 地点）を取り出したものです。
+
+        | | 課題5〜7 の入力（住宅の辞書） | 地価公示 `land_small` |
+        | --- | --- | --- |
+        | ID と価格のキー | `housing_id`、`purchase_price`（**万円**、住宅 1 戸の価格） | `point_id`、`price_per_m2`（**円／㎡**、土地 1 ㎡の価格） |
+        | 価格の意味 | 仮想の購入価格 | 標準的な土地の 1 ㎡あたりの「正常な価格」（鑑定評価。取引価格ではない） |
+        | 通勤 | `commute_minutes`（仮定値） | **ない**。代わりに `station_distance_m`（最寄り駅までの道路距離 m、実際の値） |
+        | 建物 | 価格に含む（仮定） | **含まない**（土地だけ） |
+
+        変換の考え方：「土地を `LAND_AREA` ㎡ 買う」という**仮定**を置くと、土地代（万円）＝ `price_per_m2` × `LAND_AREA` ÷ 10,000 です。
+        各地点から `{"housing_id": ..., "purchase_price": ...}` の**新しい辞書**を作れば、課題5〜7 の関数をそのまま使えます。
+        `LAND_AREA` は**自分たちで決めるシナリオの値**です（統計の値ではありません）。建物の費用は含まれないことを必ず書きます。
+
+        - 空欄：`change_rate_pct` は今年新しく選ばれた地点（前年の価格がない）、`price_per_m2_2020`・`price_per_m2_2015` はその年に調査されていない地点です。0 ではありません。
+        - 出典：「国土数値情報（地価公示データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-L01-2025.html）を加工して作成。
+        """,
+        "load_code": small_loader("land_small", "f1c/land_price_points_small.csv",
+                                  ["survey_year", "price_per_m2", "selection_status", "land_area_m2",
+                                   "station_distance_m", "building_coverage_pct", "floor_area_ratio_pct",
+                                   "price_per_m2_2020", "price_per_m2_2015"], ["change_rate_pct"],
+                                  "data/f1c/land_price_points_small.csv が配布物に含まれていない場合があります") + '''
+    if land_small:
+        prices_m2 = sorted(r["price_per_m2"] for r in land_small)
+        print("地点数:", len(prices_m2), " 市区町村の数:", len({r["municipality"] for r in land_small}))
+        print("1 ㎡あたりの価格（円）　最小:", prices_m2[0], " 中央値:", prices_m2[len(prices_m2) // 2], " 最大:", prices_m2[-1])
+    ''',
+        "tasks": """
+        **手順**（データがある場合。すべてを実装する必要はありません）
+
+        1. **データの確認**：価格の分布（最小・中央値・最大）、市区町村ごとの件数、空欄の数を調べる。
+        2. **データの変換**：`LAND_AREA`（例：100 ㎡）を決め、元のリストを変えずに `housing_id`・`purchase_price`（万円）の新しいリストを作る。
+        3. **既存の探索関数への応用**：課題5 で価格順に並べ、課題6・7 で「土地代が予算以下」の地点の件数と ID を求め、線形探索の結果と一致することを確かめる。予算を何回も変えて時間を測る（第8章 8.6 の比較4 と同じ方法）。
+        4. **条件の追加**：実在する列（`station_distance_m`、`municipality`）で「駅から 800 m 以内」などの条件を加える。**通勤時間を作り足さない。**
+        5. **時間の変化**：`price_per_m2_2015` → `price_per_m2_2020` → `price_per_m2` の変化率を計算し、地域による違いを比べる（空欄の地点は除く）。
+
+        > 地価公示の価格は、標準的な土地の価格の目安です。特定の物件が買える価格や、将来の価格を示すものではありません。
+        """,
+        "scaffold": '''
+        # 【発展課題：Level 3】F-1C 地価公示の演習（チームで書く。完成コードは提供しません）
+        # TODO 1：LAND_AREA（㎡）を決める（シナリオの値。統計の値ではない）
+        # TODO 2：land_small から housing_id と purchase_price（万円）を持つ新しい辞書のリストを作る
+        # TODO 3：課題5〜7 で並べ替え・二分探索を行い、線形探索の結果と比べる
+        # TODO 4：station_distance_m など実在する列だけで条件を追加する（通勤時間は作らない）
+        ''',
+    }, {
+        "title": "住宅価格の変化を使う感度分析（不動産価格指数）",
+        "explain": """
+        `data/f1c/housing_price_index_small.csv` は、国土交通省「不動産価格指数（住宅）」の全国・南関東圏・東京都の月次の指数
+        （2010 年平均 = 100）を、2008 年 4 月から取り出したものです。
+
+        | 列 | 意味 |
+        | --- | --- |
+        | `month` | 年月（YYYY-MM） |
+        | `region` | 全国・南関東圏・東京都 |
+        | `adjustment` | 季節調整（月ごとの比較向け）・原系列（同じ月の前年との比較向け） |
+        | `residential_total`、`residential_land`、`detached_house`、`condominium` | 住宅総合・住宅地・戸建住宅・マンション（区分所有）の指数 |
+        | `..._samples` | 指数の計算に使った取引の件数（少ない月は値が大きく動きやすい） |
+
+        - 指数は**価格の変化の割合**を表します。指数 150 は「2010 年の平均より 50% 高い」という意味で、価格（万円）ではありません。
+        - 最新の数か月は件数が少なく、今後の公表で値が改定されることがあります。
+        - 出典：「不動産価格指数（住宅）」（国土交通省）（https://www.mlit.go.jp/totikensangyo/totikensangyo_tk5_000085.html）を加工して作成。
+        """,
+        "load_code": small_loader("price_index_small", "f1c/housing_price_index_small.csv",
+                                  ["residential_total_samples", "residential_land_samples", "detached_house_samples",
+                                   "condominium_samples"],
+                                  ["residential_total", "residential_land", "detached_house", "condominium"],
+                                  "data/f1c/housing_price_index_small.csv が配布物に含まれていない場合があります",
+                                  show_filter='r["region_code"] == "tokyo" and r["adjustment_code"] == "seasonally_adjusted" and r["month"].endswith("-04")'),
+        "tasks": """
+        **手順**（すべてを実装する必要はありません）
+
+        1. **年平均の変化率**：地域と種類（例：東京都のマンション、原系列）を選び、年ごとの平均の指数と、前年からの変化率を計算する。
+        2. **価格の変化のシナリオ**：変化率の最小・中央・最大などから、「毎年 −2%・0%・+3%」のような**複数のシナリオ**を作る（過去の変化が将来も続くとは限らない）。
+        3. **賃貸と購入の比較への応用**：比較期間の終わりの住宅の価値（購入価格 × (1 + 変化率)^年数）を、6.9 の「賃貸と購入の長期比較」の売却価格（残存価値）に使い、結果が逆転する年数がシナリオでどう変わるかを調べる。
+        4. **考察**：全国・南関東圏・東京都で、変化の大きさがどう違ったか。指数の平均の変化を、1 つの物件の価格の変化とみなす限界を書く。
+        """,
+        "scaffold": '''
+        # 【発展課題：Level 3】F-1C 価格指数の感度分析（チームで書く。完成コードは提供しません）
+        # TODO 1：地域・系列・種類を選び、年ごとの平均の指数を求める
+        # TODO 2：前年からの変化率を計算し、複数の変化率のシナリオを作る
+        # TODO 3：シナリオごとに比較期間の終わりの住宅の価値を計算し、賃貸と購入の比較に使う
+        ''',
+    }],
     "limits": """
     | 観点 | このモデルでの扱い | 注意すること |
     | --- | --- | --- |
     | 取引価格と販売価格 | 実データは過去に成約した価格 | 今売りに出ている価格（販売価格）や、将来の価格とは違う |
     | 累積支出と住宅の資産価値 | 購入の費用を支出として足す。住宅の価値（売れる価格）は含めない | 購入の比較が、実際より不利にも有利にも見える |
-    | 住宅ローン・金利 | 省略（購入価格を一度に払う） | 利息の分だけ、実際の支払総額は大きくなる |
+    | 住宅ローン・金利 | 省略（購入価格を一度に払う） | 利息の分だけ、実際の支払総額は大きくなる。金利は教材にデータがないので、使う場合は**シナリオの値**として自分たちで決め、根拠を書く |
+    | 土地の価格と住宅の価格 | 地価公示は土地 1 ㎡の価格。建物の価格を含まない | 土地代だけで比べると、住宅の取得費用を小さく見積もる |
+    | 価格指数 | 地域・種類ごとの平均の変化 | 1 つの物件の価格の変化とは違う。過去の変化が将来も続くとは限らない |
     | 税・維持費 | 取得時の税・手数料・固定資産税は省略。維持費は毎年一定の仮定 | 実際の費用は年によって変わる |
     | 通勤時間・家賃 | Tiny の仮定値（実データにはない） | 実データに作り足さない |
     """,
@@ -2581,6 +2742,7 @@ F1C = {
     - 住宅ローンの返済額と残高の表（元利均等返済）
     - 賃貸と購入の累積支出が逆転する年数の探索（家賃の値上がり率を変えて）
     - 実際の取引価格データ（Small）を使った価格の分布と予算の関係のグラフ
+    - 地価公示（Small）の土地代と駅からの距離を組み合わせた探索と、価格指数による価格変化のシナリオ比較
     """,
 }
 
