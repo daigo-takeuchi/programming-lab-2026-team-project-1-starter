@@ -68,15 +68,16 @@ md("""
 この Notebook は、基本課題の Notebook（`C1_cybersecurity_starter.ipynb`）とは**別の冊子**です。
 **取り組むかどうかは任意**で、基本課題（Level 1・2）の内容と評価は変わりません。
 
-| この Notebook で行うこと | 対応するテーマ |
-| --- | --- |
-| 実際の大学ネットワークの通信記録（CTU-13）に、通信回数・ポートの種類数による検出を使う | C-1A |
-| 同じ通信記録で、送信量による検出を使う | C-1E |
-| 実際の Web サーバーのアクセスログ（NASA-HTTP）で、アクセスの急増と URL の判定ルールを調べる | C-1C |
-| 時間窓（Window）・スライディングウィンドウ（Sliding Window）で、短時間の集中と検出の遅れを調べる | 共通（新しい課題 R1〜R3） |
-| データの件数を増やしたときの、基本版と改良版の実行時間を比べる | C-1A・C-1E |
+| テーマ | この Notebook のリアルデータ | できること | このデータでは**できない**こと |
+| --- | --- | --- | --- |
+| C-1A ネットワーク | CTU-13 Scenario 11（大学の実際の通信＋管理された環境で感染させたボット） | 通信回数・閾値による検出と評価（Precision・Recall）、時間窓、検出の遅れ、実行時間（4 章・7 章） | **ポートスキャン**の検出の評価（データにポートスキャンがない。人工データで行う） |
+| C-1B 認証 | なし（基本課題の Notebook の Level 3 は、授業で配布された場合のみ Loghub OpenSSH を使う） | — | — |
+| C-1C Web | NASA-HTTP（1995 年の実際の Web サーバーのアクセスログ） | アクセス件数の時間変化、URL の判定ルールの適用、実行時間（6 章・7 章） | 攻撃の**正解ラベル**による評価（ラベルがない）、利用者ごとの分析（接続元は配布していない） |
+| C-1D システム | なし（基本課題の Notebook の Level 3 は、授業で配布された場合のみ Loghub Linux を使う） | — | — |
+| C-1E 情報流出 | CTU-13 Scenario 11（C-1A と同じ通信を送信量の形にしたもの） | 送信量の集計・閾値、実行時間（5 章・7 章） | **情報流出**の検出の評価（情報流出のラベルがない） |
+| 共通 | 上のデータ | 新しい課題 R1〜R3（時間窓・スライディングウィンドウ）で、短時間の集中と検出の遅れを調べる（3 章） | — |
 
-自分たちのテーマの節だけに取り組んでかまいません。C-1B・C-1D のデータはこの Notebook には含まれていません。
+自分たちのテーマの節だけに取り組んでかまいません。
 
 ### この Notebook の約束
 
@@ -279,11 +280,12 @@ md("""
 
 | ファイル | 件数 | 元のデータ | 正解ラベル |
 | --- | ---: | --- | --- |
-| `data/c1a/network_flows_small.csv` | 3,301 | CTU-13 Scenario 11（2011 年 8 月 18 日、約 7 分間） | `benign` 1,861／`botnet` 836／`unknown` 604 |
-| `data/c1a/network_flows_extended.csv` | 32,670 | 同じ記録の全時間（約 16 分間） | `benign` 2,718／`botnet` 8,164／`unknown` 21,788 |
+| `data/c1a/network_flows_small.csv`（Evaluation Dataset） | 3,301 | CTU-13 Scenario 11（2011 年 8 月 18 日、約 7 分間）。送信元単位で抽出 | `benign` 1,861／`botnet` 836／`unknown` 604 |
+| `data/c1a/network_flows_extended.csv`（Evaluation Dataset） | 32,670 | 同じ記録の全時間（約 16 分間）。送信元単位で抽出 | `benign` 2,718／`botnet` 8,164／`unknown` 21,788 |
+| `data/c1a/network_flows_window.csv`（Traffic Dataset） | 24,560 | 同じ記録の 15:52:00〜15:55:00 の**全フロー**（間引きなし） | `benign` 1,342／`botnet` 8,143／`unknown` 15,075 |
 | `data/c1e/data_transfer_small.csv` | 3,301 | `network_flows_small.csv` と同じ通信を、送信量の形にしたもの | 同上 |
-| `data/c1c/web_access_log_small.csv` | 4,808 | NASA-HTTP（1995 年 7 月 13 日 9:30〜9:50） | すべて `unknown` |
-| `data/c1c/web_access_log_extended.csv` | 36,221 | 同じ日の 6:00〜10:00 | すべて `unknown` |
+| `data/c1c/web_access_log_small.csv` | 4,808 | NASA-HTTP（1995 年 7 月 13 日 9:30〜9:50、全リクエスト） | すべて `unknown`（ラベルなし） |
+| `data/c1c/web_access_log_extended.csv` | 36,221 | 同じ日の 6:00〜10:00（全リクエスト） | すべて `unknown`（ラベルなし） |
 
 ### 2.3 CTU-13（C-1A・C-1E）
 
@@ -294,7 +296,7 @@ md("""
 | 1 行の意味 | 1 つの**フロー（Flow）**。同じ相手との一続きの通信をまとめた記録で、パケットそのものではない |
 | `label` | `botnet`：感染したコンピュータからの通信／`benign`：提供者が正常と確認したコンピュータの通信／`unknown`：それ以外（**確認されていない**。正常とは限らない） |
 | 匿名化 | IP アドレスは `host-00123` のような番号に置き換えています（同じアドレスは同じ番号。番号の大小に意味はない） |
-| 行の選び方 | 件数を減らすため、**送信元のコンピュータ単位**で選びました。`benign`・`botnet` の通信をしたコンピュータはすべて残し、`unknown` だけのコンピュータは一部（Small 3.5%、Extended 12%）だけを決まった方法で選んでいます。選んだコンピュータの通信は、時間内のものを**全部**残しています（回数を数えても正しい）。そのため、**元のデータより `unknown` の割合が小さい**ことに注意してください（元：約 90%） |
+| 行の選び方 | 下の「2 種類のデータ」を見てください |
 | ポート | ICMP などポート番号のない通信は、`src_port`・`dst_port` を **`-1`** にしています。`-1` はポート番号ではありません |
 | 時刻 | 元のデータに時間帯（タイムゾーン）の記載がないため、タイムゾーンは付けていません |
 | 利用条件 | CC BY（出典を書けば利用・再配布できる）。論文：Garcia ほか（2014） |
@@ -304,17 +306,37 @@ md("""
 `ctu_label`（元のラベルの文字列）、`source_line`（元のファイルの行番号）。
 `data_transfer_small.csv` の `byte_count` は、元のデータの `SrcBytes`（**送信元が送ったバイト数**）です。
 
+| 項目 | 内容 |
+| --- | --- |
+| できる分析 | 送信元ごとの通信回数・送信量、時間ごとの件数、答えが分かる送信元（`benign` 5 台・`botnet` 3 台）での評価 |
+| できない分析 | ポートスキャン・情報流出の検出の評価（含まれていない）、多くの攻撃の種類での評価（この Scenario は ICMP の DDoS が中心） |
+| 解釈の注意 | `botnet` は 3 台、`benign` は 5 台だけです。この結果を「一般的な攻撃の検出性能」と考えてはいけません |
+
+**2 種類のデータ（混ぜて使わないこと）**
+
+| | Evaluation Dataset（`network_flows_small.csv`・`network_flows_extended.csv`） | Traffic Dataset（`network_flows_window.csv`） |
+| --- | --- | --- |
+| 目的 | 答えが分かる送信元（`benign`・`botnet`）の**比較と評価** | 連続した 3 分間の**通信の様子**（時間の順序、通信量、相手との関係） |
+| 行の選び方 | **送信元のコンピュータ単位**で選びました。`benign`・`botnet` の通信をしたコンピュータはすべて残し、`unknown` だけのコンピュータは一部（Small 3.5%、Extended 12%）だけを決まった方法で選んでいます。選んだコンピュータの通信は、時間内のものを**全部**残しています（そのコンピュータの回数・時刻は正しい） | 15:52:00〜15:55:00 の**すべてのフロー**（間引きなし。`unknown` もすべて残す） |
+| `unknown` の割合 | Small 18.3%、Extended 66.7%（**元のデータは 89.9%**。抽出によって小さくなっている） | 61.4%（この 3 分間は DDoS が起きていて `botnet` が多い） |
+| 匿名 ID | `host-00123` | `node-00123`（`host-` の番号とは**対応しません**） |
+| 注意 | 元の通信全体での割合・通信量の分布・相手との関係は表していません | 3 分間だけなので、記録全体を代表するとは限りません |
+
 ### 2.4 NASA-HTTP（C-1C）
 
 | 項目 | 内容 |
 | --- | --- |
 | 正式名称・提供元 | NASA-HTTP。NASA ケネディ宇宙センターの Web サーバーのアクセスログ（Internet Traffic Archive で公開） |
-| どんなデータか | **実際に運用されていた Web サーバー**の記録（1995 年）。**攻撃の正解ラベルはありません** |
-| この日のできごと | 1995 年 7 月 13 日 9:41（米国東部夏時間）にスペースシャトル STS-70 が打ち上げられました。打ち上げの前後に、**ふつうの利用者のアクセスが急に増えています** |
-| 匿名化 | 接続元（IP アドレスまたはホスト名）を `client-00123` に置き換えています。列名は人工データと同じ `src_ip` です |
+| どんなデータか | **実際に運用されていた Web サーバー**の、すべてのリクエストの記録（1995 年）。**攻撃の正解ラベルはありません** |
+| ラベル | `label` はすべて `unknown`。攻撃がなかったことも、すべてが正常なアクセスだったことも、**確認されていません** |
+| この日のできごと | 1995 年 7 月 13 日 9:41:55（米国東部夏時間、EDT）に、スペースシャトル STS-70 が打ち上げられました（NASA の公式ページによる）。この日の朝は、**アクセス件数の増加が観測されています**。増加の理由は記録からは確かめられません |
+| 接続元 | **配布していません**（下の利用条件に合わせ、利用者ごとの分析ができないようにしています） |
 | URL | パスの部分だけです。`?` から後ろ（検索した言葉など）は削除し、削除した行は `query_removed` が `yes` です |
 | 時刻 | 元のデータどおり、米国東部夏時間（`-04:00`） |
-| 利用条件 | 再配布は自由（"The traces may be freely redistributed."）。ただし提供者は「**一般的な通信の傾向より詳しい分析はしないでください**」と求めています。特定の利用者を調べる分析はしません |
+| 利用条件 | 再配布は自由（"The traces may be freely redistributed."）。ただし提供者は "Please do not however attempt any analysis beyond general traffic patterns."（**一般的な通信の傾向より詳しい分析はしないでください**）と求めています |
+| できる分析 | 時間ごとの件数、ステータスコード・URL の種類の割合、URL の判定ルールに当てはまる件数（一般的な傾向として） |
+| できない分析 | 攻撃の検出性能の評価（ラベルなし）、利用者ごとの分析、`?` から後ろを使う分析 |
+| 偏り | 打ち上げのある特別な日の朝 4 時間だけです。1995 年の Web は、今の Web・API と使われ方が大きく違います |
 """)
 
 code(f'''
@@ -334,6 +356,7 @@ def load_if_exists(relative, int_columns):
 
 flows_small = load_if_exists("c1a/network_flows_small.csv", FLOW_INT)
 flows_ext = load_if_exists("c1a/network_flows_extended.csv", FLOW_INT)
+flows_win = load_if_exists("c1a/network_flows_window.csv", FLOW_INT)
 transfer_small = load_if_exists("c1e/data_transfer_small.csv", ["record_id", "byte_count", "source_line"])
 web_small = load_if_exists("c1c/web_access_log_small.csv", ["request_id", "source_line", "status"])
 web_ext = load_if_exists("c1c/web_access_log_extended.csv", ["request_id", "source_line", "status"])
@@ -357,6 +380,7 @@ def overview(name, records, columns):
 
 overview("network_flows_small", flows_small, ["label", "protocol"])
 overview("network_flows_extended", flows_ext, ["label", "protocol"])
+overview("network_flows_window", flows_win, ["label", "protocol"])
 overview("web_access_log_small", web_small, ["status", "method", "query_removed"])
 overview("web_access_log_extended", web_ext, ["status", "method", "query_removed"])
 if flows_small:
@@ -483,6 +507,16 @@ md("""
 
 **注意：** `unknown` を「正常」として数えると、検出した `unknown` がすべて誤検出（FP）になり、結果が不当に悪く見えます。
 逆に `unknown` を「異常」として数えるのも誤りです。
+
+| 項目 | この Notebook での決まり |
+| --- | --- |
+| 評価の単位 | 送信元（コンピュータ）。フロー 1 件ずつではない |
+| TP（正しく検出） | 候補になった `botnet` の送信元 |
+| FP（誤検出） | 候補になった `benign` の送信元 |
+| FN（検出漏れ） | 候補にならなかった `botnet` の送信元 |
+| TN | 候補にならなかった `benign` の送信元 |
+| `unknown` の送信元 | 評価から除く。候補になった数は「**評価の外の候補**（調べる必要がある候補）」として別に表示する |
+| 評価する送信元の数 | Small・Extended とも `benign` 5 台・`botnet` 3 台の **8 台だけ**（1 台違うと Precision・Recall が大きく変わる） |
 """)
 code(f'''
 # {TEACHER}送信元ごとの答え（評価のためだけに使う。検出の入力には使わない）
@@ -546,6 +580,29 @@ if flows_small and (ready("summarize_connections_optimized") or ready("summarize
     rows_c1a = sweep(summary_small, answers_small, detect_high_frequency_sources, THRESHOLDS_C1A, "送信元（Small）")
 ''')
 md("""
+**【教員提供コード】閾値を決める区間と、評価する区間を分ける**
+
+上の表は、答えを見ながら閾値を選べてしまいます。次のセルでは、**評価に使わない時間帯**（Extended の 15:47:00 より前）で閾値を決めます。
+この時間帯には `botnet` の通信がまだないので、「`benign` の送信元の最大の通信回数（1 秒あたり）を超えたら候補」という規則にします。
+同じコンピュータの別の時間帯なので、**独立したコンピュータでの評価ではない**ことに注意してください。
+""")
+code(f'''
+# {TEACHER}閾値の設定用（15:47:00 より前）と評価用（Small：15:47:00〜15:54:15）の区間を分ける
+if flows_ext and flows_small and (ready("summarize_connections_optimized") or
+                                  ready("summarize_connections_baseline", "count_connections")) \\
+        and ready("detect_high_frequency_sources"):
+    tune = [r for r in flows_ext if r["timestamp"] < "2011-08-18T15:47:00"]
+    answers_tune = source_answers(tune)
+    tune_counts = dict(connection_summary(tune))
+    tune_seconds = to_seconds(tune[-1]["timestamp"]) - to_seconds(tune[0]["timestamp"])
+    eval_seconds = to_seconds("2011-08-18T15:54:15") - to_seconds("2011-08-18T15:47:00")
+    benign_max = max(n for s, n in tune_counts.items() if answers_tune[s] == "benign")
+    threshold = int(benign_max / tune_seconds * eval_seconds) + 1
+    print(f"設定用の区間：{{len(tune):,}} フロー、送信元の答え " + "、".join(f"{{k}} {{v}}" for k, v in Counter(answers_tune.values()).most_common()))
+    print(f"benign の最大 {{benign_max}} 回（{{tune_seconds:.0f}} 秒）→ 評価用の区間（{{eval_seconds:.0f}} 秒）に換算した閾値 {{threshold}}")
+    sweep(connection_summary(flows_small), answers_small, detect_high_frequency_sources, [threshold], "送信元（Small、評価用の区間）")
+''')
+md("""
 **【考察課題】**
 
 1. 通信回数が多い送信元の中に、`benign`（正常と確認された）のコンピュータはありますか？ それはなぜだと思いますか？
@@ -557,6 +614,8 @@ md("""
 ### 4.3 ポートの種類数による検出（改良課題B）
 
 このデータの `botnet` は、**ポートスキャンをしていません**（ICMP で 1 台の相手に大量に送る通信です）。
+この教材には、ポートスキャンの答えが付いた実データはありません（教員が CTU-13 のほかの Scenario も確かめましたが、
+提供者のラベルにポートスキャンはありませんでした）。ポートスキャンの検出の評価は、基本課題の人工データで行います。
 ICMP にはポート番号がないので、`dst_port` は `-1` です。ポートの種類数による検出で何が見つかるかを確かめましょう。
 """)
 code(f'''
@@ -579,7 +638,14 @@ md("""
 ### 4.4 時間の集中と、検出の遅れ（R1〜R3）
 
 DDoS は、ある時刻から急に始まります。**通信回数の合計**ではなく「**直近 60 秒の回数**」で判定すると、どのくらい早く気づけるでしょうか。
-検出の遅れ（Detection Delay）＝「アラームの時刻」−「その送信元の最初の `botnet` の通信の時刻」とします。
+検出の遅れ（Detection Delay）は、「いつから数えるか（起点）」で大きく変わります。ここでは 2 つを比べます。
+
+| 起点 | 意味 |
+| --- | --- |
+| A：最初の `botnet` の通信 | その送信元が感染した後の最初の通信（`ctu_label` を見ると、DNS などの小さな通信） |
+| B：最初の攻撃の通信 | DDoS（`ctu_label` に `ICMP` を含む通信）が始まった時刻 |
+
+どちらも答え（`label`・`ctu_label`）を使うので、**評価のためだけ**に使います。
 """)
 code(f'''
 # {TEACHER}1 分ごとの通信の数（R1 を使う）
@@ -600,10 +666,12 @@ if flows_ext and ready("max_in_sliding_window", "first_alert_time"):
     times_by_src = {{}}
     for r in flows_ext:
         times_by_src.setdefault(r["src_ip"], []).append(to_seconds(r["timestamp"]))
-    first_bot = {{}}
+    first_bot, first_attack = {{}}, {{}}
     for r in flows_ext:
         if r["label"] == "botnet" and r["src_ip"] not in first_bot:
             first_bot[r["src_ip"]] = to_seconds(r["timestamp"])
+        if r["label"] == "botnet" and "ICMP" in r["ctu_label"] and r["src_ip"] not in first_attack:
+            first_attack[r["src_ip"]] = to_seconds(r["timestamp"])
     known = [s for s, a in answers_ext.items() if a != "unknown"]
     print(f"送信元（答えが分かるものだけ）　直近 {{WINDOW}} 秒の最大　アラーム（閾値 {{ALERT_THRESHOLD}}）")
     for src in sorted(known, key=lambda s: answers_ext[s]):
@@ -612,7 +680,9 @@ if flows_ext and ready("max_in_sliding_window", "first_alert_time"):
         alert = first_alert_time(times, WINDOW, ALERT_THRESHOLD)
         delay = ""
         if alert is not None and src in first_bot:
-            delay = f"　遅れ {{alert - first_bot[src]:.0f}} 秒（最初の botnet の通信から）"
+            delay = f"　遅れ A {{alert - first_bot[src]:.0f}} 秒"
+            if src in first_attack:
+                delay += f"／B {{alert - first_attack[src]:.0f}} 秒"
         alert_text = "なし" if alert is None else datetime.fromtimestamp(alert, timezone.utc).strftime("%H:%M:%S")
         print(f"  {{src}}（{{answers_ext[src]:6s}}）  {{peak:>6,}}　{{alert_text}}{{delay}}")
     flagged_unknown = sum(1 for s, a in answers_ext.items() if a == "unknown"
@@ -622,9 +692,36 @@ if flows_ext and ready("max_in_sliding_window", "first_alert_time"):
 md("""
 **【考察課題】**
 
-1. `botnet` の送信元は、最初の `botnet` の通信からアラームまで、どのくらい遅れましたか？ 遅れの理由は何でしょうか（4.4 の 1 分ごとの表を見てみましょう）。
+1. 起点 A と起点 B で、遅れはどれだけ違いましたか？ 「検出が遅い」と言うときは、どちらの起点を使うべきでしょうか。
+   攻撃（DDoS）をしなかった `botnet` の送信元は、この方法で見つけられましたか？
 2. 閾値（`ALERT_THRESHOLD`）や窓の長さ（`WINDOW`）を変えると、遅れと誤検出はどう変わりますか？
 3. この Scenario の DDoS は、**2 台**のコンピュータからの通信です。インターネット上の大規模な DDoS とは何が違うでしょうか？
+4. アラームになった `benign`・`unknown` の送信元は、`botnet` より先でしたか、後でしたか？
+""")
+
+md("""
+### 4.5 Traffic Dataset：間引いていない 3 分間の通信
+
+**【教員提供コード】** `network_flows_window.csv` は、15:52:00〜15:55:00 の**すべてのフロー**です（`unknown` も間引いていません）。
+同じ「直近 60 秒・閾値 100」の規則を使うと、アラームの数はどう変わるでしょうか。
+このデータの番号（`node-00123`）は、Evaluation Dataset の番号（`host-00123`）とは**対応しません**。2 つのデータを混ぜないでください。
+""")
+code(f'''
+# {TEACHER}Traffic Dataset（間引きなし）での 1 分ごとの件数と、直近 60 秒のアラーム（R1・R3 を使う）
+if flows_win and ready("count_per_minute", "first_alert_time"):
+    print("1 分ごとのフローの数:", {{m[11:]: n for m, n in sorted(count_per_minute(flows_win).items())}})
+    answers_win = source_answers(flows_win)
+    times_win = {{}}
+    for r in flows_win:
+        times_win.setdefault(r["src_ip"], []).append(to_seconds(r["timestamp"]))
+    alerts_win = {{s: first_alert_time(sorted(t), WINDOW, ALERT_THRESHOLD) for s, t in times_win.items()}}
+    flagged = [s for s, a in alerts_win.items() if a is not None]
+    print(f"送信元 {{len(answers_win):,}}（" + "、".join(f"{{k}} {{v:,}}" for k, v in Counter(answers_win.values()).most_common()) + "）")
+    print("アラームになった送信元:", dict(Counter(answers_win[s] for s in flagged)))
+''')
+md("""
+**【考察課題】** Evaluation Dataset（`unknown` だけの送信元を一部しか残していない）と比べて、`unknown` のアラームの数はどう違いましたか？
+実際の運用では、どちらの状況に近いでしょうか。
 """)
 
 # ======================================================================
@@ -670,9 +767,10 @@ md("""
 md("""
 ## 6. C-1C：実際の Web サーバーのアクセスログを調べる
 
-### 6.1 アクセスの急増（正常な利用者による集中）
+### 6.1 打ち上げ日の朝に観測されたアクセス件数の増加
 
 このログには攻撃の答えがありません。まず、時間ごとのアクセスの数を見ます（R1 を使う）。
+STS-70 の打ち上げは 9:41:55（米国東部夏時間）です。ログの時刻も同じ米国東部夏時間（`-04:00`）です。
 """)
 code(f'''
 # {TEACHER}1 時間ごと・1 分ごとのアクセスの数（R1 を使う）
@@ -692,7 +790,8 @@ if web_ext and ready("count_per_minute"):
 md("""
 **【考察課題】**
 
-1. 6 時台から 9 時台にかけて、アクセスは何倍になりましたか？ これは攻撃でしょうか？（この日に何があったかを思い出しましょう）
+1. 6 時台から 9 時台にかけて、アクセスは何倍になりましたか？ この増加の理由として何が考えられますか？
+   答えのラベルはないので、「記録から確かめられること」と「推測」を分けて書きましょう。
 2. 9:30〜9:50 の 1 分ごとの件数には、急に少なくなる分があります。理由は記録からは分かりません。どんな可能性が考えられるでしょうか？
 3. 「アクセスが急に増えた」ことだけで攻撃と判断すると、どんな問題が起きますか？
 """)
@@ -725,7 +824,7 @@ md("""
 md("""
 ### 6.3 正常な急増と DDoS を比べるときの注意
 
-NASA の急増（正常な利用者）と、CTU-13 の DDoS（`botnet`）を比べたくなるかもしれません。
+NASA で観測された増加（ラベルなし）と、CTU-13 の DDoS（`botnet`）を比べたくなるかもしれません。
 ただし、2 つは**記録した年・場所・方法・単位（リクエストとフロー）がまったく違う**データです。
 2 つを混ぜて「正常」と「攻撃」を見分ける規則を作ると、攻撃の特徴ではなく「**データの違い**」を見分けてしまいます。
 比べるときは、それぞれのデータの中での変化（いつもの何倍か）を比べるようにしましょう。
@@ -782,6 +881,10 @@ for relative, ints in [("c1a/network_flows_extended.csv", FLOW_INT),
         print(f"{{relative}}：ファイル {{(DATA_DIR / relative).stat().st_size / 1e6:.1f}} MB、読み込みのメモリの最大 {{peak / 1e6:.1f}} MB")
 ''')
 md("""
+**計り方の注意：** 時間にはデータの読み込みを含みません（読み込んだ後のリストを使います）。基本版と改良版には同じ入力を渡し、
+出力が同じであることを `compare_speed` が確かめています。とても短い時間（改良版）は測るたびに変わるので、
+「何倍速いか」は測るたびに大きく変わります。倍率の細かい数字より、**N を増やしたときの増え方**（基本版は送信元の種類の数 U に対して N × U、改良版は N に比例）を見ましょう。
+
 **【考察課題】** 人工の Benchmark Dataset と比べて、基本版の遅さは同じでしたか？ 基本版の時間は「件数」だけでなく「**送信元の種類の数**」にも関係します。実際のデータでは送信元の種類はどのくらいありましたか？
 """)
 
@@ -796,25 +899,26 @@ md("""
 | `label`・`ctu_label` を検出の入力に使わない | 答え合わせだけに使っています。`ctu_label` には `Botnet` などの答えの文字が入っています |
 | `unknown` を正常（または異常）とみなさない | 評価から除いています（4.1） |
 | 送信元の番号（`host-00123`）で判定しない | 番号は匿名化のためのもので、意味はありません。「この番号は botnet」と覚えて判定すると、別のデータでは使えません |
-| 閾値を、答えを見ながら細かく調整しない | 答えに合わせた閾値は、同じデータではよく見えても、新しいデータではうまくいかないことがあります。閾値を決める時間帯と、評価する時間帯を分けて試してみましょう |
-| 違うデータを混ぜない | 6.3 を見てください |
+| 閾値を、答えを見ながら細かく調整しない | 答えに合わせた閾値は、同じデータではよく見えても、新しいデータではうまくいかないことがあります。閾値を決める時間帯と、評価する時間帯を分けます（4.2） |
+| 違うデータを混ぜない | 6.3 を見てください。CTU-13 の Evaluation Dataset と Traffic Dataset も混ぜません（4.5） |
+| 少ない数で一般化しない | 評価できる送信元は 8 台だけです。結果を「攻撃一般の検出性能」と考えない |
 | Accuracy（正解率）だけで評価しない | 正常が多いデータでは、何も検出しなくても Accuracy が高くなります。Precision・Recall・誤検出の数を見ます |
 
 ## 9. データの限界
 
 - **CTU-13**：記録は 2011 年の大学のネットワークの約 16 分間です。`botnet` は実験のために感染させた 3 台で、攻撃はおもに ICMP による DDoS です。
-  ポートスキャンは含まれていません。`unknown` の通信は確認されていないだけで、正常とは限りません。
-  `unknown` だけの送信元は一部しか選んでいないので、**元のデータより `unknown` が少ない**です。
-  （`benign` の送信元も 5 台だけで、少ない数での評価です。）
-- **NASA-HTTP**：1995 年の Web サーバーの記録で、攻撃の答えはありません。URL の `?` から後ろは削除しています。
+  ポートスキャン・情報流出は含まれていません。`unknown` の通信は確認されていないだけで、正常とは限りません。
+  Evaluation Dataset は `unknown` だけの送信元を一部しか選んでいないので、**元のデータ（89.9%）より `unknown` が少ない**です。
+  Traffic Dataset は 3 分間だけです。（`benign` の送信元も 5 台だけで、少ない数での評価です。）
+- **NASA-HTTP**：1995 年の Web サーバーの記録で、攻撃の答えはありません。URL の `?` から後ろと、接続元は配布していません。
   今の Web サイト・API とは、使われ方が大きく違います。
 - どちらも、人工データより結果が悪く見えることがありますが、それは**実際のデータの難しさ**を表しています。
 
 ## 10. 追加の研究課題（例）
 
-1. 閾値を決める時間帯（例：15:47〜15:51）と評価する時間帯（15:51 以降）を分けて、検出の結果を比べる。
+1. 4.2 とは別の分け方（例：Extended の 15:47〜15:51 で閾値を決め、15:51 以降で評価する）を試し、結果がどれだけ変わるかを比べる。
 2. 「直近 60 秒の回数」と「通信先（`dst_ip`）ごとの送信元の種類数」を組み合わせて、DDoS の候補を探す。
-3. NASA のログで、接続元ごとのアクセス回数と 404 エラーの回数を数え、ほかの接続元と違う動きをする接続元を探す（特定の利用者を調べるのではなく、傾向として）。
+3. NASA のログで、ステータスコード（200・304・404 など）や URL の種類（画像・HTML など）の割合が、時間とともにどう変わるかを調べる（一般的な傾向として）。
 4. 1 分ごとの件数の「いつもの値」（移動平均）を求め、その何倍かを閾値にする（動的閾値）。
 5. Small と Extended で、同じ方法の結果（候補の数、実行時間）がどう変わるかを比べる。
 
@@ -823,7 +927,8 @@ md("""
 - CTU-13：Sebastian Garcia, Martin Grill, Jan Stiborek, Alejandro Zunino. "An empirical comparison of botnet detection methods." Computers and Security 45 (2014) 100–123.
   データ：Stratosphere Laboratory, CTU-13 Dataset（https://www.stratosphereips.org/datasets-ctu13 ）、CC BY。**教員が加工（匿名化・抽出）したもの**です。
 - NASA-HTTP：Internet Traffic Archive, NASA-HTTP（https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html ）。
-  ログの収集：Jim Dumoulin（Kennedy Space Center）、提供：Martin Arlitt・Carey Williamson（University of Saskatchewan）。**教員が加工（匿名化・抽出）したもの**です。
+  ログの収集：Jim Dumoulin（Kennedy Space Center）、提供：Martin Arlitt・Carey Williamson（University of Saskatchewan）。**教員が加工（接続元の削除・クエリの削除・抽出）したもの**です。
+- STS-70 の打ち上げ時刻：NASA, STS-70（https://www.nasa.gov/mission/sts-70/ ）。
 
 詳しくは `REAL_DATA_ADDON.md` と `data/real_data_manifest.json` を見てください。
 """)

@@ -2,7 +2,9 @@
 
 出典・前処理は `docs/REAL_DATA_SOURCES.md`。欠損値はどのファイルにもない（NASA の `response_bytes` の空欄だけが「原典で `-`」を表す）。
 
-## 1. `data/c1a/network_flows_small.csv`・`network_flows_extended.csv`（CTU-13 Scenario 11）
+## 1. `data/c1a/network_flows_small.csv`・`network_flows_extended.csv`・`network_flows_window.csv`（CTU-13 Scenario 11）
+
+`_small`・`_extended` は Evaluation Dataset（送信元単位の抽出、匿名 ID `host-#####`）、`_window` は Traffic Dataset（15:52:00〜15:55:00 の全フロー、匿名 ID `node-#####`。`host-` とは対応しない）。列は同じ。
 
 1 行 = Argus の双方向フロー 1 件。時刻の昇順。
 
@@ -40,14 +42,13 @@
 
 ## 3. `data/c1c/web_access_log_small.csv`・`web_access_log_extended.csv`（NASA-HTTP）
 
-1 行 = HTTP リクエスト 1 件。時刻の昇順（同じ秒の中は原典の行の順）。
+1 行 = HTTP リクエスト 1 件。時刻の昇順（同じ秒の中は原典の行の順）。**接続元の列はない**（r2 で削除。提供者の利用条件に合わせるため）。
 
 | 列 | 型 | 単位・値域 | 意味 | 原典 |
 | --- | --- | --- | --- | --- |
 | `request_id` | int | 1〜 | ファイル内の連番 | なし（付与） |
 | `source_line` | int | | 原典（7 月分の展開後）の行番号 | なし（付与） |
 | `timestamp` | str | ISO 8601、`-04:00` | リクエストの時刻（1 秒単位、米国東部夏時間） | `[DD/Mon/YYYY:HH:MM:SS -0400]` |
-| `src_ip` | str | `client-00001`〜 | 接続元（匿名 ID）。列名は人工のアクセスログに合わせた | ホスト名または IP |
 | `method` | str | `GET`・`HEAD`・`POST` | HTTP メソッド | リクエスト行の 1 語目 |
 | `url` | str | `/` で始まる | URL のパス部分（`?` 以降を削除） | リクエスト行の 2 語目 |
 | `query_removed` | str | `yes`・`no` | `?` 以降を削除したか（派生） | なし（付与） |
@@ -64,6 +65,6 @@ Small：送信元 435（botnet 3、benign 5、unknown 427）。Extended：3,547�
 
 salt 付き HMAC-SHA256 の値の順に番号を付ける（同じ値は同じ ID。番号の大小は時刻・ラベル・アドレスの範囲と無関係）。
 salt と対応表は教員の非公開領域（リポジトリの外。配布しない、Git 管理外）。
-CTU-13 の大学内アドレスのまとまり（147.32.x.x）などの情報は失われる。NASA の接続元のドメイン（.edu など）も失われる。
+CTU-13 の大学内アドレスのまとまり（147.32.x.x）などの情報は失われる。NASA は接続元そのものを配布しない。
 再識別：原本は公開されており、時刻・バイト数から原本の行を特定することは可能（`source_line` も記録している）。
 匿名化の目的は、配布物に IP・ホスト名を直接載せないことで、原本が公開済みの情報の秘匿ではない。

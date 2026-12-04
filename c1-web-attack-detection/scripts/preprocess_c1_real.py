@@ -9,21 +9,29 @@
 出力（data/ の下。学生に配布する）:
     data/c1a/network_flows_small.csv     CTU-13：2011-08-18 15:47:00〜15:54:15 のフロー（Real-Small）
     data/c1a/network_flows_extended.csv  CTU-13：記録の全時間 15:39:35〜15:55:46 のフロー（Real-Extended）
+    data/c1a/network_flows_window.csv    CTU-13：2011-08-18 15:52:00〜15:55:00 の**全フロー**（Traffic Dataset。間引きなし）
     data/c1e/data_transfer_small.csv     network_flows_small と同じフローを、送信量（SrcBytes）の形にしたもの
     data/c1c/web_access_log_small.csv    NASA：1995-07-13 09:30:00〜09:50:00（-04:00）のリクエスト（Real-Small）
     data/c1c/web_access_log_extended.csv NASA：1995-07-13 06:00:00〜10:00:00（-04:00）のリクエスト（Real-Extended）
   教員用（--private-dir。配布しない）:
-    anonymization_map_ctu13.csv / anonymization_map_nasa.csv  匿名 ID と元の値の対応表
+    anonymization_map_ctu13.csv          匿名 ID（host-#####）と元の値の対応表
+    anonymization_map_ctu13_window.csv   Traffic Dataset の匿名 ID（node-#####）と元の値の対応表
     preprocess_report.json  件数・除外件数・ラベル別件数
 
 方針（docs/real_data_preprocessing.md に詳しく書く）:
 - 原典にない情報を作らない。原典のラベルを変えない（Background は "unknown"。正常とみなさない）。
-- IP アドレス・ホスト名は、秘密の salt を使った HMAC-SHA256 の順位で host-00001 / client-00001 に置き換える
+- IP アドレス・ホスト名は、秘密の salt を使った HMAC-SHA256 の順位で host-00001（Traffic Dataset は node-00001）に置き換える
   （同じ値は同じ ID。ID の番号は時刻・ラベルと関係しない）。salt と対応表は教員の非公開領域に置く。
 - CTU-13 の行数を減らすときは「送信元ホスト単位」で選ぶ（選んだホストのフローは窓の中ですべて残す）。
   ラベルが Normal・Botnet のフローを送信元とするホストは必ず残す。Background だけのホストは、
   公開の seed（SAMPLE_SEED）とアドレスから決まる値で決定的に選ぶ。→ ホストごとの回数・時系列は正確なまま。
 - ICMP などポート番号のない通信は src_port・dst_port を -1 にする（原典の欄は ICMP の type/code で、ポートではない）。
+- Traffic Dataset（network_flows_window.csv）は連続した時間窓の全フロー（unknown を含め間引かない）。
+  匿名 ID は別の名前（node-#####）で、窓の中のアドレスだけで順位を付ける（Evaluation Dataset の host-##### とは
+  対応しない。2 つのデータを混ぜて使わないため）。
+- NASA の接続元（IP アドレス・ホスト名）は**出力しない**（v1.2 候補 r2 から）。提供者の求め
+  "Please do not however attempt any analysis beyond general traffic patterns." に合わせ、利用者単位の分析を
+  できないようにする。件数だけを報告に記録する。
 - NASA の URL はパス部分だけを残す（? 以降のクエリ文字列は検索語などを含むため削除し、query_removed=yes を記録）。
   リクエスト行の 3 つ目より後ろ（メールアドレス等が混入している行がある）は使わない。
 - 乱数は使わない（同じ入力・salt からは同じ出力）。--check で既存ファイルとの一致を確認できる。
@@ -57,6 +65,7 @@ CAPTURE_ID = "CTU-13-S11"
 SAMPLE_SEED = "c1-real-2026"           # 公開の seed（Background だけのホストの選択に使う）
 CTU_SMALL = ("2011/08/18 15:47:00", "2011/08/18 15:54:15", 0.035)   # 窓の始まり・終わり（終わりは含まない）・選ぶ割合
 CTU_EXTENDED = (None, None, 0.12)
+CTU_WINDOW = ("2011/08/18 15:52:00", "2011/08/18 15:55:00")         # Traffic Dataset：全フロー（間引かない）
 NASA_SMALL = ("1995-07-13T09:30:00", "1995-07-13T09:50:00")
 NASA_EXTENDED = ("1995-07-13T06:00:00", "1995-07-13T10:00:00")
 
@@ -65,7 +74,7 @@ FLOW_COLUMNS = ["record_id", "timestamp", "src_ip", "dst_ip", "src_port", "dst_p
                 "source_line"]
 TRANSFER_COLUMNS = ["record_id", "timestamp", "src_host", "dst_host", "byte_count", "label", "ctu_label",
                     "capture_id", "source_line"]
-WEB_COLUMNS = ["request_id", "source_line", "timestamp", "src_ip", "method", "url", "query_removed", "status",
+WEB_COLUMNS = ["request_id", "source_line", "timestamp", "method", "url", "query_removed", "status",
                "response_bytes", "label"]
 NASA_LINE = re.compile(r'^(\S+) \S+ \S+ \[(\d{2}/\w{3}/\d{4}:\d{2}:\d{2}:\d{2}) (-0400)\] "(.*)" (\d{3}) (\d+|-)$')
 METHODS = ("GET", "HEAD", "POST")
@@ -180,6 +189,13 @@ def build_ctu(raw_dir, salt):
     ids = assign_ids({a for r in ext for a in (r["SrcAddr"], r["DstAddr"])}, salt, "host")
     small_flows, small_transfers = ctu_records(small, ids)
     ext_flows, _ = ctu_records(ext, ids)
+    win_start, win_end = CTU_WINDOW
+    window = [r for r in rows if win_start <= r["StartTime"] < win_end]
+    win_ids = assign_ids({a for r in window for a in (r["SrcAddr"], r["DstAddr"])}, salt, "node")
+    win_flows, _ = ctu_records(window, win_ids)
+    w_stats = {"window": CTU_WINDOW, "flows": len(window), "sources": len({r["SrcAddr"] for r in window}),
+               "addresses": len(win_ids), "label_counts": dict(Counter(ctu_label(r["Label"]) for r in window)),
+               "sampling": "なし（窓の中の全フロー）"}
     original = {"flows": len(rows), "label_counts": dict(Counter(ctu_label(r["Label"]) for r in rows)),
                 "sources": len({r["SrcAddr"] for r in rows}),
                 "time_range": [rows[0]["StartTime"], rows[-1]["StartTime"]],
@@ -187,11 +203,15 @@ def build_ctu(raw_dir, salt):
                 "exact_duplicate_rows": len(rows) - len({tuple(v for k, v in r.items() if k != "_line") for r in rows})}
     report = {"source_file": CTU_FILE, "source_sha256": CTU_SHA256, "original": original,
               "small": {"window": CTU_SMALL[:2], **s_stats}, "extended": {"window": "全時間", **e_stats},
+              "traffic_window": w_stats,
               "excluded_rows": 0, "sample_seed": SAMPLE_SEED}
     outputs = {DATA_DIR / "c1a/network_flows_small.csv": to_csv_text(FLOW_COLUMNS, small_flows),
                DATA_DIR / "c1a/network_flows_extended.csv": to_csv_text(FLOW_COLUMNS, ext_flows),
+               DATA_DIR / "c1a/network_flows_window.csv": to_csv_text(FLOW_COLUMNS, win_flows),
                DATA_DIR / "c1e/data_transfer_small.csv": to_csv_text(TRANSFER_COLUMNS, small_transfers)}
     mapping = [{"dataset": "ctu13", "anonymized": v, "original": k} for k, v in sorted(ids.items(), key=lambda x: x[1])]
+    mapping += [{"dataset": "ctu13_window", "anonymized": v, "original": k}
+                for k, v in sorted(win_ids.items(), key=lambda x: x[1])]
     return outputs, report, mapping
 
 
@@ -227,10 +247,10 @@ def build_nasa(raw_dir, salt):
                          "url": path_part, "query_removed": "yes" if sep else "no", "status": int(status),
                          "response_bytes": "" if size == "-" else int(size)})
     kept.sort(key=lambda r: (r["timestamp"], r["line"]))
-    ids = assign_ids({r["host"] for r in kept}, salt, "client")
+    n_clients = len({r["host"] for r in kept})   # 接続元は出力しない（件数だけを記録する）
 
     def rows(sel):
-        return [{"request_id": i, "source_line": r["line"], "timestamp": r["timestamp"], "src_ip": ids[r["host"]],
+        return [{"request_id": i, "source_line": r["line"], "timestamp": r["timestamp"],
                  "method": r["method"], "url": r["url"], "query_removed": r["query_removed"], "status": r["status"],
                  "response_bytes": r["response_bytes"], "label": "unknown"} for i, r in enumerate(sel, start=1)]
 
@@ -238,14 +258,14 @@ def build_nasa(raw_dir, salt):
     report = {"source_file": NASA_FILE, "source_sha256": NASA_SHA256,
               "small": {"window": NASA_SMALL, "rows": len(small), "clients": len({r["host"] for r in small}),
                         "query_removed": sum(r["query_removed"] == "yes" for r in small)},
-              "extended": {"window": NASA_EXTENDED, "rows": len(kept), "clients": len(ids),
+              "extended": {"window": NASA_EXTENDED, "rows": len(kept), "clients": n_clients,
                            "query_removed": sum(r["query_removed"] == "yes" for r in kept)},
               "excluded_in_extended_window_or_unparsed_on_jul13_00_09h": dict(excluded),
-              "timezone": "-04:00（原典の記載どおり）"}
+              "timezone": "-04:00（原典の記載どおり）",
+              "client_column": "出力しない（提供者の求め：一般的な通信の傾向より詳しい分析をしない）"}
     outputs = {DATA_DIR / "c1c/web_access_log_small.csv": to_csv_text(WEB_COLUMNS, rows(small)),
                DATA_DIR / "c1c/web_access_log_extended.csv": to_csv_text(WEB_COLUMNS, rows(kept))}
-    mapping = [{"dataset": "nasa_http", "anonymized": v, "original": k} for k, v in sorted(ids.items(), key=lambda x: x[1])]
-    return outputs, report, mapping
+    return outputs, report, []
 
 
 def main(argv=None):
@@ -278,7 +298,7 @@ def main(argv=None):
         raise SystemExit("--private-dir が必要です")
     private = Path(a.private_dir)
     private.mkdir(parents=True, exist_ok=True)
-    for ds in ("ctu13", "nasa_http"):
+    for ds in ("ctu13", "ctu13_window"):
         (private / f"anonymization_map_{ds}.csv").write_text(
             to_csv_text(["dataset", "anonymized", "original"], [m for m in mapping if m["dataset"] == ds]),
             encoding="utf-8")

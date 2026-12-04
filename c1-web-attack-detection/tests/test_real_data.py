@@ -27,6 +27,7 @@ sys.path.insert(0, str(SCRIPTS))
 import validate_real_data  # noqa: E402
 
 V11_SHA256 = "d464ff2e5f21dbdc4d8718f45d137a0855179389185444cc4639af36883efd23"
+SIZE_LIMIT = 15_000_000   # C1 v1.2 候補に限り教員が承認した暫定上限（展開後のバイト数。2026-12-04）
 CAN_EXECUTE = all(importlib.util.find_spec(m) for m in ("nbformat", "nbclient", "ipykernel"))
 RAW_DIR = os.environ.get("C1_REAL_RAW_DIR")
 SALT_FILE = os.environ.get("C1_REAL_SALT_FILE")
@@ -81,7 +82,21 @@ class RealDataValidationTest(unittest.TestCase):
 
     def test_total_size_within_limit(self):
         total = sum((PROJECT_DIR / "data" / rel).stat().st_size for rel in validate_real_data.FILES)
-        self.assertLess(total, 10_000_000)
+        self.assertLess(total, SIZE_LIMIT)
+
+    def test_nasa_has_no_client_column(self):
+        for rel in ("c1c/web_access_log_small.csv", "c1c/web_access_log_extended.csv"):
+            header = (PROJECT_DIR / "data" / rel).read_text(encoding="utf-8").splitlines()[0].split(",")
+            self.assertNotIn("src_ip", header)
+            self.assertFalse(any("client" in h or "host" in h for h in header), header)
+
+    def test_evaluation_and_traffic_ids_are_separate(self):
+        errors, entries = validate_real_data.validate(PROJECT_DIR / "data")
+        self.assertEqual(errors, [])
+        self.assertEqual(entries["c1a/network_flows_window.csv"]["rows"], 24560)
+        text = (PROJECT_DIR / "data" / "c1a/network_flows_window.csv").read_text(encoding="utf-8")
+        self.assertNotIn("host-", text)
+        self.assertNotIn("node-", (PROJECT_DIR / "data" / "c1a/network_flows_extended.csv").read_text(encoding="utf-8"))
 
     def test_rejects_unknown_label_value(self):
         def edit(rows):
@@ -107,10 +122,27 @@ class RealDataValidationTest(unittest.TestCase):
         self.assertTrue(any("url の形" in e for e in errors), errors)
         self.assertTrue(any("メールアドレス" in e for e in errors), errors)
 
-    def test_rejects_hostname_of_client(self):
+    def test_rejects_client_column_readded(self):
         def edit(rows):
-            rows[4][rows[0].index("src_ip")] = "piweba3y.prodigy.com"
-        self.assert_rejected("c1c/web_access_log_small.csv", edit, "src_ip が匿名 ID の形ではありません")
+            for i, r in enumerate(rows):
+                r.insert(3, "src_ip" if i == 0 else "piweba3y.prodigy.com")
+        errors, _ = validate_real_data.validate(self.broken_copy("c1c/web_access_log_small.csv", edit))
+        self.assertTrue(any("列名が違います" in e for e in errors), errors)
+
+    def test_rejects_hostname_in_url(self):
+        def edit(rows):
+            rows[4][rows[0].index("url")] = "/piweba3y.prodigy.com/index.html"
+        self.assert_rejected("c1c/web_access_log_small.csv", edit, "ドメイン名")
+
+    def test_rejects_evaluation_id_in_traffic_dataset(self):
+        def edit(rows):
+            rows[3][rows[0].index("src_ip")] = "host-00341"
+        self.assert_rejected("c1a/network_flows_window.csv", edit, "匿名 ID の形ではありません")
+
+    def test_rejects_time_outside_traffic_window(self):
+        def edit(rows):
+            rows[-1][rows[0].index("timestamp")] = "2011-08-18T15:55:30.000000"
+        self.assert_rejected("c1a/network_flows_window.csv", edit, "時間窓の外")
 
     def test_rejects_infinity_and_nan(self):
         def edit(rows):
@@ -212,18 +244,41 @@ class PackageTest(unittest.TestCase):
 
     def test_full_package_contents(self):
         names = self.zip_names(self.out / "v12" / "c1-cybersecurity-starter.zip")
-        self.assertEqual(len(names), 21)
+        self.assertEqual(len(names), 22)
+        self.assertIn("data/c1a/network_flows_window.csv", names)
         self.assertIn("C1_real_data_extension.ipynb", names)
         self.assertIn("data/c1c/web_access_log_extended.csv", names)
         self.assertFalse(any("raw" in n or "solutions" in n or n.endswith((".py", ".gz", ".binetflow")) for n in names))
 
     def test_addon_contains_only_new_files(self):
         names = self.zip_names(self.addon)
-        self.assertEqual(len(names), 9)
+        self.assertEqual(len(names), 10)   # 追加 9 ファイル＋ADDON_MANIFEST.json（検証用。導入はされない）
+        self.assertIn("ADDON_MANIFEST.json", names)
+        self.assertNotIn("C1_cybersecurity_starter.ipynb", names)   # 基本 Notebook は上書きしない
         with zipfile.ZipFile(self.addon) as zf:
             manifest = json.loads(zf.read("c1-real-data-addon/ADDON_MANIFEST.json"))
         self.assertFalse(set(names) & set(manifest["protected_files"]))
         self.assertEqual(manifest["requires"]["package_sha256"], V11_SHA256)
+
+    def test_full_package_size_within_limit(self):
+        with zipfile.ZipFile(self.out / "v12" / "c1-cybersecurity-starter.zip") as zf:
+            self.assertLessEqual(sum(i.file_size for i in zf.infolist()), SIZE_LIMIT)
+
+    def test_full_package_main_notebook_text_only(self):
+        """フル版の基本 Notebook：説明文（Markdown）だけが更新され、コードセルは v1.1 と同じ"""
+        with zipfile.ZipFile(self.out / "v12" / "c1-cybersecurity-starter.zip") as zf:
+            v12 = json.loads(zf.read("c1-cybersecurity-starter/C1_cybersecurity_starter.ipynb"))
+        with zipfile.ZipFile(self.out / "v11" / "c1-cybersecurity-starter.zip") as zf:
+            v11 = json.loads(zf.read("c1-cybersecurity-starter/C1_cybersecurity_starter.ipynb"))
+        code = lambda nb: [(c.get("id"), c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
+        self.assertEqual(code(v12), code(v11))
+        self.assertEqual(len(v12["cells"]), len(v11["cells"]))
+        md12 = "\n".join("".join(c["source"]) for c in v12["cells"] if c["cell_type"] == "markdown")
+        self.assertNotIn("CIC-IDS2017", md12)
+        self.assertNotIn("準備中", md12)
+        self.assertIn("CTU-13", md12)
+        changed = sum(a["source"] != b["source"] for a, b in zip(v11["cells"], v12["cells"]))
+        self.assertEqual(changed, 6)   # 置き換えた Markdown セルの数
 
     def make_student_repo(self, name):
         """v1.1 の配布物から学生 repository と同じ形の Git の作業コピーを作る"""
@@ -252,7 +307,7 @@ class PackageTest(unittest.TestCase):
         head, before = git(repo, "rev-parse", "HEAD"), self.tracked(repo)
         res = self.install(repo)
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
-        self.assertIn("追加 8 件", res.stdout)
+        self.assertIn("追加 9 件", res.stdout)
         self.assertEqual(git(repo, "rev-parse", "HEAD"), head)
         self.assertEqual(self.tracked(repo), before)
         self.assertEqual(git(repo, "status", "--porcelain"), "")
@@ -265,12 +320,13 @@ class PackageTest(unittest.TestCase):
         after = self.tracked(repo)
         for p, h in before.items():
             self.assertEqual(after[p], h, f"既存のファイルが変わった: {p}")
-        self.assertEqual(len(after) - len(before), 8)
+        self.assertEqual(len(after) - len(before), 9)
+        self.assertNotIn("ADDON_MANIFEST.json", after)
         self.assertEqual(git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip(), "addon/c1-real-data-v1.2")
         head = git(repo, "rev-parse", "HEAD")
         res = self.install(repo, "--apply")   # 2 回目：同じ内容は飛ばし、何も変更しない
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
-        self.assertIn("同じ内容のため飛ばす 8 件", res.stdout)
+        self.assertIn("同じ内容のため飛ばす 9 件", res.stdout)
         self.assertEqual(git(repo, "rev-parse", "HEAD"), head)
 
     def test_conflict_stops_without_changes(self):

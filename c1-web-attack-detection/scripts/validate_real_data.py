@@ -4,8 +4,8 @@
 - 列名・列の順番、行数、record_id / request_id の連番、整数・小数として読めること、NaN・Infinity がないこと
 - ラベルの値（benign / botnet / unknown）、ポート（0〜65535、ポートのない通信は -1）、プロトコルの大文字
 - 時刻が ISO 8601 として読め、昇順であること。CTU-13 はタイムゾーンなし、NASA は -04:00
-- 匿名 ID の形（host-00001 / client-00001）。IPv4 アドレス・メールアドレス・ドメイン名らしい文字列が残っていないこと
-- NASA の URL が / で始まり、? 以降（クエリ文字列）・空白・制御文字を含まないこと
+- 匿名 ID の形（Evaluation Dataset は host-00001、Traffic Dataset は node-00001。混在しないこと）。IPv4 アドレス・メールアドレス・ドメイン名らしい文字列が残っていないこと
+- NASA に接続元の列がないこと（列名で確認）。NASA の URL が / で始まり、? 以降（クエリ文字列）・空白・制御文字を含まないこと
 - Real-Small が Real-Extended に含まれること（source_line で照合し、同じ行は同じ内容）
 - data_transfer_small.csv が network_flows_small.csv と同じフローであること（byte_count = src_bytes）
 - 完全に同じ行（record_id 以外）の重複がないこと
@@ -37,7 +37,7 @@ FLOW_COLUMNS = ["record_id", "timestamp", "src_ip", "dst_ip", "src_port", "dst_p
                 "source_line"]
 TRANSFER_COLUMNS = ["record_id", "timestamp", "src_host", "dst_host", "byte_count", "label", "ctu_label",
                     "capture_id", "source_line"]
-WEB_COLUMNS = ["request_id", "source_line", "timestamp", "src_ip", "method", "url", "query_removed", "status",
+WEB_COLUMNS = ["request_id", "source_line", "timestamp", "method", "url", "query_removed", "status",
                "response_bytes", "label"]
 
 CTU = {"dataset": "CTU-13 Scenario 11 (CTU-Malware-Capture-Botnet-52)",
@@ -50,33 +50,39 @@ CTU = {"dataset": "CTU-13 Scenario 11 (CTU-Malware-Capture-Botnet-52)",
        "retrieved": "2026-12-04",
        "observation": "CTU の大学ネットワークの実際の通信（Background）に、管理された環境で感染させた端末（RBot）の通信を加えて、大学のルーターで記録したもの。Argus の双方向フロー。分類 C（実環境の通信＋人工的に発生させた攻撃）",
        "label_method": "原典の Label 列（提供者が付与）。Botnet = 感染端末の IP からのフロー、Normal = 提供者が確認した正常な端末のフィルターに合うフロー、Background = それ以外（未確認）。benign / botnet / unknown に分類しただけで、値は変えていない",
+       "original_label_counts": {"benign": 2718, "botnet": 8164, "unknown": 96369, "flows": 107251,
+                                 "unknown_ratio": "89.9%"},
        "preprocess_script": "scripts/preprocess_c1_real.py", "sample_seed": "c1-real-2026"}
 NASA = {"dataset": "NASA-HTTP (NASA Kennedy Space Center WWW server, July 1995)",
         "provider": "Internet Traffic Archive（ログの収集：Jim Dumoulin / KSC、提供：Martin Arlitt・Carey Williamson / University of Saskatchewan）",
         "source_url": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz",
         "dataset_page": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
-        "license": "\"The traces may be freely redistributed.\"（公式ページの Restrictions）。\"Please do not however attempt any analysis beyond general traffic patterns.\"（Privacy）",
+        "license": "\"The traces may be freely redistributed.\"（公式ページの Restrictions）。\"Please do not however attempt any analysis beyond general traffic patterns.\"（同ページの Privacy）。アーカイブ全体の条件：\"Archive users agree to not perform traffic analysis aimed at circumventing the degree of privacy present in a trace.\"（https://ita.ee.lbl.gov/index.html）。確認日 2026-12-04",
+        "privacy_handling": "接続元（ホスト名・IP アドレス）の列は配布しない。URL はパスのみ（クエリ削除）。分析は時間帯・ステータス・URL の種類などの一般的な傾向に限る",
         "citation": "M. Arlitt, C. Williamson. Web Server Workload Characterization: The Search for Invariants. ACM SIGMETRICS 1996.",
         "raw_sha256": "199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488", "raw_bytes": 20676672,
         "retrieved": "2026-12-04",
         "observation": "実際に運用されていた Web サーバーのアクセスログ（分類 A：実環境）。攻撃のラベルはない",
-        "label_method": "ラベルなし（label はすべて unknown）",
+        "label_method": "ラベルなし（label はすべて unknown）。攻撃がないこと・すべて正常であることは確認されていない",
         "preprocess_script": "scripts/preprocess_c1_real.py", "sample_seed": None}
 
 FILES = {
-    "c1a/network_flows_small.csv": ("flow", CTU, "Real-Small：2011-08-18 15:47:00〜15:54:15。送信元ホスト単位の抽出（Background だけのホストは 3.5%）"),
-    "c1a/network_flows_extended.csv": ("flow", CTU, "Real-Extended：記録の全時間（15:39:35〜15:55:46）。送信元ホスト単位の抽出（Background だけのホストは 12%）"),
+    "c1a/network_flows_small.csv": ("flow", CTU, "Evaluation Dataset（Real-Small）：2011-08-18 15:47:00〜15:54:15。送信元ホスト単位の抽出（Background だけのホストは 3.5%）"),
+    "c1a/network_flows_extended.csv": ("flow", CTU, "Evaluation Dataset（Real-Extended）：記録の全時間（15:39:35〜15:55:46）。送信元ホスト単位の抽出（Background だけのホストは 12%）"),
+    "c1a/network_flows_window.csv": ("window", CTU, "Traffic Dataset：2011-08-18 15:52:00〜15:55:00 の全フロー（間引きなし、unknown を含む）。匿名 ID は node-#####（Evaluation Dataset の host-##### とは対応しない）"),
     "c1e/data_transfer_small.csv": ("transfer", CTU, "network_flows_small.csv と同じフロー。byte_count = 原典の SrcBytes"),
     "c1c/web_access_log_small.csv": ("web", NASA, "Real-Small：1995-07-13 09:30:00〜09:50:00（-04:00）の全リクエスト"),
     "c1c/web_access_log_extended.csv": ("web", NASA, "Real-Extended：1995-07-13 06:00:00〜10:00:00（-04:00）の全リクエスト"),
 }
-COLUMNS = {"flow": FLOW_COLUMNS, "transfer": TRANSFER_COLUMNS, "web": WEB_COLUMNS}
+COLUMNS = {"flow": FLOW_COLUMNS, "window": FLOW_COLUMNS, "transfer": TRANSFER_COLUMNS, "web": WEB_COLUMNS}
 INT_COLUMNS = {"flow": ["record_id", "src_port", "dst_port", "packet_count", "byte_count", "src_bytes", "source_line"],
+               "window": ["record_id", "src_port", "dst_port", "packet_count", "byte_count", "src_bytes", "source_line"],
                "transfer": ["record_id", "byte_count", "source_line"],
                "web": ["request_id", "source_line", "status"]}
-LABELS = {"flow": {"benign", "botnet", "unknown"}, "transfer": {"benign", "botnet", "unknown"}, "web": {"unknown"}}
+LABELS = {"flow": {"benign", "botnet", "unknown"}, "window": {"benign", "botnet", "unknown"}, "transfer": {"benign", "botnet", "unknown"}, "web": {"unknown"}}
 HOST_ID = re.compile(r"^host-\d{5}$")
-CLIENT_ID = re.compile(r"^client-\d{5}$")
+NODE_ID = re.compile(r"^node-\d{5}$")
+WINDOW_RANGE = ("2011-08-18T15:52:00", "2011-08-18T15:55:00")
 IPV4 = re.compile(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 DOMAIN = re.compile(r"\b(?:[a-z0-9-]+\.)+(?:com|net|org|edu|gov|mil|jp|uk|de|ca|au|cz)\b", re.IGNORECASE)
@@ -134,10 +140,13 @@ def check_file(rel, kind, rows, header, errors):
         if key in seen:
             err(f"{where}: 重複した行があります")
         seen.add(key)
-        if kind == "flow":
+        if kind in ("flow", "window"):
+            id_pattern = NODE_ID if kind == "window" else HOST_ID
             for c in ("src_ip", "dst_ip"):
-                if not HOST_ID.match(r[c]):
+                if not id_pattern.match(r[c]):
                     err(f"{where}: {c} が匿名 ID の形ではありません")
+            if kind == "window" and not (WINDOW_RANGE[0] <= r["timestamp"] < WINDOW_RANGE[1]):
+                err(f"{where}: Traffic Dataset の時間窓の外の時刻です")
             if r["protocol"] not in PROTOCOLS:
                 err(f"{where}: protocol が想定外です（{r['protocol']!r}）")
             for c in ("src_port", "dst_port"):
@@ -161,13 +170,11 @@ def check_file(rel, kind, rows, header, errors):
                     err(f"{where}: {c} が匿名 ID の形ではありません")
             if isinstance(r["byte_count"], int) and r["byte_count"] < 0:
                 err(f"{where}: byte_count が負です")
-        if kind in ("flow", "transfer"):
+        if kind in ("flow", "window", "transfer"):
             expected = {"botnet": "Botnet", "benign": "Normal", "unknown": "Background"}.get(r["label"])
             if expected and expected not in r["ctu_label"]:
                 err(f"{where}: label と ctu_label が一致しません（{r['label']} / {r['ctu_label']}）")
         if kind == "web":
-            if not CLIENT_ID.match(r["src_ip"]):
-                err(f"{where}: src_ip が匿名 ID の形ではありません")
             url = r["url"]
             if not url.startswith("/") or "?" in url or any(ord(ch) < 33 or ord(ch) > 126 for ch in url):
                 err(f"{where}: url の形が不正です（クエリ・空白・制御文字は不可）")

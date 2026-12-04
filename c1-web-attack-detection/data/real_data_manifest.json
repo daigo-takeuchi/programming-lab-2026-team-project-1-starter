@@ -14,6 +14,13 @@
    "retrieved": "2026-12-04",
    "observation": "CTU の大学ネットワークの実際の通信（Background）に、管理された環境で感染させた端末（RBot）の通信を加えて、大学のルーターで記録したもの。Argus の双方向フロー。分類 C（実環境の通信＋人工的に発生させた攻撃）",
    "label_method": "原典の Label 列（提供者が付与）。Botnet = 感染端末の IP からのフロー、Normal = 提供者が確認した正常な端末のフィルターに合うフロー、Background = それ以外（未確認）。benign / botnet / unknown に分類しただけで、値は変えていない",
+   "original_label_counts": {
+    "benign": 2718,
+    "botnet": 8164,
+    "unknown": 96369,
+    "flows": 107251,
+    "unknown_ratio": "89.9%"
+   },
    "preprocess_script": "scripts/preprocess_c1_real.py",
    "sample_seed": "c1-real-2026"
   },
@@ -22,13 +29,14 @@
    "provider": "Internet Traffic Archive（ログの収集：Jim Dumoulin / KSC、提供：Martin Arlitt・Carey Williamson / University of Saskatchewan）",
    "source_url": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz",
    "dataset_page": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
-   "license": "\"The traces may be freely redistributed.\"（公式ページの Restrictions）。\"Please do not however attempt any analysis beyond general traffic patterns.\"（Privacy）",
+   "license": "\"The traces may be freely redistributed.\"（公式ページの Restrictions）。\"Please do not however attempt any analysis beyond general traffic patterns.\"（同ページの Privacy）。アーカイブ全体の条件：\"Archive users agree to not perform traffic analysis aimed at circumventing the degree of privacy present in a trace.\"（https://ita.ee.lbl.gov/index.html）。確認日 2026-12-04",
+   "privacy_handling": "接続元（ホスト名・IP アドレス）の列は配布しない。URL はパスのみ（クエリ削除）。分析は時間帯・ステータス・URL の種類などの一般的な傾向に限る",
    "citation": "M. Arlitt, C. Williamson. Web Server Workload Characterization: The Search for Invariants. ACM SIGMETRICS 1996.",
    "raw_sha256": "199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488",
    "raw_bytes": 20676672,
    "retrieved": "2026-12-04",
    "observation": "実際に運用されていた Web サーバーのアクセスログ（分類 A：実環境）。攻撃のラベルはない",
-   "label_method": "ラベルなし（label はすべて unknown）",
+   "label_method": "ラベルなし（label はすべて unknown）。攻撃がないこと・すべて正常であることは確認されていない",
    "preprocess_script": "scripts/preprocess_c1_real.py",
    "sample_seed": null
   }
@@ -37,7 +45,7 @@
   "c1a/network_flows_small.csv": {
    "dataset": "CTU-13 Scenario 11 (CTU-Malware-Capture-Botnet-52)",
    "kind": "flow",
-   "note": "Real-Small：2011-08-18 15:47:00〜15:54:15。送信元ホスト単位の抽出（Background だけのホストは 3.5%）",
+   "note": "Evaluation Dataset（Real-Small）：2011-08-18 15:47:00〜15:54:15。送信元ホスト単位の抽出（Background だけのホストは 3.5%）",
    "sha256": "a50d597066f6d7e2d38e4eb98f77794db0878919edd35c9f5c8dcbd20494724a",
    "bytes": 437895,
    "rows": 3301,
@@ -68,7 +76,7 @@
   "c1a/network_flows_extended.csv": {
    "dataset": "CTU-13 Scenario 11 (CTU-Malware-Capture-Botnet-52)",
    "kind": "flow",
-   "note": "Real-Extended：記録の全時間（15:39:35〜15:55:46）。送信元ホスト単位の抽出（Background だけのホストは 12%）",
+   "note": "Evaluation Dataset（Real-Extended）：記録の全時間（15:39:35〜15:55:46）。送信元ホスト単位の抽出（Background だけのホストは 12%）",
    "sha256": "672f2de99716852b8f7883be668afedf3b9ce672db9915410d29820875f1ab22",
    "bytes": 4576883,
    "rows": 32670,
@@ -94,6 +102,37 @@
     "benign": 2718,
     "botnet": 8164,
     "unknown": 21788
+   }
+  },
+  "c1a/network_flows_window.csv": {
+   "dataset": "CTU-13 Scenario 11 (CTU-Malware-Capture-Botnet-52)",
+   "kind": "window",
+   "note": "Traffic Dataset：2011-08-18 15:52:00〜15:55:00 の全フロー（間引きなし、unknown を含む）。匿名 ID は node-#####（Evaluation Dataset の host-##### とは対応しない）",
+   "sha256": "53f280f00bc0397426391ef557934dd795f7468b8f94226156f1d661c6ec0134",
+   "bytes": 3405183,
+   "rows": 24560,
+   "columns": 15,
+   "column_names": [
+    "record_id",
+    "timestamp",
+    "src_ip",
+    "dst_ip",
+    "src_port",
+    "dst_port",
+    "protocol",
+    "packet_count",
+    "byte_count",
+    "src_bytes",
+    "duration",
+    "label",
+    "ctu_label",
+    "capture_id",
+    "source_line"
+   ],
+   "label_counts": {
+    "benign": 1342,
+    "botnet": 8143,
+    "unknown": 15075
    }
   },
   "c1e/data_transfer_small.csv": {
@@ -125,15 +164,14 @@
    "dataset": "NASA-HTTP (NASA Kennedy Space Center WWW server, July 1995)",
    "kind": "web",
    "note": "Real-Small：1995-07-13 09:30:00〜09:50:00（-04:00）の全リクエスト",
-   "sha256": "6c165e2c949ccd88861d739923f0d20379a91d3bb4396bc26cbbf92e997a5a6b",
-   "bytes": 494795,
+   "sha256": "50b5a9416e97e0e0a7cb5c96cda480ce69ee7309cafa992b47bd9189aea2f808",
+   "bytes": 432284,
    "rows": 4808,
-   "columns": 10,
+   "columns": 9,
    "column_names": [
     "request_id",
     "source_line",
     "timestamp",
-    "src_ip",
     "method",
     "url",
     "query_removed",
@@ -149,15 +187,14 @@
    "dataset": "NASA-HTTP (NASA Kennedy Space Center WWW server, July 1995)",
    "kind": "web",
    "note": "Real-Extended：1995-07-13 06:00:00〜10:00:00（-04:00）の全リクエスト",
-   "sha256": "27a9aa749ca4e7304430418c45316a70f4be7bfa1261acdceb9d1b0564a8dd08",
-   "bytes": 3792660,
+   "sha256": "a0fde146fe917f028b34692fb7c5782bdd08bbf8aa3b59f00a2fef0fa6da7eb3",
+   "bytes": 3321780,
    "rows": 36221,
-   "columns": 10,
+   "columns": 9,
    "column_names": [
     "request_id",
     "source_line",
     "timestamp",
-    "src_ip",
     "method",
     "url",
     "query_removed",
