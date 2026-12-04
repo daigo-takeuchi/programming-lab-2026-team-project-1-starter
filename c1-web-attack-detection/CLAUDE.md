@@ -88,3 +88,14 @@
 
 オフライン分析のみ。実ネットワークのスキャン、実サービスへの攻撃リクエスト、不正認証、マルウェア実行、ファイルの破壊・暗号化、設定変更、データの持ち出しを行う機能は作らない。
 データ内の攻撃に似た文字列は安全なテキストとして扱い、実行・評価しない。検出結果は「調べる必要がある候補」と表現する。
+
+## リアルデータ発展演習（v1.2、2026-12-04 教員承認・正式リリース。候補 r3 と同一）
+
+- 別冊 `C1_real_data_extension.ipynb`（生成：`scripts/build_extension_notebook.py`。ipynb を直接編集しない）。基本課題の Notebook・README・TASKS・data の README とデータ辞書は**変更しない**（`tests/test_real_data.py` で main との差分なしを確認）。
+  フル版（`--with-real-data`）だけは、基本 Notebook の CIC-IDS2017 に関する説明文（Markdown 6 セル）を `MAIN_NOTEBOOK_V12_TEXT` で置き換える（コードセルは不変。コミット済みの ipynb は v1.1 のまま）。
+- データ：CTU-13 Scenario 11（C-1A・C-1E、CC BY。Evaluation Dataset `_small`・`_extended`（host-ID）と Traffic Dataset `_window`（node-ID、全フロー）を混ぜない）と NASA-HTTP 1995 年 7 月（C-1C、"freely redistributed"。**接続元は配布しない**。URL の個人のディレクトリ名 `/~名前` は `/~user` に置換。個別 URL への規則の適用は件数を数える中間処理に限る）。容量は C1 候補版に限り展開後 15,000,000 バイトまで（教員承認）。Git 管理（公開リポジトリで再配布可と確認済み）。
+  原本・salt・匿名化の対応表は教員の非公開領域（リポジトリ外）。出典・前処理：`docs/REAL_DATA_SOURCES.md`、列：`docs/REAL_DATA_DICTIONARY.md`、件数と SHA-256：`data/real_data_manifest.json`。
+- 再生成：`scripts/download_real_data.py --raw-dir X` → `scripts/preprocess_c1_real.py --raw-dir X --salt-file S --private-dir P`（`--check` で一致確認）→ `scripts/validate_real_data.py`（データを変えたら `--write-manifest`）。
+- 配布：フル版は `scripts/build_student_package.py --with-real-data`（オプションなしは v1.1 と同じ ZIP）。既存の学生 repository 向けは `scripts/build_addon_package.py` → `scripts/install_addon.py`（既定 dry-run、`--apply` でもローカルコミットまで。push・PR はしない）。
+- C-1B・C-1D の Loghub 由来データは、従来どおり Git 管理外・アドオンに含めない。
+- 新しい課題 R1〜R3（`count_per_minute`・`max_in_sliding_window`・`first_alert_time`）は任意の Level 3。参照実装は教員の監査領域（リポジトリ外）にだけ置く。

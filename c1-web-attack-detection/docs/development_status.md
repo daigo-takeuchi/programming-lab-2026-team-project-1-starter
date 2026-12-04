@@ -41,3 +41,33 @@ Windows ネイティブ、Google Colab、Python 3.11・3.13（3.9・3.10 は構�
 
 - 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
 - 配布 ZIP（v1.1）：13 ファイル、80,635 バイト、SHA-256 `d464ff2e5f21dbdc4d8718f45d137a0855179389185444cc4639af36883efd23`。v1.0 の ZIP（SHA-256 `6c69cafaa84c5256558b7d4f917908b8148f7d0c35a25d25b9bbbc8af0758ed0`）の記録は上のとおり保持。
+
+## v1.2 候補：リアルデータ発展演習（2026-12-04、教員の承認待ち）
+
+- ブランチ `feature/c1-real-data-extension`（main `4161e1f` から）。push・PR・リリースはしていない。
+- 追加：`C1_real_data_extension.ipynb`、CTU-13 Scenario 11 由来 3 ファイル（C-1A Small 3,301・Extended 32,670、C-1E Small 3,301）、NASA-HTTP 由来 2 ファイル（Small 4,808・Extended 36,221）、`data/real_data_manifest.json`、`addon/REAL_DATA_ADDON.md`、スクリプト 6 本、`tests/test_real_data.py`（32 件）。
+- 候補 ZIP（dist/ は Git 管理外）：フル版 `dist/v1.2-candidate/c1-cybersecurity-starter.zip`（21 ファイル）、アドオン `dist/v1.2-addon-candidate/c1-real-data-addon.zip`（9 ファイル）。SHA-256 は教員用の監査報告書に記録。
+- テスト：教員環境 115 件すべて成功（既存 83＋新規 32）。参照実装による基本 Notebook の検証 114 件 [OK]。
+- 監査報告書は教員の監査領域（リポジトリ外）の `c1/real_data_extension/`。
+
+### v1.2 候補 r2（2026-12-04、教員の追加指示による整備。承認待ち）
+
+- NASA-HTTP：接続元の列を削除（提供者の求め "analysis beyond general traffic patterns" に合わせる）。打ち上げ日の表現を「観測された増加（ラベルなし）」に修正。
+- CTU-13：Traffic Dataset `data/c1a/network_flows_window.csv`（15:52:00〜15:55:00 の全 24,560 フロー、匿名 ID `node-`）を追加。Small・Extended は Evaluation Dataset（変更なし、バイト単位で同じ）。
+- 別冊 Notebook：テーマ別の対応表、2 種類のデータ、評価の定義（送信元単位・unknown の扱い・8 台）、閾値の設定用と評価用の区間分割、検出遅延の 2 つの起点（最初の botnet の通信／最初の攻撃の通信）、Traffic Dataset の節を追加。NASA の利用者単位の研究課題を削除。
+- フル版のみ：基本 Notebook の「CIC-IDS2017（準備中）」の説明（Markdown 6 セル）を `build_student_package.py --with-real-data` が置き換える。コミット済みの基本 Notebook・既定のビルド（v1.1 の ZIP）は変更なし。コードセルは不変（テストで確認）。
+- 容量：C1 候補版に限り、展開後 15,000,000 バイトを暫定上限として教員が承認（テストの上限を 10MB → 15MB に変更）。
+- 候補 ZIP r2：`dist/v1.2-candidate-r2/`（22 ファイル）、`dist/v1.2-addon-candidate-r2/`（10 ファイル。うち ADDON_MANIFEST.json は導入されない）。r1 は `dist/v1.2-candidate-r1/`・`dist/v1.2-addon-candidate-r1/` に保持。
+- テスト：教員環境 122 件すべて成功（既存 83＋新規 39）。参照実装による基本 Notebook の検証 114 件 [OK]。Windows の Python 3.12 で両 Notebook を実行（Jupyter なし）。Colab は未確認（手順書は監査領域）。
+
+### v1.2 候補 r3（2026-12-04、正式リリース前の最終確認。承認待ち）
+
+- NASA の URL の個人のディレクトリ名（`/~名前`、Extended 4 行）を `/~user` に置換（検証スクリプトで拒否）。
+- 別冊 6.2：URL への規則の適用は全体の傾向を数えるための中間処理とし、出力を件数（規則別・時間帯別）と URL の種類の割合に変更（個別の URL の一覧を表示しない）。「当てはまる件数 ≠ 攻撃の件数」を明記。
+- 候補 ZIP r3：`dist/v1.2-candidate-r3/`・`dist/v1.2-addon-candidate-r3/`（r1・r2 は保持）。
+- Google Colab（Python 3.13.18）：教員が r3 のフル版 ZIP（SHA-256 一致）で両 Notebook を Run all し、件数・ラベル構成・時間帯別件数・最終セルの値が期待どおり、赤い Traceback 0 を確認（2026-12-04）。記録は監査領域。
+
+### v1.2 正式リリース（2026-12-04、教員承認）
+
+- 候補 r3 を正式版とする（教材の変更なし）。正式 ZIP は merge 後の main から作成し、r3 と同一であることを確認する（`dist/v1.2/`・`dist/v1.2-addon/`）。
+- 既存の学生 repository へは全体の更新（`update_from`）ではなく、アドオン（追加 9 ファイル、既存ファイルを変更しない）で配布する。
