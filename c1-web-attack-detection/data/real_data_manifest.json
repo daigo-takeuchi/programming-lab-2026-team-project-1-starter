@@ -1,0 +1,173 @@
+{
+ "name": "C-1 real data extension (v1.2 candidate)",
+ "note": "scripts/validate_real_data.py --write-manifest で作成。各ファイルの出典・SHA-256・件数。",
+ "sources": {
+  "ctu13": {
+   "dataset": "CTU-13 Scenario 11 (CTU-Malware-Capture-Botnet-52)",
+   "provider": "Stratosphere Laboratory, Czech Technical University in Prague (CTU)",
+   "source_url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-52/detailed-bidirectional-flow-labels/capture20110818-2.binetflow",
+   "dataset_page": "https://www.stratosphereips.org/datasets-ctu13",
+   "license": "CC BY（Stratosphere Laboratory の datasets-overview に \"published with the license Creative Commons CC-BY\"）",
+   "citation": "Sebastian Garcia, Martin Grill, Jan Stiborek, Alejandro Zunino. An empirical comparison of botnet detection methods. Computers and Security 45 (2014) 100-123. https://doi.org/10.1016/j.cose.2014.05.011",
+   "raw_sha256": "cee542d4b5efe4fa1cd59b87ece5aaea9a13d8f0abe56cd07cee31590736428c",
+   "raw_bytes": 14596615,
+   "retrieved": "2026-12-04",
+   "observation": "CTU の大学ネットワークの実際の通信（Background）に、管理された環境で感染させた端末（RBot）の通信を加えて、大学のルーターで記録したもの。Argus の双方向フロー。分類 C（実環境の通信＋人工的に発生させた攻撃）",
+   "label_method": "原典の Label 列（提供者が付与）。Botnet = 感染端末の IP からのフロー、Normal = 提供者が確認した正常な端末のフィルターに合うフロー、Background = それ以外（未確認）。benign / botnet / unknown に分類しただけで、値は変えていない",
+   "preprocess_script": "scripts/preprocess_c1_real.py",
+   "sample_seed": "c1-real-2026"
+  },
+  "nasa_http": {
+   "dataset": "NASA-HTTP (NASA Kennedy Space Center WWW server, July 1995)",
+   "provider": "Internet Traffic Archive（ログの収集：Jim Dumoulin / KSC、提供：Martin Arlitt・Carey Williamson / University of Saskatchewan）",
+   "source_url": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz",
+   "dataset_page": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
+   "license": "\"The traces may be freely redistributed.\"（公式ページの Restrictions）。\"Please do not however attempt any analysis beyond general traffic patterns.\"（Privacy）",
+   "citation": "M. Arlitt, C. Williamson. Web Server Workload Characterization: The Search for Invariants. ACM SIGMETRICS 1996.",
+   "raw_sha256": "199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488",
+   "raw_bytes": 20676672,
+   "retrieved": "2026-12-04",
+   "observation": "実際に運用されていた Web サーバーのアクセスログ（分類 A：実環境）。攻撃のラベルはない",
+   "label_method": "ラベルなし（label はすべて unknown）",
+   "preprocess_script": "scripts/preprocess_c1_real.py",
+   "sample_seed": null
+  }
+ },
+ "files": {
+  "c1a/network_flows_small.csv": {
+   "dataset": "CTU-13 Scenario 11 (CTU-Malware-Capture-Botnet-52)",
+   "kind": "flow",
+   "note": "Real-Small：2011-08-18 15:47:00〜15:54:15。送信元ホスト単位の抽出（Background だけのホストは 3.5%）",
+   "sha256": "a50d597066f6d7e2d38e4eb98f77794db0878919edd35c9f5c8dcbd20494724a",
+   "bytes": 437895,
+   "rows": 3301,
+   "columns": 15,
+   "column_names": [
+    "record_id",
+    "timestamp",
+    "src_ip",
+    "dst_ip",
+    "src_port",
+    "dst_port",
+    "protocol",
+    "packet_count",
+    "byte_count",
+    "src_bytes",
+    "duration",
+    "label",
+    "ctu_label",
+    "capture_id",
+    "source_line"
+   ],
+   "label_counts": {
+    "benign": 1861,
+    "botnet": 836,
+    "unknown": 604
+   }
+  },
+  "c1a/network_flows_extended.csv": {
+   "dataset": "CTU-13 Scenario 11 (CTU-Malware-Capture-Botnet-52)",
+   "kind": "flow",
+   "note": "Real-Extended：記録の全時間（15:39:35〜15:55:46）。送信元ホスト単位の抽出（Background だけのホストは 12%）",
+   "sha256": "672f2de99716852b8f7883be668afedf3b9ce672db9915410d29820875f1ab22",
+   "bytes": 4576883,
+   "rows": 32670,
+   "columns": 15,
+   "column_names": [
+    "record_id",
+    "timestamp",
+    "src_ip",
+    "dst_ip",
+    "src_port",
+    "dst_port",
+    "protocol",
+    "packet_count",
+    "byte_count",
+    "src_bytes",
+    "duration",
+    "label",
+    "ctu_label",
+    "capture_id",
+    "source_line"
+   ],
+   "label_counts": {
+    "benign": 2718,
+    "botnet": 8164,
+    "unknown": 21788
+   }
+  },
+  "c1e/data_transfer_small.csv": {
+   "dataset": "CTU-13 Scenario 11 (CTU-Malware-Capture-Botnet-52)",
+   "kind": "transfer",
+   "note": "network_flows_small.csv と同じフロー。byte_count = 原典の SrcBytes",
+   "sha256": "780a472c768541c73b03221bb69ecb653ea6ec99836fae882ab2a675090ef228",
+   "bytes": 347249,
+   "rows": 3301,
+   "columns": 9,
+   "column_names": [
+    "record_id",
+    "timestamp",
+    "src_host",
+    "dst_host",
+    "byte_count",
+    "label",
+    "ctu_label",
+    "capture_id",
+    "source_line"
+   ],
+   "label_counts": {
+    "benign": 1861,
+    "botnet": 836,
+    "unknown": 604
+   }
+  },
+  "c1c/web_access_log_small.csv": {
+   "dataset": "NASA-HTTP (NASA Kennedy Space Center WWW server, July 1995)",
+   "kind": "web",
+   "note": "Real-Small：1995-07-13 09:30:00〜09:50:00（-04:00）の全リクエスト",
+   "sha256": "6c165e2c949ccd88861d739923f0d20379a91d3bb4396bc26cbbf92e997a5a6b",
+   "bytes": 494795,
+   "rows": 4808,
+   "columns": 10,
+   "column_names": [
+    "request_id",
+    "source_line",
+    "timestamp",
+    "src_ip",
+    "method",
+    "url",
+    "query_removed",
+    "status",
+    "response_bytes",
+    "label"
+   ],
+   "label_counts": {
+    "unknown": 4808
+   }
+  },
+  "c1c/web_access_log_extended.csv": {
+   "dataset": "NASA-HTTP (NASA Kennedy Space Center WWW server, July 1995)",
+   "kind": "web",
+   "note": "Real-Extended：1995-07-13 06:00:00〜10:00:00（-04:00）の全リクエスト",
+   "sha256": "27a9aa749ca4e7304430418c45316a70f4be7bfa1261acdceb9d1b0564a8dd08",
+   "bytes": 3792660,
+   "rows": 36221,
+   "columns": 10,
+   "column_names": [
+    "request_id",
+    "source_line",
+    "timestamp",
+    "src_ip",
+    "method",
+    "url",
+    "query_removed",
+    "status",
+    "response_bytes",
+    "label"
+   ],
+   "label_counts": {
+    "unknown": 36221
+   }
+  }
+ }
+}

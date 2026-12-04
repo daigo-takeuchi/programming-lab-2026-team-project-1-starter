@@ -41,3 +41,11 @@ Windows ネイティブ、Google Colab、Python 3.11・3.13（3.9・3.10 は構�
 
 - 学生向けの説明文だけを改訂（README.md・TASKS.md・Notebook の Markdown）。コードセル・Python のファイル・テスト・データ・課題の構成は v1.0 と同一。
 - 配布 ZIP（v1.1）：13 ファイル、80,635 バイト、SHA-256 `d464ff2e5f21dbdc4d8718f45d137a0855179389185444cc4639af36883efd23`。v1.0 の ZIP（SHA-256 `6c69cafaa84c5256558b7d4f917908b8148f7d0c35a25d25b9bbbc8af0758ed0`）の記録は上のとおり保持。
+
+## v1.2 候補：リアルデータ発展演習（2026-12-04、教員の承認待ち）
+
+- ブランチ `feature/c1-real-data-extension`（main `4161e1f` から）。push・PR・リリースはしていない。
+- 追加：`C1_real_data_extension.ipynb`、CTU-13 Scenario 11 由来 3 ファイル（C-1A Small 3,301・Extended 32,670、C-1E Small 3,301）、NASA-HTTP 由来 2 ファイル（Small 4,808・Extended 36,221）、`data/real_data_manifest.json`、`addon/REAL_DATA_ADDON.md`、スクリプト 6 本、`tests/test_real_data.py`（32 件）。
+- 候補 ZIP（dist/ は Git 管理外）：フル版 `dist/v1.2-candidate/c1-cybersecurity-starter.zip`（21 ファイル）、アドオン `dist/v1.2-addon-candidate/c1-real-data-addon.zip`（9 ファイル）。SHA-256 は教員用の監査報告書に記録。
+- テスト：教員環境 115 件すべて成功（既存 83＋新規 32）。参照実装による基本 Notebook の検証 114 件 [OK]。
+- 監査報告書は教員の監査領域（リポジトリ外）の `c1/real_data_extension/`。

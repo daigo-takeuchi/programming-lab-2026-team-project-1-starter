@@ -51,6 +51,23 @@ ALLOWLIST = [
 ]
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)   # ZIP 内のファイルの日時（固定）
 
+# v1.2 候補（リアルデータ発展演習）：--with-real-data のときだけ追加する。{配布物の中のパス: コピー元}
+# 既定（オプションなし）の配布物は v1.1 と同じ内容のまま（v1.1 の ZIP を再現できる）。
+EXTENSION_NOTEBOOK = "C1_real_data_extension.ipynb"
+REAL_DATA_FILES = {
+    EXTENSION_NOTEBOOK: EXTENSION_NOTEBOOK,
+    "REAL_DATA_ADDON.md": "addon/REAL_DATA_ADDON.md",
+    "data/real_data_manifest.json": "data/real_data_manifest.json",
+    "data/c1a/network_flows_small.csv": "data/c1a/network_flows_small.csv",
+    "data/c1a/network_flows_extended.csv": "data/c1a/network_flows_extended.csv",
+    "data/c1e/data_transfer_small.csv": "data/c1e/data_transfer_small.csv",
+    "data/c1c/web_access_log_small.csv": "data/c1c/web_access_log_small.csv",
+    "data/c1c/web_access_log_extended.csv": "data/c1c/web_access_log_extended.csv",
+}
+EXTENSION_STUBS = ("count_per_minute", "max_in_sliding_window", "first_alert_time")
+FORBIDDEN_WORDS = ("/home/", "C:\\Users", "solutions/", "reference_solutions", "teacher_private", "teacher_audit",
+                   "anonymization_salt", "anonymization_map")
+
 
 def sha256_bytes(data):
     return hashlib.sha256(data).hexdigest()
@@ -94,7 +111,7 @@ def verify(files):
                 if n_defs != text.count('raise NotImplementedError("学生実装課題")'):
                     raise SystemExit("学生実装課題が未実装の状態になっていません: " + text.splitlines()[0])
     all_text = "\n".join(b.decode("utf-8") for b in files.values())
-    for word in ("/home/", "C:\\Users", "solutions/", "reference_solutions"):
+    for word in FORBIDDEN_WORDS:
         if word in all_text:
             raise SystemExit(f"配布物に教員環境の情報が含まれています: {word}")
     solutions_path = PROJECT_DIR / "solutions" / "reference_solutions.py"
@@ -111,10 +128,30 @@ def verify(files):
     return 0
 
 
+def verify_extension(data):
+    """リアルデータ発展演習の Notebook：実行結果がないこと、R1〜R3 が未実装のひな形のままであること"""
+    nb = json.loads(data.decode("utf-8"))
+    stubs = {}
+    for cell in nb["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        if cell["outputs"] or cell["execution_count"] is not None:
+            raise SystemExit(f"{EXTENSION_NOTEBOOK} に実行結果が残っています")
+        text = "".join(cell["source"])
+        for name in re.findall(r"^def (\w+)\(", text, re.M):
+            stubs[name] = 'raise NotImplementedError("学生実装課題")' in text and text.count("def ") == 1
+    for name in EXTENSION_STUBS:
+        if not stubs.get(name):
+            raise SystemExit(f"{EXTENSION_NOTEBOOK} の課題 {name} が未実装のひな形になっていません")
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description="学生配布用のフォルダと ZIP を作る（教員用）")
     parser.add_argument("--output-dir", default=str(PROJECT_DIR / "dist"), help="出力先（既定：dist/）")
     parser.add_argument("--force", action="store_true", help="既存の配布物を作り直す")
+    parser.add_argument("--with-real-data", action="store_true",
+                        help="v1.2 候補：リアルデータ発展演習（Notebook・データ）を加える（既定は v1.1 と同じ内容）")
     args = parser.parse_args()
 
     out_dir = Path(args.output_dir)
@@ -131,6 +168,11 @@ def main():
     for rel_path in ALLOWLIST:
         data = checked_source(rel_path).read_bytes()
         files[rel_path] = clean_notebook(data) if rel_path == NOTEBOOK_NAME else data
+    if args.with_real_data:
+        for target, source in REAL_DATA_FILES.items():
+            data = checked_source(source).read_bytes()
+            files[target] = clean_notebook(data) if target.endswith(".ipynb") else data
+        verify_extension(files[EXTENSION_NOTEBOOK])
     n_checked = verify(files)
 
     if package_dir.exists():
