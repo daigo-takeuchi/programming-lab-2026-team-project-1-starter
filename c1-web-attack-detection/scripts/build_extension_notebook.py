@@ -331,7 +331,7 @@ md("""
 | ラベル | `label` はすべて `unknown`。攻撃がなかったことも、すべてが正常なアクセスだったことも、**確認されていません** |
 | この日のできごと | 1995 年 7 月 13 日 9:41:55（米国東部夏時間、EDT）に、スペースシャトル STS-70 が打ち上げられました（NASA の公式ページによる）。この日の朝は、**アクセス件数の増加が観測されています**。増加の理由は記録からは確かめられません |
 | 接続元 | **配布していません**（下の利用条件に合わせ、利用者ごとの分析ができないようにしています） |
-| URL | パスの部分だけです。`?` から後ろ（検索した言葉など）は削除し、削除した行は `query_removed` が `yes` です |
+| URL | パスの部分だけです。`?` から後ろ（検索した言葉など）は削除し、削除した行は `query_removed` が `yes` です。個人のページの名前（`/~名前/`）は `/~user/` に置き換えています |
 | 時刻 | 元のデータどおり、米国東部夏時間（`-04:00`） |
 | 利用条件 | 再配布は自由（"The traces may be freely redistributed."）。ただし提供者は "Please do not however attempt any analysis beyond general traffic patterns."（**一般的な通信の傾向より詳しい分析はしないでください**）と求めています |
 | できる分析 | 時間ごとの件数、ステータスコード・URL の種類の割合、URL の判定ルールに当てはまる件数（一般的な傾向として） |
@@ -797,25 +797,59 @@ md("""
 """)
 md("""
 ### 6.2 URL の判定ルールを実際のログに使う（課題1〜4、改良課題A）
+
+このログでは、1 件ずつの URL に判定ルールを当てるのは、**全体の傾向を数えるための途中の処理**です。結果は**件数**（規則ごと・時間帯ごと）で見ます。
+答えのラベルはないので、**規則に当てはまった件数は、攻撃の件数ではありません**。
+（提供者の求め「一般的な通信の傾向より詳しい分析はしない」に合わせています。利用者の情報はデータにありません。）
 """)
 code(f'''
-# {TEACHER}URL の特徴による候補（自分たちの関数を使う）
+# {TEACHER}規則に当てはまる件数（自分たちの関数を使う。結果は件数だけを表示する）
 PATTERNS = ["'", "<script", "../"]
 if web_ext and ready("detect_suspicious_requests"):
     for name, records in [("Small", web_small), ("Extended", web_ext)]:
         found = detect_suspicious_requests(records, 100, PATTERNS)
-        print(f"{{name}}：{{len(records):,}} 件のうち候補 {{len(found)}} 件", found[:5])
-if web_ext and ready("get_url_length"):
+        print(f"{{name}}：{{len(records):,}} 件のうち、規則に当てはまる件数 {{len(found)}}")
+if web_ext and ready("get_url_length", "contains_any_pattern"):
+    by_rule = {{"長さ 100 文字より長い": sum(1 for r in web_ext if get_url_length(r["url"]) > 100)}}
+    for pattern in PATTERNS:
+        by_rule[f"「{{pattern}}」を含む"] = sum(1 for r in web_ext if contains_any_pattern(r["url"], [pattern]))
+    print("規則ごとの件数（Extended）:", by_rule)
+    per_hour = Counter(r["timestamp"][11:13] for r in web_ext
+                       if get_url_length(r["url"]) > 100 or contains_any_pattern(r["url"], PATTERNS))
+    print("時間帯ごとの件数（Extended）:", {{f"{{h}} 時台": n for h, n in sorted(per_hour.items())}})
     lengths = [get_url_length(r["url"]) for r in web_ext]
     print("URL の文字数：最大", max(lengths), "／中央値", statistics.median(lengths))
 if web_ext and ready("detect_by_score"):
     rules = [("'", 3), ("<script", 3), ("../", 2), ("select", 2), ("union", 2), ("%27", 2), ("%3c", 2)]
-    print("スコア 2 以上の候補:", Counter(detect_by_score(web_ext, rules, 2)).most_common(5))
+    print("スコア 2 以上の件数（Extended）:", len(detect_by_score(web_ext, rules, 2)))
+''')
+code(f'''
+# {TEACHER}URL の種類ごとの割合（時間帯別。一般的な傾向として見る）
+def url_kind(url):
+    name = url.lower().rsplit("/", 1)[-1]
+    if url.endswith("/"):
+        return "ディレクトリ"
+    extension = name.rsplit(".", 1)[-1] if "." in name else ""
+    if extension in ("gif", "jpg", "jpeg", "xbm"):
+        return "画像"
+    if extension in ("html", "htm"):
+        return "HTML"
+    return "その他"
+
+
+if web_ext:
+    table = {{}}
+    for r in web_ext:
+        hour = r["timestamp"][11:13]
+        table.setdefault(hour, Counter())[url_kind(r["url"])] += 1
+    for hour in sorted(table):
+        total = sum(table[hour].values())
+        print(f"{{hour}} 時台（{{total:>6,}} 件）：" + "、".join(f"{{k}} {{v / total:.0%}}" for k, v in table[hour].most_common()))
 ''')
 md("""
 **【考察課題】**
 
-1. 候補になった URL は、本当に攻撃でしょうか？ URL を見て、理由を考えましょう（答えのラベルはありません）。
+1. 規則に当てはまった件数は、攻撃の件数と言えるでしょうか？ 答えのラベルがないデータで言えること・言えないことを分けて説明しましょう。
 2. 人工データ（Tiny Dataset）でうまくいったルールが、このログではほとんど何も見つけません。なぜでしょうか？
    このログが記録された 1995 年の Web と、今の Web・API の違いも考えてみましょう。
 3. `?` から後ろを削除したことで、見つけられなくなった攻撃はあるでしょうか？（このデータの限界）

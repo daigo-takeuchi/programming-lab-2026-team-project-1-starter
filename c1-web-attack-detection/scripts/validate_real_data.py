@@ -5,7 +5,7 @@
 - ラベルの値（benign / botnet / unknown）、ポート（0〜65535、ポートのない通信は -1）、プロトコルの大文字
 - 時刻が ISO 8601 として読め、昇順であること。CTU-13 はタイムゾーンなし、NASA は -04:00
 - 匿名 ID の形（Evaluation Dataset は host-00001、Traffic Dataset は node-00001。混在しないこと）。IPv4 アドレス・メールアドレス・ドメイン名らしい文字列が残っていないこと
-- NASA に接続元の列がないこと（列名で確認）。NASA の URL が / で始まり、? 以降（クエリ文字列）・空白・制御文字を含まないこと
+- NASA に接続元の列がないこと（列名で確認）。URL に個人のディレクトリ名（/~名前。/~user 以外）がないこと。NASA の URL が / で始まり、? 以降（クエリ文字列）・空白・制御文字を含まないこと
 - Real-Small が Real-Extended に含まれること（source_line で照合し、同じ行は同じ内容）
 - data_transfer_small.csv が network_flows_small.csv と同じフローであること（byte_count = src_bytes）
 - 完全に同じ行（record_id 以外）の重複がないこと
@@ -58,7 +58,7 @@ NASA = {"dataset": "NASA-HTTP (NASA Kennedy Space Center WWW server, July 1995)"
         "source_url": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz",
         "dataset_page": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
         "license": "\"The traces may be freely redistributed.\"（公式ページの Restrictions）。\"Please do not however attempt any analysis beyond general traffic patterns.\"（同ページの Privacy）。アーカイブ全体の条件：\"Archive users agree to not perform traffic analysis aimed at circumventing the degree of privacy present in a trace.\"（https://ita.ee.lbl.gov/index.html）。確認日 2026-12-04",
-        "privacy_handling": "接続元（ホスト名・IP アドレス）の列は配布しない。URL はパスのみ（クエリ削除）。分析は時間帯・ステータス・URL の種類などの一般的な傾向に限る",
+        "privacy_handling": "接続元（ホスト名・IP アドレス）の列は配布しない。URL はパスのみ（クエリ削除）、個人のディレクトリ名（/~名前）は /~user に置換。個別 URL への規則の適用は全体の傾向を数えるための中間処理に限り、結果は件数（時間帯別・規則別・種類別）で扱う。規則に当てはまる件数を攻撃の件数とみなさない",
         "citation": "M. Arlitt, C. Williamson. Web Server Workload Characterization: The Search for Invariants. ACM SIGMETRICS 1996.",
         "raw_sha256": "199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488", "raw_bytes": 20676672,
         "retrieved": "2026-12-04",
@@ -178,6 +178,8 @@ def check_file(rel, kind, rows, header, errors):
             url = r["url"]
             if not url.startswith("/") or "?" in url or any(ord(ch) < 33 or ord(ch) > 126 for ch in url):
                 err(f"{where}: url の形が不正です（クエリ・空白・制御文字は不可）")
+            if re.search(r"/~(?!user(/|$))", url):
+                err(f"{where}: url に個人のディレクトリ名（/~名前）が残っています")
             if r["method"] not in ("GET", "HEAD", "POST") or r["query_removed"] not in ("yes", "no"):
                 err(f"{where}: method / query_removed の値が不正です")
             if isinstance(r["status"], int) and not 100 <= r["status"] <= 599:

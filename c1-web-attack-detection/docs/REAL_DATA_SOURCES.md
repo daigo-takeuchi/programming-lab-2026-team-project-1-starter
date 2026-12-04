@@ -61,6 +61,7 @@ Small・Extended は**Evaluation Dataset**（答えが分かる 8 台の比較�
    リクエスト行の 3 つ目より後ろ（`HTTP/1.0From: <メールアドレス>` のように混入している行がある）は使わない。
 3. 接続元（ホスト名または IP）は**出力しない**（r2。r1 では `client-00001`〜に変換していた）。提供者の求め "Please do not however attempt any analysis beyond general traffic patterns." に合わせ、利用者単位の分析をできないようにした。件数（1,820）だけを前処理の報告に記録。
 4. `-` のバイト数は空欄。ラベルはすべて `unknown`。
+4b. URL のパスの個人のディレクトリ名（`/~名前`）は `/~user` に置き換え（r3。Extended 4 行、Small 0 行。行は残す）。
 5. Real-Small：09:30:00〜09:50:00 の全 4,808 件。Real-Extended：06:00:00〜10:00:00 の全 36,221 件（間引きなし）。
 
 ## 3. 検証（`scripts/validate_real_data.py`）

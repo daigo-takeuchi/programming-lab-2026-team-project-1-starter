@@ -11122,9 +11122,9 @@ request_id,source_line,timestamp,method,url,query_removed,status,response_bytes,
 11121,915857,1995-07-13T08:11:00-04:00,GET,/shuttle/countdown/liftoff.html,no,200,2560,unknown
 11122,915858,1995-07-13T08:11:00-04:00,GET,/shuttle/countdown/images/cdtclock-large.gif,no,200,124991,unknown
 11123,915859,1995-07-13T08:11:01-04:00,GET,/images/NASA-logosmall.gif,no,304,0,unknown
-11124,915860,1995-07-13T08:11:01-04:00,GET,/~downs/home.html,no,200,1118,unknown
+11124,915860,1995-07-13T08:11:01-04:00,GET,/~user/home.html,no,200,1118,unknown
 11125,915861,1995-07-13T08:11:01-04:00,GET,/images/KSC-logosmall.gif,no,200,1204,unknown
-11126,915862,1995-07-13T08:11:01-04:00,GET,/~downs/launchup.gif,no,200,53409,unknown
+11126,915862,1995-07-13T08:11:01-04:00,GET,/~user/launchup.gif,no,200,53409,unknown
 11127,915863,1995-07-13T08:11:02-04:00,GET,/htbin/cdt_clock.pl,no,200,752,unknown
 11128,915864,1995-07-13T08:11:02-04:00,GET,/htbin/cdt_main.pl,no,200,3585,unknown
 11129,915865,1995-07-13T08:11:02-04:00,GET,/images/KSC-logosmall.gif,no,304,0,unknown
@@ -24612,8 +24612,8 @@ request_id,source_line,timestamp,method,url,query_removed,status,response_bytes,
 24611,929347,1995-07-13T09:11:27-04:00,GET,/shuttle/resources/orbiters/orbiters-logo.gif,no,200,1932,unknown
 24612,929348,1995-07-13T09:11:28-04:00,GET,/icons/menu.xbm,no,200,527,unknown
 24613,929349,1995-07-13T09:11:28-04:00,GET,/shuttle/missions/51-l/news,no,302,,unknown
-24614,929350,1995-07-13T09:11:28-04:00,GET,/~downs/home.html,no,200,1118,unknown
-24615,929351,1995-07-13T09:11:28-04:00,GET,/~downs/launchup.gif,no,200,53409,unknown
+24614,929350,1995-07-13T09:11:28-04:00,GET,/~user/home.html,no,200,1118,unknown
+24615,929351,1995-07-13T09:11:28-04:00,GET,/~user/launchup.gif,no,200,53409,unknown
 24616,929352,1995-07-13T09:11:28-04:00,GET,/htbin/cdt_clock.pl,no,200,751,unknown
 24617,929353,1995-07-13T09:11:29-04:00,GET,/htbin/cdt_main.pl,no,200,3584,unknown
 24618,929354,1995-07-13T09:11:29-04:00,GET,/images/KSC-logosmall.gif,no,200,1204,unknown

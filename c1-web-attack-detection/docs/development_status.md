@@ -59,3 +59,9 @@ Windows ネイティブ、Google Colab、Python 3.11・3.13（3.9・3.10 は構�
 - 容量：C1 候補版に限り、展開後 15,000,000 バイトを暫定上限として教員が承認（テストの上限を 10MB → 15MB に変更）。
 - 候補 ZIP r2：`dist/v1.2-candidate-r2/`（22 ファイル）、`dist/v1.2-addon-candidate-r2/`（10 ファイル。うち ADDON_MANIFEST.json は導入されない）。r1 は `dist/v1.2-candidate-r1/`・`dist/v1.2-addon-candidate-r1/` に保持。
 - テスト：教員環境 122 件すべて成功（既存 83＋新規 39）。参照実装による基本 Notebook の検証 114 件 [OK]。Windows の Python 3.12 で両 Notebook を実行（Jupyter なし）。Colab は未確認（手順書は監査領域）。
+
+### v1.2 候補 r3（2026-12-04、正式リリース前の最終確認。承認待ち）
+
+- NASA の URL の個人のディレクトリ名（`/~名前`、Extended 4 行）を `/~user` に置換（検証スクリプトで拒否）。
+- 別冊 6.2：URL への規則の適用は全体の傾向を数えるための中間処理とし、出力を件数（規則別・時間帯別）と URL の種類の割合に変更（個別の URL の一覧を表示しない）。「当てはまる件数 ≠ 攻撃の件数」を明記。
+- 候補 ZIP r3：`dist/v1.2-candidate-r3/`・`dist/v1.2-addon-candidate-r3/`（r1・r2 は保持）。

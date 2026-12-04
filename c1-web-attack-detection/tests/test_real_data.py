@@ -134,6 +134,16 @@ class RealDataValidationTest(unittest.TestCase):
             rows[4][rows[0].index("url")] = "/piweba3y.prodigy.com/index.html"
         self.assert_rejected("c1c/web_access_log_small.csv", edit, "ドメイン名")
 
+    def test_rejects_personal_directory_name_in_url(self):
+        def edit(rows):
+            rows[4][rows[0].index("url")] = "/~downs/home.html"
+        self.assert_rejected("c1c/web_access_log_small.csv", edit, "個人のディレクトリ名")
+
+    def test_redacted_user_directory_is_accepted(self):
+        text = (PROJECT_DIR / "data" / "c1c/web_access_log_extended.csv").read_text(encoding="utf-8")
+        self.assertIn("/~user/", text)
+        self.assertNotRegex(text, r"/~(?!user/)")
+
     def test_rejects_evaluation_id_in_traffic_dataset(self):
         def edit(rows):
             rows[3][rows[0].index("src_ip")] = "host-00341"

@@ -32,6 +32,7 @@
 - NASA の接続元（IP アドレス・ホスト名）は**出力しない**（v1.2 候補 r2 から）。提供者の求め
   "Please do not however attempt any analysis beyond general traffic patterns." に合わせ、利用者単位の分析を
   できないようにする。件数だけを報告に記録する。
+- NASA の URL のパスにある個人のディレクトリ名（/~名前）は /~user に置き換える（r3。行は残す）。
 - NASA の URL はパス部分だけを残す（? 以降のクエリ文字列は検索語などを含むため削除し、query_removed=yes を記録）。
   リクエスト行の 3 つ目より後ろ（メールアドレス等が混入している行がある）は使わない。
 - 乱数は使わない（同じ入力・salt からは同じ出力）。--check で既存ファイルとの一致を確認できる。
@@ -78,6 +79,7 @@ WEB_COLUMNS = ["request_id", "source_line", "timestamp", "method", "url", "query
                "response_bytes", "label"]
 NASA_LINE = re.compile(r'^(\S+) \S+ \S+ \[(\d{2}/\w{3}/\d{4}:\d{2}:\d{2}:\d{2}) (-0400)\] "(.*)" (\d{3}) (\d+|-)$')
 METHODS = ("GET", "HEAD", "POST")
+USER_DIR = re.compile(r"/~[^/]*")   # Web サーバー上の個人ページ（/~名前/）。名前は個人の情報なので残さない
 
 
 def sha256_file(path):
@@ -243,6 +245,10 @@ def build_nasa(raw_dir, salt):
                 excluded["URL が / で始まらない・制御文字や ASCII 以外を含む"] += 1
                 continue
             path_part, sep, _query = url.partition("?")
+            redacted = USER_DIR.sub("/~user", path_part)
+            if redacted != path_part:
+                excluded["（参考）個人のディレクトリ名を /~user に置き換えた行"] += 1
+                path_part = redacted
             kept.append({"line": line_no, "timestamp": stamp + "-04:00", "host": host, "method": parts[0],
                          "url": path_part, "query_removed": "yes" if sep else "no", "status": int(status),
                          "response_bytes": "" if size == "-" else int(size)})

@@ -93,7 +93,7 @@
 
 - 別冊 `C1_real_data_extension.ipynb`（生成：`scripts/build_extension_notebook.py`。ipynb を直接編集しない）。基本課題の Notebook・README・TASKS・data の README とデータ辞書は**変更しない**（`tests/test_real_data.py` で main との差分なしを確認）。
   フル版（`--with-real-data`）だけは、基本 Notebook の CIC-IDS2017 に関する説明文（Markdown 6 セル）を `MAIN_NOTEBOOK_V12_TEXT` で置き換える（コードセルは不変。コミット済みの ipynb は v1.1 のまま）。
-- データ：CTU-13 Scenario 11（C-1A・C-1E、CC BY。Evaluation Dataset `_small`・`_extended`（host-ID）と Traffic Dataset `_window`（node-ID、全フロー）を混ぜない）と NASA-HTTP 1995 年 7 月（C-1C、"freely redistributed"。**接続元は配布しない**。分析は一般的な傾向に限る）。容量は C1 候補版に限り展開後 15,000,000 バイトまで（教員承認）。Git 管理（公開リポジトリで再配布可と確認済み）。
+- データ：CTU-13 Scenario 11（C-1A・C-1E、CC BY。Evaluation Dataset `_small`・`_extended`（host-ID）と Traffic Dataset `_window`（node-ID、全フロー）を混ぜない）と NASA-HTTP 1995 年 7 月（C-1C、"freely redistributed"。**接続元は配布しない**。URL の個人のディレクトリ名 `/~名前` は `/~user` に置換。個別 URL への規則の適用は件数を数える中間処理に限る）。容量は C1 候補版に限り展開後 15,000,000 バイトまで（教員承認）。Git 管理（公開リポジトリで再配布可と確認済み）。
   原本・salt・匿名化の対応表は教員の非公開領域（リポジトリ外）。出典・前処理：`docs/REAL_DATA_SOURCES.md`、列：`docs/REAL_DATA_DICTIONARY.md`、件数と SHA-256：`data/real_data_manifest.json`。
 - 再生成：`scripts/download_real_data.py --raw-dir X` → `scripts/preprocess_c1_real.py --raw-dir X --salt-file S --private-dir P`（`--check` で一致確認）→ `scripts/validate_real_data.py`（データを変えたら `--write-manifest`）。
 - 配布：フル版は `scripts/build_student_package.py --with-real-data`（オプションなしは v1.1 と同じ ZIP）。既存の学生 repository 向けは `scripts/build_addon_package.py` → `scripts/install_addon.py`（既定 dry-run、`--apply` でもローカルコミットまで。push・PR はしない）。
