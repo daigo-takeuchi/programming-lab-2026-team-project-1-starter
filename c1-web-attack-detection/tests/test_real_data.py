@@ -403,10 +403,45 @@ class ExtensionNotebookTest(unittest.TestCase):
         for word in ("import urllib", "import requests", "import socket", "http.client", "urlopen", "pip install"):
             self.assertNotIn(word, code_text)
 
+    # 基本課題の Notebook・学生向け文書の保護（Phase 1.6c で改訂。以前は `git diff --quiet main` で比べていたが、
+    # main は動く基準で、Git のない場所では 129 で失敗し、v1.3 の承認済みの変更（B-4）とも区別できなかった）。
+    # 保護を 3 つに分けて、固定した SHA-256（省略しない 64 桁）と比べる。値を変えるには教員の承認が必要。
+    PROTECTED_DOCS = {   # v1.1・v1.2・v1.3 で同じ（学生向け文書は Visual Learning Edition でも変えない）
+        "README.md": "9f6208b4387fa1cd04841259a46aaadb1fb5019d53e57ae6ec956e9ce990248c",
+        "TASKS.md": "b3486fd269155f5400f8843bd7fe4da49823c0732e92c57b77564cd95c946a41",
+        "data/README.md": "156514c69c4ee0f116dfe90557f78e1abf393c97ed5ac45d0af6cb50a06e95ae",
+        "data/data_dictionary.md": "ec6a5a679b259cba5d5c566d5b1e9fe685825ecd5a37be21fd52b17f7af11cba",
+    }
+    V12_MAIN_NOTEBOOK = ("editions/frozen/C1_cybersecurity_starter.f8280418.ipynb",   # v1.1・v1.2 の正式版（Git 0a93c18 と同じ）
+                         "f8280418303b2f6bb3dfe6f65386e17752056025e9e75f528f64e4a3d265f39c")
+    V13_MAIN_NOTEBOOK = "1af06dab3fb38ec6439083df313ac1c1344f0c9f3891a3004d64ba7900d7bb63"   # v1.3 の正本（B-4、Colab 検証済み候補の入力）
+
+    def _sha(self, rel):
+        return hashlib.sha256((PROJECT_DIR / rel).read_bytes()).hexdigest()
+
+    def test_released_main_notebook_and_docs_preserved(self):
+        # (1) 旧版の保護：正式版 v1.1・v1.2 の基本 Notebook（保存した版）と学生向け文書が、正式版のときのまま
+        path, want = self.V12_MAIN_NOTEBOOK
+        self.assertEqual(self._sha(path), want, "v1.1・v1.2 の基本 Notebook（editions/frozen）が変わっています")
+        for rel, want in self.PROTECTED_DOCS.items():
+            self.assertEqual(self._sha(rel), want, f"{rel}（学生向け文書）が正式版から変わっています")
+
+    def test_main_notebook_is_approved_v13_canonical(self):
+        # (1') v1.3 の基本 Notebook は、教員が承認した正本（図表入り）と同じバイト列。
+        # v1.2 から許可した変更だけであることは tests/test_notebook_integrity.py が確かめる
+        self.assertEqual(self._sha("C1_cybersecurity_starter.ipynb"), self.V13_MAIN_NOTEBOOK,
+                         "基本課題の Notebook が承認済みの v1.3 の正本から変わっています")
+
     def test_main_notebook_unchanged_by_extension(self):
-        res = subprocess.run(["git", "diff", "--quiet", "main", "--", "C1_cybersecurity_starter.ipynb", "README.md",
-                              "TASKS.md", "data/README.md", "data/data_dictionary.md"], cwd=PROJECT_DIR)
-        self.assertEqual(res.returncode, 0, "基本課題の Notebook・学生向け文書が main から変わっています")
+        # (2) 発展 Notebook を生成しても、基本 Notebook・学生向け文書は変わらない（生成は一時フォルダへ）
+        watched = ["C1_cybersecurity_starter.ipynb", *self.PROTECTED_DOCS]
+        before = {rel: self._sha(rel) for rel in watched}
+        with tempfile.TemporaryDirectory() as tmp:
+            res = subprocess.run([sys.executable, "-B", str(SCRIPTS / "build_extension_notebook.py"), "--output", str(Path(tmp) / "ext.ipynb")],
+                                 cwd=PROJECT_DIR, capture_output=True, text=True, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+            self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+            self.assertTrue((Path(tmp) / "ext.ipynb").exists())
+        self.assertEqual({rel: self._sha(rel) for rel in watched}, before, "発展 Notebook の生成で基本 Notebook・学生向け文書が変わりました")
 
     @unittest.skipUnless(CAN_EXECUTE, "nbclient・ipykernel がないため実行テストをスキップ")
     def test_runs_in_initial_student_state_offline(self):
