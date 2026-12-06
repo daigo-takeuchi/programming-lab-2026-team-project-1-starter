@@ -33,7 +33,7 @@ N_TASKS = 18
 
 ALLOWLIST = [
     "README.md", "TASKS.md", "AI_LEARNING_GUIDE.md", "requirements.txt", NOTEBOOK_NAME,
-    "disasterdata.py", "disastergraph.py", "disasterrules.py", "disasterenv.py", "disasterbench.py", "disastercheck.py", "disasterviz.py",
+    "disasterdata.py", "disastergraph.py", "disasterrules.py", "disasterenv.py", "disasterbench.py", "disastercheck.py", "disasterviz.py", "visual_style.py",
     "data/README.md", "data/data_dictionary.md", "data/dataset_sources.md", "data/dataset_manifest.json", "data/optional/README.md",
     "data/licenses/README.md",
     "data/tiny/tiny_graphs.json", "data/scenarios/synthetic_hazard.json", "data/official/keishicho_earthquake_rules.json",
