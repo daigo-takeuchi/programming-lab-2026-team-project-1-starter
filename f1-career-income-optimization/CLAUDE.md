@@ -66,6 +66,7 @@
 - Notebook は `scripts/build_notebook.py`（**教員用マスター**）から生成する。**ipynb を直接編集しない。**
 - 生成スクリプトは、実行結果がある Notebook と、生成時の指紋（`metadata.f1_generator.source_fingerprint`）と内容が違う
   Notebook への上書きを拒否する（`--force` で強制）。セル ID は連番で固定。`build_notebook.py` は学生に配布しない。
+- v1.3 以降、ルートの Notebook は**図表入りの版が正本**（Phase 1.6b）。`build_notebook.py`・`build_extension_notebook.py` は `figure_manifest.json` の図表を `tools/visual_learning/vlembed.py` で挿入して書き出す（図表なしの版はリポジトリに置かない）。v1.2 からの変更が許可したセルだけであることは `tests/test_notebook_integrity.py` で確かめる。
 - 変更後は：`<python> scripts/build_notebook.py` → `<python> -m unittest tests.test_f1_notebook tests.test_f1_synthetic_data`
   → `<python> scripts/run_reference_check.py`（参照実装 28 関数 + 練習 1、128 件 [OK]、約 20 秒）
   → `<python> -m unittest tests.test_f1_student_mistakes tests.test_f1_student_package`（誤りの検出、配布物）。
@@ -77,7 +78,14 @@
 
 Markdown・コメント・docstring・TODO・ヒント・文書・グラフのラベルは**自然で短い日本語**。
 変数名・関数名・ファイル名・CSV の列名は英語。専門用語は初出で日本語と英語を併記（例：二分探索（Binary Search））。
-グラフは日本語フォントがあれば日本語、なければ `jp()` で英語に切り替える（フォントを追加インストールしない）。
+グラフは日本語フォントがあれば日本語、なければ `jp()` で英語に切り替える。
+日本語フォントは全トピック共通の規約に従う（正本：D3 `visual_style.py`、Notebook 型は `tools/visual_learning/vl_notebook_cells.py` の `FONT_CELL`）。
+- まず既存の日本語フォントを名前と既知の場所で探して使う（ファイルを直接登録するので再起動は不要）。
+- 自動導入は **Google Colab のランタイムの中だけ**（`fonts-ipaexfont-gothic` を apt で 1 つ、`--no-install-recommends`、タイムアウト付き）。
+- WSL・Windows・macOS・VS Code・ローカルの Jupyter では**何もインストールしない**。
+- 見つからない・導入に失敗したときは `jp()` で英語（ローマ字）のラベルに切り替え、エラーにしない。フォント処理で計算や課題の進行を止めない。
+- ランタイムの再起動を求めない。
+- `FONT_CELL` をトピックごとに書き換えない（直すときは正本を直して Notebook を再生成し、Colab で再確認する）。
 
 ## モデルの約束（詳細は docs/simulation_rules.md）
 
@@ -115,6 +123,7 @@ Markdown・コメント・docstring・TODO・ヒント・文書・グラフの�
 - Windows C: の空きは 9.2GB（2026-11-27、Phase 3 終了時）。WSL の仮想ディスクも C: 上にあるため、Linux 側の `df /` は判断に使わない（`df -h /mnt/c` を見る）。
   2GB 未満なら軽量な作業だけにし、減り続けるなら報告して止まる。
 - 新しい仮想環境を作らない。大容量ライブラリをインストールしない。10MB を超える個別ファイル・合計 50MB を超えるデータ取得は事前に承認を得る。
+  （例外：上記「日本語表記」の、Google Colab のランタイムの中だけで行う日本語フォント 1 パッケージの導入。教員・学生の PC には入れない）
 - 教員側の開発・検証は C-1 の既存環境 `../c1-web-attack-detection/.venv/bin/python`（nbformat・nbclient・ipykernel・matplotlib）を**パス指定で借用**している。
   学生向け教材・テスト・スクリプトは C-1 のファイルに依存させない。シェル既定の `python3` は別プロジェクトの venv なので使わない（標準ライブラリだけなら `/usr/bin/python3`）。
 - 同じテストの不要な繰り返しを避ける（Notebook 実行テストは一時ファイルを作る）。

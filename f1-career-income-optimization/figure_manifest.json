@@ -1,0 +1,234 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.3 Visual Learning Edition（Phase 1.5 可読性の改訂候補。教員の確認待ち・未リリース）",
+ "topic": "F1",
+ "notebooks": {
+  "main": {
+   "source": "F1_life_planning_starter.ipynb",
+   "prototype": "figure_prototypes/F1_life_planning_starter.ipynb"
+  },
+  "ext": {
+   "source": "F1_real_data_extension.ipynb",
+   "prototype": "figure_prototypes/F1_real_data_extension.ipynb"
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "F1-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F1-Fig01.png",
+   "sha256": "4de84df81e3c214c02c4e1667f9d26ef18d5812e642a014c22ace122e87b1fc8",
+   "bytes": 25115,
+   "width": 1000,
+   "height": 760,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-001",
+   "title": "4 つのテーマと人生の時間軸",
+   "alt": "横軸が年齢の帯グラフ。F-1A キャリア、F-1B 家族、F-1C 住宅、F-1D 世代間の資源の 4 本の帯と説明",
+   "kind": "概念図・模式図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "4 つのテーマが、人生のどの時期の、どんな意思決定を扱うかの目安です。年齢の範囲は各章のモデルの例で、出来事があるかどうか・順番・時期は人によって違います。特定の進路・家族の形・住まい方をすすめる図ではありません。\n\n- 4 つのテーマと人生の時間軸（どの出来事も、あるかどうか・順番・時期は人によって違う）\n- 横軸の年齢は目安。範囲は各章のモデルの例で、人によって違う。\n- どのテーマも、1 年ずつ状態（所得・資産・時間）を更新するシミュレーションが基本。特定の進路・家族の形・住まい方をすすめる図ではない。",
+   "purpose": "テーマを選ぶ前に全体を見渡す",
+   "review_points": [
+    "年齢の範囲の目安が各章のモデルと矛盾しないか",
+    "特定の生き方を標準とする印象を与えないか"
+   ],
+   "image_version": 2,
+   "moved_text": [
+    "4 つのテーマと人生の時間軸（どの出来事も、あるかどうか・順番・時期は人によって違う）",
+    "横軸の年齢は目安。範囲は各章のモデルの例で、人によって違う。",
+    "どのテーマも、1 年ずつ状態（所得・資産・時間）を更新するシミュレーションが基本。特定の進路・家族の形・住まい方をすすめる図ではない。"
+   ],
+   "anchor_source_sha256": "e325021f424119eec6421ba1ed9a6d7b53ce8f32e923c03b1a9c1ff008eb71a8",
+   "anchor_heading": "F-1：キャリア・ライフイベント・世代間資源継承の意思決定と最適化",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "F1-Tab01",
+   "notebook": "main",
+   "type": "table",
+   "anchor_cell_id": "cell-002",
+   "title": "4 つのテーマの入力・計算・出力・比べる指標",
+   "markdown_file": "figure_sources/tables/F1-Tab01.md",
+   "kind": "表",
+   "caption": "",
+   "source_license": "",
+   "purpose": "テーマごとの違いを 1 つの表で比べる",
+   "review_points": [
+    "各章の関数名・データ名と一致しているか",
+    "答えを示していないか"
+   ],
+   "anchor_source_sha256": "be4ecd9832398090dcc25725e642168b529712e144d9627b045f1d620a98883d",
+   "anchor_heading": "第0章　本演習の目的と進め方"
+  },
+  {
+   "id": "F1-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F1-Fig02.png",
+   "sha256": "e624e5104b2c37c29697df1aeb06bfbad63bb6e4bf2f4a9f5e2eb5db282e0cd0",
+   "bytes": 33399,
+   "width": 1000,
+   "height": 1080,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-016",
+   "title": "1 年ずつ状態を更新する（架空の例）",
+   "alt": "左にシミュレーションの基本形の流れ図、右に毎年の変化の棒と状態の折れ線（初期値 100、4 年目に大きな支出）",
+   "kind": "架空データを用いた説明図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "3.2 の「状態 ＝ 前の年の状態 ＋ その年の変化」を、架空の値で図にしました。大きな支出の年に状態が下がり、その後また増えていく様子が分かります。値は説明のための例で、各テーマの関数の答えではありません。\n\n- 値は説明のための架空の例。各テーマの関数は、自分で書く（この図は答えではない）。",
+   "purpose": "for 文による年次の更新を、コードを書く前にイメージする",
+   "review_points": [
+    "単位が架空であることが明確か",
+    "3.2 の「完成した関数は用意していない」と矛盾しないか"
+   ],
+   "image_version": 2,
+   "moved_text": [
+    "値は説明のための架空の例。各テーマの関数は、自分で書く（この図は答えではない）。"
+   ],
+   "anchor_source_sha256": "1f118d0f02cbd10af7161f8515fcaf817a70428968a5a2010b6c1ba0a03845a3",
+   "anchor_heading": "3.2 1 年ずつ状態を更新する（シミュレーションの基本形）",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "F1-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F1-Fig03.png",
+   "sha256": "bf65ef5ca947f031f8a880f63970d9dbf614dc13123f1699949d7a9948089717",
+   "bytes": 22391,
+   "width": 1000,
+   "height": 640,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-066",
+   "title": "同じ候補でも、基準を変えると順位が変わる（架空の値）",
+   "alt": "5 つの架空の候補を、手取りの合計・初期費用・回収年齢の 3 つの基準で並べた 3 つの横棒グラフ。順位が基準ごとに違う",
+   "kind": "架空データを用いた説明図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "STEP 4 の「探す・並べる・回収年齢を見つける」の考え方を、架空の 5 つの候補で示しました。基準を変えると順位が入れ替わります。どの基準を重く見るかは人や目的によって違い、1 つの順位で最もよい進路を決めるものではありません。\n\n- 同じ候補でも、基準を変えると順位が変わる（架空の値。STEP 4 の比較の考え方）\n- どの基準を重く見るかは、人や目的によって違う。1 つの順位で「最もよい人生」を決めるものではない。単位は架空（例：千万円・歳）。",
+   "purpose": "ソートと比較の意味、多基準であることを理解する",
+   "review_points": [
+    "回収年齢の扱い（費用なしの候補）が課題7の仕様と矛盾しないか",
+    "特定の進路を推す印象がないか"
+   ],
+   "image_version": 2,
+   "moved_text": [
+    "同じ候補でも、基準を変えると順位が変わる（架空の値。STEP 4 の比較の考え方）",
+    "どの基準を重く見るかは、人や目的によって違う。1 つの順位で「最もよい人生」を決めるものではない。単位は架空（例：千万円・歳）。"
+   ],
+   "anchor_source_sha256": "2f1440fe295f020fb99138ad1a6fe9c35bf87c78f61419fc47d0f68637235560",
+   "anchor_heading": "4.8 STEP 4：探索アルゴリズムによる比較と改良",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "F1-RFig01",
+   "notebook": "ext",
+   "type": "figure",
+   "file": "figures/F1-RFig01.png",
+   "sha256": "ae6a31282f63b83dd90327845b353755059c819cd36be781abdc8f98cfa500e0",
+   "bytes": 49761,
+   "width": 1000,
+   "height": 1080,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "ext-001",
+   "title": "公開統計からモデルの入力へ：実データと仮定の区別",
+   "alt": "F-1A〜F-1D の 4 行。公開統計（実線の箱）→ 変換・推定（破線の箱、仮定）→ モデルの入力と自分たちの関数（実線の箱）",
+   "kind": "概念図・模式図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "各節で、公開統計の値（平均値）がどのような変換・推定（チームの仮定）を経て、自分たちの関数の入力になるかの対応です。破線の箱は仮定で、結果はこの仮定によって変わります。\n\n- 公開統計からモデルの入力へ：どこまでが実データで、どこからが仮定か\n- 実線の箱 ＝ 公開されている値（平均値。特定の人・家族ではない）　破線の箱 ＝ チームが置く仮定（結果はこの仮定で変わる）",
+   "purpose": "実データと仮定を区別して考える",
+   "review_points": [
+    "各節の変換の説明が本文と一致しているか"
+   ],
+   "image_version": 2,
+   "moved_text": [
+    "公開統計からモデルの入力へ：どこまでが実データで、どこからが仮定か",
+    "実線の箱 ＝ 公開されている値（平均値。特定の人・家族ではない）　破線の箱 ＝ チームが置く仮定（結果はこの仮定で変わる）"
+   ],
+   "anchor_source_sha256": "246c9805482a3f6e42d513923bc3f5bb2152210fb20063e56b680685aecc269d",
+   "anchor_heading": "F-1 リアルデータ発展演習（Level 3・任意）",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "F1-RFig02",
+   "notebook": "ext",
+   "type": "figure",
+   "file": "figures/F1-RFig02.png",
+   "sha256": "5c9a8f6dc69b3a6f903edebe2405b4b95caf9f2b6454bade8384c91a744421b8",
+   "bytes": 47459,
+   "width": 1000,
+   "height": 1100,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "ext-026",
+   "title": "不動産取引価格：床面積と取引価格（実データ、種類ごと）",
+   "alt": "2 つの散布図（対数目盛）。左が中古マンション等、右が土地と建物。外れ値の印の取引は赤の×",
+   "kind": "既存の実データから生成した図",
+   "data_files": [
+    "data/f1c/housing_prices_small.csv"
+   ],
+   "source_license": "国土交通省 不動産情報ライブラリ（不動産取引価格情報）を加工して作成（公共データ利用規約 第1.0版）",
+   "caption": "`data/f1c/housing_prices_small.csv`（2,000 件）の床面積と取引価格をそのまま描きました（両軸とも対数目盛）。床面積の意味が種類で違うため、2 つに分けています。赤の×は `price_outlier = 1` の取引で、削除していません。過去の取引の価格で、現在の売出価格や将来の予測ではありません。\n\n- 不動産取引価格（1 都 3 県、2025 年第3〜4四半期、Small 2,000 件）：床面積と取引価格\n- 過去に実際に取引された価格（現在の売出価格・将来の予測ではない）。床面積の意味が種類で違うので、2 つを混ぜて比べない。点の広がりは地域・駅からの距離・築年などの違いを含む。個々の物件の価格を予測する図ではない。",
+   "purpose": "データの広がり・単位・外れ値を、探索や比較の前に見る",
+   "review_points": [
+    "種類を分けた理由が伝わるか",
+    "価格の予測と誤解させないか"
+   ],
+   "computed": {
+    "condo": {
+     "n": 974,
+     "outliers": 14
+    },
+    "house_with_land": {
+     "n": 1026,
+     "outliers": 5
+    }
+   },
+   "image_version": 2,
+   "moved_text": [
+    "不動産取引価格（1 都 3 県、2025 年第3〜4四半期、Small 2,000 件）：床面積と取引価格",
+    "過去に実際に取引された価格（現在の売出価格・将来の予測ではない）。床面積の意味が種類で違うので、2 つを混ぜて比べない。点の広がりは地域・駅からの距離・築年などの違いを含む。個々の物件の価格を予測する図ではない。"
+   ],
+   "anchor_source_sha256": "ecd992c27ef6e9491633e098c267b334d320d80513704b2a3f955570c464d4d5",
+   "anchor_heading": "4. F-1C：実際の価格・家賃のデータで住宅の選択と長期の家計を比べる",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "F1-RTab01",
+   "notebook": "ext",
+   "type": "table",
+   "anchor_cell_id": "ext-042",
+   "title": "データの出典・年・対象・単位と、実データか仮定か",
+   "markdown_file": "figure_sources/tables/F1-RTab01.md",
+   "kind": "表",
+   "caption": "",
+   "source_license": "",
+   "purpose": "レポートで出典と仮定を区別して書く",
+   "review_points": [
+    "data_dictionary.md・dataset_sources.md と一致しているか"
+   ],
+   "anchor_source_sha256": "a55443ab5a7435c023ba19cd83eea72871a7bf1c11db1a0b65bd58522743b7cb",
+   "anchor_heading": "6. データとモデルの限界、出典の書き方"
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}

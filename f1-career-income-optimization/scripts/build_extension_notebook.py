@@ -18,6 +18,10 @@ import textwrap
 from pathlib import Path
 
 import nbformat
+
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "visual_learning"))
+from vl_notebook_cells import FONT_CELL, TABLE_HELPERS  # noqa: E402  Phase 1.5：表示の共通セルの正本（教員用、配布しない）
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -104,10 +108,17 @@ CARE_SPLITS = [(30, 0), (20, 10), (15, 15), (10, 20), (0, 30), (10, 10)]   # 基
 try:
     import matplotlib
     import matplotlib.pyplot as plt
-    HAS_PLT = True                       # グラフの文字は英語（日本語のフォントがない環境でも表示できるように）
+    HAS_PLT = True
 except ImportError:
     HAS_PLT = False
     print("matplotlib がないため、グラフは表示しません（計算はすべて実行できます）。")
+HAS_MATPLOTLIB = HAS_PLT
+''' + FONT_CELL + '''
+
+
+def jp(japanese, english):
+    """日本語フォントがあれば日本語、なければ英語のラベルを返す（日本語フォントがない環境では、以前と同じ英語の表示）"""
+    return japanese if JAPANESE_FONT else english
 
 
 def load_csv(path, int_columns=(), float_columns=()):
@@ -381,11 +392,12 @@ for code, (start, cost) in EDUCATION_SCENARIO.items():
     print(f"{code:<12} 初任給の推定 {prof[first_age]:6.1f} 万円（{first_age} 歳の年齢階級の値を {start} 歳から使う）  "
           f"成長率 {growth:.2%}（{first_age}〜{peak_age} 歳）  教育費 {cost}")
 if HAS_PLT and salary_small:
-    plt.figure(figsize=(6, 3.5))
+    plt.figure(figsize=(8, 5), layout="constrained")
     for code in EDUCATION_SCENARIO:
         p = earnings_profile(code)
-        plt.plot(sorted(p), [p[a] for a in sorted(p)], label=code)
-    plt.xlabel("age"); plt.ylabel("annual earnings (10k yen)"); plt.title("Wage census 2025 (cross-section)"); plt.legend(); plt.show()
+        plt.plot(sorted(p), [p[a] for a in sorted(p)], marker="o", markersize=5, label=code)
+    plt.xlabel(jp("年齢（歳）", "age")); plt.ylabel(jp("年間の給与（万円）", "annual earnings (10k yen)"))
+    plt.title(jp("賃金構造基本統計調査 2025（横断）", "Wage census 2025 (cross-section)")); plt.legend(); plt.grid(alpha=0.3); plt.show()
 ''')
 code('''
 # 【教員提供コード】F-1A：自分たちの関数で比べる（summarize_careers・find_payback_age）
@@ -620,11 +632,15 @@ if B_RESULTS:
     if HAS_PLT:
         ids = list(B_RESULTS)
         x = range(len(ids))
-        plt.figure(figsize=(6.5, 3.5))
-        plt.bar([i - 0.2 for i in x], [B_RESULTS[i].get("B1", 0) for i in ids], width=0.4, label="B1 original model")
-        plt.bar([i + 0.2 for i in x], [B_RESULTS[i].get("B2", 0) for i in ids], width=0.4, label="B2 extended care splits")
-        plt.xticks(list(x), ["0", "1-2", "3-5", "6-8", "9-11", "12-14", "15-17"][:len(ids)]); plt.ylabel("feasible plans"); plt.legend()
-        plt.xlabel("age of youngest child"); plt.title("Feasibility with observed childcare hours"); plt.show()
+        plt.figure(figsize=(8, 5), layout="constrained")
+        plt.bar([i - 0.2 for i in x], [B_RESULTS[i].get("B1", 0) for i in ids], width=0.4, color="#4C78A8",
+                label=jp("B1（元のモデル）", "B1 original model"))
+        plt.bar([i + 0.2 for i in x], [B_RESULTS[i].get("B2", 0) for i in ids], width=0.4, color="#F58518", hatch="//",
+                label=jp("B2（分担を拡張）", "B2 extended care splits"))
+        plt.xticks(list(x), ["0", "1-2", "3-5", "6-8", "9-11", "12-14", "15-17"][:len(ids)])
+        plt.ylabel(jp("実行可能な計画の数", "feasible plans")); plt.legend()
+        plt.xlabel(jp("末子の年齢（歳）", "age of youngest child"))
+        plt.title(jp("実際の育児時間での実行可能性", "Feasibility with observed childcare hours")); plt.show()
 ''')
 md(f"""
 {THINK}
@@ -673,8 +689,9 @@ if land_options and ready("sort_by_price", "count_affordable", "affordable_ids_b
     t0 = time.perf_counter(); [count_affordable(prices, b) for b in budgets]; t_bin = time.perf_counter() - t0
     print(f"予算 {len(budgets)} 回：線形探索 {t_lin * 1000:.2f} ms、二分探索 {t_bin * 1000:.2f} ms")
     if HAS_PLT:
-        plt.figure(figsize=(6, 3.5)); plt.hist([p for p in prices if p <= 20000], bins=40)
-        plt.xlabel(f"land cost for {LAND_AREA} m2 (10k yen)"); plt.ylabel("points"); plt.title("Land price 2025, Tokyo residential"); plt.show()
+        plt.figure(figsize=(8, 5), layout="constrained"); plt.hist([p for p in prices if p <= 20000], bins=40, color="#4C78A8", edgecolor="white")
+        plt.xlabel(jp(f"土地 {LAND_AREA} ㎡ の費用（万円）", f"land cost for {LAND_AREA} m2 (10k yen)")); plt.ylabel(jp("地点の数", "points"))
+        plt.title(jp("地価公示 2025（東京都の住宅地）", "Land price 2025, Tokyo residential")); plt.show()
 ''')
 
 md("""
@@ -717,12 +734,12 @@ else:
                       f" {statistics.median(r['floor_area'] for r in rows):>12,.0f}"
                       f" {statistics.median(r['price_per_floor_m2_yen'] for r in rows):>18,.0f}")
     if HAS_PLT:
-        plt.figure(figsize=(6.5, 3.5))
-        for tcode in TYPE_LABEL:
+        plt.figure(figsize=(8, 5), layout="constrained")
+        for tcode, color in zip(TYPE_LABEL, ["#4C78A8", "#F58518", "#54A24B", "#B279A2"]):
             plt.hist([r["price"] for r in transactions if r["property_type_code"] == tcode and r["price"] <= 20000],
-                     bins=50, alpha=0.6, label=tcode)
-        plt.xlabel("transaction price (10k yen, up to 20,000)"); plt.ylabel("records"); plt.legend()
-        plt.title("Real estate transactions 2025Q3-Q4 (MLIT, processed)"); plt.show()
+                     bins=50, alpha=0.6, color=color, label=tcode)
+        plt.xlabel(jp("取引価格（万円、20,000 まで）", "transaction price (10k yen, up to 20,000)")); plt.ylabel(jp("件数", "records")); plt.legend()
+        plt.title(jp("不動産取引価格 2025 年第3〜4四半期（国土交通省、加工）", "Real estate transactions 2025Q3-Q4 (MLIT, processed)")); plt.show()
 ''')
 code('''
 # 【教員提供コード】F-1C：取引価格 → 課題5〜7 の入力に変換し、線形探索と二分探索の結果を比べる
@@ -797,11 +814,12 @@ if transactions_ext and ready("sort_by_price", "count_affordable"):
         print(f"{n:>6}  {shown:>13}  {t_builtin:.4f} 秒  {t_lin:.4f} 秒  {t_bin:.4f} 秒  {lin == bins}")
     print(f"sort_by_price は 1 回が {SORT_LIMIT} 秒を超えたら、それより大きい N では測っていません（省略）。")
     if HAS_PLT and SCALE:
-        plt.figure(figsize=(6, 3.5))
-        for key in ("student_sort", "sorted", "linear", "binary"):
+        plt.figure(figsize=(8, 5), layout="constrained")
+        for key, marker, ls in (("student_sort", "o", "-"), ("sorted", "s", "--"), ("linear", "^", "-."), ("binary", "D", ":")):
             pts = [(s["n"], s[key]) for s in SCALE if s[key]]
-            plt.loglog([p[0] for p in pts], [p[1] for p in pts], marker="o", label=key)
-        plt.xlabel("N (records)"); plt.ylabel("seconds"); plt.legend(); plt.title("Scaling on real transactions"); plt.show()
+            plt.loglog([p[0] for p in pts], [p[1] for p in pts], marker=marker, linestyle=ls, label=key)
+        plt.xlabel(jp("N（件数）", "N (records)")); plt.ylabel(jp("秒", "seconds")); plt.legend(); plt.grid(alpha=0.3, which="both")
+        plt.title(jp("実際の取引データでの規模と時間", "Scaling on real transactions")); plt.show()
 ''')
 md(f"""
 {THINK}
@@ -891,11 +909,12 @@ GROWTH = {"低い": changes[len(changes) // 10], "中央": changes[len(changes) 
 print(f"{INDEX_REGION} {INDEX_SERIES} の年平均指数 {ys[0]}〜{ys[-1]}：変化率のシナリオ",
       {k: f"{v:+.1%}" for k, v in GROWTH.items()})
 if HAS_PLT and idx:
-    plt.figure(figsize=(6, 3.5))
-    for reg in ("japan", "south_kanto", "tokyo"):
+    plt.figure(figsize=(8, 5), layout="constrained")
+    for reg, marker in (("japan", "o"), ("south_kanto", "s"), ("tokyo", "^")):
         a = annual_index(reg, INDEX_SERIES)                # 東京都の住宅地の指数がない年は描かれない
-        plt.plot([int(y) for y in a], list(a.values()), label=reg)
-    plt.ylabel("index (2010 = 100)"); plt.title(f"Residential property price index: {INDEX_SERIES}"); plt.legend(); plt.show()
+        plt.plot([int(y) for y in a], list(a.values()), marker=marker, markersize=5, label=reg)
+    plt.ylabel(jp("指数（2010 年 = 100）", "index (2010 = 100)")); plt.grid(alpha=0.3)
+    plt.title(jp(f"不動産価格指数（住宅）：{INDEX_SERIES}", f"Residential property price index: {INDEX_SERIES}")); plt.legend(); plt.show()
 
 tx_selected = [o["purchase_price"] for o in to_options(transactions, TX_PREFECTURE, TX_TYPE)] if transactions else []
 if tx_selected:
@@ -1000,6 +1019,31 @@ md("""
 # ======================================================================
 # 書き出し
 # ======================================================================
+def _vlembed():
+    """v1.3（Phase 1.6b）：図表を挿入する教員用ツール tools/visual_learning/vlembed.py を読み込む"""
+    import sys as _s
+    path = str(PROJECT_DIR.parent / "tools" / "visual_learning")
+    if path not in _s.path:
+        _s.path.insert(0, path)
+    import vlembed
+    return vlembed
+
+
+def embed_figures(output, notebook_key):
+    """v1.3（Phase 1.6b、教員承認 B-4）：図表入りの版を正本にする。
+
+    生成した Notebook に、figure_manifest.json の図表（Base64 の画像・表）を vlembed で挿入して書き直す。
+    図表なしの版はリポジトリに残さない（同じ版を 2 つ管理しない）。図表の PNG は manifest の SHA-256 で確かめる。
+    """
+    if not (PROJECT_DIR / "figure_manifest.json").exists():
+        return 0
+    vlembed = _vlembed()
+    nb = json.loads(Path(output).read_text(encoding="utf-8"))
+    new = vlembed.embed(nb, vlembed.load_manifest(PROJECT_DIR), PROJECT_DIR, notebook_key)
+    Path(output).write_text(vlembed.dump_nb(new), encoding="utf-8")
+    return sum(vlembed.is_vl_cell(c) for c in new["cells"])
+
+
 def source_fingerprint(nb_cells):
     payload = json.dumps([[c["cell_type"], c["source"]] for c in nb_cells], ensure_ascii=False)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -1012,7 +1056,8 @@ def overwrite_problem(path):
     stored = existing.metadata.get(GENERATOR_KEY, {}).get("source_fingerprint")
     if stored is None:
         return "生成スクリプトの記録（指紋）がありません"
-    if source_fingerprint(existing.cells) != stored:
+    # 図表セル（vlembed が挿入する vl- セル）は生成スクリプトの外で足すので、指紋の比較から除く（Phase 1.6b）
+    if source_fingerprint([c for c in existing.cells if not _vlembed().is_vl_cell(c)]) != stored:
         return "生成した後にセルの内容が編集されています"
     return None
 
@@ -1043,6 +1088,8 @@ def main():
             raise SystemExit(f"{output.name}：{problem}。上書きしません（--output で別の場所に出力するか --force）。")
     nb = build()
     nbformat.write(nb, output)
+    n_figures = embed_figures(output, "ext")
+    print(f"図表: {n_figures} 個を挿入（figure_manifest.json・vlembed。図表入りの版が正本）")
     print(f"作成: {output.name}（Markdown {sum(c.cell_type == 'markdown' for c in cells)}、"
           f"コード {sum(c.cell_type == 'code' for c in cells)}）")
 
