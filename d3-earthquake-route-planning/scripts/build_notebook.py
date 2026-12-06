@@ -216,12 +216,15 @@ if str(Path.cwd()) not in sys.path:
 if sys.version_info < (3, 10):
     print("[注意] Python 3.10 以上を使ってください（授業の標準は 3.13）。")
 missing = [f for f in ["disasterdata.py", "disastergraph.py", "disasterrules.py", "disasterenv.py", "disasterbench.py", "disastercheck.py",
-                       "disasterviz.py", "data/tiny/tiny_graphs.json", "data/real/tokyo_major_roads_edges.csv",
+                       "disasterviz.py", "visual_style.py", "data/tiny/tiny_graphs.json", "data/real/tokyo_major_roads_edges.csv",
                        "data/real/tokyo_waterfront_roads_edges.csv", "data/official/keishicho_earthquake_rules.json"] if not Path(f).exists()]
 print("[確認] 教材のファイル:", "そろっています" if not missing else f"見つかりません {missing}")
 print(f"[確認] matplotlib: {'あり' if importlib.util.find_spec('matplotlib') else 'なし（図の代わりに文字で表示します）'}")
 """)
-md("**【教員提供コード】準備のセル** 教材のモジュールを読み込みます。Kernel を再起動したら、まずこのセルと上のセルを実行します。")
+md("**【教員提供コード】準備のセル** 教材のモジュールを読み込み、図の日本語フォントを準備します。Kernel を再起動したら、まずこのセルと上のセルを実行します。"
+   "Google Colab で日本語フォントがないときだけ、OS のパッケージ（IPAex ゴシック、IPA フォントライセンス v1.0）をインストールします"
+   "（インターネット接続を使い、数十秒かかることがあります。入れたくない場合は `install=False` にします）。"
+   "インストールできなくても課題はそのまま進められます（図の文字が英語になり、日本語との対応は図の下に表示されます）。")
 code("""
 import collections
 import math
@@ -247,6 +250,7 @@ def FUNCS():
             "reconstruct_path": reconstruct_path, "calculate_path_cost": calculate_path_cost}
 
 
+FONT = disasterviz.setup_japanese_font(install="colab")   # 図の日本語フォント（Colab の外ではインストールしない）
 print("準備ができました。Tiny のグラフ:", ", ".join(T))
 """)
 md("**【学生実装課題の準備】** 学生実装課題で使ってよいモジュールを読み込みます（このセルは編集しません）。")
@@ -295,8 +299,9 @@ B = T["basic"]
 print(B["note"])
 disasterbench.print_table([{"辺": eid, "from": e["from"], "to": e["to"], "長さ [m]": e["length_m"], "時間 [s]": e["time_s"],
                             "リスク": e["risk"], "名前": e["name"]} for eid, e in B["graph"]["edges"].items()])
+# 最後の「;」は、図の下に戻り値（<Axes: …>）を表示しないための書き方です
 disasterviz.plot_network(B["graph"], paths={"A→F（時間の最短）": B["expected"]["time_path_A_F"]}, points={"A": ["A"], "F": ["F"]}, arrows=True,
-                         title=disasterviz.label("Tiny：basic", "Tiny: basic"))
+                         title=disasterviz.label("Tiny：basic", "Tiny: basic"));
 """)
 
 # ======================================================================
@@ -791,9 +796,10 @@ print("範囲:", WF["meta"]["area"], "／ 取得日（UTC）:", WF["meta"]["retr
 print("橋:", len(WF_BRIDGES), "（名前の例：", ", ".join(sorted({b["label"] for b in WF_BRIDGES if b["label"].endswith("大橋")})[:8]), "…）")
 disasterbench.print_table([{"地点": p["place"], "区": p["ward"], "位置の出典": p["source"], "車両のノードまで [m]": p["drive_snap_m"]} for p in PLACES.values()])
 disasterviz.plot_network(ROAD, title=disasterviz.label("東京都区部の主要道路（OpenStreetMap）", "Tokyo major roads (OSM)"))
+# 最後の「;」は、図の下に戻り値（<Axes: …>）を表示しないための書き方です
 disasterviz.plot_network(WF, layers={"bridge": {e for e, d in WF["edges"].items() if d["bridge"]}},
                          points={p: [PLACES[p]["drive_node"]] for p in PLACES},
-                         title=disasterviz.label("東京湾岸詳細道路ネットワーク（OSM）と橋・代表地点", "Tokyo Waterfront Road Network"))
+                         title=disasterviz.label("東京湾岸詳細道路ネットワーク（OSM）と橋・代表地点", "Tokyo Waterfront Road Network"));
 """)
 md(f"""
 {EXPERIMENT}（必須）**実験 3：実道路の平常時の経路探索**（RQ1・RQ9） — BFS・Dijkstra 法・A* を実道路で比べます（**Bellman–Ford 法は使わない**）。
@@ -1033,9 +1039,10 @@ for scenario in ["phase1", "phase2"]:
     print(f"■ {scenario}：辺への対応づけ（mapping_confidence は対応づけの信頼度の目安）")
     disasterbench.print_table(disasterrules.rule_summary(disasterrules.map_rules(ROAD, scenario)))
 P1 = {r["regulation_id"]: r for r in disasterrules.map_rules(ROAD, "phase1")}
+# 最後の「;」は、図の下に戻り値（<Axes: …>）を表示しないための書き方です
 disasterviz.plot_network(ROAD, layers={"restricted": P1["P1-RING7-INFLOW"]["edge_ids"], "delayed": P1["P1-RING8-SUPPRESS"]["edge_ids"],
                                        "emergency_road": P1["P1-EMERGENCY-ONLY"]["edge_ids"]},
-                         title=disasterviz.label("第一次交通規制の対応づけ（構造化ルール表から。公式の規制図ではない）", "Phase-1 regulation mapping"))
+                         title=disasterviz.label("第一次交通規制の対応づけ（構造化ルール表から。公式の規制図ではない）", "Phase-1 regulation mapping"));
 """)
 
 # ======================================================================
@@ -1602,11 +1609,11 @@ def optional_walk_network_experiment():
         reach = [d[n] for n in parks if math.isfinite(d[n])]
         print(f"{name}：東雲から到達できる公園（仮想的な避難先の候補） {len(reach)} / {len(parks)}、最も近い公園まで {min(reach) / 60:.1f} 分" if reach else f"{name}：到達できる公園なし")
     s, t = PLACES["東雲"]["walk_node"], PLACES["豊洲"]["walk_node"]
-    disasterviz.plot_network(WF_WALK, layers={"bridge": {e for e, x in WF_WALK["edges"].items() if x.get("walk_kind") == "proxy_sidewalk"}},
+    disasterviz.plot_network(WF_WALK, layers={"proxy_sidewalk": {e for e, x in WF_WALK["edges"].items() if x.get("walk_kind") == "proxy_sidewalk"}},
                              paths={"Strict": reconstruct_path(WF_WALK_STRICT, dijkstra(WF_WALK_STRICT, s, TIME)[1], s, t),
                                     "Proxy": reconstruct_path(WF_WALK, dijkstra(WF_WALK, s, TIME)[1], s, t)},
                              points={"東雲": [s], "豊洲": [t]},
-                             title=disasterviz.label("東雲→豊洲（徒歩）：Strict と Proxy（青い線は仮想歩道辺）", "Shinonome to Toyosu: strict vs proxy sidewalks"))
+                             title=disasterviz.label("東雲→豊洲（徒歩）：Strict と Proxy（緑の点線は仮想歩道辺）", "Shinonome to Toyosu: strict vs proxy sidewalks"))
 
 
 run_if_implemented(optional_walk_network_experiment)

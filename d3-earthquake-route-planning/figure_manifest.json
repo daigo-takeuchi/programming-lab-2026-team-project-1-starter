@@ -1,0 +1,235 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.3 Visual Learning Edition（Phase 1 試作。教員の確認待ち・未リリース）",
+ "topic": "D3",
+ "notebooks": {
+  "main": {
+   "source": "D3_earthquake_route_planning_starter.ipynb",
+   "prototype": "figure_prototypes/D3_earthquake_route_planning_starter.ipynb"
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "D3-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/D3-Fig01.png",
+   "sha256": "bbe5f6eea20fa2e083fb4dddfc3a8c6181bcfb200c5431dfa074d0334c7d5b2f",
+   "bytes": 118983,
+   "width": 1000,
+   "height": 1160,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-002",
+   "title": "この課題で扱う地域：東京都区部の主要道路（実データ）",
+   "alt": "東京都区部とその周辺の主要道路の地図。環七・環八、橋、主な駅、東京湾岸の詳細データの範囲を示す。凡例は地図の下",
+   "kind": "既存の実データから生成した図",
+   "data_files": [
+    "data/real/tokyo_major_roads_nodes.csv",
+    "data/real/tokyo_major_roads_edges.csv",
+    "data/real/tokyo_rail_stations.csv"
+   ],
+   "source_license": "© OpenStreetMap contributors（ODbL 1.0）、駅：国土数値情報 N02",
+   "caption": "教材の実道路データ（OpenStreetMap 由来の trunk・primary、緯度経度）をそのまま描いた地図です。太い黒線が環七、白抜きの二重線が環八、青が橋・高架、緑の破線の枠が第7・13章で使う東京湾岸の詳細なデータの範囲です。\n\n- **この課題で扱う範囲**：東京都区部とその周辺（南 35.53°〜北 35.82°、西 139.56°〜東 139.92°）、主要道路 8,079 ノード・11,011 辺（車両のグラフ）\n- **描いていないもの**：県境・川・海岸線（教材のデータに含まれない。方角の注記は目安）、高速道路・首都高速道路、細い道路（湾岸以外）\n\n**実際の避難・通行の判断には使わないでください。**",
+   "purpose": "何を扱う課題か（範囲・環状線・湾岸）を数分でつかむ",
+   "review_points": [
+    "方角の注記・東京湾の位置の表現が誤解を招かないか",
+    "地図の情報量（線の太さ・ラベル）は適切か"
+   ],
+   "anchor_source_sha256": "8c84400732622c694f16e1914b414fda42a523d44fa2e676c11db224a4940eeb",
+   "anchor_heading": "第0章　この課題の全体像",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "D3-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/D3-Fig04.png",
+   "sha256": "acff4be978b63e2b1deecf88f3f8e35bd6bbb66501cc49d9f38edaf68a16db92",
+   "bytes": 24571,
+   "width": 1000,
+   "height": 560,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-009",
+   "title": "辺の重み・向きと Python の辞書の対応（Tiny の basic、架空）",
+   "alt": "7 つのノードと 11 本の有向の辺のグラフ。各辺に辺 ID と時間。辺 e09 を枠で強調",
+   "kind": "架空データを用いた説明図",
+   "data_files": [
+    "data/tiny/tiny_graphs.json"
+   ],
+   "source_license": "",
+   "caption": "第1章の Tiny のグラフ `basic`（架空、ノード 7・有向の辺 11）を図にしました。最短経路は図に描いていません（自分の関数で確かめます）。図の中で枠で囲んだ辺 **e09**（B→D の青い橋）を、教材の `graph` の辞書で表すと次のとおりです。\n\n```python\ngraph[\"edges\"][\"e09\"] = {\n    \"from\": \"B\",\n    \"to\": \"D\",\n    \"length_m\": 320,\n    \"time_s\": 25,\n    \"risk\": 6.0,\n    \"modes\": ['walk', 'car', 'emergency', 'disaster_response'],\n    \"bridge\": True,\n    ...\n}\n```\n\n**読み方**\n\n- 矢印は通れる向きです。両方向に通れる道路は、向きごとに別の辺（2 本）で表します。\n- B→D には並列辺が 2 本あります（e05 と、青い橋 e09）。経路は辺 ID のリストなので、どちらを通ったか分かります。\n- 辺の重みは関数で選びます：`TIME = lambda e: e[\"time_s\"]`、`LENGTH = lambda e: e[\"length_m\"]`\n- 図の数字は時間 `time_s` です。長さ・リスクは上の辞書や、第1章の表で確かめます。",
+   "purpose": "図・辺のリスト・辞書の対応を理解する",
+   "review_points": [
+    "並列辺・一方通行の表し方が分かりやすいか",
+    "答え（最短経路）を示していないか"
+   ],
+   "anchor_source_sha256": "be20e9939b97c1ecac98bf9b2255491df04888b6c6de0bfc98ccb69f0734b555",
+   "anchor_heading": "Stage 1　4 手法の基本的な性質（第1〜6章）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "D3-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/D3-Fig03.png",
+   "sha256": "544e163992c2be442fc5b5a4cec5d2423222a78325ca0f8227a46abffd9d14b0",
+   "bytes": 92884,
+   "width": 1000,
+   "height": 600,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-009",
+   "title": "地図からグラフへ：交差点はノード、道路は辺（東京湾岸の実データ）",
+   "alt": "東京湾岸の道路網の全体と、豊洲駅付近の拡大（ノードと辺）。赤い辺の辞書は図の下",
+   "kind": "既存の実データから生成した図",
+   "data_files": [
+    "data/real/tokyo_waterfront_roads_nodes.csv",
+    "data/real/tokyo_waterfront_roads_edges.csv",
+    "data/real/tokyo_waterfront_places.csv"
+   ],
+   "source_license": "© OpenStreetMap contributors（ODbL 1.0）",
+   "caption": "(a) 東京湾岸の道路（教材の実データ）の中の赤い枠を拡大したのが (b) です。交差点・端点がノード（○）、交差点の間の道路が辺（線）、青は橋です。(b) の赤い辺 w08057 を、教材の `graph` の辞書で表すと次のとおりです（`load_waterfront_roads('drive')` の値）。\n\n```python\ngraph[\"edges\"][\"w08057\"] = {\n    \"from\": \"n1818000897\",\n    \"to\": \"n765039604\",\n    \"length_m\": 246.1,\n    \"time_s\": 40.3,\n    \"road_type\": \"secondary\",\n    \"name\": \"豊洲有明線\",\n    \"bridge\": False,\n    \"oneway\": True,\n    \"modes\": ['car', 'disaster_response', 'emergency'],\n    ...\n}\n\ngraph[\"out\"][\"n1818000897\"]   # このノードから出る辺 ID のリスト\n```\n\n図では辺を両端のノードを結ぶ直線で描いています（`length_m` は道路の形に沿った長さで、直線距離ではありません）。`time_s` は道路種別ごとの速度の仮定から計算した推定値です（実際の所要時間ではありません）。",
+   "purpose": "現実の道路網とグラフ・辞書の対応をつかむ",
+   "review_points": [
+    "(b) の拡大範囲は適切か",
+    "辞書の項目は第1章の説明と一致しているか"
+   ],
+   "anchor_source_sha256": "be20e9939b97c1ecac98bf9b2255491df04888b6c6de0bfc98ccb69f0734b555",
+   "anchor_heading": "Stage 1　4 手法の基本的な性質（第1〜6章）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "D3-Tab01",
+   "notebook": "main",
+   "type": "table",
+   "anchor_cell_id": "cell-009",
+   "title": "道路ネットワークのデータ構造（CSV の列 → graph の辞書 → 使う場面）",
+   "markdown_file": "figure_sources/tables/D3-Tab01.md",
+   "kind": "表",
+   "caption": "",
+   "source_license": "",
+   "purpose": "データの読み方を確認する",
+   "review_points": [
+    "列の説明が data_dictionary.md と一致しているか"
+   ],
+   "anchor_source_sha256": "be20e9939b97c1ecac98bf9b2255491df04888b6c6de0bfc98ccb69f0734b555",
+   "anchor_heading": "Stage 1　4 手法の基本的な性質（第1〜6章）"
+  },
+  {
+   "id": "D3-Tab02",
+   "notebook": "main",
+   "type": "table",
+   "anchor_cell_id": "cell-059",
+   "title": "災害シナリオと評価指標の対応（Stage 3 の見通し）",
+   "markdown_file": "figure_sources/tables/D3-Tab02.md",
+   "kind": "表",
+   "caption": "",
+   "source_license": "",
+   "purpose": "Stage 3 の各章が何を変え、何で評価するかの見通し",
+   "review_points": [
+    "実験の番号・章との対応が正しいか"
+   ],
+   "anchor_source_sha256": "fb4ca69226be0a6326692e637956722ae52a3db93c20b5f33011ffdf54b73010",
+   "anchor_heading": "Stage 3　災害時の道路閉塞・交通規制・再計画（第8〜13章）"
+  },
+  {
+   "id": "D3-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/D3-Fig05.png",
+   "sha256": "ac975b5f3f80e5c9c0a15d03a131736131c8435e4f95186b5a766c0458180746",
+   "bytes": 95496,
+   "width": 1000,
+   "height": 1140,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-059",
+   "title": "平常時と道路閉塞時の経路の比較（東京湾岸、架空の閉塞）",
+   "alt": "有明から新富町への平常時の最短距離の経路と、橋 2 か所の閉塞を反映した経路の地図。凡例は地図の下",
+   "kind": "シミュレーション結果",
+   "data_files": [
+    "data/real/tokyo_waterfront_roads_nodes.csv",
+    "data/real/tokyo_waterfront_roads_edges.csv",
+    "data/real/tokyo_waterfront_places.csv"
+   ],
+   "source_license": "© OpenStreetMap contributors（ODbL 1.0）",
+   "caption": "東京湾岸の車両のグラフで、有明 → 新富町の距離の最短経路を、平常時（青）と、平常時の経路が通る橋 2 か所（豊洲大橋・勝鬨橋）を架空に閉塞した場合（緑の破線）で比べました（5.34 km → 5.86 km）。\n\n- **条件**：東京湾岸の車両のグラフ（一方通行を守る）、重みは辺の長さ `length_m`（距離の最短）、閉塞した橋は両方向の辺をすべて除く（教育用の Synthetic なシナリオで、実際の被害の想定ではない）\n- **見るところ**：閉塞で経路が別の橋へ回り込む／距離が延びる（到達できない場合もある）／元のグラフは変えず、閉塞を反映した新しいグラフで探索し直す（第8章）\n\n図は教員の生成スクリプトで計算したもので、第8章の課題の答えではありません。**実際の避難・通行の判断には使わないでください。**",
+   "purpose": "閉塞で経路が変わり、遠回りになることを先に見る",
+   "review_points": [
+    "閉塞の置き方（実在の橋の名前を出すこと）が誤解を招かないか",
+    "距離の数値を出すことの是非"
+   ],
+   "computed": {
+    "normal_km": 5.344,
+    "closed_km": 5.861,
+    "closed_bridges": [
+     "豊洲大橋",
+     "勝鬨橋"
+    ],
+    "closed_bridge_ids": [
+     "wb056",
+     "wb015"
+    ],
+    "normal_edges": 67,
+    "closed_edges_in_path": 66
+   },
+   "anchor_source_sha256": "fb4ca69226be0a6326692e637956722ae52a3db93c20b5f33011ffdf54b73010",
+   "anchor_heading": "Stage 3　災害時の道路閉塞・交通規制・再計画（第8〜13章）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "D3-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/D3-Fig02.png",
+   "sha256": "8f4b086f23333aeaacaa34f73ed1acbbffa61662a0b571a255363416eae9faf3",
+   "bytes": 134181,
+   "width": 1000,
+   "height": 1290,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-069",
+   "title": "大震災発生時の交通規制（第一次）の構造：誰がどこを通れないか",
+   "alt": "環七の内側を網かけした地図。環七から内側への流入禁止、環八の流入抑制、緊急自動車専用路。移動手段ごとの通行の可否は図の下の表",
+   "kind": "既存の実データから生成した図",
+   "data_files": [
+    "data/real/tokyo_major_roads_nodes.csv",
+    "data/real/tokyo_major_roads_edges.csv",
+    "data/official/keishicho_earthquake_rules.json"
+   ],
+   "source_license": "© OpenStreetMap contributors（ODbL 1.0）、規制：警視庁ホームページ（教材の作成者が構造化）",
+   "caption": "教材のルール表（`data/official/keishicho_earthquake_rules.json`）を、教員提供の `disasterrules` で主要道路に対応づけた結果を描きました。赤の矢印と × は環七から内側へ入る辺の例（全 66 本のうち方位ごとに 1 本）、茶色は環八の流入抑制（55 本）、緑は緊急自動車専用路（891 本）です。環七そのものは閉鎖しません。\n\n**移動手段ごとの通行（第一次交通規制）**　○ 通れる　× 通れない\n\n| 移動手段 | 環七の内側への流入 | 緊急自動車専用路 | 物理的な閉塞 |\n| --- | :---: | :---: | :---: |\n| 一般車両 | × | × | × |\n| 災害応急対策車両 | ○ | × | × |\n| 緊急自動車 | ○ | ○ | × |\n| 徒歩 | ○ | ○ | × |\n\n規制（法的な通行の禁止）は移動手段によって違います。閉塞（倒壊・橋の損傷など）は、すべての移動手段が通れません。環七・環八の範囲は教材の近似（方位ごとの距離）で、公式の規制図と完全には一致しません。**実際の避難・通行の判断には使わないでください。**",
+   "purpose": "規制と閉塞の違い、移動手段ごとの違いを理解する",
+   "review_points": [
+    "○×の表がルール表の affected_modes と一致しているか",
+    "規制の範囲の近似であることが伝わるか"
+   ],
+   "computed": {
+    "ring7_inflow": 66,
+    "ring8_inflow": 55,
+    "emergency_only": 891
+   },
+   "anchor_source_sha256": "dfed1fc495ac7a1f4493ca726f0a03108fb58ed50dc4fcb42ca580cea6e7fd0c",
+   "anchor_heading": "第9章　大震災発生時の交通規制（Level 2：必須）",
+   "mime_type": "image/png",
+   "image_version": 1
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}
