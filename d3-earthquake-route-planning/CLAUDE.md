@@ -17,3 +17,13 @@ Claude Code でこのディレクトリを開発するときのルール。作�
 
 - Python：`../c1-web-attack-detection/.venv/bin/python`（3.12.3、nbformat・nbclient・ipykernel・matplotlib）を借用。新しい venv を作らない。
 - 確認の手順は `docs/teacher_guide.md`。
+
+## グラフの日本語フォント（全トピック共通の規約。Phase 1.6b で提案）
+
+- 正本は `visual_style.py`（Notebook 型のトピックは `tools/visual_learning/vl_notebook_cells.py` の `FONT_CELL`）。トピックごとに書き換えない。
+- まず既存の日本語フォントを名前と既知の場所で探して使う（ファイルを直接登録するので再起動は不要）。
+- 自動導入は **Google Colab のランタイムの中だけ**（`fonts-ipaexfont-gothic` を apt で 1 つ、`--no-install-recommends`、タイムアウト付き）。
+- WSL・Windows・macOS・VS Code・ローカルの Jupyter では**何もインストールしない**。
+- 見つからない・導入に失敗したときは英語（ローマ字）のラベルに切り替え、エラーにしない。フォント処理で計算や課題の進行を止めない。
+- ランタイムの再起動を求めない。確認用に `VISUAL_STYLE_FORCE_NO_JP_FONT=1` で「フォントなし」の経路を強制できる。
+- 規約を変えたときは Notebook を再生成し、Colab で再確認する。
