@@ -58,6 +58,6 @@
 ## 4. 配布方法（Phase 5 で実装）
 
 - GitHub の学生配布用リポジトリ（新しい履歴）と、LMS の ZIP を併用する（教員の方針、2026-11-27）。
-- `python3 scripts/build_student_package.py --force` → `dist/c1-cybersecurity-starter/`（13 ファイル、約 321KB）と ZIP（約 77KB）。
+- `python3 scripts/build_student_package.py --force` → `dist/c1-cybersecurity-starter/`（13 ファイル、約 321KB）と ZIP（約 77KB）。（v1.0 当時の記録。現在は `--edition 1.1` が 13 ファイルの v1.1、版を省略すると開発中の最新版を作る）
 - 学生向けデータ辞書は `data/data_dictionary.md`、学生が実行できるテストは Notebook の【動作確認】セル（追加のテストファイルは配布しない）。
 - 詳しい手順：`docs/student_package_guide.md`。検証結果：`docs/final_validation_report.md`。

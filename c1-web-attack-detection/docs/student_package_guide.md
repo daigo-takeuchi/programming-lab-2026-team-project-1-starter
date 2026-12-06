@@ -4,7 +4,8 @@
 
 ```bash
 cd c1-web-attack-detection
-.venv/bin/python scripts/build_student_package.py           # 初回（標準ライブラリだけでも動く：python3 でも可）
+.venv/bin/python scripts/build_student_package.py           # 初回：開発中の最新版（版を表示する。標準ライブラリだけでも動く：python3 でも可）
+.venv/bin/python scripts/build_student_package.py --edition 1.2   # 版を指定（--list-editions で一覧。正式リリース用は --release --edition <版>）
 .venv/bin/python scripts/build_student_package.py --force   # 教材を直した後に作り直す
 ```
 
@@ -25,7 +26,7 @@ cd c1-web-attack-detection
 
 1. `scripts/build_notebook.py` を直して、Notebook を再生成する（学生が編集した Notebook には上書きしない仕組みあり）。
 2. `.venv/bin/python -m unittest discover -s tests -t .`（参照実装の検証と、配布物のテストを含む）
-3. `build_student_package.py --force` で配布物を作り直す。
+3. `build_student_package.py --edition <版> --force` で配布物を作り直す（版を省略すると開発中の最新版。旧版の入力は `editions/` で固定）。
 4. 配布用リポジトリ・LMS の ZIP を差し替え、学生に知らせる（配布後の差し替えは、学生の作業と衝突しやすいので最小限に）。
 
 ## 2. GitHub の学生配布用リポジトリ（手順。教員が実施）

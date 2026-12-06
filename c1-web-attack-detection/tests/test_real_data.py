@@ -233,7 +233,8 @@ class PackageTest(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.out = Path(cls.tmp.name)
-        for args, sub in ((["--output-dir"], "v11"), (["--with-real-data", "--output-dir"], "v12"),):
+        # Phase 1.6b（教員承認 B-3）：版を明示する（既定は開発中の最新版になったため）。期待値・検査内容は変えていない
+        for args, sub in ((["--edition", "1.1", "--output-dir"], "v11"), (["--edition", "1.2", "--with-real-data", "--output-dir"], "v12"),):
             res = run(SCRIPTS / "build_student_package.py", *args, cls.out / sub)
             assert res.returncode == 0, res.stdout + res.stderr
         res = run(SCRIPTS / "build_addon_package.py", "--output-dir", cls.out / "addon")

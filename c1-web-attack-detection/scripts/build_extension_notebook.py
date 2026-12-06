@@ -971,6 +971,31 @@ md("""
 # ======================================================================
 # 書き出し
 # ======================================================================
+def _vlembed():
+    """v1.3（Phase 1.6b）：図表を挿入する教員用ツール tools/visual_learning/vlembed.py を読み込む"""
+    import sys as _s
+    path = str(PROJECT_DIR.parent / "tools" / "visual_learning")
+    if path not in _s.path:
+        _s.path.insert(0, path)
+    import vlembed
+    return vlembed
+
+
+def embed_figures(output, notebook_key):
+    """v1.3（Phase 1.6b、教員承認 B-4）：図表入りの版を正本にする。
+
+    生成した Notebook に、figure_manifest.json の図表（Base64 の画像・表）を vlembed で挿入して書き直す。
+    図表なしの版はリポジトリに残さない（同じ版を 2 つ管理しない）。図表の PNG は manifest の SHA-256 で確かめる。
+    """
+    if not (PROJECT_DIR / "figure_manifest.json").exists():
+        return 0
+    vlembed = _vlembed()
+    nb = json.loads(Path(output).read_text(encoding="utf-8"))
+    new = vlembed.embed(nb, vlembed.load_manifest(PROJECT_DIR), PROJECT_DIR, notebook_key)
+    Path(output).write_text(vlembed.dump_nb(new), encoding="utf-8")
+    return sum(vlembed.is_vl_cell(c) for c in new["cells"])
+
+
 def source_fingerprint(nb_cells):
     payload = json.dumps([[c["cell_type"], c["source"]] for c in nb_cells], ensure_ascii=False)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -983,7 +1008,8 @@ def overwrite_problem(path):
     stored = existing.metadata.get(GENERATOR_KEY, {}).get("source_fingerprint")
     if stored is None:
         return "生成スクリプトの記録（指紋）がありません"
-    if source_fingerprint(existing.cells) != stored:
+    # 図表セル（vlembed が挿入する vl- セル）は生成スクリプトの外で足すので、指紋の比較から除く（Phase 1.6b）
+    if source_fingerprint([c for c in existing.cells if not _vlembed().is_vl_cell(c)]) != stored:
         return "生成した後にセルの内容が編集されています"
     return None
 
@@ -1014,6 +1040,8 @@ def main():
             raise SystemExit(f"{output.name}：{problem}。上書きしません（--output で別の場所に出力するか --force）。")
     nb = build()
     nbformat.write(nb, output)
+    n_figures = embed_figures(output, "ext")
+    print(f"図表: {n_figures} 個を挿入（figure_manifest.json・vlembed。図表入りの版が正本）")
     print(f"作成: {output.name}（Markdown {sum(c.cell_type == 'markdown' for c in cells)}、"
           f"コード {sum(c.cell_type == 'code' for c in cells)}）")
 
