@@ -1,0 +1,778 @@
+{
+ "schema": "c1_editions/1",
+ "package": "c1-cybersecurity-starter",
+ "latest_development": "1.3",
+ "latest_verified": "1.3",
+ "latest_official": "1.2",
+ "status_meaning": {
+  "official-previous": "正式版（旧版）",
+  "official-current": "正式版（現在の登録版）",
+  "verified-candidate": "検証済みの候補（正式リリース前。ビルドの成功は正式リリースの承認ではない）",
+  "development": "開発中（未検証）"
+ },
+ "rules": [
+  "期待 SHA-256（expected.zip_sha256）は変更しない。一致しないときは原因（入力・変換・圧縮・ZIP の属性）を調べる",
+  "source=tree の入力を変更する前に、その旧内容を editions/frozen/ に移し、参照を source=frozen に変える（tests/test_editions.py が検出する）",
+  "正式配布には再ビルドした ZIP ではなく、検証済みの ZIP のバイト列を使う"
+ ],
+ "verified_environment": {
+  "python": "CPython 3.12.3",
+  "zlib_compiled": "1.3",
+  "zlib_runtime": "1.3",
+  "os": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+  "note": "この環境で 3 版の ZIP のバイト列の一致を確認（Phase 1.6a・1.6b）。他の OS・zlib での一致は未検証"
+ },
+ "zip_rules": {
+  "order": "配布物の中のパスの昇順",
+  "date_time": [
+   2026,
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "compression": "ZIP_DEFLATED（zlib の既定レベル）",
+  "external_attr": "0o644 << 16",
+  "directory_entries": false,
+  "root": "c1-cybersecurity-starter"
+ },
+ "transforms": {
+  "clean_notebook": "セルの metadata を空、コードの outputs・execution_count を消す、Notebook の metadata を固定、json.dumps(ensure_ascii=False, indent=1)+改行",
+  "apply_v12_text": "with_real_data のとき基本 Notebook の Markdown 10 か所を置き換える（コードセルは不変を確認）"
+ },
+ "editions": {
+  "1.1": {
+   "release_status": "official-previous",
+   "with_real_data": false,
+   "registry": "team_project/starter_packages.json C1.previous_versions (version 1.1, merge_commit 7aa3965, PR #16)",
+   "builder_at_release": {
+    "git_commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+    "git_blob": "773e06b435ccb59dda8b64bb5d593a4aa3fa9db3"
+   },
+   "inputs": {
+    "C1_cybersecurity_starter.ipynb": {
+     "source": "frozen",
+     "path": "editions/frozen/C1_cybersecurity_starter.f8280418.ipynb",
+     "sha256": "f8280418303b2f6bb3dfe6f65386e17752056025e9e75f528f64e4a3d265f39c",
+     "bytes": 280751,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/C1_cybersecurity_starter.ipynb",
+      "blob": "8f0ada831eefdf7487ca9d31fd6fd76d6aad77d8"
+     }
+    },
+    "README.md": {
+     "source": "tree",
+     "path": "README.md",
+     "sha256": "9f6208b4387fa1cd04841259a46aaadb1fb5019d53e57ae6ec956e9ce990248c",
+     "bytes": 15354,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/README.md",
+      "blob": "4da5a731c1fa13692b52238679c46f99599dc981"
+     }
+    },
+    "TASKS.md": {
+     "source": "tree",
+     "path": "TASKS.md",
+     "sha256": "b3486fd269155f5400f8843bd7fe4da49823c0732e92c57b77564cd95c946a41",
+     "bytes": 10272,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/TASKS.md",
+      "blob": "25b0df0b9aa1f40765f909d4ec75f64366e283e0"
+     }
+    },
+    "data/README.md": {
+     "source": "tree",
+     "path": "data/README.md",
+     "sha256": "156514c69c4ee0f116dfe90557f78e1abf393c97ed5ac45d0af6cb50a06e95ae",
+     "bytes": 2578,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/data/README.md",
+      "blob": "0147c61a03355b493548501d7abc5388987785d9"
+     }
+    },
+    "data/c1a/network_flows_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1a/network_flows_tiny.csv",
+     "sha256": "ee47f0415bf96887fc88dec3df50661af27cfc2f27222ed3794cd860ee8e6d22",
+     "bytes": 3252,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/data/c1a/network_flows_tiny.csv",
+      "blob": "49d432e4d6cd9f950822bc4d929aecac2a4b95ea"
+     }
+    },
+    "data/c1b/authentication_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1b/authentication_tiny.csv",
+     "sha256": "8a4a291c0f65a500b7a1f0dd12ab740cc078c05afc5eb594fda1fec9ae550334",
+     "bytes": 2673,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/data/c1b/authentication_tiny.csv",
+      "blob": "1e0d1bc6bf95aa3d5e442e2c428a1ea746124672"
+     }
+    },
+    "data/c1c/http_requests_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1c/http_requests_tiny.csv",
+     "sha256": "d4c7b1e2e5a53b84ff18344a87d1d3d1949fe2070dd77940cbc9ddd88d718557",
+     "bytes": 2662,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/data/c1c/http_requests_tiny.csv",
+      "blob": "028d2973786aaeb3344c8388388b6e057ab1064d"
+     }
+    },
+    "data/c1c/web_access_log_synthetic.csv": {
+     "source": "tree",
+     "path": "data/c1c/web_access_log_synthetic.csv",
+     "sha256": "809f2f011d4e2dade1e7ece0952069c10c94114d61d746a8a02f03b138f90824",
+     "bytes": 4033,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/data/c1c/web_access_log_synthetic.csv",
+      "blob": "647c9e6836e4c843806e7b5200474ee535890e9c"
+     }
+    },
+    "data/c1d/file_states_after_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1d/file_states_after_tiny.csv",
+     "sha256": "e8324913b6cb84959ad855ef60e12ce8684679950966f12c103d333748cd4129",
+     "bytes": 270,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/data/c1d/file_states_after_tiny.csv",
+      "blob": "9d2a46d1077a29e7fae03c9a49b60b0c06872299"
+     }
+    },
+    "data/c1d/file_states_before_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1d/file_states_before_tiny.csv",
+     "sha256": "7bdcf17a25360a85940984399bb993acd1ffc35204569cf741bf2f1d7f7db701",
+     "bytes": 225,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/data/c1d/file_states_before_tiny.csv",
+      "blob": "bd2a19614c67169d6e1c2ccc76e7c300449e297c"
+     }
+    },
+    "data/c1e/data_transfer_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1e/data_transfer_tiny.csv",
+     "sha256": "5795bf3eb8a074acbb6a00091775326be9f321a31fb7520f0573be61ca1ee226",
+     "bytes": 2279,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/data/c1e/data_transfer_tiny.csv",
+      "blob": "0f17dc8e3a959ec13e5097944cbc7ad671fab7b7"
+     }
+    },
+    "data/data_dictionary.md": {
+     "source": "tree",
+     "path": "data/data_dictionary.md",
+     "sha256": "ec6a5a679b259cba5d5c566d5b1e9fe685825ecd5a37be21fd52b17f7af11cba",
+     "bytes": 6344,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/data/data_dictionary.md",
+      "blob": "a856a39176b47dc9e8dacaefaafb1c98e0666ae4"
+     }
+    },
+    "requirements.txt": {
+     "source": "tree",
+     "path": "requirements.txt",
+     "sha256": "c757c20bf313611931e9b44cccd9d16640e9808bab14ef350f693029469320bb",
+     "bytes": 545,
+     "git": {
+      "commit": "7aa396566b7563cd4f03d4458528543ac951ac9e",
+      "path": "c1-web-attack-detection/requirements.txt",
+      "blob": "eb8359b28ab111bf014970f85946374a1ab3a386"
+     }
+    }
+   },
+   "expected": {
+    "zip_sha256": "d464ff2e5f21dbdc4d8718f45d137a0855179389185444cc4639af36883efd23",
+    "zip_bytes": 80635,
+    "entries": 13,
+    "entry_sha256": {
+     "C1_cybersecurity_starter.ipynb": "ae61a8d72202f70f0e75ba16983940c493d43a2b342d52d462a5343dc214fa2a",
+     "README.md": "9f6208b4387fa1cd04841259a46aaadb1fb5019d53e57ae6ec956e9ce990248c",
+     "TASKS.md": "b3486fd269155f5400f8843bd7fe4da49823c0732e92c57b77564cd95c946a41",
+     "data/README.md": "156514c69c4ee0f116dfe90557f78e1abf393c97ed5ac45d0af6cb50a06e95ae",
+     "data/c1a/network_flows_tiny.csv": "ee47f0415bf96887fc88dec3df50661af27cfc2f27222ed3794cd860ee8e6d22",
+     "data/c1b/authentication_tiny.csv": "8a4a291c0f65a500b7a1f0dd12ab740cc078c05afc5eb594fda1fec9ae550334",
+     "data/c1c/http_requests_tiny.csv": "d4c7b1e2e5a53b84ff18344a87d1d3d1949fe2070dd77940cbc9ddd88d718557",
+     "data/c1c/web_access_log_synthetic.csv": "809f2f011d4e2dade1e7ece0952069c10c94114d61d746a8a02f03b138f90824",
+     "data/c1d/file_states_after_tiny.csv": "e8324913b6cb84959ad855ef60e12ce8684679950966f12c103d333748cd4129",
+     "data/c1d/file_states_before_tiny.csv": "7bdcf17a25360a85940984399bb993acd1ffc35204569cf741bf2f1d7f7db701",
+     "data/c1e/data_transfer_tiny.csv": "5795bf3eb8a074acbb6a00091775326be9f321a31fb7520f0573be61ca1ee226",
+     "data/data_dictionary.md": "ec6a5a679b259cba5d5c566d5b1e9fe685825ecd5a37be21fd52b17f7af11cba",
+     "requirements.txt": "c757c20bf313611931e9b44cccd9d16640e9808bab14ef350f693029469320bb"
+    }
+   },
+   "official_zip": "dist/v1.1/c1-cybersecurity-starter.zip (Git 管理外。starter リポジトリの教員用チェックアウトに保存)"
+  },
+  "1.2": {
+   "release_status": "official-current",
+   "with_real_data": true,
+   "registry": "team_project/starter_packages.json C1 (version 1.2, merge_commit 0a93c18, PR #19)",
+   "builder_at_release": {
+    "git_commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+    "git_blob": "d63a0434f9a11cbae62523909bcdf22d5789afb0"
+   },
+   "inputs": {
+    "C1_cybersecurity_starter.ipynb": {
+     "source": "frozen",
+     "path": "editions/frozen/C1_cybersecurity_starter.f8280418.ipynb",
+     "sha256": "f8280418303b2f6bb3dfe6f65386e17752056025e9e75f528f64e4a3d265f39c",
+     "bytes": 280751,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/C1_cybersecurity_starter.ipynb",
+      "blob": "8f0ada831eefdf7487ca9d31fd6fd76d6aad77d8"
+     }
+    },
+    "C1_real_data_extension.ipynb": {
+     "source": "frozen",
+     "path": "editions/frozen/C1_real_data_extension.e9212461.ipynb",
+     "sha256": "e92124613b9309e1f6130730741ceb9f5251ea394d54a8d7d74208c3ed08c89f",
+     "bytes": 89969,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/C1_real_data_extension.ipynb",
+      "blob": "266cc57475b1720e047ec5b301768d2e6e1cf5b0"
+     }
+    },
+    "README.md": {
+     "source": "tree",
+     "path": "README.md",
+     "sha256": "9f6208b4387fa1cd04841259a46aaadb1fb5019d53e57ae6ec956e9ce990248c",
+     "bytes": 15354,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/README.md",
+      "blob": "4da5a731c1fa13692b52238679c46f99599dc981"
+     }
+    },
+    "REAL_DATA_ADDON.md": {
+     "source": "tree",
+     "path": "addon/REAL_DATA_ADDON.md",
+     "sha256": "6a5a2f96f8cf5a27b46518b6f3c90bd1bc7f446f6d6587446f9aa711deb50372",
+     "bytes": 8251,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/addon/REAL_DATA_ADDON.md",
+      "blob": "37e3bd91defe49447969a86cfbd1a0e1aab1aaac"
+     }
+    },
+    "TASKS.md": {
+     "source": "tree",
+     "path": "TASKS.md",
+     "sha256": "b3486fd269155f5400f8843bd7fe4da49823c0732e92c57b77564cd95c946a41",
+     "bytes": 10272,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/TASKS.md",
+      "blob": "25b0df0b9aa1f40765f909d4ec75f64366e283e0"
+     }
+    },
+    "data/README.md": {
+     "source": "tree",
+     "path": "data/README.md",
+     "sha256": "156514c69c4ee0f116dfe90557f78e1abf393c97ed5ac45d0af6cb50a06e95ae",
+     "bytes": 2578,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/README.md",
+      "blob": "0147c61a03355b493548501d7abc5388987785d9"
+     }
+    },
+    "data/c1a/network_flows_extended.csv": {
+     "source": "tree",
+     "path": "data/c1a/network_flows_extended.csv",
+     "sha256": "672f2de99716852b8f7883be668afedf3b9ce672db9915410d29820875f1ab22",
+     "bytes": 4576883,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1a/network_flows_extended.csv",
+      "blob": "fe0d4d3e90177e62f1e68d6accb1098eedb009c6"
+     }
+    },
+    "data/c1a/network_flows_small.csv": {
+     "source": "tree",
+     "path": "data/c1a/network_flows_small.csv",
+     "sha256": "a50d597066f6d7e2d38e4eb98f77794db0878919edd35c9f5c8dcbd20494724a",
+     "bytes": 437895,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1a/network_flows_small.csv",
+      "blob": "9587355203b587d1c31463e499760ec7ab1254bb"
+     }
+    },
+    "data/c1a/network_flows_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1a/network_flows_tiny.csv",
+     "sha256": "ee47f0415bf96887fc88dec3df50661af27cfc2f27222ed3794cd860ee8e6d22",
+     "bytes": 3252,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1a/network_flows_tiny.csv",
+      "blob": "49d432e4d6cd9f950822bc4d929aecac2a4b95ea"
+     }
+    },
+    "data/c1a/network_flows_window.csv": {
+     "source": "tree",
+     "path": "data/c1a/network_flows_window.csv",
+     "sha256": "53f280f00bc0397426391ef557934dd795f7468b8f94226156f1d661c6ec0134",
+     "bytes": 3405183,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1a/network_flows_window.csv",
+      "blob": "0ad4a57a3698920334aec619819491a9d7002b4e"
+     }
+    },
+    "data/c1b/authentication_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1b/authentication_tiny.csv",
+     "sha256": "8a4a291c0f65a500b7a1f0dd12ab740cc078c05afc5eb594fda1fec9ae550334",
+     "bytes": 2673,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1b/authentication_tiny.csv",
+      "blob": "1e0d1bc6bf95aa3d5e442e2c428a1ea746124672"
+     }
+    },
+    "data/c1c/http_requests_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1c/http_requests_tiny.csv",
+     "sha256": "d4c7b1e2e5a53b84ff18344a87d1d3d1949fe2070dd77940cbc9ddd88d718557",
+     "bytes": 2662,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1c/http_requests_tiny.csv",
+      "blob": "028d2973786aaeb3344c8388388b6e057ab1064d"
+     }
+    },
+    "data/c1c/web_access_log_extended.csv": {
+     "source": "tree",
+     "path": "data/c1c/web_access_log_extended.csv",
+     "sha256": "0ad701dfbc9681904072182b68fbc736ea680e7680e19365f17a3ab57454bb94",
+     "bytes": 3321776,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1c/web_access_log_extended.csv",
+      "blob": "aa48e0e6e02a3ec34019928e61c6ab48face0dd9"
+     }
+    },
+    "data/c1c/web_access_log_small.csv": {
+     "source": "tree",
+     "path": "data/c1c/web_access_log_small.csv",
+     "sha256": "50b5a9416e97e0e0a7cb5c96cda480ce69ee7309cafa992b47bd9189aea2f808",
+     "bytes": 432284,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1c/web_access_log_small.csv",
+      "blob": "8c787246e779211d7799da71c6c3239da4c78d8b"
+     }
+    },
+    "data/c1c/web_access_log_synthetic.csv": {
+     "source": "tree",
+     "path": "data/c1c/web_access_log_synthetic.csv",
+     "sha256": "809f2f011d4e2dade1e7ece0952069c10c94114d61d746a8a02f03b138f90824",
+     "bytes": 4033,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1c/web_access_log_synthetic.csv",
+      "blob": "647c9e6836e4c843806e7b5200474ee535890e9c"
+     }
+    },
+    "data/c1d/file_states_after_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1d/file_states_after_tiny.csv",
+     "sha256": "e8324913b6cb84959ad855ef60e12ce8684679950966f12c103d333748cd4129",
+     "bytes": 270,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1d/file_states_after_tiny.csv",
+      "blob": "9d2a46d1077a29e7fae03c9a49b60b0c06872299"
+     }
+    },
+    "data/c1d/file_states_before_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1d/file_states_before_tiny.csv",
+     "sha256": "7bdcf17a25360a85940984399bb993acd1ffc35204569cf741bf2f1d7f7db701",
+     "bytes": 225,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1d/file_states_before_tiny.csv",
+      "blob": "bd2a19614c67169d6e1c2ccc76e7c300449e297c"
+     }
+    },
+    "data/c1e/data_transfer_small.csv": {
+     "source": "tree",
+     "path": "data/c1e/data_transfer_small.csv",
+     "sha256": "780a472c768541c73b03221bb69ecb653ea6ec99836fae882ab2a675090ef228",
+     "bytes": 347249,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1e/data_transfer_small.csv",
+      "blob": "70a6eb38b8bc662995a69a17053c3f1640199f25"
+     }
+    },
+    "data/c1e/data_transfer_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1e/data_transfer_tiny.csv",
+     "sha256": "5795bf3eb8a074acbb6a00091775326be9f321a31fb7520f0573be61ca1ee226",
+     "bytes": 2279,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1e/data_transfer_tiny.csv",
+      "blob": "0f17dc8e3a959ec13e5097944cbc7ad671fab7b7"
+     }
+    },
+    "data/data_dictionary.md": {
+     "source": "tree",
+     "path": "data/data_dictionary.md",
+     "sha256": "ec6a5a679b259cba5d5c566d5b1e9fe685825ecd5a37be21fd52b17f7af11cba",
+     "bytes": 6344,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/data_dictionary.md",
+      "blob": "a856a39176b47dc9e8dacaefaafb1c98e0666ae4"
+     }
+    },
+    "data/real_data_manifest.json": {
+     "source": "tree",
+     "path": "data/real_data_manifest.json",
+     "sha256": "59417b9779524c3f10ac42ec4137895bdf31350f7ac629ee69be778b52788d1d",
+     "bytes": 8111,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/real_data_manifest.json",
+      "blob": "d6d7f3d1fd54c6bcc7eb705017c6e2ca25bf92c2"
+     }
+    },
+    "requirements.txt": {
+     "source": "tree",
+     "path": "requirements.txt",
+     "sha256": "c757c20bf313611931e9b44cccd9d16640e9808bab14ef350f693029469320bb",
+     "bytes": 545,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/requirements.txt",
+      "blob": "eb8359b28ab111bf014970f85946374a1ab3a386"
+     }
+    }
+   },
+   "expected": {
+    "zip_sha256": "eee5d4050b176689bebfa590a12643e42d88bafc9a5cd53a3c2e31b386c0a80a",
+    "zip_bytes": 1987156,
+    "entries": 22,
+    "entry_sha256": {
+     "C1_cybersecurity_starter.ipynb": "8cf016322ee75e467a5cc41e8256e08ca0d80df156881b7f652ebc2d505da2db",
+     "C1_real_data_extension.ipynb": "f5546f3c972ae3a1fc3346c6381a5601c26b50dd3acd5d4d67640bfe098274fc",
+     "README.md": "9f6208b4387fa1cd04841259a46aaadb1fb5019d53e57ae6ec956e9ce990248c",
+     "REAL_DATA_ADDON.md": "6a5a2f96f8cf5a27b46518b6f3c90bd1bc7f446f6d6587446f9aa711deb50372",
+     "TASKS.md": "b3486fd269155f5400f8843bd7fe4da49823c0732e92c57b77564cd95c946a41",
+     "data/README.md": "156514c69c4ee0f116dfe90557f78e1abf393c97ed5ac45d0af6cb50a06e95ae",
+     "data/c1a/network_flows_extended.csv": "672f2de99716852b8f7883be668afedf3b9ce672db9915410d29820875f1ab22",
+     "data/c1a/network_flows_small.csv": "a50d597066f6d7e2d38e4eb98f77794db0878919edd35c9f5c8dcbd20494724a",
+     "data/c1a/network_flows_tiny.csv": "ee47f0415bf96887fc88dec3df50661af27cfc2f27222ed3794cd860ee8e6d22",
+     "data/c1a/network_flows_window.csv": "53f280f00bc0397426391ef557934dd795f7468b8f94226156f1d661c6ec0134",
+     "data/c1b/authentication_tiny.csv": "8a4a291c0f65a500b7a1f0dd12ab740cc078c05afc5eb594fda1fec9ae550334",
+     "data/c1c/http_requests_tiny.csv": "d4c7b1e2e5a53b84ff18344a87d1d3d1949fe2070dd77940cbc9ddd88d718557",
+     "data/c1c/web_access_log_extended.csv": "0ad701dfbc9681904072182b68fbc736ea680e7680e19365f17a3ab57454bb94",
+     "data/c1c/web_access_log_small.csv": "50b5a9416e97e0e0a7cb5c96cda480ce69ee7309cafa992b47bd9189aea2f808",
+     "data/c1c/web_access_log_synthetic.csv": "809f2f011d4e2dade1e7ece0952069c10c94114d61d746a8a02f03b138f90824",
+     "data/c1d/file_states_after_tiny.csv": "e8324913b6cb84959ad855ef60e12ce8684679950966f12c103d333748cd4129",
+     "data/c1d/file_states_before_tiny.csv": "7bdcf17a25360a85940984399bb993acd1ffc35204569cf741bf2f1d7f7db701",
+     "data/c1e/data_transfer_small.csv": "780a472c768541c73b03221bb69ecb653ea6ec99836fae882ab2a675090ef228",
+     "data/c1e/data_transfer_tiny.csv": "5795bf3eb8a074acbb6a00091775326be9f321a31fb7520f0573be61ca1ee226",
+     "data/data_dictionary.md": "ec6a5a679b259cba5d5c566d5b1e9fe685825ecd5a37be21fd52b17f7af11cba",
+     "data/real_data_manifest.json": "59417b9779524c3f10ac42ec4137895bdf31350f7ac629ee69be778b52788d1d",
+     "requirements.txt": "c757c20bf313611931e9b44cccd9d16640e9808bab14ef350f693029469320bb"
+    }
+   },
+   "official_zip": "dist/v1.2/c1-cybersecurity-starter.zip (同上)"
+  },
+  "1.3": {
+   "release_status": "verified-candidate",
+   "with_real_data": true,
+   "registry": "未登録（正式リリース前。Colab 実機 4/4 PASS・教員の可読性レビュー PASS の候補）",
+   "builder_at_release": null,
+   "inputs": {
+    "C1_cybersecurity_starter.ipynb": {
+     "source": "tree",
+     "path": "C1_cybersecurity_starter.ipynb",
+     "sha256": "1af06dab3fb38ec6439083df313ac1c1344f0c9f3891a3004d64ba7900d7bb63",
+     "bytes": 445839,
+     "git": null,
+     "provenance": "Phase 1.5 で検証した候補の入力（student_candidates/stage、figure_prototypes と同一）。Git の commit は正式リリースの commit で確定する"
+    },
+    "C1_real_data_extension.ipynb": {
+     "source": "tree",
+     "path": "C1_real_data_extension.ipynb",
+     "sha256": "26b37f5dfa1b3d32984f87733c9340647aec246ef0415478d30790ce95621986",
+     "bytes": 194737,
+     "git": null,
+     "provenance": "Phase 1.5 で検証した候補の入力（student_candidates/stage、figure_prototypes と同一）。Git の commit は正式リリースの commit で確定する"
+    },
+    "README.md": {
+     "source": "tree",
+     "path": "README.md",
+     "sha256": "9f6208b4387fa1cd04841259a46aaadb1fb5019d53e57ae6ec956e9ce990248c",
+     "bytes": 15354,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/README.md",
+      "blob": "4da5a731c1fa13692b52238679c46f99599dc981"
+     }
+    },
+    "REAL_DATA_ADDON.md": {
+     "source": "tree",
+     "path": "addon/REAL_DATA_ADDON.md",
+     "sha256": "6a5a2f96f8cf5a27b46518b6f3c90bd1bc7f446f6d6587446f9aa711deb50372",
+     "bytes": 8251,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/addon/REAL_DATA_ADDON.md",
+      "blob": "37e3bd91defe49447969a86cfbd1a0e1aab1aaac"
+     }
+    },
+    "TASKS.md": {
+     "source": "tree",
+     "path": "TASKS.md",
+     "sha256": "b3486fd269155f5400f8843bd7fe4da49823c0732e92c57b77564cd95c946a41",
+     "bytes": 10272,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/TASKS.md",
+      "blob": "25b0df0b9aa1f40765f909d4ec75f64366e283e0"
+     }
+    },
+    "data/README.md": {
+     "source": "tree",
+     "path": "data/README.md",
+     "sha256": "156514c69c4ee0f116dfe90557f78e1abf393c97ed5ac45d0af6cb50a06e95ae",
+     "bytes": 2578,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/README.md",
+      "blob": "0147c61a03355b493548501d7abc5388987785d9"
+     }
+    },
+    "data/c1a/network_flows_extended.csv": {
+     "source": "tree",
+     "path": "data/c1a/network_flows_extended.csv",
+     "sha256": "672f2de99716852b8f7883be668afedf3b9ce672db9915410d29820875f1ab22",
+     "bytes": 4576883,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1a/network_flows_extended.csv",
+      "blob": "fe0d4d3e90177e62f1e68d6accb1098eedb009c6"
+     }
+    },
+    "data/c1a/network_flows_small.csv": {
+     "source": "tree",
+     "path": "data/c1a/network_flows_small.csv",
+     "sha256": "a50d597066f6d7e2d38e4eb98f77794db0878919edd35c9f5c8dcbd20494724a",
+     "bytes": 437895,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1a/network_flows_small.csv",
+      "blob": "9587355203b587d1c31463e499760ec7ab1254bb"
+     }
+    },
+    "data/c1a/network_flows_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1a/network_flows_tiny.csv",
+     "sha256": "ee47f0415bf96887fc88dec3df50661af27cfc2f27222ed3794cd860ee8e6d22",
+     "bytes": 3252,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1a/network_flows_tiny.csv",
+      "blob": "49d432e4d6cd9f950822bc4d929aecac2a4b95ea"
+     }
+    },
+    "data/c1a/network_flows_window.csv": {
+     "source": "tree",
+     "path": "data/c1a/network_flows_window.csv",
+     "sha256": "53f280f00bc0397426391ef557934dd795f7468b8f94226156f1d661c6ec0134",
+     "bytes": 3405183,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1a/network_flows_window.csv",
+      "blob": "0ad4a57a3698920334aec619819491a9d7002b4e"
+     }
+    },
+    "data/c1b/authentication_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1b/authentication_tiny.csv",
+     "sha256": "8a4a291c0f65a500b7a1f0dd12ab740cc078c05afc5eb594fda1fec9ae550334",
+     "bytes": 2673,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1b/authentication_tiny.csv",
+      "blob": "1e0d1bc6bf95aa3d5e442e2c428a1ea746124672"
+     }
+    },
+    "data/c1c/http_requests_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1c/http_requests_tiny.csv",
+     "sha256": "d4c7b1e2e5a53b84ff18344a87d1d3d1949fe2070dd77940cbc9ddd88d718557",
+     "bytes": 2662,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1c/http_requests_tiny.csv",
+      "blob": "028d2973786aaeb3344c8388388b6e057ab1064d"
+     }
+    },
+    "data/c1c/web_access_log_extended.csv": {
+     "source": "tree",
+     "path": "data/c1c/web_access_log_extended.csv",
+     "sha256": "0ad701dfbc9681904072182b68fbc736ea680e7680e19365f17a3ab57454bb94",
+     "bytes": 3321776,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1c/web_access_log_extended.csv",
+      "blob": "aa48e0e6e02a3ec34019928e61c6ab48face0dd9"
+     }
+    },
+    "data/c1c/web_access_log_small.csv": {
+     "source": "tree",
+     "path": "data/c1c/web_access_log_small.csv",
+     "sha256": "50b5a9416e97e0e0a7cb5c96cda480ce69ee7309cafa992b47bd9189aea2f808",
+     "bytes": 432284,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1c/web_access_log_small.csv",
+      "blob": "8c787246e779211d7799da71c6c3239da4c78d8b"
+     }
+    },
+    "data/c1c/web_access_log_synthetic.csv": {
+     "source": "tree",
+     "path": "data/c1c/web_access_log_synthetic.csv",
+     "sha256": "809f2f011d4e2dade1e7ece0952069c10c94114d61d746a8a02f03b138f90824",
+     "bytes": 4033,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1c/web_access_log_synthetic.csv",
+      "blob": "647c9e6836e4c843806e7b5200474ee535890e9c"
+     }
+    },
+    "data/c1d/file_states_after_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1d/file_states_after_tiny.csv",
+     "sha256": "e8324913b6cb84959ad855ef60e12ce8684679950966f12c103d333748cd4129",
+     "bytes": 270,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1d/file_states_after_tiny.csv",
+      "blob": "9d2a46d1077a29e7fae03c9a49b60b0c06872299"
+     }
+    },
+    "data/c1d/file_states_before_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1d/file_states_before_tiny.csv",
+     "sha256": "7bdcf17a25360a85940984399bb993acd1ffc35204569cf741bf2f1d7f7db701",
+     "bytes": 225,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1d/file_states_before_tiny.csv",
+      "blob": "bd2a19614c67169d6e1c2ccc76e7c300449e297c"
+     }
+    },
+    "data/c1e/data_transfer_small.csv": {
+     "source": "tree",
+     "path": "data/c1e/data_transfer_small.csv",
+     "sha256": "780a472c768541c73b03221bb69ecb653ea6ec99836fae882ab2a675090ef228",
+     "bytes": 347249,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1e/data_transfer_small.csv",
+      "blob": "70a6eb38b8bc662995a69a17053c3f1640199f25"
+     }
+    },
+    "data/c1e/data_transfer_tiny.csv": {
+     "source": "tree",
+     "path": "data/c1e/data_transfer_tiny.csv",
+     "sha256": "5795bf3eb8a074acbb6a00091775326be9f321a31fb7520f0573be61ca1ee226",
+     "bytes": 2279,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/c1e/data_transfer_tiny.csv",
+      "blob": "0f17dc8e3a959ec13e5097944cbc7ad671fab7b7"
+     }
+    },
+    "data/data_dictionary.md": {
+     "source": "tree",
+     "path": "data/data_dictionary.md",
+     "sha256": "ec6a5a679b259cba5d5c566d5b1e9fe685825ecd5a37be21fd52b17f7af11cba",
+     "bytes": 6344,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/data_dictionary.md",
+      "blob": "a856a39176b47dc9e8dacaefaafb1c98e0666ae4"
+     }
+    },
+    "data/real_data_manifest.json": {
+     "source": "tree",
+     "path": "data/real_data_manifest.json",
+     "sha256": "59417b9779524c3f10ac42ec4137895bdf31350f7ac629ee69be778b52788d1d",
+     "bytes": 8111,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/data/real_data_manifest.json",
+      "blob": "d6d7f3d1fd54c6bcc7eb705017c6e2ca25bf92c2"
+     }
+    },
+    "requirements.txt": {
+     "source": "tree",
+     "path": "requirements.txt",
+     "sha256": "c757c20bf313611931e9b44cccd9d16640e9808bab14ef350f693029469320bb",
+     "bytes": 545,
+     "git": {
+      "commit": "0a93c18b293216179d7b150d607b8ca791d80c30",
+      "path": "c1-web-attack-detection/requirements.txt",
+      "blob": "eb8359b28ab111bf014970f85946374a1ab3a386"
+     }
+    }
+   },
+   "expected": {
+    "zip_sha256": "d7f09fa02dd5ec333d087b4bcf9068d3cce59cc9d7a11df4e3ed7f26841493c0",
+    "zip_bytes": 2184514,
+    "entries": 22,
+    "entry_sha256": {
+     "C1_cybersecurity_starter.ipynb": "e90f795d0bd76b9180e4840c8c60d459c5d9ad75d62bb5dbc3bcd40c38e90301",
+     "C1_real_data_extension.ipynb": "d05aab85d610c7519ea20907c62f9c754d7247e9edd48403322f85fa8288e799",
+     "README.md": "9f6208b4387fa1cd04841259a46aaadb1fb5019d53e57ae6ec956e9ce990248c",
+     "REAL_DATA_ADDON.md": "6a5a2f96f8cf5a27b46518b6f3c90bd1bc7f446f6d6587446f9aa711deb50372",
+     "TASKS.md": "b3486fd269155f5400f8843bd7fe4da49823c0732e92c57b77564cd95c946a41",
+     "data/README.md": "156514c69c4ee0f116dfe90557f78e1abf393c97ed5ac45d0af6cb50a06e95ae",
+     "data/c1a/network_flows_extended.csv": "672f2de99716852b8f7883be668afedf3b9ce672db9915410d29820875f1ab22",
+     "data/c1a/network_flows_small.csv": "a50d597066f6d7e2d38e4eb98f77794db0878919edd35c9f5c8dcbd20494724a",
+     "data/c1a/network_flows_tiny.csv": "ee47f0415bf96887fc88dec3df50661af27cfc2f27222ed3794cd860ee8e6d22",
+     "data/c1a/network_flows_window.csv": "53f280f00bc0397426391ef557934dd795f7468b8f94226156f1d661c6ec0134",
+     "data/c1b/authentication_tiny.csv": "8a4a291c0f65a500b7a1f0dd12ab740cc078c05afc5eb594fda1fec9ae550334",
+     "data/c1c/http_requests_tiny.csv": "d4c7b1e2e5a53b84ff18344a87d1d3d1949fe2070dd77940cbc9ddd88d718557",
+     "data/c1c/web_access_log_extended.csv": "0ad701dfbc9681904072182b68fbc736ea680e7680e19365f17a3ab57454bb94",
+     "data/c1c/web_access_log_small.csv": "50b5a9416e97e0e0a7cb5c96cda480ce69ee7309cafa992b47bd9189aea2f808",
+     "data/c1c/web_access_log_synthetic.csv": "809f2f011d4e2dade1e7ece0952069c10c94114d61d746a8a02f03b138f90824",
+     "data/c1d/file_states_after_tiny.csv": "e8324913b6cb84959ad855ef60e12ce8684679950966f12c103d333748cd4129",
+     "data/c1d/file_states_before_tiny.csv": "7bdcf17a25360a85940984399bb993acd1ffc35204569cf741bf2f1d7f7db701",
+     "data/c1e/data_transfer_small.csv": "780a472c768541c73b03221bb69ecb653ea6ec99836fae882ab2a675090ef228",
+     "data/c1e/data_transfer_tiny.csv": "5795bf3eb8a074acbb6a00091775326be9f321a31fb7520f0573be61ca1ee226",
+     "data/data_dictionary.md": "ec6a5a679b259cba5d5c566d5b1e9fe685825ecd5a37be21fd52b17f7af11cba",
+     "data/real_data_manifest.json": "59417b9779524c3f10ac42ec4137895bdf31350f7ac629ee69be778b52788d1d",
+     "requirements.txt": "c757c20bf313611931e9b44cccd9d16640e9808bab14ef350f693029469320bb"
+    }
+   },
+   "official_zip": "未作成（正式リリース時は Phase 1.5 で凍結した ZIP のバイト列をそのまま dist/v1.3/ に置く。再ビルドした ZIP は配布しない）"
+  }
+ }
+}

@@ -56,6 +56,14 @@
 教材として読む部分（Markdown、コメント、docstring、TODO、ヒント、文書、グラフのラベル）は**自然で短い日本語**。
 プログラムとして扱う部分（変数名、関数名、ファイル名、CSV カラム名、ライブラリ名、コマンド、データセットの正式名称、原データのラベル値）は英語。
 専門用語は初出で日本語と英語を併記する（例：閾値（Threshold））。留学生向けに長い文・難しい語を避ける。
+グラフのラベルは日本語フォントがあれば日本語、なければ `jp()` で英語に切り替える。
+日本語フォントは全トピック共通の規約に従う（正本：D3 `visual_style.py`、Notebook 型は `tools/visual_learning/vl_notebook_cells.py` の `FONT_CELL`）。
+- まず既存の日本語フォントを名前と既知の場所で探して使う（ファイルを直接登録するので再起動は不要）。
+- 自動導入は **Google Colab のランタイムの中だけ**（`fonts-ipaexfont-gothic` を apt で 1 つ、`--no-install-recommends`、タイムアウト付き）。
+- WSL・Windows・macOS・VS Code・ローカルの Jupyter では**何もインストールしない**。
+- 見つからない・導入に失敗したときは `jp()` で英語（ローマ字）のラベルに切り替え、エラーにしない。フォント処理で計算や課題の進行を止めない。
+- ランタイムの再起動を求めない。
+- `FONT_CELL` をトピックごとに書き換えない（直すときは正本を直して Notebook を再生成し、Colab で再確認する）。
 
 ## データ方針（B：教育用簡略版）
 
@@ -92,10 +100,12 @@
 ## リアルデータ発展演習（v1.2、2026-12-04 教員承認・正式リリース。候補 r3 と同一）
 
 - 別冊 `C1_real_data_extension.ipynb`（生成：`scripts/build_extension_notebook.py`。ipynb を直接編集しない）。基本課題の Notebook・README・TASKS・data の README とデータ辞書は**変更しない**（`tests/test_real_data.py` で main との差分なしを確認）。
-  フル版（`--with-real-data`）だけは、基本 Notebook の CIC-IDS2017 に関する説明文（Markdown 6 セル）を `MAIN_NOTEBOOK_V12_TEXT` で置き換える（コードセルは不変。コミット済みの ipynb は v1.1 のまま）。
+  フル版（`--with-real-data`）だけは、基本 Notebook の CIC-IDS2017 に関する説明文（Markdown 6 セル）を `MAIN_NOTEBOOK_V12_TEXT` で置き換える（コードセルは不変）。v1.1・v1.2 の入力の Notebook は `editions/frozen/` に保存（Phase 1.6b）。
 - データ：CTU-13 Scenario 11（C-1A・C-1E、CC BY。Evaluation Dataset `_small`・`_extended`（host-ID）と Traffic Dataset `_window`（node-ID、全フロー）を混ぜない）と NASA-HTTP 1995 年 7 月（C-1C、"freely redistributed"。**接続元は配布しない**。URL の個人のディレクトリ名 `/~名前` は `/~user` に置換。個別 URL への規則の適用は件数を数える中間処理に限る）。容量は C1 候補版に限り展開後 15,000,000 バイトまで（教員承認）。Git 管理（公開リポジトリで再配布可と確認済み）。
   原本・salt・匿名化の対応表は教員の非公開領域（リポジトリ外）。出典・前処理：`docs/REAL_DATA_SOURCES.md`、列：`docs/REAL_DATA_DICTIONARY.md`、件数と SHA-256：`data/real_data_manifest.json`。
 - 再生成：`scripts/download_real_data.py --raw-dir X` → `scripts/preprocess_c1_real.py --raw-dir X --salt-file S --private-dir P`（`--check` で一致確認）→ `scripts/validate_real_data.py`（データを変えたら `--write-manifest`）。
-- 配布：フル版は `scripts/build_student_package.py --with-real-data`（オプションなしは v1.1 と同じ ZIP）。既存の学生 repository 向けは `scripts/build_addon_package.py` → `scripts/install_addon.py`（既定 dry-run、`--apply` でもローカルコミットまで。push・PR はしない）。
+- 配布：`scripts/build_student_package.py --edition <版>`（版は `editions/EDITIONS.json`。省略時は開発中の最新版を作り、選んだ版を表示する。正式リリース用は `--release --edition <版>` で、ZIP の SHA-256 が記録と違えば失敗する。ZIP を作れたことは正式リリースの承認ではない）。旧版の再現：`--edition 1.1`（v1.1）、`--edition 1.2`（v1.2）。期待する SHA-256 は変更しない。`editions/` の共通入力（`source: tree`）を変える前に、旧内容を `editions/frozen/` に移して記録を更新する（`tests/test_editions.py` が検出する）。
+- v1.3 以降、ルートの Notebook は**図表入りの版が正本**（`scripts/build_notebook.py`・`build_extension_notebook.py` が `figure_manifest.json` の図表を `tools/visual_learning/vlembed.py` で挿入して書き出す。図表なしの版はリポジトリに置かない）。
+- 既存の学生 repository 向けは `scripts/build_addon_package.py` → `scripts/install_addon.py`（既定 dry-run、`--apply` でもローカルコミットまで。push・PR はしない）。
 - C-1B・C-1D の Loghub 由来データは、従来どおり Git 管理外・アドオンに含めない。
 - 新しい課題 R1〜R3（`count_per_minute`・`max_in_sliding_window`・`first_alert_time`）は任意の Level 3。参照実装は教員の監査領域（リポジトリ外）にだけ置く。

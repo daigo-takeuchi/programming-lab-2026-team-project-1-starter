@@ -55,7 +55,7 @@ Windows ネイティブ、Google Colab、Python 3.11・3.13（3.9・3.10 は構�
 - NASA-HTTP：接続元の列を削除（提供者の求め "analysis beyond general traffic patterns" に合わせる）。打ち上げ日の表現を「観測された増加（ラベルなし）」に修正。
 - CTU-13：Traffic Dataset `data/c1a/network_flows_window.csv`（15:52:00〜15:55:00 の全 24,560 フロー、匿名 ID `node-`）を追加。Small・Extended は Evaluation Dataset（変更なし、バイト単位で同じ）。
 - 別冊 Notebook：テーマ別の対応表、2 種類のデータ、評価の定義（送信元単位・unknown の扱い・8 台）、閾値の設定用と評価用の区間分割、検出遅延の 2 つの起点（最初の botnet の通信／最初の攻撃の通信）、Traffic Dataset の節を追加。NASA の利用者単位の研究課題を削除。
-- フル版のみ：基本 Notebook の「CIC-IDS2017（準備中）」の説明（Markdown 6 セル）を `build_student_package.py --with-real-data` が置き換える。コミット済みの基本 Notebook・既定のビルド（v1.1 の ZIP）は変更なし。コードセルは不変（テストで確認）。
+- フル版のみ：基本 Notebook の「CIC-IDS2017（準備中）」の説明（Markdown 6 セル）を `build_student_package.py --with-real-data` が置き換える。コミット済みの基本 Notebook・既定のビルド（v1.1 の ZIP）は変更なし。コードセルは不変（テストで確認）。※ v1.2 当時の記述。Phase 1.6b から、v1.1 は `--edition 1.1`、v1.2 は `--edition 1.2` で再現し、既定は開発中の最新版。
 - 容量：C1 候補版に限り、展開後 15,000,000 バイトを暫定上限として教員が承認（テストの上限を 10MB → 15MB に変更）。
 - 候補 ZIP r2：`dist/v1.2-candidate-r2/`（22 ファイル）、`dist/v1.2-addon-candidate-r2/`（10 ファイル。うち ADDON_MANIFEST.json は導入されない）。r1 は `dist/v1.2-candidate-r1/`・`dist/v1.2-addon-candidate-r1/` に保持。
 - テスト：教員環境 122 件すべて成功（既存 83＋新規 39）。参照実装による基本 Notebook の検証 114 件 [OK]。Windows の Python 3.12 で両 Notebook を実行（Jupyter なし）。Colab は未確認（手順書は監査領域）。

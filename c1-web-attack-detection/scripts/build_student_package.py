@@ -6,7 +6,13 @@
 - Notebook は配布用のコピーで、実行結果・実行カウント・教員用のメタデータを消す（教員用の Notebook は変更しない）。
 - 作成後に、学生実装課題が未実装のままであることと、参照実装（solutions/、あれば）が混ざっていないことを確かめる。
 - ZIP は、中のファイルの日時を固定して作る（同じ内容なら同じ SHA-256 になる）。
-- 既存の配布物は上書きしない（--force を付けたときだけ作り直す）。
+- 既存の配布物は上書きしない（--force を付けたときだけ作り直す）。正式版の保存場所（dist/v1.1/ など）には出力しない。
+- **版（edition）ごとの入力**（Phase 1.6b）：editions/EDITIONS.json に、版ごとの入力ファイル・SHA-256・Git の由来・
+  期待する ZIP の SHA-256 を記録している。版によって中身が違う入力（旧版の Notebook）は editions/frozen/ に保存。
+  作る前に全入力の SHA-256 を記録と照合し、違えば作らない（終了コード 4）。
+- 版を指定しないときは「開発中の最新版」（EDITIONS.json の latest_development）を作り、選んだ版を必ず表示する。
+  正式リリース用（--release）は版の明示が必須で、ZIP の SHA-256 が記録と違えば何も書かずに失敗する（終了コード 3）。
+  **ZIP を作れたことは、正式リリースの承認を意味しない。**
 
 出力（既定。dist/ は Git 管理外）:
     dist/c1-cybersecurity-starter/          学生配布用フォルダ（GitHub の配布用リポジトリの中身）
@@ -15,14 +21,22 @@
     dist/c1-cybersecurity-starter_manifest.txt  ファイル一覧（容量と SHA-256）
 
 使い方（c1-web-attack-detection ディレクトリで。標準ライブラリだけで動く）:
-    python3 scripts/build_student_package.py
+    python3 scripts/build_student_package.py                       # 開発中の最新版（現在 1.3）。版を表示する
+    python3 scripts/build_student_package.py --edition 1.1         # 旧版（v1.1 の ZIP を再現）
+    python3 scripts/build_student_package.py --edition 1.2         # v1.2（リアルデータ発展演習を含むフル版）
+    python3 scripts/build_student_package.py --release --edition 1.3 --output-dir /tmp/x   # 正式リリース用の確認
+    python3 scripts/build_student_package.py --list-editions       # 版の一覧
     python3 scripts/build_student_package.py --force               # 既存の配布物を作り直す
     python3 scripts/build_student_package.py --output-dir /tmp/x   # 別の場所に作る（テスト用）
+
+終了コード: 0 成功、1 既存の配布物・内容の確認の失敗、2 引数の誤り（不明な版・矛盾する指定）、
+            3 正式リリース用で ZIP の SHA-256 が記録と違う、4 入力の SHA-256 が記録と違う
 """
 
 import argparse
 import hashlib
 import importlib.util
+import io
 import json
 import re
 import shutil
@@ -51,8 +65,8 @@ ALLOWLIST = [
 ]
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)   # ZIP 内のファイルの日時（固定）
 
-# v1.2 候補（リアルデータ発展演習）：--with-real-data のときだけ追加する。{配布物の中のパス: コピー元}
-# 既定（オプションなし）の配布物は v1.1 と同じ内容のまま（v1.1 の ZIP を再現できる）。
+# リアルデータ発展演習（v1.2 から）：EDITIONS.json で with_real_data の版（1.2・1.3）だけ追加する。{配布物の中のパス: コピー元}
+# ALLOWLIST は v1.1 の配布物の一覧のまま変えない（build_addon_package.py が「既存チームの保護対象」として使う）。
 EXTENSION_NOTEBOOK = "C1_real_data_extension.ipynb"
 REAL_DATA_FILES = {
     EXTENSION_NOTEBOOK: EXTENSION_NOTEBOOK,
@@ -65,8 +79,8 @@ REAL_DATA_FILES = {
     "data/c1c/web_access_log_small.csv": "data/c1c/web_access_log_small.csv",
     "data/c1c/web_access_log_extended.csv": "data/c1c/web_access_log_extended.csv",
 }
-# v1.2 候補：フル版の基本 Notebook の説明文（Markdown セルだけ）を、実際に収録したデータに合わせて置き換える。
-# コミット済みの C1_cybersecurity_starter.ipynb は変更しない（既定のビルドは v1.1 の ZIP を再現する）。
+# フル版（with_real_data の版）の基本 Notebook の説明文（Markdown セルだけ）を、実際に収録したデータに合わせて置き換える。
+# 入力の Notebook は変更しない（v1.1 の ZIP は --edition 1.1 で再現する）。
 # コードセル・学生用 TODO・関数仕様は変えない（apply_v12_text が確認する）。既存チームへのアドオンでは使わない。
 MAIN_NOTEBOOK_V12_TEXT = [
     ("> C-1A・C-1E の公開データ（Level 3 の一部）は準備中です。その部分は人工データで進めてください。",
@@ -110,6 +124,12 @@ MAIN_NOTEBOOK_V12_TEXT = [
 EXTENSION_STUBS = ("count_per_minute", "max_in_sliding_window", "first_alert_time")
 FORBIDDEN_WORDS = ("/home/", "C:\\Users", "solutions/", "reference_solutions", "teacher_private", "teacher_audit",
                    "anonymization_salt", "anonymization_map")
+
+# 版（edition）ごとの入力の記録（Phase 1.6b）。期待する SHA-256 は変更しない。
+EDITIONS_FILE = PROJECT_DIR / "editions" / "EDITIONS.json"
+EXIT_EXPECTED_MISMATCH = 3   # --release で ZIP の SHA-256 が記録と違う
+EXIT_INPUT_MISMATCH = 4      # 入力ファイルの SHA-256 が記録と違う
+OFFICIAL_DIR_RE = re.compile(r"v\d+(\.\d+)*(-addon)?")   # dist/ の中の正式版の保存場所（v1.1、v1.2-addon など）
 
 
 def sha256_bytes(data):
@@ -207,15 +227,120 @@ def verify_extension(data):
     return True
 
 
+def load_editions():
+    """editions/EDITIONS.json（版ごとの入力・期待値の記録）を読む"""
+    return json.loads(EDITIONS_FILE.read_text(encoding="utf-8"))
+
+
+def resolve_inputs(edition, editions):
+    """版の入力を {配布物の中のパス: コピー元の Path} で返す。
+
+    入力の一覧が ALLOWLIST（＋ with_real_data なら REAL_DATA_FILES）と一致すること、全入力の SHA-256 が
+    EDITIONS.json の記録と一致することを確かめる。違えば何も作らずに終了する（終了コード 4）。
+    """
+    spec = editions["editions"][edition]
+    want = set(ALLOWLIST) | (set(REAL_DATA_FILES) if spec["with_real_data"] else set())
+    if set(spec["inputs"]) != want:
+        raise SystemExit(f"EDITIONS.json の版 {edition} の入力一覧が、ALLOWLIST・REAL_DATA_FILES と一致しません")
+    sources, bad = {}, []
+    for target in sorted(spec["inputs"]):
+        item = spec["inputs"][target]
+        path = checked_source(item["path"])
+        if sha256_bytes(path.read_bytes()) != item["sha256"]:
+            bad.append(f"  {item['path']}（記録 {item['sha256'][:12]}…）")
+        sources[target] = path
+    if bad:
+        print(f"版 {edition} の入力が記録（editions/EDITIONS.json）と違います。作りません：\n" + "\n".join(bad)
+              + "\n旧版の入力を変える場合は、先に旧内容を editions/frozen/ に移して記録を更新してください。", file=sys.stderr)
+        raise SystemExit(EXIT_INPUT_MISMATCH)
+    return sources
+
+
+def build_files(edition, editions):
+    """版の配布物の中身 {配布物の中のパス: バイト列} を作る（ファイルには書かない）"""
+    spec = editions["editions"][edition]
+    sources = resolve_inputs(edition, editions)
+    files = {}
+    for rel_path in ALLOWLIST:
+        data = sources[rel_path].read_bytes()
+        files[rel_path] = clean_notebook(data) if rel_path == NOTEBOOK_NAME else data
+    if spec["with_real_data"]:
+        files[NOTEBOOK_NAME] = apply_v12_text(files[NOTEBOOK_NAME])
+        for target in REAL_DATA_FILES:
+            data = sources[target].read_bytes()
+            files[target] = clean_notebook(data) if target.endswith(".ipynb") else data
+        verify_extension(files[EXTENSION_NOTEBOOK])
+    return files
+
+
+def zip_bytes(files):
+    """ZIP のバイト列を作る（パスの昇順・日時固定・ZIP_DEFLATED・属性 0644。v1.1 から変えていない）"""
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for rel_path in sorted(files):
+            info = zipfile.ZipInfo(f"{PACKAGE_NAME}/{rel_path}", date_time=ZIP_DATE)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            zf.writestr(info, files[rel_path])
+    return buffer.getvalue()
+
+
+def official_dir_problem(out_dir):
+    """出力先が dist/ の中の正式版の保存場所（dist/v1.1/ など）なら理由を返す"""
+    try:
+        rel = Path(out_dir).resolve().relative_to((PROJECT_DIR / "dist").resolve())
+    except ValueError:
+        return None
+    if rel.parts and OFFICIAL_DIR_RE.fullmatch(rel.parts[0]):
+        return f"正式版の保存場所（dist/{rel.parts[0]}/）には出力しません（--force でも不可）"
+    return None
+
+
+def list_editions(editions):
+    lines = [f"{'版':<6}{'状態':<22}{'リアルデータ':<10}期待する ZIP の SHA-256"]
+    for name, spec in editions["editions"].items():
+        mark = []
+        for key, label in (("latest_development", "既定（開発中の最新）"), ("latest_verified", "検証済みの最新"),
+                           ("latest_official", "正式版の最新")):
+            if editions.get(key) == name:
+                mark.append(label)
+        lines.append(f"{name:<6}{spec['release_status']:<22}{'あり' if spec['with_real_data'] else 'なし':<10}"
+                     f"{spec['expected']['zip_sha256']}  {'・'.join(mark)}")
+    return "\n".join(lines)
+
+
 def main():
+    editions = load_editions()
     parser = argparse.ArgumentParser(description="学生配布用のフォルダと ZIP を作る（教員用）")
+    parser.add_argument("--edition", choices=list(editions["editions"]),
+                        help=f"作る版（省略時は開発中の最新版 {editions['latest_development']}。選んだ版を必ず表示する）")
+    parser.add_argument("--release", action="store_true",
+                        help="正式リリース用：--edition の明示が必須。ZIP の SHA-256 が記録と違えば何も書かずに失敗する")
+    parser.add_argument("--list-editions", action="store_true", help="版の一覧を表示して終わる")
     parser.add_argument("--output-dir", default=str(PROJECT_DIR / "dist"), help="出力先（既定：dist/）")
     parser.add_argument("--force", action="store_true", help="既存の配布物を作り直す")
     parser.add_argument("--with-real-data", action="store_true",
-                        help="v1.2 候補：リアルデータ発展演習（Notebook・データ）を加える（既定は v1.1 と同じ内容）")
+                        help="互換のための指定：リアルデータ発展演習を含む版であることを確かめる（含まない版と一緒に指定するとエラー）")
     args = parser.parse_args()
+    if args.list_editions:
+        print(list_editions(editions))
+        return 0
+    if args.release and args.edition is None:
+        parser.error("正式リリース用（--release）では --edition を明示してください")
+    edition = args.edition or editions["latest_development"]
+    spec = editions["editions"][edition]
+    if args.with_real_data and not spec["with_real_data"]:
+        parser.error(f"--with-real-data は、リアルデータを含まない版 {edition} と一緒に指定できません")
+    status = editions["status_meaning"].get(spec["release_status"], spec["release_status"])
+    print(f"[build] edition {edition}（{'既定：開発中の最新版' if args.edition is None else '指定'}）／状態：{status}")
+    if args.edition is None and args.with_real_data:
+        print(f"[build] 注意：--edition なしの --with-real-data は、以前は v1.2 を作りましたが、現在は既定の版 {edition} を作ります"
+              "（v1.2 は --edition 1.2）", file=sys.stderr)
 
     out_dir = Path(args.output_dir)
+    problem = official_dir_problem(out_dir)
+    if problem:
+        raise SystemExit(problem)
     package_dir = out_dir / PACKAGE_NAME
     zip_path = out_dir / f"{PACKAGE_NAME}.zip"
     sha_path = out_dir / f"{PACKAGE_NAME}.sha256"
@@ -225,32 +350,24 @@ def main():
         raise SystemExit("配布物がすでにあります（上書きしません）: " + ", ".join(str(p) for p in existing)
                          + "\n作り直す場合は --force を付けてください。")
 
-    files = {}
-    for rel_path in ALLOWLIST:
-        data = checked_source(rel_path).read_bytes()
-        files[rel_path] = clean_notebook(data) if rel_path == NOTEBOOK_NAME else data
-    if args.with_real_data:
-        files[NOTEBOOK_NAME] = apply_v12_text(files[NOTEBOOK_NAME])
-        for target, source in REAL_DATA_FILES.items():
-            data = checked_source(source).read_bytes()
-            files[target] = clean_notebook(data) if target.endswith(".ipynb") else data
-        verify_extension(files[EXTENSION_NOTEBOOK])
+    files = build_files(edition, editions)
     n_checked = verify(files)
+    data = zip_bytes(files)
+    zip_sha = sha256_bytes(data)
+    expected = spec["expected"]["zip_sha256"]
+    if args.release and zip_sha != expected:
+        print(f"[build] 正式リリース用：ZIP の SHA-256 {zip_sha} が版 {edition} の記録 {expected} と違います。"
+              "何も書かずに終了します。", file=sys.stderr)
+        raise SystemExit(EXIT_EXPECTED_MISMATCH)
 
     if package_dir.exists():
         shutil.rmtree(package_dir)        # --force のときだけここに来る（このスクリプトが作ったフォルダ）
-    for rel_path, data in files.items():
+    for rel_path, content in files.items():
         dest = package_dir / rel_path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for rel_path in sorted(files):
-            info = zipfile.ZipInfo(f"{PACKAGE_NAME}/{rel_path}", date_time=ZIP_DATE)
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            zf.writestr(info, files[rel_path])
-    zip_sha = sha256_bytes(zip_path.read_bytes())
+        dest.write_bytes(content)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    zip_path.write_bytes(data)
     sha_path.write_text(f"{zip_sha}  {zip_path.name}\n", encoding="utf-8")
 
     lines = [f"{PACKAGE_NAME}：{len(files)} ファイル、合計 {sum(len(d) for d in files.values()):,} バイト",
@@ -264,6 +381,10 @@ def main():
     print(f"作成: {zip_path}")
     print("確認: Notebook の実行結果なし、学生実装課題は未実装のまま、"
           + (f"参照実装 {n_checked} 関数の混入なし" if n_checked else "参照実装がないため混入チェックは省略"))
+    print(f"[build] 版 {edition} の記録（{expected[:12]}…）と" + ("一致" if zip_sha == expected else
+          "不一致（開発中の変更、または検証環境との違い。正式リリースには使えない）"))
+    print("[build] ZIP を作れたことは、正式リリースの承認を意味しません。")
+    return 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,225 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.3 Visual Learning Edition（Phase 1.5 可読性の改訂候補。教員の確認待ち・未リリース）",
+ "topic": "C1",
+ "notebooks": {
+  "main": {
+   "source": "C1_cybersecurity_starter.ipynb",
+   "prototype": "figure_prototypes/C1_cybersecurity_starter.ipynb"
+  },
+  "ext": {
+   "source": "C1_real_data_extension.ipynb",
+   "prototype": "figure_prototypes/C1_real_data_extension.ipynb"
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "C1-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C1-Fig01.png",
+   "sha256": "a0bdc7bafc0ef771ab68b6822f673b30106c8ec2215f76719bfbc5ef27c57081",
+   "bytes": 45846,
+   "width": 1000,
+   "height": 1000,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-001",
+   "title": "セキュリティ監視プログラムの全体像",
+   "alt": "5 種類の記録から、読み込み・数える・閾値で判定を経て、調べる必要がある候補を出し、正解ラベルで評価する流れ",
+   "kind": "概念図・模式図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "この演習で作るプログラムの流れです。保存済みの記録を読み込み（①）、数えたり比べたりして（②）、閾値で判定し（③）、**調べる必要がある候補**を出します。候補は攻撃と確定したものではありません。正解ラベル（label）は④の評価だけに使い、①〜③の入力には使いません。",
+   "purpose": "Notebook 全体で何を作るかを最初につかむ",
+   "review_points": [
+    "「候補」と「攻撃」の区別が伝わるか",
+    "label を評価だけに使う点が伝わるか"
+   ],
+   "image_version": 2,
+   "anchor_source_sha256": "d76c460926bd93747b276c41559c7c8a63cb1fbc03ba3c25efdd55f6b6cd3f14",
+   "anchor_heading": "C-1：サイバー攻撃の検出",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "C1-Tab01",
+   "notebook": "main",
+   "type": "table",
+   "anchor_cell_id": "cell-002",
+   "title": "5 つのテーマの入力・処理・出力・評価",
+   "markdown_file": "figure_sources/tables/C1-Tab01.md",
+   "kind": "表",
+   "caption": "",
+   "source_license": "",
+   "purpose": "担当テーマの全体像を比べる",
+   "review_points": [
+    "0.2 の表・各章の内容と矛盾しないか",
+    "関数の答えを示していないか"
+   ],
+   "anchor_source_sha256": "1e4efa4cbf8fa89105d2fb05b0b8b66681d559f5d6833dd730edf6211880f4d7",
+   "anchor_heading": "第0章　本演習の目的と進め方"
+  },
+  {
+   "id": "C1-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C1-Fig02.png",
+   "sha256": "cf7b22a0ccf1615622588977c391b5838eb7297707e837dc95cfe4f5b269fc17",
+   "bytes": 39989,
+   "width": 1000,
+   "height": 1120,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-012",
+   "title": "記録から候補へ：送信元ごとに数えて閾値と比べる（架空の例）",
+   "alt": "10 行の架空の通信記録、送信元ごとの回数の辞書、回数の棒グラフと閾値の線",
+   "kind": "架空データを用いた説明図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "架空の 10 行の通信記録（アドレスは説明用の範囲 192.0.2.0/24 など）を、送信元ごとに数え（辞書）、閾値と比べる考え方を示しました。閾値の 5 は例で、教材のデータや課題の答えではありません。数が多いことは、それだけで攻撃を意味しません。",
+   "purpose": "CSV の行・辞書・閾値の関係を、コードを書く前に理解する",
+   "review_points": [
+    "Level 1 の課題の答えを示しすぎていないか",
+    "架空の例であることが明確か"
+   ],
+   "image_version": 2,
+   "anchor_source_sha256": "0877aa7d9bc2e9fce6fc96aa10618336c0ba9da1250610d9e660d0deac2277f5",
+   "anchor_heading": "第2章　データセットの概要と使い方",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "C1-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C1-Fig03.png",
+   "sha256": "40c3c34c6593892abfe58b9e57a7548cdf8eee9e7af91b0a78a61f75ebd5c45f",
+   "bytes": 27220,
+   "width": 1000,
+   "height": 820,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-031",
+   "title": "評価の 4 つの組み合わせと Precision・Recall（架空の数）",
+   "alt": "正解（異常・正常）と判定（候補にした・しなかった）の 2×2 の表。TP 3、FN 1、FP 2、TN 14。右に Precision と Recall の計算",
+   "kind": "理論的な関係を示す図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "3.8 の `evaluate_detection` が数える TP・FP・FN・TN の意味と、Precision・Recall の計算です（数は架空の例）。正常が多いデータでは Accuracy だけでは評価できないことに注意します。\n\n- 検出結果と正解の 4 つの組み合わせ（架空の例：対象 20）\n- 閾値を下げると、ふつう Recall は上がり、FP（誤検出）も増えて Precision は下がる。Accuracy = (TP + TN) ÷ 全体 = 0.85 は、正常が多いと何も検出しなくても高くなるので、それだけで評価しない。\n- 数は説明のための架空の例。評価には 3.8 の evaluate_detection を使う。",
+   "purpose": "評価指標の意味を図で確認する",
+   "review_points": [
+    "用語（正しく検出・見逃し・誤検出）が show_evaluation の表示と一致しているか"
+   ],
+   "image_version": 2,
+   "moved_text": [
+    "検出結果と正解の 4 つの組み合わせ（架空の例：対象 20）",
+    "閾値を下げると、ふつう Recall は上がり、FP（誤検出）も増えて Precision は下がる。Accuracy = (TP + TN) ÷ 全体 = 0.85 は、正常が多いと何も検出しなくても高くなるので、それだけで評価しない。",
+    "数は説明のための架空の例。評価には 3.8 の evaluate_detection を使う。"
+   ],
+   "anchor_source_sha256": "89f032069683d0eeda53646112a84b87e25e0d353f5ae2d3d7c9ff33db93e6cc",
+   "anchor_heading": "3.8 評価とグラフの共通関数（Level 2・3 で使う）",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "C1-RFig01",
+   "notebook": "ext",
+   "type": "figure",
+   "file": "figures/C1-RFig01.png",
+   "sha256": "e4bbeaaa64bd1736886f8d295cb189cae68043dd9d5279f3366ef38659c8d5de",
+   "bytes": 42601,
+   "width": 1000,
+   "height": 1180,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "c1ext-013",
+   "title": "リアルデータの流れ：元のデータ → 教員の加工 → 配布した CSV → 使う節",
+   "alt": "CTU-13 と NASA-HTTP の元のデータが、教員の加工を経て 6 つの CSV になり、各節で使われる流れ",
+   "kind": "概念図・模式図",
+   "data_files": [
+    "data/c1a/network_flows_small.csv",
+    "data/c1a/network_flows_extended.csv",
+    "data/c1a/network_flows_window.csv",
+    "data/c1e/data_transfer_small.csv",
+    "data/c1c/web_access_log_small.csv",
+    "data/c1c/web_access_log_extended.csv"
+   ],
+   "source_license": "CTU-13 Dataset（Stratosphere Laboratory, CTU）、CC BY。教員が加工／NASA-HTTP（Internet Traffic Archive）、教員が加工",
+   "caption": "この Notebook のリアルデータの由来と加工、配布した CSV の件数（CSV の行を数えた値）、使う節の対応です。unknown は「確認されていない」という意味で、正常とも異常とも言えません。NASA-HTTP には攻撃の答えがありません。\n\n- この Notebook のリアルデータ：元のデータ → 教員の加工 → 配布した CSV → 使う節\n- label：CTU-13 は benign・botnet・unknown（unknown は「確認されていない」で、正常とは限らない）。NASA-HTTP はすべて unknown（攻撃の答えはない）。",
+   "purpose": "どのデータが何に使えるかを最初につかむ",
+   "review_points": [
+    "加工の説明が 2.2・2.3 と一致しているか"
+   ],
+   "image_version": 2,
+   "moved_text": [
+    "この Notebook のリアルデータ：元のデータ → 教員の加工 → 配布した CSV → 使う節",
+    "label：CTU-13 は benign・botnet・unknown（unknown は「確認されていない」で、正常とは限らない）。NASA-HTTP はすべて unknown（攻撃の答えはない）。"
+   ],
+   "anchor_source_sha256": "a72c7f0434905f32761268bfa6276260311057e9fe6109448df0b84d86531b91",
+   "anchor_heading": "2. この Notebook で使うデータ",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "C1-RFig02",
+   "notebook": "ext",
+   "type": "figure",
+   "file": "figures/C1-RFig02.png",
+   "sha256": "a2c4e3bd0b419ec43586cba43f65c81f004da1a3c5ef3ddb79a172dad7e5626f",
+   "bytes": 26243,
+   "width": 1000,
+   "height": 680,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "c1ext-026",
+   "title": "CTU-13 の 3 つの CSV の label の構成（行の数）",
+   "alt": "Small・Extended・Window の 3 本の横棒。benign・botnet・unknown の行の割合と件数",
+   "kind": "既存の実データから生成した図",
+   "data_files": [
+    "data/c1a/network_flows_small.csv",
+    "data/c1a/network_flows_extended.csv",
+    "data/c1a/network_flows_window.csv"
+   ],
+   "source_license": "CTU-13 Dataset（Stratosphere Laboratory, CTU）、CC BY。教員が加工",
+   "caption": "配布した CSV の label 列を数えただけの図です（送信元ごとの分析はしていません）。unknown（斜線）は確認されていない通信で、正常とも異常とも数えず、評価から除きます（4.1）。行の数の割合なので、評価の単位（送信元：benign 5 台・botnet 3 台）とは違います。\n\n- CTU-13 Scenario 11 の 3 つの CSV の label の構成（行の数）\n- 行（フロー）の数で、送信元の数ではない（Small・Extended の評価は送信元単位：benign 5 台・botnet 3 台）。unknown は評価から除く。Window は 3 分間の全フロー、Small・Extended は送信元単位で抽出（作り方が違うので混ぜない）。",
+   "purpose": "unknown が多いこと、データごとに構成が違うことを、分析の前に知る",
+   "review_points": [
+    "unknown を正解ラベルのように見せていないか",
+    "botnet の多さを攻撃一般の傾向と誤解させないか"
+   ],
+   "image_version": 2,
+   "moved_text": [
+    "CTU-13 Scenario 11 の 3 つの CSV の label の構成（行の数）",
+    "行（フロー）の数で、送信元の数ではない（Small・Extended の評価は送信元単位：benign 5 台・botnet 3 台）。unknown は評価から除く。Window は 3 分間の全フロー、Small・Extended は送信元単位で抽出（作り方が違うので混ぜない）。"
+   ],
+   "anchor_source_sha256": "9d3dfd0e6b7fbafb08d219e80f61db4c81b3f87e1f9988f2ec430652065d042a",
+   "anchor_heading": "4. C-1A：実際の通信記録で、通信回数・ポートの種類数による検出を試す",
+   "mime_type": "image/png"
+  },
+  {
+   "id": "C1-RTab01",
+   "notebook": "ext",
+   "type": "table",
+   "anchor_cell_id": "c1ext-060",
+   "title": "データごとに確かめられること・確かめられないこと",
+   "markdown_file": "figure_sources/tables/C1-RTab01.md",
+   "kind": "表",
+   "caption": "",
+   "source_license": "",
+   "purpose": "結論を言いすぎないための確認表",
+   "review_points": [
+    "1 章・9 章の記述と矛盾しないか"
+   ],
+   "anchor_source_sha256": "394ab2976142ff2e7284af9635ff814938e6937bd2490070b83839fd09bc125d",
+   "anchor_heading": "8. 評価の注意（データリーク）"
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}

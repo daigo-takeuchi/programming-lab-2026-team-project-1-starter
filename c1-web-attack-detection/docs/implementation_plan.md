@@ -21,7 +21,7 @@ Phase 5   学生配布準備・最終検証                       完了（未�
 | 2 | 教材の最終確認（教員による試行） | `teacher_guide.md` 10 章。ZIP を展開し、C-1A と C-1C の Level 1 を学生と同じ手順で解く | 60〜90 分 |
 | 3 | Windows・Colab での確認 | `teacher_guide.md` 12 章 | 30〜60 分 |
 | 4 | `TASKS.md` の【教員記入】 | 提出期限、発表時間、正式な配点、テーマの選び方、提出方法、生成 AI のルールを記入 | 30 分 |
-| 5 | 配布物の作り直し | 2〜4 で直した場合：`python3 scripts/build_student_package.py --force` | 5 分 |
+| 5 | 配布物の作り直し | 2〜4 で直した場合：`python3 scripts/build_student_package.py --edition <版> --force` | 5 分 |
 | 6 | GitHub の公開・非公開の判断と、配布用リポジトリの作成 | `student_package_guide.md` 2 章（`git init` → 初回コミット → `push`。テンプレートまたは Classroom） | 30〜60 分 |
 | 7 | LMS への ZIP のアップロード | `student_package_guide.md` 3 章 | 15 分 |
 | 8 | （任意）Loghub の公開ログを授業内で配る準備 | `student_package_guide.md` 4 章 | 15 分 |

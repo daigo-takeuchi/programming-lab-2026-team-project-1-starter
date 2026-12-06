@@ -43,7 +43,8 @@ class PackageTestBase(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         out = Path(cls.tmp.name) / "dist"
-        result = subprocess.run([sys.executable, str(SCRIPT), "--output-dir", str(out)],
+        # Phase 1.6b（教員承認 B-3）：版を明示する（このテストは v1.1 の配布物 13 ファイルの検査）。検査内容は変えていない
+        result = subprocess.run([sys.executable, str(SCRIPT), "--edition", "1.1", "--output-dir", str(out)],
                                 capture_output=True, text=True)
         if result.returncode != 0:
             raise RuntimeError(result.stdout + result.stderr)
@@ -80,13 +81,13 @@ class TestPackageContents(PackageTestBase):
         recorded = (self.out / f"{PACKAGE}.sha256").read_text(encoding="utf-8").split()[0]
         self.assertEqual(recorded, hashlib.sha256(self.zip_path.read_bytes()).hexdigest())
         with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run([sys.executable, str(SCRIPT), "--output-dir", tmp], capture_output=True, check=True)
+            subprocess.run([sys.executable, str(SCRIPT), "--edition", "1.1", "--output-dir", tmp], capture_output=True, check=True)
             self.assertEqual((Path(tmp) / f"{PACKAGE}.zip").read_bytes(), self.zip_path.read_bytes())
 
     def test_refuses_to_overwrite(self):
         """既存の配布物は --force なしでは上書きしない"""
         before = self.zip_path.read_bytes()
-        result = subprocess.run([sys.executable, str(SCRIPT), "--output-dir", str(self.out)],
+        result = subprocess.run([sys.executable, str(SCRIPT), "--edition", "1.1", "--output-dir", str(self.out)],
                                 capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.zip_path.read_bytes(), before)

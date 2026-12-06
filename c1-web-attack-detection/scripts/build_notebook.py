@@ -22,6 +22,10 @@ import textwrap
 from pathlib import Path
 
 import nbformat
+
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "visual_learning"))
+from vl_notebook_cells import FONT_CELL, TABLE_HELPERS  # noqa: E402  Phase 1.5：表示の共通セルの正本（教員用、配布しない）
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -312,27 +316,7 @@ else:
     print("  Mini Dataset（Notebook の中のデータ）だけなら、このまま演習を進められます。")
 ''')
 md(TEACHER)
-code('''
-# 【教員提供コード】グラフの日本語表示の設定（matplotlib がある場合だけ）
-JAPANESE_FONT = None
-if HAS_MATPLOTLIB:
-    import matplotlib.pyplot as plt
-    from matplotlib import font_manager
-
-    candidates = ["IPAexGothic", "IPAGothic", "Noto Sans CJK JP", "Noto Sans JP",
-                  "Yu Gothic", "Meiryo", "Hiragino Sans", "MS Gothic"]
-    installed = {font.name for font in font_manager.fontManager.ttflist}
-    for name in candidates:
-        if name in installed:
-            JAPANESE_FONT = name
-            plt.rcParams["font.family"] = name
-            break
-
-if JAPANESE_FONT:
-    print("グラフの日本語フォント:", JAPANESE_FONT)
-else:
-    print("日本語フォントがないため、グラフの文字は英語で表示します。")
-''')
+code(FONT_CELL)
 
 # ======================================================================
 # 第2章
@@ -502,6 +486,7 @@ md(f"""
 """)
 code('''
 # 【教員提供コード】共通関数（データの読み込み・表示・動作確認）
+''' + TABLE_HELPERS + '''
 import traceback
 
 
@@ -534,11 +519,9 @@ def show_records(records, limit=10):
         return
     columns = list(records[0].keys())
     shown = records[:limit]
-    widths = [max(len(str(c)), *(len(str(r.get(c, ""))) for r in shown)) for c in columns]
-    widths = [min(w, 40) for w in widths]   # 長すぎる値は 40 文字で切る
-    print("  ".join(str(c).ljust(w) for c, w in zip(columns, widths)))
-    for r in shown:
-        print("  ".join(str(r.get(c, ""))[:w].ljust(w) for c, w in zip(columns, widths)))
+    numeric = [all(isinstance(r.get(c), (int, float)) and not isinstance(r.get(c), bool) for r in shown) for c in columns]
+    show_table(columns, [[str(r.get(c, ""))[:40] for c in columns] for r in shown],   # 長すぎる値は 40 文字で切る
+               align=["right" if n else "left" for n in numeric])
     if len(records) > limit:
         print(f"... ほか {len(records) - limit} 件（全 {len(records)} 件）")
 
@@ -740,13 +723,16 @@ def plot_bars(names, values, title, ylabel, highlight=()):
             mark = " ←" if name in highlight else ""
             print(f"  {str(name):18s} {'#' * max(1, round(30 * value / largest)) if value else ''} {value:,}{mark}")
         return
-    colors = ["tab:red" if name in highlight else "tab:blue" for name in names]
-    plt.figure(figsize=(7, 3.5))
-    plt.bar([str(n) for n in names], values, color=colors)
-    plt.title(title)
-    plt.ylabel(ylabel)
-    plt.xticks(rotation=45, ha="right")
-    plt.tight_layout()
+    colors = ["#C0392B" if name in highlight else "#4C78A8" for name in names]   # 赤 = 強調（候補）、青 = その他
+    labels = [str(n) for n in names]
+    fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
+    ax.bar(labels, values, color=colors)
+    ax.set_title(title)
+    ax.set_ylabel(ylabel)
+    step = max(1, -(-len(labels) // 24))                  # 棒が多いときは、目盛りの文字を間引いて重ならないようにする
+    ax.set_xticks(range(0, len(labels), step), labels[::step], rotation=45, ha="right")
+    ax.grid(axis="y", alpha=0.3)
+    ax.set_axisbelow(True)
     plt.show()
 
 
@@ -758,15 +744,14 @@ def plot_speed(rows, title):
         print("（matplotlib がないため、グラフの代わりに上の表で確認してください）")
         return
     ns = [r[0] for r in rows]
-    plt.figure(figsize=(6, 3.5))
-    plt.plot(ns, [r[1] for r in rows], marker="o", label=jp("基本版", "baseline"))
-    plt.plot(ns, [r[2] for r in rows], marker="s", label=jp("改良版", "improved"))
-    plt.xlabel(jp("データ件数 N", "number of records N"))
-    plt.ylabel(jp("実行時間（秒）", "time (s)"))
-    plt.title(title)
-    plt.legend()
-    plt.grid(True, alpha=0.3)
-    plt.tight_layout()
+    fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
+    ax.plot(ns, [r[1] for r in rows], marker="o", color="#4C78A8", label=jp("基本版", "baseline"))
+    ax.plot(ns, [r[2] for r in rows], marker="s", linestyle="--", color="#E45756", label=jp("改良版", "improved"))
+    ax.set_xlabel(jp("データ件数 N", "number of records N"))
+    ax.set_ylabel(jp("実行時間（秒）", "time (s)"))
+    ax.set_title(title)
+    ax.legend()
+    ax.grid(True, alpha=0.3)
     plt.show()
 
 
@@ -3664,6 +3649,31 @@ Notebook は複数人で同時に編集すると、変更をまとめる（マ�
 """)
 
 
+def _vlembed():
+    """v1.3（Phase 1.6b）：図表を挿入する教員用ツール tools/visual_learning/vlembed.py を読み込む"""
+    import sys as _s
+    path = str(PROJECT_DIR.parent / "tools" / "visual_learning")
+    if path not in _s.path:
+        _s.path.insert(0, path)
+    import vlembed
+    return vlembed
+
+
+def embed_figures(output, notebook_key):
+    """v1.3（Phase 1.6b、教員承認 B-4）：図表入りの版を正本にする。
+
+    生成した Notebook に、figure_manifest.json の図表（Base64 の画像・表）を vlembed で挿入して書き直す。
+    図表なしの版はリポジトリに残さない（同じ版を 2 つ管理しない）。図表の PNG は manifest の SHA-256 で確かめる。
+    """
+    if not (PROJECT_DIR / "figure_manifest.json").exists():
+        return 0
+    vlembed = _vlembed()
+    nb = json.loads(Path(output).read_text(encoding="utf-8"))
+    new = vlembed.embed(nb, vlembed.load_manifest(PROJECT_DIR), PROJECT_DIR, notebook_key)
+    Path(output).write_text(vlembed.dump_nb(new), encoding="utf-8")
+    return sum(vlembed.is_vl_cell(c) for c in new["cells"])
+
+
 def source_fingerprint(nb_cells):
     """セルの種類と内容（source）だけから作る指紋。メタデータや実行結果は含めない。"""
     payload = json.dumps([[c["cell_type"], c["source"]] for c in nb_cells], ensure_ascii=False)
@@ -3683,7 +3693,8 @@ def overwrite_problem(path):
     stored = existing.metadata.get("c1_generator", {}).get("source_fingerprint")
     if stored is None:
         return "生成スクリプトの記録（指紋）がありません"
-    if source_fingerprint(existing.cells) != stored:
+    # 図表セル（vlembed が挿入する vl- セル）は生成スクリプトの外で足すので、指紋の比較から除く（Phase 1.6b）
+    if source_fingerprint([c for c in existing.cells if not _vlembed().is_vl_cell(c)]) != stored:
         return "生成した後にセルの内容が編集されています"
     return None
 
@@ -3711,6 +3722,8 @@ def main():
     }
     nbformat.validate(nb)
     nbformat.write(nb, output)
+    n_figures = embed_figures(output, "main")
+    print(f"図表: {n_figures} 個を挿入（figure_manifest.json・vlembed。図表入りの版が正本）")
     n_md = sum(c.cell_type == "markdown" for c in cells)
     n_code = sum(c.cell_type == "code" for c in cells)
     print(f"作成: {output.name}（Markdown セル {n_md} 個、コードセル {n_code} 個）")

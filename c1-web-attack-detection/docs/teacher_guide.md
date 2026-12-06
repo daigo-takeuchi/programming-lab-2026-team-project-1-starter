@@ -92,7 +92,7 @@ python3 scripts/validate_datasets.py                    # データ品質の検�
 ## 9. 学生配布物
 
 作り方・GitHub での公開・LMS での配布・Loghub データの限定配布は `docs/student_package_guide.md` を参照。
-要点：`python3 scripts/build_student_package.py --force` で `dist/` に配布フォルダと ZIP ができます（許可リスト方式。解答・旧教材・教員用ファイルは入りません）。
+要点：`python3 scripts/build_student_package.py --edition <版> --force` で `dist/` に配布フォルダと ZIP ができます（版を省略すると開発中の最新版。正式リリース用は `--release --edition <版>`）（許可リスト方式。解答・旧教材・教員用ファイルは入りません）。
 
 ## 10. 教員による試行（学生と同じ手順で。目安 60〜90 分）
 
