@@ -84,9 +84,10 @@ class DefaultEditionTest(unittest.TestCase):
             self.assertEqual(sha(Path(tmp) / f"{PACKAGE}.zip"), EXPECTED[latest][0])
 
     def test_status_is_distinguished(self):
-        self.assertEqual(EDITIONS["latest_official"], "1.2")
+        self.assertEqual(EDITIONS["latest_official"], "1.3")
         self.assertEqual(EDITIONS["latest_verified"], "1.3")
-        self.assertEqual(EDITIONS["editions"]["1.3"]["release_status"], "verified-candidate")
+        self.assertEqual(EDITIONS["editions"]["1.3"]["release_status"], "official-current")
+        self.assertEqual(EDITIONS["editions"]["1.2"]["release_status"], "official-previous")
         res = build("--list-editions")
         self.assertEqual(res.returncode, 0)
         for edition in EXPECTED:
