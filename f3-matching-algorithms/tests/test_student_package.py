@@ -38,7 +38,7 @@ class TestStudentPackage(unittest.TestCase):
             self.assertNotIn(old, self.files)
         self.assertNotIn("tests/test_student_package.py", self.files)
         for required in ["README.md", "TASKS.md", "requirements.txt", ".gitignore", "F3_matching_recommender_starter.ipynb",
-                         "matchdata.py", "lifeenv.py", "careerenv.py", "socialenv.py", "data/dataset_sources.md",
+                         "matchdata.py", "lifeenv.py", "careerenv.py", "socialenv.py", "visual_style.py", "data/dataset_sources.md",
                          "data/career/onet_it_skills_31_0.csv", "tests/notebook_tasks.py", "tests/common.py"]:
             self.assertIn(required, self.files)
         for path in self.files:                                  # 再配布の条件を確認できなかったデータは入れない
