@@ -1,0 +1,175 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.2 候補。教員の確認待ち・未リリース）",
+ "topic": "C5",
+ "notebooks": {
+  "main": {
+   "source": "C5_ec_search_inventory_starter.ipynb",
+   "prototype": "C5_ec_search_inventory_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": "c5_generator",
+    "cell_edition": "1.2-visual-learning-phase2-2"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "C5-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C5-Fig01.png",
+   "sha256": "bb7c0a08ffa131aba8f2a871df77b634bfab076ee4867854dc77755a5e65c271",
+   "bytes": 49635,
+   "width": 1000,
+   "height": 1100,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-002",
+   "design_id": "C5-Fig01",
+   "title": "EC サイトの画面と、各操作が呼ぶ関数（架空）",
+   "alt": "架空の EC サイトの画面の部品（検索欄・カテゴリと価格・並べ替え・在庫の表示・カート）と、それぞれが呼ぶ学生実装の関数、管理画面と第8章の実験の流れ",
+   "kind": "概念図・模式図",
+   "caption": "架空の EC サイトの画面の部品と、その裏で呼ばれる関数の対応です。破線の枠が**学生が実装する関数**（必須 14 ＋ 選択）です。\n\n- 画面の 1 回の操作の裏で、商品ID の検索・絞り込み・在庫の更新が何度も行われます。\n- 第8章では、3 つの方式（list・ソート済み list・dict）の時間を、条件を変えて比べます。",
+   "purpose": "課題の全体像（どの関数が EC サイトのどの操作に当たるか）を数分でつかむ",
+   "review_points": [
+    "0.3 の表・関数の一覧と一致しているか"
+   ],
+   "anchor_source_sha256": "952c65bc0f7b21e8a85ebd9a684e86f7865455fb846e47cb87b2c023a3852c62",
+   "anchor_heading": "第0章　チーム課題の概要",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C5-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C5-Fig02.png",
+   "sha256": "425e8b372fe3c623d730bd1b3af134599af7d1b576ddcddbe2895131140ec0d9",
+   "bytes": 27851,
+   "width": 1000,
+   "height": 880,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-016",
+   "design_id": "C5-Fig02",
+   "title": "3 つの方式は、同じ商品の辞書を指す",
+   "alt": "架空の 6 商品を、元の順番の list、ID の昇順のソート済み list、ID から商品への dict の 3 つの方式で持ち、どれも同じ商品 303 の辞書を指す図",
+   "kind": "架空データを用いた説明図",
+   "caption": "上の表の 3 つの方式で、同じ 6 商品を持った様子です。方式 B は ID の昇順に並べ直し、方式 C は ID から商品を直接引けます。どの方式も、商品 303 の**同じ辞書**（緑）を指しています（コピーではない）。\n\n- 商品は図のための**架空の 6 件**です（本文の Tiny データとは別）。\n- 方式ごとにコピーを作ったらどうなるかは、下の考察課題で考えます。",
+   "purpose": "list・ソート済み list・dict の違いと「同じ辞書を共有する」約束を図でつかむ",
+   "review_points": [
+    "考察課題の答えになりすぎていないか",
+    "Tiny データの予測（cell-013）の答えを示していないか"
+   ],
+   "anchor_source_sha256": "9cc6a76e63faf925d7dad03cd21a3bf6ae3a4eeddfdff09e1e4ea7675e0ebb2c",
+   "anchor_heading": "2.3 商品を持つ 3 つの方式",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C5-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C5-Fig03.png",
+   "sha256": "599faa3f4f96623935e2ec932fc5e07b9f212cb9bcb06285f208f8ed363c6b06",
+   "bytes": 39689,
+   "width": 1000,
+   "height": 1080,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-038",
+   "design_id": "C5-Fig03",
+   "title": "カテゴリと価格による絞り込み（架空の 6 商品）",
+   "alt": "架空の 6 商品から、カテゴリ Electronics で 2 件を元の順番で、価格 500〜1000 円で 3 件を価格と ID の順に、存在しないカテゴリで空のリストを得る様子",
+   "kind": "架空データを用いた説明図",
+   "caption": "条件検索の答えは**何件でもよいリスト**です。カテゴリの絞り込みは**元の順番のまま**、価格帯の絞り込みは**価格の安い順、同じ価格なら ID の小さい順**です（上の表）。\n\n- 800 円の 2 件（302・305）は、ID の小さい 302 が先です。\n- 一致がなければ空のリスト `[]` を返します。元のリストは変えません。",
+   "purpose": "答えが複数になる検索と、結果の順番を仕様で決める意味を図でつかむ",
+   "review_points": [
+    "5 章の表の順番の規則と一致しているか"
+   ],
+   "anchor_source_sha256": "7a7f31f2561bb56b4fcb88e7dbc2fc55e6827e8a01964ddf62ebf845996e2d2e",
+   "anchor_heading": "第5章　条件検索と並べ替え（Level 1・2：必須、Level 3：選択）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C5-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C5-Fig04.png",
+   "sha256": "83b8bc4b57f8dc4ea2aa1f2c56569f1dcf68102bc169ad3c860c26d54c8cf2d1",
+   "bytes": 43199,
+   "width": 1000,
+   "height": 1120,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-060",
+   "design_id": "C5-Fig04・C5-Fig05",
+   "title": "注文から在庫の更新まで（異常な入力の扱いを含む）",
+   "alt": "注文を受けて、商品を探す、数量が正の整数か調べる、在庫が足りるか調べる、在庫を書き換える、の流れ図。ない ID は KeyError、数量の誤りは ValueError、在庫不足は False で、どれもデータを変えない",
+   "kind": "概念図・模式図",
+   "caption": "在庫の更新は「**探す**」＋「**書き換える**」です（6.1）。失敗のしかたによって、`KeyError`・`ValueError`・`False` を返し分けます（6.2 の表）。\n\n- **どの失敗でもデータは変えません**。在庫を減らしてから足りないと気づく、という順番にしないことが大切です。\n- 在庫の書き換えは、商品の辞書が 1 つだけなので、3 つの方式すべてに反映されます。",
+   "purpose": "restock_product・sell_product と 7.3 の関数の分担、異常な入力の扱いを図でつかむ",
+   "review_points": [
+    "6.2 の表と一致しているか",
+    "KeyError が 7.3 の関数の扱いであることが誤解されないか"
+   ],
+   "anchor_source_sha256": "8fe51462a5faebd1d95ad8917ce827c1a01426f03f53ee7c7f070ef941b7c94e",
+   "anchor_heading": "第6章　在庫管理（Level 1・2：必須、Level 3：選択）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C5-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C5-Fig05.png",
+   "sha256": "c35f6dd6c2108a297d08ea058485e394e46f71e18111c67bf096e4166acefbc5",
+   "bytes": 41463,
+   "width": 1000,
+   "height": 1040,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-076",
+   "design_id": "C5-Fig04（複数の索引の同時更新）",
+   "title": "商品の登録：3 つの索引を同時に更新する",
+   "alt": "新しい商品 304 を登録するとき、方式 A は末尾に追加、方式 B は正しい位置に挿入して後ろの要素が 1 つずつずれ、方式 C はキーを追加する様子",
+   "kind": "概念図・模式図",
+   "caption": "商品を登録するときは、**3 つの索引をすべて**更新します（7.1 の表）。方式 B では、挿入する位置は二分探索で O(log N) で見つかりますが、その後ろの要素（茶色）を 1 つずつずらすので、挿入そのものは **O(N)** です（7.2）。\n\n- どれか 1 つでも更新し忘れると、方式によって検索の結果が食い違います。\n- ID は図のための架空の値です。",
+   "purpose": "insert_sorted のコストと、索引の整合を保つ意味を図でつかむ",
+   "review_points": [
+    "insert_sorted の完成コードになっていないか"
+   ],
+   "anchor_source_sha256": "feeb9e8301fa381194f922d71bb6afd05187b89a0788ce15258160c709a14469",
+   "anchor_heading": "第7章　データの更新と整合性（Level 2：必須）",
+   "mime_type": "image/png",
+   "image_version": 1
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}

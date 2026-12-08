@@ -32,7 +32,7 @@ N_TASKS = 18
 
 ALLOWLIST = [
     "README.md", "TASKS.md", "requirements.txt", NOTEBOOK_NAME,
-    "ecdata.py", "eccheck.py", "ecbench.py", "ecviz.py",
+    "ecdata.py", "eccheck.py", "ecbench.py", "ecviz.py", "visual_style.py",
     "data/README.md", "data/sample_products.csv",
     "tests/__init__.py", "tests/common.py", "tests/notebook_tasks.py", "tests/test_data.py", "tests/test_search.py",
     "tests/test_filters.py", "tests/test_inventory.py", "tests/test_maintenance.py", "tests/test_workload.py",
