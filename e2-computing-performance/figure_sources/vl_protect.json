@@ -1,0 +1,17 @@
+{
+ "note": "教員用。tools/visual_learning/vlprotect.py の設定（E2 v1.2 Visual Learning Edition 候補、Phase 2.2）。学生配布物に含めない。",
+ "notebook": "E2_cpu_gpu_computational_complexity_starter.ipynb",
+ "task_prefixes": [
+  "# 【学生実装課題"
+ ],
+ "viz_modules": [
+  "perfviz"
+ ],
+ "data_globs": [
+  "data/*",
+  "data/**/*"
+ ],
+ "declared_changes": {
+  "perfviz.py": "図のスタイル（他の課題の visual_style と同じ文字の大きさ・DPI を _RC に持つ・図の大きさ 8 × 5・凡例を図の下・長い題の折り返し・点と注記の大きさ）だけを変更。図の中の文字は v1.1 と同じ英語。描く内容（実測は実線・理論は破線・仮想は点線）・関数の引数・戻り値・matplotlib がないときの表の表示は同じ。E2 の配布物の検査（subprocess の禁止）に合わせ visual_style.py は同梱しない"
+ }
+}
