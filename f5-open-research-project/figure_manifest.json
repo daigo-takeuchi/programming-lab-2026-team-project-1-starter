@@ -1,0 +1,227 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.2 候補。教員の確認待ち・未リリース）",
+ "topic": "F5",
+ "notebooks": {
+  "main": {
+   "source": "F5_generative_ai_robotics_starter.ipynb",
+   "prototype": "F5_generative_ai_robotics_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": null,
+    "cell_edition": "1.2-visual-learning-phase2-2"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "F5-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F5-Fig01.png",
+   "sha256": "1037a862cc7f491d341455ffde3b797d0ae1ef72a4f829f02673714a83dbd877",
+   "bytes": 47731,
+   "width": 1000,
+   "height": 1030,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "f5-002",
+   "design_id": "F5-Fig01",
+   "title": "自然言語の指示からロボットまでの 7 つの層",
+   "kind": "概念図・模式図",
+   "alt": "自然言語の解釈、動作系列の生成、安全性の検証、目標状態の生成、運動制御、制御対象の物理、観測とフィードバックの 7 層と、学生の実装と教員提供の区別、Mock Robot と既定で無効の実機",
+   "caption": "この教材の**層**と担当です（くわしくは下の表）。破線の枠が学生の実装です。\n\n- 生成 AI の出力は信頼済みの制御命令として扱いません。実機は既定で無効で、今回は動かしません。",
+   "purpose": "課題の全体像と層の分離を最初に図でつかむ",
+   "review_points": [
+    "下の表と一致しているか",
+    "実機を動かすと誤解させないか"
+   ],
+   "anchor_source_sha256": "9d1c73a9da431fece4506b4d8f8fe7a2f5d5e8c319cd93eadea5d6e045ac8487",
+   "anchor_heading": "第0章　研究の目的と制御の階層",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F5-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F5-Fig02.png",
+   "sha256": "1d828fe1adbadec6139b81f859ec144448c5223bc373f0a2a6fff9da7d5398b6",
+   "bytes": 45366,
+   "width": 1000,
+   "height": 940,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "f5-016",
+   "design_id": "F5-Fig02",
+   "title": "命令文 → 正規化 → 構造化コマンド",
+   "kind": "架空データを用いた説明図",
+   "alt": "全角の英字や句読点を含む架空の命令文に、NFKC、小文字、記号を空白に、空白をそろえる、の 4 段階を当てはめた結果と、解釈の結果の accept、reject、clarify の 3 つの形",
+   "caption": "正規化の 4 段階を、**架空の命令文**に手で当てはめたものと、解釈の結果の 3 つの形です（語彙辞書の対応は描いていません）。\n\n- どの形になるかは、下の表の順（上から最初に当てはまったもの）で決まります。データセットの命令文は使っていません。",
+   "purpose": "normalize_command・rule_based_interpret の入出力を図でつかむ",
+   "review_points": [
+    "第1.2 章の仕様と一致しているか",
+    "【動作確認】・データセットの例を使っていないか"
+   ],
+   "anchor_source_sha256": "d0a935d9458edb725c2323b7312af451610a302777a8afa05e75621487893fb9",
+   "anchor_heading": "第1.2章　正規化とルールベースの命令解釈",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F5-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F5-Fig03.png",
+   "sha256": "19cc84accbd87b7876398f145241c49a962dba02e611614e32306a6c602f95fa",
+   "bytes": 26034,
+   "width": 1000,
+   "height": 800,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "f5-042",
+   "design_id": "F5-Fig03",
+   "title": "状態のグラフと、BFS・Dijkstra 法の違い",
+   "kind": "概念図・模式図",
+   "alt": "HOME、P1、P2、BOX の 4 地点の架空のグラフで、BFS は動作の数が最小の直接の移動でコスト 9、Dijkstra 法は P1 を通るコスト 4.5 の経路を選ぶ様子",
+   "caption": "状態を頂点、動作を辺とするグラフの探索です（ここでは MOVE の辺だけを描いた架空の例）。\n\n- **BFS は動作の数**、**Dijkstra 法はコストの合計**を最小にします（上の表）。目的が違うので、選ぶ計画が違うことがあります。",
+   "purpose": "2 つの探索の目的の違いを図でつかむ",
+   "review_points": [
+    "第1.5 章の表と一致しているか",
+    "実験 C2 の結果の答えになっていないか"
+   ],
+   "anchor_source_sha256": "95a6c9ba7cad2411f0da0e05956d9e69716e01380e9b8c196d6da07afd2170f2",
+   "anchor_heading": "第1.5章　BFS と Dijkstra 法による動作計画",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F5-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F5-Fig04.png",
+   "sha256": "7d5bcc5808c2d643a8d733d8e9842d9e4fbb5f428801647f73f867fab8bdb8a2",
+   "bytes": 33291,
+   "width": 1000,
+   "height": 860,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "f5-063",
+   "design_id": "F5-Fig04",
+   "title": "二層の安全構造と Mock Robot",
+   "kind": "概念図・模式図",
+   "alt": "動作系列を学生の検証が先に調べて誤りなら拒否し、通ったものを教員提供の強制チェックがもう一度調べてから Mock Robot で実行する二層の流れ",
+   "caption": "第1.7 章の**二層の安全構造**です（上の表）。学生の検証に誤りがあっても、第 2 層を通らない命令は実行されません。\n\n- ソフトウェアの検証だけでは実機の安全は保証できません。",
+   "purpose": "安全性の層の役割を図でつかむ",
+   "review_points": [
+    "第1.7 章の表と一致しているか",
+    "validate_action_sequence の仕様の答えになっていないか"
+   ],
+   "anchor_source_sha256": "f59ea056fb03ab1d737ed0761c04aed1348c8752b36f179dee71395ed6107922",
+   "anchor_heading": "第1.7章　安全性の検証と Mock Robot",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F5-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F5-Fig05.png",
+   "sha256": "b513fb866377d789acc28dffcce18cb61f6f6cf5b65f338ef5f9a3d6166cf4e5",
+   "bytes": 20701,
+   "width": 1000,
+   "height": 620,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "f5-131",
+   "design_id": "F5-Fig05",
+   "title": "フィードバック制御のループ",
+   "kind": "概念図・模式図",
+   "alt": "目標角度と測定値の差の誤差から制御器がトルクを求め、関節を動かし、センサーで測った角度を戻すフィードバックのループ",
+   "caption": "Route E の制御のループです。制御周期ごとに 1 回まわります。破線の枠が学生の実装（`pid_step`・`lqr_step` など）です。\n\n- 飽和（±1 N·m）は共通の Controller が行います（下の仕様）。",
+   "purpose": "制御の構造と、どこを実装するかを図でつかむ",
+   "review_points": [
+    "第2E.2 章の仕様と一致しているか"
+   ],
+   "anchor_source_sha256": "ebdebe4dcea2c19aff5f05a4444988d37ce2865f207e77ca2bfd1dd06d638ba7",
+   "anchor_heading": "第2E.2章　PID 制御と LQR（Route E）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F5-Fig06",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F5-Fig06.png",
+   "sha256": "ddee9d090fa40e303868a1ae85ca243df223bda79d2f0faa4e05a2ff91c73341",
+   "bytes": 28373,
+   "width": 1000,
+   "height": 720,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "f5-141",
+   "design_id": "F5-Fig06",
+   "title": "ステップ応答と評価指標の定義（模式図）",
+   "kind": "概念図・模式図",
+   "alt": "一定の目標への応答の模式の曲線で、オーバーシュート、許容幅、整定時間、定常偏差を求める区間を示した図",
+   "caption": "`evaluate_controller` の指標の意味を示す**模式図**です（実測ではありません。正確な定義は下の表）。\n\n- 整定時間は、許容幅を**最後に超えた**サンプルの次の時刻です。定常偏差は最後の区間の |e| の平均です。",
+   "purpose": "指標の定義を図でつかむ",
+   "review_points": [
+    "第2E.3 章の表の定義と一致しているか",
+    "evaluate_controller の完成コードになっていないか"
+   ],
+   "anchor_source_sha256": "2c1a873521a174043fd69bb9df161e4b179fd1f7cdd9e4b5b3f0f2434f77091b",
+   "anchor_heading": "第2E.3章　制御器の評価指標（Route E）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F5-Tab01",
+   "notebook": "main",
+   "type": "table",
+   "markdown_file": "figure_sources/tables/F5-Tab01.md",
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "f5-188",
+   "design_id": "F5-Tab01",
+   "title": "制御器の作り方と、1 回の計算",
+   "kind": "表",
+   "alt": "PID、LQR、ANN、SNN の設計に必要なもの、この教材での作り方、制御の実行時の 1 回の計算をまとめた表",
+   "caption": "実験の前に、4 つの制御器の**作り方と条件の違い**を整理した表です（第2E・2N 章の本文のまとめ）。\n\n- どれが優れているかは書いていません。実験 E1〜E7 で同じ条件をそろえて測ります。",
+   "purpose": "比較の前提（調整の手間・条件の違い）を整理する",
+   "review_points": [
+    "第3E 章の考察課題の答えになっていないか",
+    "SNN が優れると誤解させないか"
+   ],
+   "data_files": [],
+   "source_license": "",
+   "anchor_source_sha256": "6e98209dcfaca6039595754bf40e3c72ae9520dafe6c425a8b47ae405b4e2d45",
+   "anchor_heading": "第3E章　Route E：制御器の比較実験"
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}

@@ -9,6 +9,10 @@ matplotlib は**選択**です。入っていなければ、図の関数は「[�
     scene_text(world, state)                 : 状態を文字で表示
     draw_scene(world, state, plan=None)      : 登録済みの位置・区間・物体・計画を図にする
     plan_text(plan)                          : 動作系列を番号つきの文字で表示
+
+文字の大きさ・線の太さ・図の大きさは、ほかの課題の visual_style.py（v1.2 Visual Learning Edition）と同じ値を _RC に持ちます。
+日本語のフォントがあれば図に使います（インストールはしません）。ないとき（Colab の初期状態など）は、図の中の文字を英数字の部分だけにし（□ にしない）、
+元の日本語の題・軸・凡例は図のすぐ上に文字で表示します。描く内容・関数の引数は v1.1 と同じです。
 """
 
 import robotenv
@@ -23,6 +27,57 @@ except Exception:              # noqa: BLE001
 
 STATUSES = ("accept", "reject", "clarify")
 
+# 図の日本語：日本語のフォントがあれば使う（探すだけ。インストールはしない）
+_JP_FONTS = ("Noto Sans CJK JP", "Noto Sans JP", "IPAexGothic", "IPAGothic", "IPAPGothic", "Yu Gothic", "Meiryo", "MS Gothic",
+             "Hiragino Sans", "TakaoGothic", "VL Gothic")
+JP_FONT = None
+if HAS_MPL:
+    try:
+        from matplotlib import font_manager
+        _names = {f.name for f in font_manager.fontManager.ttflist}
+        JP_FONT = next((n for n in _JP_FONTS if n in _names), None)
+    except Exception:          # noqa: BLE001
+        JP_FONT = None
+
+# visual_style.SIZES・rc_params と同じ値（文字 14・題 17・軸のラベル 15・目盛 13・凡例 13、DPI 100）
+_RC = {"font.size": 14, "axes.titlesize": 17, "axes.labelsize": 15, "xtick.labelsize": 13, "ytick.labelsize": 13,
+       "legend.fontsize": 13, "legend.title_fontsize": 14, "figure.dpi": 100, "savefig.dpi": 100, "lines.linewidth": 2.5,
+       "lines.markersize": 7, "axes.unicode_minus": False, "axes.titlepad": 10, "legend.framealpha": 0.92,
+       "figure.facecolor": "white", "savefig.facecolor": "white"}
+if JP_FONT:
+    _RC["font.family"] = [JP_FONT, "DejaVu Sans"]
+_PENDING = []          # 日本語のフォントがないとき、図の中から外した日本語（役割, 元の文字列）
+
+
+def _style():
+    """共通スタイルの文脈（with の中だけ。matplotlib の既定は変えない）"""
+    return matplotlib.rc_context(_RC)
+
+
+def _t(text, role="題"):
+    """図の中の文字。日本語のフォントがない場合は英数字の部分だけにし、元の文字列は図の上に表示する"""
+    if text is None:
+        return None
+    text = str(text)
+    if JP_FONT or text.isascii():
+        return text
+    import re
+    short = "".join(ch if ch.isascii() else " " for ch in text)
+    short = re.sub(r"\s+", " ", short).strip(" :;,./-=")
+    short = re.sub(r"\(\s*\)", "", short).strip()
+    _PENDING.append((role, text))
+    return short or ("" if role in ("題", "横軸", "縦軸") else "*")
+
+
+def _show(fig):
+    """外した日本語を図の上に 1 行で表示してから、図を表示する"""
+    if _PENDING:
+        print("（図の日本語）" + " ／ ".join(f"{r}：{t}" for r, t in _PENDING))
+        _PENDING.clear()
+    fig.tight_layout()
+    plt.show()
+    plt.close(fig)
+
 
 def _skip(what):
     print(f"[スキップ] matplotlib がないので、{what}の図は描きません（数値は表で確認してください）。")
@@ -33,38 +88,44 @@ def bar_metrics(results, metric, title=None):
         return _skip(title or metric)
     names = list(results)
     values = [results[n].get(metric) or 0.0 for n in names]
-    fig, ax = plt.subplots(figsize=(1.4 * len(names) + 2, 3))
-    ax.bar(names, values, color="#4c72b0")
-    ax.set_ylabel(metric)
-    ax.set_ylim(0, max(1.0, max(values) * 1.1))
-    ax.set_title(title or metric)
-    for i, v in enumerate(values):
-        ax.text(i, v, f"{v:.2f}", ha="center", va="bottom", fontsize=8)
-    plt.tight_layout()
-    plt.show()
+    with _style():
+        fig, ax = plt.subplots(figsize=(8, 5))
+        ax.bar([_t(n, "項目") for n in names], values, color="#4c72b0", edgecolor="#333333")
+        ax.set_ylabel(_t(metric, "縦軸"))
+        ax.set_ylim(0, max(1.0, max(values) * 1.15))
+        ax.set_title(_t(title or metric))
+        for i, v in enumerate(values):
+            ax.text(i, v, f"{v:.2f}", ha="center", va="bottom", fontsize=12)
+        ax.tick_params(axis="x", rotation=20)
+        ax.grid(alpha=0.3, axis="y")
+        _show(fig)
 
 
 def line_scaling(rows, x, ys, title=None, logy=False, group=None):
     """rows（dict のリスト）の x に対する ys（列名のリスト）の折れ線。group を指定すると、その列の値ごとに線を分ける"""
     if not HAS_MPL:
         return _skip(title or "規模")
-    fig, ax = plt.subplots(figsize=(6, 3.2))
-    groups = {}
-    for r in rows:
-        groups.setdefault(r.get(group) if group else "", []).append(r)
-    for g, rs in groups.items():
-        rs = sorted(rs, key=lambda r: r[x])
-        for y in ys:
-            pts = [(r[x], r[y]) for r in rs if r.get(y) is not None]
-            if pts:
-                ax.plot([p[0] for p in pts], [p[1] for p in pts], marker="o", label=f"{g} {y}".strip())
-    ax.set_xlabel(x)
-    if logy:
-        ax.set_yscale("log")
-    ax.legend(fontsize=7)
-    ax.set_title(title or "")
-    plt.tight_layout()
-    plt.show()
+    with _style():
+        fig, ax = plt.subplots(figsize=(8, 5))
+        groups = {}
+        for r in rows:
+            groups.setdefault(r.get(group) if group else "", []).append(r)
+        n = 0
+        for g, rs in groups.items():
+            rs = sorted(rs, key=lambda r: r[x])
+            for y in ys:
+                pts = [(r[x], r[y]) for r in rs if r.get(y) is not None]
+                if pts:
+                    ax.plot([p[0] for p in pts], [p[1] for p in pts], marker="o", label=_t(f"{g} {y}".strip(), "凡例"))
+                    n += 1
+        ax.set_xlabel(_t(x, "横軸"))
+        if logy:
+            ax.set_yscale("log")
+        ax.grid(alpha=0.3)
+        if n:
+            ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=min(n, 3), frameon=True)
+        ax.set_title(_t(title or ""))
+        _show(fig)
 
 
 def confusion_text(confusion):
@@ -93,7 +154,12 @@ def draw_scene(world, state=None, plan=None, title=None):
     if not HAS_MPL:
         return _skip("シーン")
     state = world.initial_state() if state is None else state
-    fig, ax = plt.subplots(figsize=(5.5, 4.5))
+    with _style():
+        _draw_scene(world, state, plan, title)
+
+
+def _draw_scene(world, state, plan, title):
+    fig, ax = plt.subplots(figsize=(8, 6.5))
     drawn = set()
     for a, nbrs in world.adjacency.items():
         for b, info in nbrs.items():
@@ -105,12 +171,12 @@ def draw_scene(world, state=None, plan=None, title=None):
             e = world.edge(a, b)
             style = ":" if info["low"] else "-"
             color = "#d62728" if e["blocked"] else "#999999"
-            ax.plot([pa["x"], pb["x"]], [pa["y"], pb["y"]], style, color=color, lw=1)
-            ax.text((pa["x"] + pb["x"]) / 2, (pa["y"] + pb["y"]) / 2, f"{info['cost']:g}", fontsize=7, color="#555555")
+            ax.plot([pa["x"], pb["x"]], [pa["y"], pb["y"]], style, color=color, lw=1.6)
+            ax.text((pa["x"] + pb["x"]) / 2, (pa["y"] + pb["y"]) / 2, f"{info['cost']:g}", fontsize=11, color="#555555")
     for w, p in world.waypoints.items():
         mark = "x" if (w in world.blocked_waypoints or not world.in_workspace(w)) else "o"
-        ax.plot(p["x"], p["y"], mark, color="#d62728" if mark == "x" else "#333333")
-        ax.text(p["x"], p["y"] + 0.015, w, fontsize=7, ha="center")
+        ax.plot(p["x"], p["y"], mark, color="#d62728" if mark == "x" else "#333333", ms=8)
+        ax.text(p["x"], p["y"] + 0.015, _t(w, "地点"), fontsize=12, ha="center")
     colors = {"red": "red", "blue": "blue", "green": "green"}
     for obj, loc in state.objects:
         if loc == robotenv.GRIPPER:
@@ -119,7 +185,7 @@ def draw_scene(world, state=None, plan=None, title=None):
             p = world.locations[loc]
         ax.plot(p["x"], p["y"] - 0.02, "s", ms=10, color=colors.get(world.object_info[obj].get("color"), "gray"))
     r = world.waypoints[state.robot]
-    ax.plot(r["x"], r["y"], "^", ms=12, color="orange", label="robot")
+    ax.plot(r["x"], r["y"], "^", ms=14, color="orange", label="robot")
     if plan:
         cur = state
         pts = [(r["x"], r["y"])]
@@ -130,9 +196,8 @@ def draw_scene(world, state=None, plan=None, title=None):
                 break
             p = world.waypoints[cur.robot]
             pts.append((p["x"], p["y"]))
-        ax.plot([p[0] for p in pts], [p[1] for p in pts], "-", color="orange", lw=2, alpha=0.6, label="plan")
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], "-", color="orange", lw=3, alpha=0.6, label="plan")
     ax.set_aspect("equal")
-    ax.set_title(title or world.name)
-    ax.legend(fontsize=7, loc="lower right")
-    plt.tight_layout()
-    plt.show()
+    ax.set_title(_t(title or world.name))
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=2, frameon=True)
+    _show(fig)

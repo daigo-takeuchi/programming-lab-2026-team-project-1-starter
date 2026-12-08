@@ -1,0 +1,18 @@
+{
+ "note": "教員用。tools/visual_learning/vlprotect.py の設定（F5 v1.2 Visual Learning Edition 候補、Phase 2.2）。学生配布物に含めない。",
+ "notebook": "F5_generative_ai_robotics_starter.ipynb",
+ "task_prefixes": [
+  "# 【学生実装課題"
+ ],
+ "viz_modules": [
+  "robotviz"
+ ],
+ "data_globs": [
+  "data/*",
+  "data/**/*"
+ ],
+ "declared_changes": {
+  "robotviz.py": "図のスタイル（他の課題の visual_style と同じ文字の大きさ・DPI を _RC に持つ・図の大きさ 8 インチ基準・凡例を図の下・注記の文字の大きさ）と、日本語フォントがないときの英語へのフォールバック（図の中は英数字だけ・元の日本語は図の上に文字で表示。v1.1 は □ になっていた）だけを変更。描く内容・関数の引数・戻り値・matplotlib がないときの [スキップ] の表示・文字の関数は v1.1 と同じ",
+  "robotbench.py": "table の表示だけを変更（Notebook の中では同じ値・列の HTML の表。Notebook の外は v1.1 と同じ文字の表）。計測・評価・シミュレーションの関数は変更なし"
+ }
+}

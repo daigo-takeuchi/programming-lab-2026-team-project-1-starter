@@ -37,3 +37,11 @@ Claude Code でこのディレクトリを開発するときのルール。作�
 - MuJoCo の検証：`~/snn_agent/.venv/bin/python -I -B scripts/check_mujoco.py`（MuJoCo 3.13.0）。
 - 確認の手順は `docs/teacher_guide.md`。監査の記録は `~/Programming_Lab_2026/teacher_audit/f5/`（/tmp に置かない）。
 - C ドライブの空き容量を確かめながら作業する（2 GB 未満で停止、`df /mnt/c`）。
+
+## Visual Learning Edition（v1.2 候補、Phase 2.2）
+
+- 図表は `figure_manifest.json` と `figure_sources/make_figures.py` が正本（`FIGURE_SOURCES.md`）。Notebook は `tools/visual_learning/vlbuild.py` で「生成 → 図表の埋め込み → 検証」を一度に行う。`scripts/build_notebook.py` を直接 `--force` で実行しない（図表があると止まる）。
+- F5 は `visual_style.py` を同梱しない（visual_style は Colab でのフォント導入に subprocess を使い、`build_student_package.py` の FORBIDDEN_MODULES に当たるため）。文字の大きさ・DPI・図の大きさは visual_style と同じ値を `robotviz._RC` に持つ。日本語フォントは「あれば使う」（自動導入はしない）。ないときは図の中を英数字だけにし、元の日本語の題・軸・凡例は図の上に文字で表示する（`robotviz._t`）。
+- Notebook の中の `robotbench.table` は HTML の表（Notebook の外は文字の表。値・列は同じ）。
+- 可視化の改訂で計算・学生実装・データ・テストを変えない。確認は `tools/visual_learning/vlprotect.py`（設定 `figure_sources/vl_protect.json`。変更したセル・ファイルは理由を書いて申告する）。
+- 図の生成スクリプトに学生課題の完成コードを書かない（正規化・計画・検証・制御・評価の値は手で求めた値か模式の曲線）。SNN が優れるという結論を図表に書かない。
