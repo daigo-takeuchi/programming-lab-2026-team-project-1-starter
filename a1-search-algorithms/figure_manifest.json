@@ -1,0 +1,197 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.1 A1 パイロット候補。教員の確認待ち・未リリース）",
+ "topic": "A1",
+ "notebooks": {
+  "main": {
+   "source": "A1_search_algorithms_starter.ipynb",
+   "prototype": "A1_search_algorithms_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": "a1_generator",
+    "cell_edition": "1.2-visual-learning-a1-pilot"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "A1-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A1-Fig01.png",
+   "sha256": "f07db4e3342b4f94746cd94996a5eac52efb29a4eb3e3645c8439eda6d850ebf",
+   "bytes": 44604,
+   "width": 1000,
+   "height": 960,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-002",
+   "design_id": "A1-Fig01",
+   "title": "この課題の全体像：探索の場面から、探索方法の選択まで",
+   "alt": "上から順に、探索が使われる場面の例、データ（リストと探索値）、学生が実装する線形探索と二分探索の関数、第4〜6章の実験、第7〜9章の探索方法の選択をつないだ流れ図",
+   "kind": "概念図・模式図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "この課題の流れです。破線の枠（茶色）が**学生が実装する関数**（第3章の必須 3 関数のうち 2 つ）で、その関数を使って第4〜6章の実験を行い、第7〜9章で「どの条件で、どの探索方法を選ぶか」（RQ5）をまとめます。\n\n- 関数は**探索回数も返す**ので、実験では探索回数（理論と比べやすい）と実行時間（環境に左右される）の両方を測ります。\n- Level 2 の 3 関数（`search_stats`・`strategy_total_times`・`break_even_queries`）は第4・6章で実装します。",
+   "purpose": "課題全体の像（何を作り、何を調べるか）を数分でつかむ",
+   "review_points": [
+    "RQ と章の対応が 0.2 の表と一致しているか",
+    "学生が実装する範囲が誤解されないか"
+   ],
+   "anchor_source_sha256": "38fe69647adc2883b687b84957c0358c222a54a6750c916ae88e15afd697a2f6",
+   "anchor_heading": "第0章　チーム課題の概要",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A1-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A1-Fig02.png",
+   "sha256": "8f8c11c5537116cbe2bd71de5748e5359c36a9dd053df4004d36485316f8701f",
+   "bytes": 22430,
+   "width": 1000,
+   "height": 620,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-010",
+   "design_id": "A1-Fig02＋A1-Fig03",
+   "title": "探索回数の数え方（線形探索、架空の 8 個の配列）",
+   "alt": "8 個の配列で、(a) key = 26 を探すと先頭から 5 個を調べて見つかる、(b) key = 9 を探すと 8 個すべてを調べて見つからない様子。調べた要素に 1 から順に番号",
+   "kind": "架空データを用いた説明図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "架空の配列 `[12, 5, 31, 8, 26, 17, 3, 40]`（未整列）での線形探索です。上の数字が添字、マスの下の青い数字が「何個目に調べたか」です。\n\n- **探索回数 ＝ 探索値と比べるために調べた要素の個数**です。見つかったら、そこで終わります（(a) は 5 個）。\n- 見つからないときは、すべての要素を調べます（(b) は 8 個）。戻り値の添字は `-1` です。\n- 二分探索でも、中央の要素を 1 個調べるごとに 1 回と数えます（図 A1-Fig03）。比較演算子の回数ではありません。\n\n第2章の【予測してから実行】の配列とは別の配列です。",
+   "purpose": "探索回数の定義（調べた要素の個数）を誤解しない",
+   "review_points": [
+    "(a)(b) の数え方が 2.1 の定義と一致しているか",
+    "動作確認・tests の答えを示していないか"
+   ],
+   "anchor_source_sha256": "5bdd5b3ecdd038bf17660946ac2cb5950f37a49e7d07cf64cff03dfa6ee38f17",
+   "anchor_heading": "第2章　探索アルゴリズムの基礎（Level 0：授業の復習）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A1-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A1-Fig03.png",
+   "sha256": "a4c09940918e4765d38cd71dd4e21ffa696867bee70867448bbe8c5ed4b7bc3d",
+   "bytes": 36984,
+   "width": 1000,
+   "height": 1060,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-021",
+   "design_id": "A1-Fig04",
+   "title": "二分探索の探索範囲の縮小（昇順の配列、見つからない場合）",
+   "alt": "昇順の 8 個の配列で key = 10 を探す 3 回の手順。各回の探索範囲 pl〜pr、調べる中央 pc、範囲から外す側。最後に範囲が空になって終了",
+   "kind": "架空データを用いた説明図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "架空の昇順の配列 `[3, 5, 8, 12, 17, 26, 31, 40]` で、配列にない値 key = 10 を探します。青い範囲が探索範囲 `[pl, pr]`、茶色の太枠が調べる中央 `pc` です（灰色の文字は範囲から外れた要素）。\n\n- 1 回調べるごとに、探索範囲がおよそ半分になります。**配列が昇順に整列していること**が前提です（未整列では使えません）。\n- 範囲が空になったら（pl > pr）、見つからないと判断して終わります。調べた要素は 3 個なので、探索回数は 3 です。\n- 見つかる場合の例は、第2章の【予測してから実行】（35 を探す）で確かめます。",
+   "purpose": "二分探索の前提条件と、範囲の縮小・終了条件を理解してから実装する",
+   "review_points": [
+    "範囲の更新の説明が、実装の答え（コード）になりすぎていないか",
+    "第2章の例（35）と重ならないか"
+   ],
+   "computed": {
+    "steps_pl_pc_pr": [
+     [
+      0,
+      3,
+      7
+     ],
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   },
+   "anchor_source_sha256": "d418db20e77ba354643ac8d4fad9cb577be5f42f551a7e23bbdeab045132d794",
+   "anchor_heading": "3.2 A1-L1-2　`bin_search_count(a, key)`",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A1-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A1-Fig04.png",
+   "sha256": "a2bbb33a0bb7cca46e013e3ff0de4db0d3d04347a755928721fc5e88c0a06fae",
+   "bytes": 42689,
+   "width": 1000,
+   "height": 1120,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-043",
+   "design_id": "A1-Fig05",
+   "title": "探索回数の理論値：O(N) と O(log N) の増え方",
+   "alt": "(a) N = 1〜64 の普通の目盛、(b) N = 10〜1,000,000 の両対数の目盛で、線形探索の最悪 N と平均 (3N+1)/4、二分探索の最悪 ⌊log₂N⌋ + 1 の理論曲線",
+   "kind": "理論的な関係を示す図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "第2章の表と第5章の本文の式から描いた**理論値**です（実測ではありません）。赤の実線が線形探索の最悪 N、赤の破線が成功率 50% のときの平均 (3N+1)/4、青の階段が二分探索の最悪 ⌊log₂N⌋ + 1 です。\n\n- (a) 普通の目盛では、N が小さいうちは差が小さく、N が増えると線形探索だけが大きく伸びます。\n- (b) 両対数の目盛では、N に比例する量は傾き 1 の直線になり、log N はほとんど平らに見えます。第5章の実験のグラフ（両対数）と見比べてください。\n- 実行時間は探索回数に比例するとは限りません（1 回あたりの処理の重さ、Python の実行のしくみ）。",
+   "purpose": "理論値の形を知ってから、実測と比べる",
+   "review_points": [
+    "理論値であることが明確か",
+    "第5章のグラフ（両対数）との対応が分かるか"
+   ],
+   "anchor_source_sha256": "d3138cce70023504da2fc025b8eb213543746f58bdacbe9bd732a5d8953662c1",
+   "anchor_heading": "第5章　性能評価：理論値と実測値（Level 2）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A1-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A1-Fig05.png",
+   "sha256": "722eebd09724c6cdb61e31a210917d224576d67e6fba14bcc9e9e2e01286256c",
+   "bytes": 25134,
+   "width": 1000,
+   "height": 780,
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "cell-048",
+   "design_id": "A1-Fig06",
+   "title": "前処理（ソート）を含めた探索戦略の総時間と損益分岐点（模式図）",
+   "alt": "横軸が探索要求の数 Q、縦軸が総時間。原点を通る急な直線 A（線形探索）と、t_sort から始まる緩やかな直線 B（ソート＋二分探索）が Q* で交わる模式図。目盛の数値なし",
+   "kind": "理論的な関係を示す図",
+   "data_files": [],
+   "source_license": "",
+   "caption": "上の表の T_A(N, Q) = Q × t_linear と T_B(N, Q) = t_sort + Q × t_binary を、N を固定して Q の関数として描いた**模式図**です（係数は記号で、目盛の数値はありません）。\n\n- B は最初にソートの時間 t_sort がかかりますが、1 回あたりの探索が速いので傾きが小さくなります。\n- 2 本の直線が交わる Q\\* より Q が小さいと A、大きいと B が速くなります（t_linear > t_binary のとき）。\n- t_linear ≤ t_binary なら 2 本は交わらず、有限の損益分岐点はありません。\n- 実際の Q\\* の値は、第6章の実験で、自分の環境で測った時間から求めます。",
+   "purpose": "break_even_queries の意味（交点）を、実装の前に図でつかむ",
+   "review_points": [
+    "数値の答えを出していないか",
+    "Q* の整数の扱い（⌊Q*⌋ + 1）との関係が誤解されないか"
+   ],
+   "anchor_source_sha256": "efa26535d8bc8f41f6d23d03689f60efc7d32e3b796c041b8335365396dfef68",
+   "anchor_heading": "第6章　前処理（ソート）を含めた探索戦略（Level 2・必須の研究）",
+   "mime_type": "image/png",
+   "image_version": 1
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}

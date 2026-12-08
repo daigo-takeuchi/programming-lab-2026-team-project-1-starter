@@ -38,7 +38,7 @@ class TestStudentPackage(unittest.TestCase):
             self.assertNotIn(lecture, self.files)
         self.assertNotIn("tests/test_student_package.py", self.files)
         for required in ["README.md", "TASKS.md", "requirements.txt", "A1_search_algorithms_starter.ipynb",
-                         "searchdata.py", "searchviz.py", "searchcheck.py", "searchbench.py", "data/data_dictionary.md",
+                         "searchdata.py", "searchviz.py", "searchcheck.py", "searchbench.py", "visual_style.py", "data/data_dictionary.md",
                          "data/tiny/sorted_unique_20.json", "tests/notebook_tasks.py"]:
             self.assertIn(required, self.files)
 
