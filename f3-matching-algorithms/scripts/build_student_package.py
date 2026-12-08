@@ -32,7 +32,7 @@ N_TASKS = 21
 
 ALLOWLIST = [
     "README.md", "TASKS.md", "requirements.txt", NOTEBOOK_NAME,
-    "matchdata.py", "matchcheck.py", "matchbench.py", "matchviz.py", "lifeenv.py", "careerenv.py", "socialenv.py",
+    "matchdata.py", "matchcheck.py", "matchbench.py", "matchviz.py", "visual_style.py", "lifeenv.py", "careerenv.py", "socialenv.py",
     "data/README.md", "data/data_dictionary.md", "data/dataset_sources.md", "data/optional/README.md",
     "data/tiny/participants_tiny.json",
     "data/public_statistics/wage_by_age_2025.csv", "data/public_statistics/household_expenses_2025.csv",

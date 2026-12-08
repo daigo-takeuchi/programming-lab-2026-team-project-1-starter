@@ -1,0 +1,198 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.2 候補。教員の確認待ち・未リリース）",
+ "topic": "F3",
+ "notebooks": {
+  "main": {
+   "source": "F3_matching_recommender_starter.ipynb",
+   "prototype": "F3_matching_recommender_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": "f3_generator",
+    "cell_edition": "1.2-visual-learning-phase2-2"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "F3-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F3-Fig01.png",
+   "sha256": "a781929c500e3e5f13cc620401b93b7a797b363c00a68224c72bc37bf3ba5563",
+   "bytes": 57882,
+   "width": 1000,
+   "height": 1080,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-002",
+   "design_id": "F3-Fig01",
+   "title": "Match Engine と 3 つのサービス、推薦から長期の結果まで",
+   "alt": "共通の Match Engine の 6 つの学生実装の関数から、Life Match・Career Match・Social Connect と、それぞれの成立後のシミュレーションへ進む構成と、推薦・成立・関係の形成・長期的な結果の 4 つの段階",
+   "kind": "概念図・模式図",
+   "caption": "0.2 の構成を図にしたものです。破線の枠が第2・3章で**学生が実装する関数**（全員必須）で、3 つのサービスはこの部品を共通に使います。\n\n- 推薦（候補を選ぶ）・マッチングの成立（相互の合意）・関係の形成・長期的な結果は**別の段階**です。\n- 成立の数だけでなく、希望順位・安定性・公平性・成立後の生活の条件を分けて評価します（0.3 の RQ）。",
+   "purpose": "課題の全体像（共通の部品・3 つのサービス・評価の段階）を数分でつかむ",
+   "review_points": [
+    "0.2・0.4 の表・関数の一覧と一致しているか",
+    "特定のサービスや結論を推していないか"
+   ],
+   "anchor_source_sha256": "029ecb224eb8330615a12cfd26713dc641299cbeb6fe77dc75288c1eab771336",
+   "anchor_heading": "第0章　マッチングサービスを作ろう",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F3-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F3-Fig02.png",
+   "sha256": "3b92688fb69c5e9104cae51b1dc4a7bdda24c8a6a20ea133dafe1c3e48979a6e",
+   "bytes": 41348,
+   "width": 1000,
+   "height": 1180,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-016",
+   "design_id": "F3-Fig04",
+   "title": "3 つの類似度：集合・ベクトル・0〜1 の値（架空の 2 人）",
+   "alt": "架空の P と Q について、興味の集合の Jaccard 係数が 2 割る 5 で 0.4、2 次元のベクトルの cosine 類似度が 4 割る 5 で 0.8、共通の項目の 1 引く差の平均の profile 類似度が 0.7 になる様子",
+   "kind": "架空データを用いた説明図",
+   "caption": "上の表の 3 つの `method` を、架空の 2 人 P・Q で手で計算した例です。\n\n- jaccard は**共通の要素の数 ÷ どちらかにある要素の数**、cosine は**向きの近さ**（大きさは関係しない）、profile は**共通の名前だけ**を使います。\n- 割る数が 0 になる場合（両方とも空・ゼロベクトル・共通の名前がない）は 0 です（上の表）。値は図のための架空の値で、下の【動作確認】の例とは別です。",
+   "purpose": "similarity_score の 3 つの定義を、入力の形と結びつけてつかむ",
+   "review_points": [
+    "2.1 の表の定義と一致しているか",
+    "similarity_score の完成コードになっていないか"
+   ],
+   "anchor_source_sha256": "b3469b50893c2758dce1bfe9159126a10308026b3aebc3a5676e40284785014b",
+   "anchor_heading": "第2章　推薦アルゴリズム（Level 1：必須）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F3-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F3-Fig03.png",
+   "sha256": "1fe051e81be3605f215e83c9e0bfba9bf6ceba2ef84fe365190d36ea88c777af",
+   "bytes": 31162,
+   "width": 1000,
+   "height": 860,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-019",
+   "design_id": "（追加）2.2 の非対称な適合性",
+   "title": "p から見た q と、q から見た p の適合性は違う（架空の P・Q）",
+   "alt": "架空の P と Q に共通の類似度は同じだが、本人ごとの重みと年齢の希望が違うため、P から Q への適合性は 0.54、Q から P への適合性は 0.60 になることを、重み付きの 4 つの項の積み上げ棒で示す図",
+   "kind": "架空データを用いた説明図",
+   "caption": "上の式の 4 つの項（重み × 類似度）を積み上げた棒です。興味・生活・価値観の類似度は 2 人に共通ですが、**重みと年齢の希望は本人ごとに違う**ので、P → Q と Q → P の値は一般に一致しません。\n\n- 年齢の適合は、範囲内なら 1、範囲から d 歳離れていれば max(0, 1 − d/10) です。\n- 値は図のための架空の値です。実験 1 の A1 → B5・B5 → A1 の結果とは別です。",
+   "purpose": "compatibility_score の式と、評価が対称でない理由（RQ3）を図でつかむ",
+   "review_points": [
+    "2.2 の式と一致しているか",
+    "実験 1 の考察（A1 → B5 と B5 → A1）の答えを示していないか"
+   ],
+   "anchor_source_sha256": "759ae1adcae4e6ae1a01b77fde93921ef2d4e2ab1858b1fc99c309fbb2bb8260",
+   "anchor_heading": "2.2 F3-L1-2　`compatibility_score(p, q, weights=None)`：**p から見た** q の適合性",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F3-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F3-Fig04.png",
+   "sha256": "c50cbe179de4bef7455762e0111d1c990b0ed4c8aa4e64797850a3b50510ef2f",
+   "bytes": 34179,
+   "width": 1000,
+   "height": 900,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-031",
+   "design_id": "F3-Fig02・F3-Tab02",
+   "title": "スコア表から希望順位のリストを作る（架空の X1〜X3）",
+   "alt": "架空の X1 から X3 の、Y1 から Y3 への適合性の表と min_score と acceptable_candidates から、min_score 未満と Hard constraint の相手を除き、スコアの高い順、同点は ID の昇順に並べた希望順位のリストを作る様子",
+   "kind": "架空データを用いた説明図",
+   "caption": "3.1 の `build_preference_lists` の入力と出力の形です。**受け入れ可能な相手だけ**を、適合性の高い順（同点は ID の昇順）に並べます。\n\n- X1 の Y3 は `min_score` 未満、X2 の Y2 は `acceptable_candidates` にない（Hard constraint）ので、スコアが高くてもリストに入れません。\n- 受け入れ可能な相手がいない人も、空のリストでキーに含めます。値は図のための架空の値で、Tiny の 10 人とは別です。",
+   "purpose": "希望順位のリストの意味と、Hard constraint・min_score・同点の扱いを図でつかむ",
+   "review_points": [
+    "3.1 の仕様と一致しているか",
+    "cell-040 の【動作確認】の期待値を示していないか"
+   ],
+   "anchor_source_sha256": "b9baa223c9f4f5465dfb753d1da283be0a4260b345eec0e5e6cf67fd15df931c",
+   "anchor_heading": "第3章　相互選択と安定マッチング（Level 1：必須）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F3-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/F3-Fig05.png",
+   "sha256": "69c010e8b04a3adbf9afc5522d6491d6b63bf0da7dfab75682bf3a8cdf01b921",
+   "bytes": 37577,
+   "width": 1000,
+   "height": 900,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-041",
+   "design_id": "F3-Fig03",
+   "title": "同じ希望順位でも、Greedy と受け入れ保留方式で結果が違う（架空の 3 × 3）",
+   "alt": "架空の 3 人ずつの希望順位で、Greedy は X1 と Y1、X2 と Y3、X3 と Y2 を組にして X2 と Y1 の Blocking pair が 1 組残り、受け入れ保留方式は X1 と Y2、X2 と Y1、X3 と Y3 を組にして Blocking pair が 0 組になる様子",
+   "kind": "架空データを用いた説明図",
+   "caption": "同じ希望順位（上）から、2 つの方式で全員が成立しました。Greedy は先に決めた組を変えないので、**X2 と Y1 が互いに今の相手より好む**組（Blocking pair）が残ります。受け入れ保留方式は、仮に受け入れた相手を後から入れかえるので、Blocking pair が 0 の**安定**な結果になります。\n\n- 成立の数が同じでも、安定性は違います。どの指標を重視するかは、下の表と実験 2 で考えます。\n- 値は図のための架空の値で、Tiny の 10 人・実験 2 の結果とは別です。",
+   "purpose": "Blocking pair と安定性の意味（RQ2）を、成立率とは別の観点として図でつかむ",
+   "review_points": [
+    "3.2・3.3 の仕様どおりの結果か（Greedy・受け入れ保留方式）",
+    "実験 2 の考察の答えになりすぎていないか",
+    "手順を 1 ステップずつ示して完成コードの代わりになっていないか"
+   ],
+   "anchor_source_sha256": "c189960730f3765ac566add841869f7240f420f39d9b23df4322b2137d8fb881",
+   "anchor_heading": "実験 2：マッチングのベンチマーク（RQ2・RQ9）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "F3-Tab01",
+   "notebook": "main",
+   "type": "table",
+   "anchor_cell_id": "cell-041",
+   "title": "マッチングの評価指標の意味と読み方",
+   "markdown_file": "figure_sources/tables/F3-Tab01.md",
+   "kind": "表",
+   "caption": "",
+   "source_license": "",
+   "design_id": "F3-Tab01",
+   "purpose": "成立率・希望順位・安定性・公平性・計算量を区別して評価する（RQ2）",
+   "review_points": [
+    "matchbench.matching_metrics の定義と一致しているか",
+    "結論（どの方式がよいか）を示していないか"
+   ],
+   "anchor_source_sha256": "c189960730f3765ac566add841869f7240f420f39d9b23df4322b2137d8fb881",
+   "anchor_heading": "実験 2：マッチングのベンチマーク（RQ2・RQ9）"
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}
