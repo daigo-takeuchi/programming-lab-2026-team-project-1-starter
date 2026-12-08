@@ -38,7 +38,7 @@ class TestStudentPackage(unittest.TestCase):
             self.assertNotIn(old, self.files)
         self.assertNotIn("tests/test_student_package.py", self.files)
         for required in ["README.md", "TASKS.md", "requirements.txt", ".gitignore", "C5_ec_search_inventory_starter.ipynb",
-                         "ecdata.py", "eccheck.py", "ecbench.py", "ecviz.py", "data/README.md", "data/sample_products.csv",
+                         "ecdata.py", "eccheck.py", "ecbench.py", "ecviz.py", "visual_style.py", "data/README.md", "data/sample_products.csv",
                          "tests/notebook_tasks.py", "tests/common.py"]:
             self.assertIn(required, self.files)
 

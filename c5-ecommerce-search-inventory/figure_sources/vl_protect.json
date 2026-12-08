@@ -1,0 +1,22 @@
+{
+ "note": "教員用。tools/visual_learning/vlprotect.py の設定（C5 v1.2 Visual Learning Edition 候補、Phase 2.2）。学生配布物に含めない。",
+ "notebook": "C5_ec_search_inventory_starter.ipynb",
+ "task_prefixes": [
+  "# 【学生実装課題"
+ ],
+ "viz_modules": [
+  "ecviz",
+  "visual_style"
+ ],
+ "data_globs": [
+  "data/*",
+  "data/**/*"
+ ],
+ "declared_changes": {
+  "cell-005": "環境確認のファイル一覧に visual_style.py を追加（A1・D3 v1.2 と同じ）。計算なし",
+  "cell-006": "準備のセルの説明に、図の日本語フォント（Colab の中だけ導入・英語へ fallback）を追記（A1・D3 v1.2 と同じ文面）",
+  "tests/test_student_package.py": "配布物に必ず含めるファイルに visual_style.py を追加（検査の追加のみ）",
+  "ecbench.py": "print_table の表示だけを visual_style.show_table（Notebook では HTML の表）に変更。値の書式 fmt・測定の関数は同じ",
+  "ecviz.py": "グラフのスタイル（visual_style の文字の大きさ・図の大きさ 8×5 インチ・凡例の位置・棒の模様）と日本語フォントの検出を共通化。描く内容・関数の引数は同じ"
+ }
+}
