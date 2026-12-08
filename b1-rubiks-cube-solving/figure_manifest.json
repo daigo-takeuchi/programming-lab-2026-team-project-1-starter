@@ -1,0 +1,226 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.2 候補。教員の確認待ち・未リリース）",
+ "topic": "B1",
+ "notebooks": {
+  "main": {
+   "source": "B1_rubiks_cube_starter.ipynb",
+   "prototype": "B1_rubiks_cube_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": "b1_generator",
+    "cell_edition": "1.2-visual-learning-phase2-2"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "B1-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/B1-Fig01.png",
+   "sha256": "4efddf316dd75b9414e289f5629600e4c989ec3d5b03093887d21fa0143e9ec9",
+   "bytes": 50536,
+   "width": 1000,
+   "height": 1000,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-002",
+   "design_id": "B1-Fig01",
+   "title": "この課題の全体像：スクランブルされた状態から、探索と計算量の比較まで",
+   "alt": "上から順に、スクランブル後の状態、Level 0 の状態表現、学生が実装する Level 1 と Level 2 の関数、第7章の測定、第8・9章の状態数と発展課題をつないだ流れ図",
+   "kind": "概念図・模式図",
+   "caption": "この課題の流れです。破線の枠（茶色）が**学生が `search.py` に実装する関数**で、第7章では教員提供の `benchmark.py` がその関数を使って探索の性能を測ります。\n\n- 探索関数に渡すのは**スクランブル後の状態**だけです（スクランブルを逆にした手順は探索の結果ではありません）。\n- 完全なソルバーを作ることは目的ではありません。状態空間の大きさと計算量を調べることが目的です。",
+   "purpose": "課題全体の像（何を作り、何を調べるか）を数分でつかむ",
+   "review_points": [
+    "RQ・章・関数の対応が 0.2 と第5・6章の表と一致しているか"
+   ],
+   "anchor_source_sha256": "9ce88c81243c0a971ea28089a101e66bddbf12ebab1e5b4d336541b28adad510",
+   "anchor_heading": "第0章　チーム課題の目的と進め方",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "B1-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/B1-Fig02.png",
+   "sha256": "3b22bacacf9c0a64fd0cb6e05d4992e43c93a1ba4b6f050db325242fa7fad7a7",
+   "bytes": 34445,
+   "width": 1000,
+   "height": 1000,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-008",
+   "design_id": "B1-Fig02",
+   "title": "6 面の展開図と、面・色の名前（3×3×3 と 2×2×2）",
+   "alt": "完成状態の 3×3×3 の展開図（U を上、L・F・R・B を横に並べ、D を下）と、面の名前と色の文字の対応、2×2×2 の展開図",
+   "kind": "概念図・模式図",
+   "caption": "完成状態の展開図です（`cube.solved_state` で作った状態を、`visualization.show_cube` と同じ色で描いたもの）。各マスの文字は**色の文字**、中央のマスの下の文字は**面の名前**です。\n\n- 各面は、その面を正面から見た向きです（U は上から見て後ろが上、D は下から見て前が上）。\n- 色が見分けにくい場合も、マスの文字で確認できます。",
+   "purpose": "面の配置と記号（面の名前・色の文字）を対応付ける",
+   "review_points": [
+    "面の配置と色が visualization.show_cube の表示と一致しているか"
+   ],
+   "anchor_source_sha256": "b34021f8ecec304e9c326b8f7110a5ac7305491cd828e28b6683425e77639c11",
+   "anchor_heading": "第2章　ルービックキューブの基本構造",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "B1-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/B1-Fig03.png",
+   "sha256": "ac2a8470bd9b20bd0e60fb160bfb0ff5ad8ce99c745c2f719bc5c0f315f9ab3a",
+   "bytes": 22107,
+   "width": 1000,
+   "height": 900,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-015",
+   "design_id": "B1-Fig03",
+   "title": "展開図のマスと、状態タプルの添字の対応",
+   "alt": "3×3×3 の展開図の各マスに状態タプルの添字 0〜53 を書いた図と、U・R・F・D・L・B の順に 9 個ずつ並んだ長さ 54 のタプルの帯。F 面の右上（添字 20）を太い枠で示す",
+   "kind": "概念図・模式図",
+   "caption": "展開図の各マスが、状態のタプルの**何番目**に入っているかを示します（教員提供の `cube.sticker_index` で求めた値）。\n\n- タプルの中の面の順番は **U, R, F, D, L, B**（展開図の並び U, L F R B, D とは違う）です。\n- 各面の中は、展開図で「左上から右へ、上の行から下の行へ」の順です。",
+   "purpose": "データ構造（1 次元のタプル）と実物（展開図）の対応をつかむ",
+   "review_points": [
+    "添字が cube.sticker_index と一致しているか（生成時に同じ関数で計算）"
+   ],
+   "anchor_source_sha256": "381d016ba1fb464c621956b09db3408c5859c92036be1d7f7ed306ef240e5c07",
+   "anchor_heading": "第3章　状態表現と回転操作（Level 0）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "B1-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/B1-Fig04.png",
+   "sha256": "b38794f50f1d3d01f722865b2d5af0919cafaf786674a79a3eadfa10196a7718",
+   "bytes": 36608,
+   "width": 1000,
+   "height": 1300,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-024",
+   "design_id": "B1-Fig04",
+   "title": "R を 1 回回すと、どのステッカーがどこへ動くか（名札の状態）",
+   "alt": "名札 U1〜B9 を付けた完成状態の展開図と、R を 1 回回した後の展開図。U・F・D の右の列と B の左の列が赤い枠、R 面の 9 マスが茶色の枠",
+   "kind": "シミュレーション結果",
+   "caption": "上のセルの結果を、色と枠で整理した図です（教員提供の `cube.apply_move` で計算）。\n\n- 赤い枠：右の列のステッカーが **F → U → B → D → F** の順に隣の面へ移ります。B 面は向こう側から見た向きなので、左の列が動き、上下が逆になります。\n- 茶色の枠：R 面の 9 マスは面の中で時計回りに回ります（センター R5 は動きません）。\n- 回す前に**予測**してから見てください（3.2・3.3 の予測と比べる）。",
+   "purpose": "1 回の回転の効果（どのステッカーが動き、どこへ行くか）を追えるようにする",
+   "review_points": [
+    "物理的に正しいか（R で前面の右の列が上面へ行く）",
+    "予測の課題の答えを先に見せていないか（cell-024 の後に置く）"
+   ],
+   "computed": {
+    "moved_indices": [
+     2,
+     5,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15,
+     16,
+     17,
+     20,
+     23,
+     26,
+     29,
+     32,
+     35,
+     45,
+     48,
+     51
+    ]
+   },
+   "anchor_source_sha256": "f64bf5832123cc44d3aec47dfc0667bac658cc7a8a5fcc7aeeacd37beb99a846",
+   "anchor_heading": "",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "B1-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/B1-Fig05.png",
+   "sha256": "f2a27df2593d6d21fd31130423fc2c26e3394884091843caa0965a21ec3bc79c",
+   "bytes": 30776,
+   "width": 1000,
+   "height": 820,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-034",
+   "design_id": "B1-Fig05",
+   "title": "状態空間はグラフ：元に戻る道と、同じ状態に着く別の道",
+   "alt": "完成状態から R・R'・R2・U などの 1 手の状態へ枝が出る図。R の後にもう一度 R で R2 の状態に着き、R の後に R' で完成状態に戻る。R U と U R は別の状態",
+   "kind": "概念図・模式図",
+   "caption": "完成状態から 1 手で行ける状態の一部と、そこからの枝を描いた**模式図**です（状態の数は数えていません）。\n\n- `R` の後にもう一度 `R` を回すと、`R2` の状態と**同じ状態**に着きます（別の道で同じ状態）。\n- `R` の後に `R'` を回すと、完成状態に**戻ります**（閉路）。\n- `R U` と `U R` は別の状態です（第3章 (4)）。\n- 同じ状態を何度も調べないために、探索では訪問済みの状態（visited）を覚えます。",
+   "purpose": "状態空間（グラフ）と探索木の違い、visited が必要な理由",
+   "review_points": [
+    "第3章の (1)〜(5) の結果と矛盾しないか",
+    "successors の答え（18 個の列挙）を示していないか"
+   ],
+   "anchor_source_sha256": "a843361704dcbe5bfd4718289c777a272efbf2a9135da55d28c70935935dd3b0",
+   "anchor_heading": "4.2 状態空間はグラフ",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "B1-Fig06",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/B1-Fig06.png",
+   "sha256": "b4ffd6ef7ca6cec9ac78d1e9837d79600ebb6dd318ff4f368a3b53470d76366e",
+   "bytes": 31672,
+   "width": 1000,
+   "height": 860,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-055",
+   "design_id": "B1-Fig06",
+   "title": "BFS のキュー（FIFO）と、深さごとの広がり",
+   "alt": "deque の先頭から popleft で取り出し、末尾に append で入れる様子。深さ 1 の状態をすべて取り出してから深さ 2 に進む。下に深さ 0・1・2・d の上限 1・18・18²・18ᵈ を模式の帯で示す",
+   "kind": "理論的な関係を示す図",
+   "caption": "(a) BFS のキューは、先に入れた状態から取り出します（`deque` の `append` と `popleft`）。浅い状態から順に調べるので、最初に見つけた完成状態までの手数が最短になります（5.5 の説明）。\n\n(b) 1 手で 18 通りに分かれるので、木として数えると深さ d の状態は最大 18ᵈ 個です（帯の長さは模式で、目盛りはありません）。\n\n- 同じ状態を除くと、実際の数は上限より少なくなります。**実際の数は、`count_states_by_depth` と第7・8章の実験で求めます。**",
+   "purpose": "組合せ爆発と、キュー・重複除去の役割",
+   "review_points": [
+    "深さごとの実際の状態数（count_states_by_depth の期待値）や cell-099 の数値を出していないか"
+   ],
+   "anchor_source_sha256": "e76688b4d23cd3dcfe3652ffa71f3f37f9e8cb7e0faa1f830756582808c19cd7",
+   "anchor_heading": "5.4 BFS の準備：キュー（FIFO）",
+   "mime_type": "image/png",
+   "image_version": 1
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}

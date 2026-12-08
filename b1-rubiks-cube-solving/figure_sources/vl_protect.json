@@ -1,0 +1,21 @@
+{
+ "note": "教員用。tools/visual_learning/vlprotect.py の設定（B1 v1.2 Visual Learning Edition 候補、Phase 2.2）。学生配布物に含めない。",
+ "notebook": "B1_rubiks_cube_starter.ipynb",
+ "task_prefixes": [
+  "tree_nodes = None",
+  "states_per_second = "
+ ],
+ "viz_modules": [
+  "visualization"
+ ],
+ "data_globs": [
+  "data/*",
+  "data/**/*"
+ ],
+ "declared_changes": {
+  "benchmark.py": "print_table の表示だけを、Notebook の中では HTML の表に変更（Notebook の外は従来の文字の表）。値の書式 fmt・列・測定・検証の関数は同じ",
+  "cell-007": "B1-COLAB-COMPAT-01（2026-12-08、Stage R2-3）：準備のセルの %load_ext autoreload・%autoreload 2 を、get_ipython().run_line_magic による任意の設定に変更（IPython の外・autoreload の ImportError では省略して続ける）。import の行・順序・print('準備ができました。') は同じ",
+  "cell-006": "B1-COLAB-COMPAT-01（2026-12-08、Stage R2-3）：準備のセルの説明に、autoreload を使えない環境では省略して続けることを 1 文追加"
+ },
+ "task_prefixes_note": "B1 の学生実装課題 11 関数は search.py・advanced_search.py にあり（P3・P9 で無変更を確認）、Notebook の中の学生の作業セルは第8章の TODO の 2 セル（cell-099・cell-104）だけ。P2 はこの 2 セルをバイト単位で比べる"
+}

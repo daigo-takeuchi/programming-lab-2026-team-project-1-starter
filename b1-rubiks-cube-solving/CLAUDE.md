@@ -36,3 +36,11 @@
   → `<python> scripts/run_reference_check.py --notebook`（未実装・参照実装・誤りの例 15 種類、約 2 分）
   → `python3 scripts/build_student_package.py --force`。
 - `data/scramble_cases.json` を変えるときは `scripts/build_scramble_cases.py`（参照実装で最短手数を確かめる）。
+
+## Visual Learning Edition（v1.2 候補、Phase 2.2）
+
+- 図は `figure_manifest.json` と `figure_sources/make_figures.py` が正本（`FIGURE_SOURCES.md`）。Notebook は `tools/visual_learning/vlbuild.py` で「生成 → 図の埋め込み → 検証」を一度に行う。`scripts/build_notebook.py` を直接 `--force` で実行しない（図があると止まる）。
+- B1 は matplotlib を使わない（キューブは `visualization.show_cube` の HTML、表は文字）ため、`visual_style.py` を同梱しない。Notebook の中の `benchmark.print_table` は HTML の表（Notebook の外は文字の表。値・列は同じ）。
+- 可視化の改訂で計算・学生実装・データ・テストを変えない。確認は `tools/visual_learning/vlprotect.py`（設定 `figure_sources/vl_protect.json`。変更したセル・ファイルは理由を書いて申告する）。
+- 図の生成スクリプトに学生課題の完成コードを書かない。キューブの状態は教員提供の `cube.py` で計算し、探索の結果（展開数・状態数・解）は図に書かない（深さごとの状態数は count_states_by_depth の期待値、木の上限の数値は cell-099 の TODO の答えのため、記号だけで示す）。
+
