@@ -207,7 +207,7 @@ if str(Path.cwd()) not in sys.path:
 
 if sys.version_info < (3, 10):
     print("[注意] Python 3.10 以上を使ってください（授業の標準は 3.13）。")
-missing_files = [f for f in ["sortdata.py", "sortcheck.py", "sortbench.py", "sortviz.py", "data/tiny/mini_7.json"]
+missing_files = [f for f in ["sortdata.py", "sortcheck.py", "sortbench.py", "sortviz.py", "visual_style.py", "data/tiny/mini_7.json"]
                  if not Path(f).exists()]
 print("[確認] 教材のファイル:", "そろっています" if not missing_files else f"見つかりません {missing_files}")
 found = importlib.util.find_spec("matplotlib") is not None
@@ -216,7 +216,8 @@ if not found:
     print("  → この Kernel の Python に入れるには、新しいセルで  %pip install matplotlib  を実行します")
 print("[確認] 再帰の上限 sys.getrecursionlimit():", sys.getrecursionlimit(), "（この課題では変更しません）")
 """)
-md("**【教員提供コード】準備のセル** 教材のモジュールを読み込みます。Kernel を再起動したら、まずこのセルと上のセルを実行します。")
+md("**【教員提供コード】準備のセル** 教材のモジュールを読み込み、図の日本語フォントを準備します。Kernel を再起動したら、まずこのセルと上のセルを実行します。"
+   "Google Colab で日本語フォントがないときだけ、OS のパッケージ（IPAex ゴシック、IPA フォントライセンス v1.0）をインストールします（インターネット接続を使い、数十秒かかることがあります。入れたくない場合は `install=False` にします）。インストールできなくても課題はそのまま進められます（図の文字が英語になります）。")
 code("""
 import math
 
@@ -226,6 +227,7 @@ import sortdata
 import sortviz
 from sortcheck import check, check_raises, check_sort, check_stable, check_state, run_if_implemented
 
+FONT = sortviz.setup_japanese_font(install="colab")   # 図の日本語フォント（Colab の外ではインストールしない）
 print("準備ができました。図の日本語表示:", "あり" if sortviz.label("あ", "") else "なし（英語で表示します）")
 """)
 md("**【学生実装課題の準備】** 学生実装課題のセルの前に実行します（このセルは編集しません）。")
@@ -321,7 +323,7 @@ print("同じ値の集まりか（random と sorted）:", sorted(sortdata.make_v
 v = sortdata.make_values(1000, "nearly_sorted", seed=1)
 print(f"nearly_sorted（N = 1,000）：隣どうしの交換 {round(1000 * sortdata.NEARLY_SORTED_RATE)} 回、転倒数 {sortdata.inversions(v)}")
 sortviz.show_array(sortdata.make_values(60, "nearly_sorted", seed=3), "nearly_sorted (N = 60)")
-sortviz.show_array(sortdata.make_values(60, "runs", seed=3), "runs (N = 60)")
+sortviz.show_array(sortdata.make_values(60, "runs", seed=3), "runs (N = 60)");
 """)
 
 # ======================================================================
@@ -1081,8 +1083,14 @@ def main():
     parser = argparse.ArgumentParser(description="A-2 統合 Notebook の生成（教員用マスター）")
     parser.add_argument("--output", default=str(OUTPUT))
     parser.add_argument("--force", action="store_true", help="編集・実行された Notebook でも上書きする")
+    parser.add_argument("--drop-figures", action="store_true", help="図表（vl- のセル）を含む Notebook を、図表なしで上書きしてよい")
     args = parser.parse_args()
     output = Path(args.output)
+    if output.exists() and not args.drop_figures and any(str(c.get("id", "")).startswith("vl-") for c in nbformat.read(output, as_version=4).cells):
+        # Visual Learning Edition：このスクリプトは図表を扱わない。--force でも図表が消えないよう、ここで止める
+        raise SystemExit(f"{output.name}：図表（vl- のセル）が入っています。再生成は starter リポジトリの直下で\n"
+                         "  <python> tools/visual_learning/vlbuild.py --topic-dir a2-sorting-algorithms --notebook main\n"
+                         "を使ってください（生成と図表の埋め込みを一度に行う）。図表なしで上書きしてよい場合だけ --drop-figures を付けます。")
     if output.exists() and not args.force:
         problem = overwrite_problem(output)
         if problem:

@@ -1,0 +1,318 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.2 候補。教員の確認待ち・未リリース）",
+ "topic": "A2",
+ "notebooks": {
+  "main": {
+   "source": "A2_sorting_algorithms_starter.ipynb",
+   "prototype": "A2_sorting_algorithms_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": "a2_generator",
+    "cell_edition": "1.2-visual-learning-phase2-2"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "A2-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A2-Fig01.png",
+   "sha256": "d6bab53aa92c2bbd3f765328efbed6df7ee060f023a90f81c099d6ab1a898934",
+   "bytes": 45331,
+   "width": 1000,
+   "height": 1000,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-002",
+   "design_id": "A2-Fig01",
+   "title": "この課題の全体像：並べ替えの場面から、アルゴリズムの選択まで",
+   "alt": "上から順に、並べ替えの場面の例、入力のリスト、学生が実装する Level 1 と Level 2 の関数、第5章の実験 1〜5、RQ4 のアルゴリズムの選択をつないだ流れ図",
+   "kind": "概念図・模式図",
+   "caption": "この課題の流れです。破線の枠（茶色）が**学生が実装する関数**（必須 7 関数）で、第5章では教員提供のコードがその関数を使って実行時間・操作回数・安定性・メモリを測ります。最後に「どんな条件で、どのアルゴリズムを選ぶか」（RQ4）をまとめます。\n\n- Level 3（第6章）は選択、チーム独自研究（第7章）は必須です。",
+   "purpose": "課題全体の像（何を作り、何を調べるか）を数分でつかむ",
+   "review_points": [
+    "RQ と章の対応が 0.2 の表と一致しているか",
+    "学生が実装する範囲が誤解されないか"
+   ],
+   "anchor_source_sha256": "1199788171da1b71d2ff8210e3994b198855feb039295e0c0baf4d07888ac32d",
+   "anchor_heading": "第0章　課題の概要と環境確認",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A2-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A2-Fig02.png",
+   "sha256": "42f9b511d06cf9e80bf97eefed32883f100116f8da22a6efb73d6a8d6ec2a305",
+   "bytes": 22660,
+   "width": 1000,
+   "height": 1080,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-014",
+   "design_id": "A2-Fig02",
+   "title": "入力データの 6 種類の並び方（架空の 20 個）",
+   "alt": "random・sorted・reversed・nearly_sorted・few_unique・all_equal の 6 種類の並び方を、20 個の値の棒グラフで縦に並べた図",
+   "kind": "架空データを用いた説明図",
+   "caption": "入力の並び方（`kind`）を棒の高さで表した**架空の例**です（`sortdata.make_values` の出力ではありません）。\n\n- 上の 4 つ（random・sorted・reversed・nearly_sorted）は**同じ値の集まり**を並べ替えたものなので、並び方の影響だけを比べられます。\n- few_unique・all_equal は値の集まりが違います（重複の影響を見る実験）。\n- 実際のデータは下のセルで表示します（`show_array`）。",
+   "purpose": "入力の特性（RQ2）を目で区別する",
+   "review_points": [
+    "表の説明（kind の定義）と食い違わないか",
+    "nearly_sorted の例が「隣どうしの交換」に見えるか"
+   ],
+   "anchor_source_sha256": "d463810e72f513ab608dfd137a74a90a136ec5b6a48f864058e034ffaf05ff7d",
+   "anchor_heading": "第2章　データの準備",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A2-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A2-Fig03.png",
+   "sha256": "d7be1e7bf91e2de0ebe9baeedc4fce4689322c3e5fb9e469578daf2abd235079",
+   "bytes": 30490,
+   "width": 1000,
+   "height": 1060,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-017",
+   "design_id": "A2-Fig03",
+   "title": "バブルソートの 1 パス目（架空の 6 個の配列）",
+   "alt": "6 個の配列（47・12・85・30・61・9）で、隣どうしを左から 5 回比べ、左が大きいときだけ交換する様子。最後に最大値 85 が右端に確定",
+   "kind": "架空データを用いた説明図",
+   "caption": "架空の配列 `[47, 12, 85, 30, 61, 9]` で、左から隣どうしを比べ、**左のほうが大きいときだけ交換**します（茶色の枠が比べている 2 つ）。\n\n- 1 パスで、未整列の部分の最大値が右端に移って確定します。2 パス目は確定した右端を除いて同じことをくり返します。\n- この課題の `bubble_sort` は早期終了をしないので、比較回数は並び方によらず N(N−1)/2 です。\n- 動作確認・tests の配列とは別の配列です。",
+   "purpose": "bubble_sort の着手を助ける（比較と交換の単位、パスの意味）",
+   "review_points": [
+    "手順が実装の答え（コード）になりすぎていないか",
+    "パスの向き（右端に最大値）が本文の説明と矛盾しないか"
+   ],
+   "computed": {
+    "pass1": [
+     [
+      0,
+      true,
+      [
+       12,
+       47,
+       85,
+       30,
+       61,
+       9
+      ]
+     ],
+     [
+      1,
+      false,
+      [
+       12,
+       47,
+       85,
+       30,
+       61,
+       9
+      ]
+     ],
+     [
+      2,
+      true,
+      [
+       12,
+       47,
+       30,
+       85,
+       61,
+       9
+      ]
+     ],
+     [
+      3,
+      true,
+      [
+       12,
+       47,
+       30,
+       61,
+       85,
+       9
+      ]
+     ],
+     [
+      4,
+      true,
+      [
+       12,
+       47,
+       30,
+       61,
+       9,
+       85
+      ]
+     ]
+    ]
+   },
+   "anchor_source_sha256": "06a77d2cd27234417cdfc0c5b3ef4ff7083084ec35a73921a0e0a3ba61992df8",
+   "anchor_heading": "第3章　Level 1：基本的なソートアルゴリズム（必須）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A2-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A2-Fig04.png",
+   "sha256": "1f761cc37fdf4cd1914d493bd3f63874b048fa19e3fef0330993315595794425",
+   "bytes": 18049,
+   "width": 1000,
+   "height": 560,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-020",
+   "design_id": "A2-Fig04",
+   "title": "選択ソート：最小値を選んで先頭と交換（1 回目）",
+   "alt": "6 個の配列（47・12・85・30・61・9）の未整列の部分から最小値 9 を探し、先頭の 47 と交換して先頭を確定する様子",
+   "kind": "架空データを用いた説明図",
+   "caption": "未整列の部分（青）の**最小値の位置**を探し、未整列の部分の先頭と交換します。交換の後、先頭（緑）が確定します。\n\n- 最小値を探すために未整列の部分をすべて比べるので、比較回数は並び方によらず N(N−1)/2 です。\n- 離れた位置どうしを交換するので、安定ではありません（同じ値の順序が入れ替わることがある）。",
+   "purpose": "selection_sort の処理（探す・交換）を理解する",
+   "review_points": [
+    "min() を使わない実装の誘導として適切か"
+   ],
+   "anchor_source_sha256": "f5ac18d2874d13aa9ebfee0257e78f269cd099be03fd68db4b26ebc68014c7af",
+   "anchor_heading": "3.2 A2-L1-2　`selection_sort(a)`：選択ソート（単純選択ソート）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A2-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A2-Fig05.png",
+   "sha256": "5d3146c34a2ced32f9787c2978ef3824f0089167a9f4ffa49cbfa60f9cb139d4",
+   "bytes": 20318,
+   "width": 1000,
+   "height": 620,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-023",
+   "design_id": "A2-Fig05",
+   "title": "挿入ソート：整列済みの部分への 1 要素の挿入",
+   "alt": "整列済みの部分（12・30・47・85）の次の要素 61 を、85 を右へずらして空いた位置に入れる様子。整列済みの部分が 1 つ増える",
+   "kind": "架空データを用いた説明図",
+   "caption": "破線の左が**整列済みの部分**（緑）、茶色が次に挿入する要素です。挿入する値より大きい要素を右へ 1 つずつずらし、空いた位置に入れます。\n\n- ずらす回数は、挿入する値より大きい要素の数です。ほぼ整列済みの入力では少ないので速くなります（実験 2）。\n- `list.insert`・`list.pop` は使いません（代入でずらす）。",
+   "purpose": "insertion_sort の処理と、ほぼ整列済みで速い理由",
+   "review_points": [
+    "ずらす向き・終了の位置が本文と一致しているか"
+   ],
+   "anchor_source_sha256": "12a257416f44d14232952617c0442a282125da4ec2d8fb186df7deca4c442d1d",
+   "anchor_heading": "3.3 A2-L1-3　`insertion_sort(a)`：挿入ソート（単純挿入ソート）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A2-Fig06",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A2-Fig06.png",
+   "sha256": "124817cfda77d1bd0892a79d59c7c7993e221b8a6f5f6441b39e0d650665a0bc",
+   "bytes": 34804,
+   "width": 1000,
+   "height": 1180,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-030",
+   "design_id": "A2-Fig06",
+   "title": "マージソートの分割と統合（8 個の配列）",
+   "alt": "8 個の配列を中央で 2 つずつに分けて 1 個ずつになるまで分割し、merge で 2 つずつ昇順に統合して最後に全体が昇順になる様子",
+   "kind": "架空データを用いた説明図",
+   "caption": "架空の配列 `[47, 12, 85, 30, 61, 9, 74, 26]` を、範囲の中央 `mid = (lo + hi) // 2` で分けていきます（上）。要素が 1 個になったら、それ以上分けません（再帰の終了条件）。下では、昇順の 2 つのリストを `merge` で 1 つにまとめていきます。\n\n- 分割の段数は約 log₂N、各段の統合で全体を 1 回ずつ書き戻すので、O(N log N) になります。\n- merge のために補助のリスト（O(N)）を使います。",
+   "purpose": "分割統治と O(N log N) の由来",
+   "review_points": [
+    "範囲 [lo, hi) の扱いとの対応が分かるか"
+   ],
+   "anchor_source_sha256": "309f6eabb36f5302d9bd487da9819a0f0c8cb0a7a1b91f9d473b612778dde9ec",
+   "anchor_heading": "第4章　Level 2：効率的なソートアルゴリズム（必須）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "A2-Fig07",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/A2-Fig07.png",
+   "sha256": "c3902bac03bd6eb7e98d8d5e61bce78ef83bc64db83643f26c5cafa28ef7cbfc",
+   "bytes": 24967,
+   "width": 1000,
+   "height": 700,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-035",
+   "design_id": "A2-Fig07",
+   "title": "partition（Lomuto 方式）：pivot による分割の前と後",
+   "alt": "配列の末尾 26 を pivot とし、分割の後に pivot 未満・pivot・pivot 以上の 3 つの部分に分かれ、pivot の位置 p = 2 が決まる様子",
+   "kind": "架空データを用いた説明図",
+   "caption": "範囲の**末尾の要素**（26）を pivot にして分割した前と後です。分割の後は、`a[lo:p]` が pivot 未満、`a[p]` が pivot、`a[p+1:hi]` が pivot 以上になります（本文の約束）。\n\n- 途中の交換の手順は示していません（本文の Lomuto 方式の説明に従って実装します）。\n- 左右の部分の中の並び順は決まりません。それぞれを `quick_sort` で並べます。",
+   "purpose": "partition の約束（3 つの部分と戻り値 p）を、実装の前に図でつかむ",
+   "review_points": [
+    "分割の後の配列を示すことが答えの開示になりすぎないか",
+    "Lomuto 方式の結果と一致しているか（手で確認）"
+   ],
+   "computed": {
+    "before": [
+     47,
+     12,
+     85,
+     30,
+     61,
+     9,
+     74,
+     26
+    ],
+    "after": [
+     12,
+     9,
+     26,
+     30,
+     61,
+     47,
+     74,
+     85
+    ],
+    "p": 2
+   },
+   "anchor_source_sha256": "35976eaeeb4b2da57c96075227636f0f5996624823834adcba7864aeaed46fe3",
+   "anchor_heading": "4.3 A2-L2-3　`partition(a, lo, hi)`：分割（Lomuto 方式）",
+   "mime_type": "image/png",
+   "image_version": 1
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}
