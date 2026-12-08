@@ -32,7 +32,7 @@ N_TASKS = 11
 
 ALLOWLIST = [
     "README.md", "TASKS.md", "requirements.txt", NOTEBOOK_NAME,
-    "sortdata.py", "sortcheck.py", "sortbench.py", "sortviz.py",
+    "sortdata.py", "sortcheck.py", "sortbench.py", "sortviz.py", "visual_style.py",
     "data/README.md",
     "tests/__init__.py", "tests/common.py", "tests/notebook_tasks.py", "tests/test_data.py", "tests/test_basic_sorts.py",
     "tests/test_advanced_sorts.py", "tests/test_stability.py", "tests/test_benchmark.py", "tests/test_optional.py",
