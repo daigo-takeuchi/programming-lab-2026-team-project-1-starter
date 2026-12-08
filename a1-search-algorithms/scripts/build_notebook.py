@@ -198,7 +198,7 @@ if str(Path.cwd()) not in sys.path:
 
 if sys.version_info < (3, 10):
     print("[注意] Python 3.10 以上を使ってください（授業の標準は 3.13）。")
-missing_files = [f for f in ["searchdata.py", "searchviz.py", "searchcheck.py", "searchbench.py",
+missing_files = [f for f in ["searchdata.py", "searchviz.py", "searchcheck.py", "searchbench.py", "visual_style.py",
                              "data/tiny/sorted_unique_20.json"] if not Path(f).exists()]
 print("[確認] 教材のファイル:", "そろっています" if not missing_files else f"見つかりません {missing_files}")
 found = importlib.util.find_spec("matplotlib") is not None
@@ -206,7 +206,10 @@ print(f"[確認] matplotlib: {'あり' if found else 'なし（図の代わり�
 if not found:
     print("  → この Kernel の Python に入れるには、新しいセルで  %pip install matplotlib  を実行します")
 """)
-md("**【教員提供コード】準備のセル** 教材のモジュールを読み込みます。Kernel を再起動したら、まずこのセルと上のセルを実行します。")
+md("**【教員提供コード】準備のセル** 教材のモジュールを読み込み、図の日本語フォントを準備します。Kernel を再起動したら、まずこのセルと上のセルを実行します。"
+   "Google Colab で日本語フォントがないときだけ、OS のパッケージ（IPAex ゴシック、IPA フォントライセンス v1.0）をインストールします"
+   "（インターネット接続を使い、数十秒かかることがあります。入れたくない場合は `install=False` にします）。"
+   "インストールできなくても課題はそのまま進められます（図の文字が英語になります）。")
 code("""
 import bisect
 import random
@@ -217,6 +220,7 @@ import searchdata
 import searchviz
 from searchcheck import check, check_raises, run_if_implemented
 
+FONT = searchviz.setup_japanese_font(install="colab")   # 図の日本語フォント（Colab の外ではインストールしない）
 print("準備ができました。図の日本語表示:", "あり" if searchviz.label("あ", "") else "なし（英語で表示します）")
 """)
 md("**【学生実装課題の準備】** 学生実装課題で使ってよいモジュールを読み込みます（このセルは編集しません）。")
@@ -489,9 +493,9 @@ def measure_growth():
                            searchviz.label("線形（理論・実際の成功率）", "linear theory"): (ns, [r["linear_theory_p"] for r in rows]),
                            searchviz.label("二分（実測の最大）", "binary measured max"): (ns, [r["binary_max_count"] for r in rows]),
                            searchviz.label("二分（理論の最悪）", "binary theory worst"): (ns, [r["binary_worst_theory"] for r in rows])},
-                          xlabel="N", ylabel=searchviz.label("探索回数", "count"), title="count", logx=True, logy=True)
+                          xlabel="N", ylabel=searchviz.label("探索回数", "count"), title=searchviz.label("N と探索回数（両対数グラフ）", "Search count vs N (log-log)"), logx=True, logy=True)
     searchviz.plot_curves({"linear": (ns, [r["linear_usec"] for r in rows]), "binary": (ns, [r["binary_usec"] for r in rows])},
-                          xlabel="N", ylabel=searchviz.label("1 回の時間 [µs]", "time per query [us]"), title="time", logx=True, logy=True)
+                          xlabel="N", ylabel=searchviz.label("1 回の時間 [µs]", "time per query [us]"), title=searchviz.label("N と 1 回の探索時間（両対数グラフ）", "Time per query vs N (log-log)"), logx=True, logy=True)
 
 
 run_if_implemented(measure_growth)
@@ -624,12 +628,12 @@ def compare_strategies():
     qs = list(range(0, max(Q_VALUES) + 1))
     t_lin, t_bin, t_sort = last["t_linear_us"] / 1e6, last["t_binary_us"] / 1e6, last["t_sort_ms"] / 1e3
     measured = [t for t in totals if t["N"] == last["N"]]
-    searchviz.plot_curves({searchviz.label("A 線形×Q（理論・予測）", "A predicted"): (qs, [q * t_lin * 1e3 for q in qs]),
-                           searchviz.label("B ソート＋二分×Q（理論・予測）", "B predicted"): (qs, [(t_sort + q * t_bin) * 1e3 for q in qs]),
+    searchviz.plot_curves({searchviz.label("A 線形×Q（理論・予測）", "A predicted (theory)"): (qs, [q * t_lin * 1e3 for q in qs]),
+                           searchviz.label("B ソート＋二分×Q（理論・予測）", "B predicted (theory)"): (qs, [(t_sort + q * t_bin) * 1e3 for q in qs]),
                            searchviz.label("A 実測", "A measured"): ([t["Q"] for t in measured], [t["A_measured_ms"] for t in measured]),
                            searchviz.label("B 実測", "B measured"): ([t["Q"] for t in measured], [t["B_measured_ms"] for t in measured])},
                           xlabel="Q", ylabel=searchviz.label("総時間 [ms]", "total time [ms]"),
-                          title=f"N = {last['N']:,}" + (f", Q* = {last['q_star']:.1f}" if last["q_star"] is not None else ""))
+                          title=searchviz.label("戦略 A・B の総時間：", "Total time, strategies A/B: ") + f"N = {last['N']:,}" + (f", Q* = {last['q_star']:.1f}" if last["q_star"] is not None else ""))
 
 
 run_if_implemented(compare_strategies)
@@ -864,8 +868,14 @@ def main():
     parser = argparse.ArgumentParser(description="A-1 統合 Notebook の生成（教員用マスター）")
     parser.add_argument("--output", default=str(OUTPUT))
     parser.add_argument("--force", action="store_true", help="編集・実行された Notebook でも上書きする")
+    parser.add_argument("--drop-figures", action="store_true", help="図表（vl- のセル）を含む Notebook を、図表なしで上書きしてよい")
     args = parser.parse_args()
     output = Path(args.output)
+    if output.exists() and not args.drop_figures and any(str(c.get("id", "")).startswith("vl-") for c in nbformat.read(output, as_version=4).cells):
+        # Visual Learning Edition：このスクリプトは図表を扱わない。--force でも図表が消えないよう、ここで止める
+        raise SystemExit(f"{output.name}：図表（vl- のセル）が入っています。再生成は starter リポジトリの直下で\n"
+                         "  <python> tools/visual_learning/vlbuild.py --topic-dir a1-search-algorithms --notebook main\n"
+                         "を使ってください（生成と図表の埋め込みを一度に行う）。図表なしで上書きしてよい場合だけ --drop-figures を付けます。")
     if output.exists() and not args.force:
         problem = overwrite_problem(output)
         if problem:
