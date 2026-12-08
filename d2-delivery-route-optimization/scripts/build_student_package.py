@@ -32,7 +32,7 @@ N_TASKS = 17
 
 ALLOWLIST = [
     "README.md", "TASKS.md", "requirements.txt", NOTEBOOK_NAME,
-    "routedata.py", "routecheck.py", "routebench.py", "routeviz.py", "roadgraph.py", "deliveryenv.py",
+    "routedata.py", "routecheck.py", "routebench.py", "routeviz.py", "visual_style.py", "roadgraph.py", "deliveryenv.py",
     "data/README.md", "data/data_dictionary.md", "data/dataset_sources.md", "data/optional/README.md",
     "data/licenses/README.md", "data/licenses/amazon_last_mile_License.txt",
     "data/tiny/tiny_instances.json",
