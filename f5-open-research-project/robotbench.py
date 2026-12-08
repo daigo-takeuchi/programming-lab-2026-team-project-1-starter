@@ -50,6 +50,33 @@ def measure(func, *args, repeat=5, warmup=1, **kwargs):
     return {"median": statistics.median(times), "min": min(times), "max": max(times), "repeat": repeat, "result": result}
 
 
+def _in_notebook():
+    try:
+        from IPython import get_ipython
+        ip = get_ipython()
+        return ip is not None and "IPKernelApp" in ip.config
+    except Exception:          # noqa: BLE001
+        return False
+
+
+def _html_table(cells, columns, title):
+    """Notebook の中の表（HTML。数値は右寄せ）。表示だけで、値は文字の表と同じ"""
+    import html
+    from IPython.display import HTML, display
+
+    def num(v):
+        try:
+            float(v)
+            return True
+        except ValueError:
+            return v in ("inf", "-inf")
+    th = "".join(f'<th style="text-align:center;padding:4px 10px;border-bottom:2px solid #555">{html.escape(str(c))}</th>' for c in columns)
+    body = "".join("<tr>" + "".join(f'<td style="text-align:{"right" if num(v) else "left"};padding:3px 10px;border-bottom:1px solid #ddd">{html.escape(v)}</td>'
+                                    for v in x) + "</tr>" for x in cells)
+    cap = f'<caption style="caption-side:top;text-align:left;font-weight:bold;padding:4px 0">{html.escape(str(title))}</caption>' if title else ""
+    display(HTML(f'<table style="border-collapse:collapse;font-size:14px;margin:6px 0">{cap}<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>'))
+
+
 def table(rows, columns, title=None, digits=4):
     """dict のリストを文字の表にして表示する（matplotlib がなくても結果を確認できる）"""
     def fmt(v):
@@ -57,6 +84,8 @@ def table(rows, columns, title=None, digits=4):
             return "inf" if math.isinf(v) else f"{v:.{digits}g}"
         return "-" if v is None else str(v)
     cells = [[fmt(r.get(c)) for c in columns] for r in rows]
+    if _in_notebook():          # v1.2：Notebook の中では HTML の表（値・列は文字の表と同じ）
+        return _html_table(cells, columns, title)
     widths = [max(len(str(c)), *(len(x[i]) for x in cells)) if cells else len(str(c)) for i, c in enumerate(columns)]
     if title:
         print(title)
