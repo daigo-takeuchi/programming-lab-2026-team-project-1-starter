@@ -15,6 +15,11 @@
 import statistics
 import time
 
+try:
+    import visual_style      # 表の表示（Notebook では HTML の表）。計算・測定には使わない
+except ImportError:
+    visual_style = None
+
 MAX_BENCH_NODES = 20_000
 
 
@@ -74,6 +79,9 @@ def print_table(rows, columns=None):
             return f"{v:,}"
         return "-" if v is None else str(v)
 
+    if visual_style is not None:      # 値の書式（fmt）は同じ。全角の幅をそろえ、Notebook では HTML の表にする
+        visual_style.show_table(columns, [[fmt(row.get(c)) for c in columns] for row in rows])
+        return
     table = [columns] + [[fmt(row.get(c)) for c in columns] for row in rows]
     widths = [max(len(r[i]) for r in table) for i in range(len(columns))]
     for i, r in enumerate(table):

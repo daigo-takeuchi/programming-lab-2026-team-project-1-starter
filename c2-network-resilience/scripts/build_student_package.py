@@ -32,7 +32,7 @@ N_TASKS = 19
 
 ALLOWLIST = [
     "README.md", "TASKS.md", "requirements.txt", NOTEBOOK_NAME,
-    "netdata.py", "netviz.py", "netcheck.py", "netbench.py",
+    "netdata.py", "netviz.py", "netcheck.py", "netbench.py", "visual_style.py",
     "data/README.md", "data/data_dictionary.md", "data/dataset_sources.md",
     "tests/__init__.py", "tests/notebook_tasks.py", "tests/test_search.py", "tests/test_resilience.py",
     "tests/test_recovery.py", "tests/test_tools.py", "tests/data/expected_graphs.json",

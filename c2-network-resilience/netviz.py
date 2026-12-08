@@ -5,6 +5,8 @@
   draw_graph(nodes, edges, pos, ...)  : ネットワークを描く（除去したノード・エッジ、グループ（連結成分など）の色分け）
   plot_curves(series, ...)            : 「除去率と最大連結成分」などの折れ線グラフ
   label(ja, en)                       : 日本語フォントがあれば日本語、なければ英語のラベルを返す
+  setup_japanese_font()               : 図の日本語フォントの準備（visual_style.setup_japanese_font と同じ）
+文字の大きさ・日本語フォントなど課題に依存しない設定は visual_style.py にある（v1.2 Visual Learning Edition）。
 
 matplotlib がない環境では、図の代わりに文字で要約を表示する（エラーにはしない）。
 大きなグラフ（MAX_DRAW_NODES を超える）は、force=True を付けない限り描かない。
@@ -19,27 +21,55 @@ _COLORS = ["#4C72B0", "#DD8452", "#55A868", "#C44E52", "#8172B3", "#937860",
            "#DA8BC3", "#8C8C8C", "#CCB974", "#64B5CD", "#2F4B7C", "#A05195"]
 
 try:
-    import matplotlib
     import matplotlib.pyplot as plt
-    from matplotlib import font_manager
     HAS_MPL = True
 except ImportError:          # matplotlib がなくても、文字の表示で進められる
     HAS_MPL = False
 
-_JP_FONT = None
-if HAS_MPL:
-    _installed = {f.name for f in font_manager.fontManager.ttflist}
-    for _name in ["Yu Gothic", "Meiryo", "MS Gothic", "BIZ UDGothic", "Noto Sans CJK JP",
-                  "Noto Sans JP", "IPAexGothic", "IPAGothic", "Hiragino Sans", "TakaoGothic"]:
-        if _name in _installed:
-            _JP_FONT = _name
-            matplotlib.rcParams["font.family"] = _name
-            break
+import visual_style as vs
+
+_JP_FONT = vs.japanese_font()       # v1.1 との互換のため残す（日本語フォントの名前、なければ None）
+SIZES = vs.SIZES
+FIGSIZE = vs.FIGSIZE
+
+
+def setup_japanese_font(install="colab", verbose=True):
+    """日本語フォントの準備（visual_style.setup_japanese_font の説明を参照）"""
+    global _JP_FONT
+    st = vs.setup_japanese_font(install=install, verbose=verbose)
+    _JP_FONT = st["font"]
+    return st
 
 
 def label(ja, en):
     """日本語フォントがあれば ja、なければ en を返す（図の文字化けを防ぐ）"""
-    return ja if _JP_FONT else en
+    return ja if vs.japanese_available() else en
+
+
+class _Text:
+    """図に描く文字。日本語フォントがなく英語の表記もない文字は [1]・[2] … とし、図の下に対応を文字で示す"""
+
+    def __init__(self):
+        self.notes = []
+
+    def __call__(self, s):
+        s = "" if s is None else str(s)
+        if vs.displayable(s):
+            return s
+        if s not in self.notes:
+            self.notes.append(s)
+        return f"[{self.notes.index(s) + 1}]"
+
+    def report(self):
+        if self.notes:
+            print("（日本語フォントがないため、図の [番号] は次の意味です）" + "／".join(f"[{k}] {s}" for k, s in enumerate(self.notes, 1)))
+
+
+def _legend_below(ax, n_items):
+    """凡例を図の下に置く（横に広げない。ノード・線に重ならない）"""
+    if not ax.get_legend_handles_labels()[0]:
+        return
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2 if n_items > 2 else n_items, frameon=True, borderaxespad=0.0)
 
 
 # ----------------------------------------------------------------------
@@ -120,15 +150,26 @@ def draw_graph(nodes, edges, pos=None, title="", removed_nodes=(), removed_edges
         print(f"  ノード {len(nodes)} 個、エッジ {len(edges)} 本、除去したノード {list(removed_nodes)}、除去したエッジ {list(removed_edges)}")
         return None
     own_figure = ax is None
-    if own_figure:
-        size = 4.5 if len(nodes) <= 30 else 6
-        _, ax = plt.subplots(figsize=(size, size))
+    tx = _Text()
+    with vs.style():
+        if own_figure:
+            _, ax = plt.subplots(figsize=FIGSIZE["tiny_graph"] if len(nodes) <= 30 else FIGSIZE["network"])
+        _draw_graph_body(ax, nodes, edges, pos, title, removed_nodes, removed_edges, groups, show_labels, tx)
+        if own_figure:
+            plt.show()
+            tx.report()
+    return ax
+
+
+def _draw_graph_body(ax, nodes, edges, pos, title, removed_nodes, removed_edges, groups, show_labels, tx):
+    """draw_graph の描画の本体（表示だけ。グラフは変更しない）"""
+    n_legend = 0
     for u, v in removed_edges:
         if u in pos and v in pos:
-            ax.plot([pos[u][0], pos[v][0]], [pos[u][1], pos[v][1]], color="#999999", linestyle=":", linewidth=1.2, zorder=1)
+            ax.plot([pos[u][0], pos[v][0]], [pos[u][1], pos[v][1]], color="#999999", linestyle=":", linewidth=1.8, zorder=1)
     for u, v in edges:
-        ax.plot([pos[u][0], pos[v][0]], [pos[u][1], pos[v][1]], color="#555555", linewidth=1.0, zorder=1)
-    marker_size = 260 if len(nodes) <= 30 else 40
+        ax.plot([pos[u][0], pos[v][0]], [pos[u][1], pos[v][1]], color="#555555", linewidth=1.6 if len(nodes) <= 30 else 0.8, zorder=1)
+    marker_size = 520 if len(nodes) <= 30 else 45
     if groups:
         placed = set()
         for i, group in enumerate(groups):
@@ -141,8 +182,7 @@ def draw_graph(nodes, edges, pos=None, title="", removed_nodes=(), removed_edges
         if rest:
             ax.scatter([pos[v][0] for v in rest], [pos[v][1] for v in rest], s=marker_size, c="white",
                        edgecolors="black", zorder=2)
-        if len(groups) <= 12:
-            ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=8)
+        n_legend = len(groups) if len(groups) <= 12 else 0
     else:
         ax.scatter([pos[v][0] for v in nodes], [pos[v][1] for v in nodes], s=marker_size, c="#A6CEE3",
                    edgecolors="black", zorder=2)
@@ -150,16 +190,15 @@ def draw_graph(nodes, edges, pos=None, title="", removed_nodes=(), removed_edges
     if gone:
         ax.scatter([pos[v][0] for v in gone], [pos[v][1] for v in gone], s=marker_size, c="#DDDDDD",
                    marker="X", edgecolors="#666666", zorder=2, label=label("除去したノード", "removed node"))
-        ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=8)
+        n_legend += 1
     if show_labels and len(nodes) + len(gone) <= 60:
         for v in list(nodes) + gone:
-            ax.annotate(str(v), pos[v], ha="center", va="center", fontsize=8, zorder=3)
-    ax.set_title(title)
+            ax.annotate(tx(str(v)), pos[v], ha="center", va="center", fontsize=SIZES["tick"] if len(nodes) <= 30 else 9, zorder=3)
+    ax.set_title(vs.wrap_title(tx(title)))
     ax.set_aspect("equal")
     ax.axis("off")
-    if own_figure:
-        plt.show()
-    return ax
+    if n_legend and (groups is None or len(groups) <= 12):
+        _legend_below(ax, n_legend)
 
 
 def plot_curves(series, xlabel="", ylabel="", title="", ylim=(0, 1.05)):
@@ -172,15 +211,22 @@ def plot_curves(series, xlabel="", ylabel="", title="", ylim=(0, 1.05)):
         for name, (xs, ys) in series.items():
             print(f"  {name}: " + ", ".join(f"({x:.2f}, {y:.3f})" for x, y in zip(xs, ys)))
         return None
-    _, ax = plt.subplots(figsize=(6, 4))
-    for i, (name, (xs, ys)) in enumerate(series.items()):
-        ax.plot(xs, ys, marker=_MARKERS[i % len(_MARKERS)], color=_COLORS[i % len(_COLORS)], label=name)
-    ax.set_xlabel(xlabel)
-    ax.set_ylabel(ylabel)
-    ax.set_title(title)
-    if ylim:
-        ax.set_ylim(*ylim)
-    ax.grid(alpha=0.3)
-    ax.legend(fontsize=8)
-    plt.show()
+    tx = _Text()
+    with vs.style():
+        _, ax = plt.subplots(figsize=FIGSIZE["curve"])
+        for i, (name, (xs, ys)) in enumerate(series.items()):
+            ax.plot(xs, ys, marker=_MARKERS[i % len(_MARKERS)], color=_COLORS[i % len(_COLORS)], markersize=7, label=tx(name))
+        ax.set_xlabel(tx(xlabel))
+        ax.set_ylabel(tx(ylabel))
+        ax.set_title(vs.wrap_title(tx(title)))
+        if ylim:
+            ax.set_ylim(*ylim)
+        ax.grid(alpha=0.3)
+        if len(series) <= 3:
+            ax.legend(loc="best")
+        else:   # 凡例が多いときは、線に重ならないよう x 軸のラベルの下に置く
+            h = ax.get_position().height * ax.figure.get_figheight()
+            ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.85 / h), ncol=2, frameon=True, borderaxespad=0.0, handlelength=3.0)
+        plt.show()
+        tx.report()
     return ax

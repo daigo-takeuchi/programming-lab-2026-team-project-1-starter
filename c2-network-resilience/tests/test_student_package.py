@@ -36,7 +36,7 @@ class TestStudentPackage(unittest.TestCase):
         self.assertNotIn("CLAUDE.md", self.files)
         self.assertNotIn("tests/test_student_package.py", self.files)
         for required in ["README.md", "TASKS.md", "requirements.txt", "C2_network_resilience_starter.ipynb",
-                         "netdata.py", "netviz.py", "netcheck.py", "netbench.py", "data/data_dictionary.md",
+                         "netdata.py", "netviz.py", "netcheck.py", "netbench.py", "visual_style.py", "data/data_dictionary.md",
                          "data/tiny/cycle_10_nodes.csv", "data/small/ba_400_edges.csv", "tests/notebook_tasks.py"]:
             self.assertIn(required, self.files)
 

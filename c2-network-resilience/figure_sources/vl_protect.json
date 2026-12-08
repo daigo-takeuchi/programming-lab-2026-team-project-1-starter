@@ -1,0 +1,14 @@
+{
+ "note": "教員用。tools/visual_learning/vlprotect.py の設定（C2 v1.2 Visual Learning Edition 候補、Phase 2.2）。学生配布物に含めない。",
+ "notebook": "C2_network_resilience_starter.ipynb",
+ "task_prefixes": ["# 【学生実装課題"],
+ "viz_modules": ["netviz", "visual_style"],
+ "data_globs": ["data/*", "data/**/*"],
+ "declared_changes": {
+  "cell-005": "環境確認のファイル一覧に visual_style.py を追加（A1・D3 v1.2 と同じ）。計算なし",
+  "cell-006": "準備のセルの説明に、図の日本語フォント（Colab の中だけ導入・英語へ fallback）を追記（A1・D3 v1.2 と同じ文面）",
+  "netbench.py": "print_table の表示だけを visual_style.show_table（Notebook では HTML の表）に変更。値の書式 fmt・測定の関数は同じ",
+  "netviz.py": "グラフ・ネットワーク図のスタイル（visual_style の文字の大きさ・図の大きさ・凡例を図の下へ）と日本語フォントの検出を共通化。座標の計算（layout_*）と描く内容は同じ",
+  "tests/test_student_package.py": "配布物に必ず含めるファイルに visual_style.py を追加（検査の追加のみ）"
+ }
+}
