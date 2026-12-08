@@ -212,14 +212,15 @@ if str(Path.cwd()) not in sys.path:
 
 if sys.version_info < (3, 10):
     print("[注意] Python 3.10 以上を使ってください（授業の標準は 3.13）。")
-missing = [f for f in ["routedata.py", "routecheck.py", "routebench.py", "routeviz.py", "roadgraph.py", "deliveryenv.py",
+missing = [f for f in ["routedata.py", "routecheck.py", "routebench.py", "routeviz.py", "visual_style.py", "roadgraph.py", "deliveryenv.py",
                        "data/tiny/tiny_instances.json", "data/real/amazon/amazon_routes_small.json",
                        "data/real/japan/nihonbashi_edges.csv", "data/real/drone/drone_flights_summary.csv"] if not Path(f).exists()]
 print("[確認] 教材のファイル:", "そろっています" if not missing else f"見つかりません {missing}")
 found = importlib.util.find_spec("matplotlib") is not None
 print(f"[確認] matplotlib: {'あり' if found else 'なし（図の代わりに文字で表示します）'}")
 """)
-md("**【教員提供コード】準備のセル** 教材のモジュールを読み込みます。Kernel を再起動したら、まずこのセルと上のセルを実行します。")
+md("**【教員提供コード】準備のセル** 教材のモジュールを読み込み、図の日本語フォントを準備します。Kernel を再起動したら、まずこのセルと上のセルを実行します。"
+   "Google Colab で日本語フォントがないときだけ、OS のパッケージ（IPAex ゴシック、IPA フォントライセンス v1.0）をインストールします（インターネット接続を使い、数十秒かかることがあります。入れたくない場合は `install=False` にします）。インストールできなくても課題はそのまま進められます（図の文字が英語になります）。")
 code("""
 import math
 import statistics
@@ -234,6 +235,7 @@ from routecheck import check, check_raises, check_state, run_if_implemented
 
 T = {name: routedata.load_tiny(name) for name in routedata.TINY_NAMES}
 print("準備ができました。Tiny のデータ:", ", ".join(T))
+FONT = routeviz.setup_japanese_font(install="colab")   # 図の日本語フォント（Colab の外ではインストールしない）
 print("図の日本語表示:", "あり" if routeviz.label("あ", "") else "なし（英語で表示します）")
 """)
 md("**【学生実装課題の準備】** 学生実装課題で使ってよいモジュールを読み込みます（このセルは編集しません）。")
@@ -292,7 +294,7 @@ print(f"  度の差のユークリッド距離: {math.hypot(la1 - la2, lo1 - lo2
 print(f"  Haversine（大円距離）     : {roadgraph.haversine_m(la1, lo1, la2, lo2):.1f} m")
 print("  1 度の長さは、緯度方向では約 111 km、経度方向では約 111 km × cos(緯度)（東京では約 90 km）")
 routeviz.plot_route(T["town2"]["points"], None, 0, title=routeviz.label("Tiny：Town 2 の配送地点", "Tiny: Town 2"),
-                    labels={i: i for i in range(len(T["town2"]["points"]))})
+                    labels={i: i for i in range(len(T["town2"]["points"]))});
 """)
 
 # ======================================================================
@@ -1440,8 +1442,14 @@ def main():
     parser = argparse.ArgumentParser(description="D2 統合 Notebook の生成（教員用マスター）")
     parser.add_argument("--output", default=str(OUTPUT))
     parser.add_argument("--force", action="store_true", help="編集・実行された Notebook でも上書きする")
+    parser.add_argument("--drop-figures", action="store_true", help="図表（vl- のセル）を含む Notebook を、図表なしで上書きしてよい")
     args = parser.parse_args()
     output = Path(args.output)
+    if output.exists() and not args.drop_figures and any(str(c.get("id", "")).startswith("vl-") for c in nbformat.read(output, as_version=4).cells):
+        # Visual Learning Edition：このスクリプトは図表を扱わない。--force でも図表が消えないよう、ここで止める
+        raise SystemExit(f"{output.name}：図表（vl- のセル）が入っています。再生成は starter リポジトリの直下で\n"
+                         "  <python> tools/visual_learning/vlbuild.py --topic-dir d2-delivery-route-optimization --notebook main\n"
+                         "を使ってください（生成と図表の埋め込みを一度に行う）。図表なしで上書きしてよい場合だけ --drop-figures を付けます。")
     if output.exists() and not args.force:
         problem = overwrite_problem(output)
         if problem:

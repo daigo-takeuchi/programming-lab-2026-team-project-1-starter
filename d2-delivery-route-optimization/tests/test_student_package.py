@@ -40,7 +40,7 @@ class TestStudentPackage(unittest.TestCase):
             self.assertNotIn(old, self.files)                    # 旧教材（完成コードを含む）は入れない
         self.assertNotIn("tests/test_student_package.py", self.files)
         for required in ["README.md", "TASKS.md", "requirements.txt", ".gitignore", "D2_delivery_route_optimization_starter.ipynb",
-                         "routedata.py", "roadgraph.py", "deliveryenv.py", "data/dataset_sources.md", "data/licenses/README.md",
+                         "routedata.py", "roadgraph.py", "deliveryenv.py", "visual_style.py", "data/dataset_sources.md", "data/licenses/README.md",
                          "data/real/japan/nihonbashi_edges.csv", "data/real/amazon/amazon_routes_small.json",
                          "tests/notebook_tasks.py", "tests/common.py"]:
             self.assertIn(required, self.files)

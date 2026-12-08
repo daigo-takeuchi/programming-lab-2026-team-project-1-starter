@@ -17,6 +17,11 @@ import math
 import statistics
 import time
 
+try:
+    import visual_style      # 表の表示（Notebook では HTML の表）。計算・測定には使わない
+except ImportError:
+    visual_style = None
+
 BRUTE_FORCE_LIMIT = 8      # 全探索の配送先の数の上限（8! = 40,320 通り）
 
 
@@ -125,6 +130,9 @@ def print_table(rows, columns=None):
         return
     columns = columns or list(rows[0])
     cells = [[_fmt(r.get(c)) for c in columns] for r in rows]
+    if visual_style is not None:      # 値の書式（_fmt）は同じ。全角の幅をそろえ、Notebook では HTML の表にする
+        visual_style.show_table([str(c) for c in columns], cells)
+        return
     widths = [max(len(str(c)), *(len(x[i]) for x in cells)) for i, c in enumerate(columns)]
     print("  ".join(str(c).rjust(w) for c, w in zip(columns, widths)))
     print("  ".join("-" * w for w in widths))

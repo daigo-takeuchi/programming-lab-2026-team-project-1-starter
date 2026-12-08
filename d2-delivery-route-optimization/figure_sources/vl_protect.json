@@ -1,0 +1,23 @@
+{
+ "note": "教員用。tools/visual_learning/vlprotect.py の設定（D2 v1.2 Visual Learning Edition 候補、Phase 2.2）。学生配布物に含めない。",
+ "notebook": "D2_delivery_route_optimization_starter.ipynb",
+ "task_prefixes": [
+  "# 【学生実装課題"
+ ],
+ "viz_modules": [
+  "routeviz",
+  "visual_style"
+ ],
+ "data_globs": [
+  "data/*",
+  "data/**/*"
+ ],
+ "declared_changes": {
+  "tests/test_student_package.py": "配布物に必ず含めるファイルに visual_style.py を追加（検査の追加のみ）",
+  "routebench.py": "print_table の表示だけを visual_style.show_table（Notebook では HTML の表）に変更。値の書式 _fmt・測定の関数は同じ",
+  "routeviz.py": "図のスタイル（visual_style の文字の大きさ・図の大きさ・凡例の位置）と日本語フォントの検出を共通化。描く内容・関数の引数は同じ",
+  "cell-011": "最上位の plot_route の呼び出しの行末に ; を付けた（<Axes> の文字が出力されないように。A1・C2 と同じ）。計算なし",
+  "cell-004": "環境確認のファイル一覧に visual_style.py を追加（A1・D3 v1.2 と同じ）。計算なし",
+  "cell-005": "準備のセルの説明に、図の日本語フォント（Colab の中だけ導入・英語へ fallback）を追記（A1・D3 v1.2 と同じ文面）"
+ }
+}
