@@ -228,10 +228,28 @@ else:
     print("[確認] 必要なファイルがそろっています。")
 """)
 md("**【教員提供コード】準備のセル** 教材のモジュールを読み込みます。Kernel を再起動したら、まずこのセルを実行します。"
-   "`%autoreload 2` は、保存した `.py` ファイルの変更を、セルを実行するときに自動で読み込み直す設定です。")
+   "`%autoreload 2` は、保存した `.py` ファイルの変更を、セルを実行するときに自動で読み込み直す設定です。"
+   "この設定を使えない環境（Google Colab の一部など）では、設定を省略してそのまま続けます"
+   "（【動作確認】セルは最初に `search.py` を読み込み直すので、課題の進め方は同じです）。")
 code("""
-%load_ext autoreload
-%autoreload 2
+# 自動読み込み（autoreload）の設定。使えない環境では省略して続ける
+try:
+    _ipython = get_ipython()
+except NameError:  # IPython（Jupyter・Colab）の外で実行したとき
+    _ipython = None
+if _ipython is None:
+    print("[準備] IPython の外で実行しているため、自動読み込み（autoreload）は使いません。")
+else:
+    try:
+        if _ipython.find_line_magic("autoreload") is None:
+            _ipython.run_line_magic("load_ext", "autoreload")
+        _ipython.run_line_magic("autoreload", "2")
+    except ImportError as error:  # 例：No module named 'imp'（Python 3.12 以降と古い IPython の組み合わせ）
+        print(f"[準備] この環境では自動読み込み（autoreload）を使えないため、省略しました（{type(error).__name__}: {error}）。")
+        print("       【動作確認】セルは最初に search.py を読み込み直すので、このまま進めてかまいません。")
+        print("       search.py 以外の .py を編集したときは、Kernel を再起動して上から実行し直してください。")
+    else:
+        print("[準備] 自動読み込み（autoreload）を有効にしました。")
 
 import importlib
 import json
@@ -1255,8 +1273,14 @@ def main():
     parser = argparse.ArgumentParser(description="B-1 統合 Notebook の生成（教員用マスター）")
     parser.add_argument("--output", default=str(OUTPUT), help="出力先（既定：B1_rubiks_cube_starter.ipynb）")
     parser.add_argument("--force", action="store_true", help="編集・実行された Notebook でも上書きする")
+    parser.add_argument("--drop-figures", action="store_true", help="図表（vl- のセル）を含む Notebook を、図表なしで上書きしてよい")
     args = parser.parse_args()
     output = Path(args.output)
+    if output.exists() and not args.drop_figures and any(str(c.get("id", "")).startswith("vl-") for c in nbformat.read(output, as_version=4).cells):
+        # Visual Learning Edition：このスクリプトは図表を扱わない。--force でも図表が消えないよう、ここで止める
+        raise SystemExit(f"{output.name}：図表（vl- のセル）が入っています。再生成は starter リポジトリの直下で\n"
+                         "  <python> tools/visual_learning/vlbuild.py --topic-dir b1-rubiks-cube-solving --notebook main\n"
+                         "を使ってください（生成と図表の埋め込みを一度に行う）。図表なしで上書きしてよい場合だけ --drop-figures を付けます。")
     if output.exists() and not args.force:
         problem = overwrite_problem(output)
         if problem:

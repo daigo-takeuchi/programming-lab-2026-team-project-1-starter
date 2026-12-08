@@ -104,10 +104,36 @@ def run_benchmark(algorithms, cases, moves=None, max_depth=DEFAULT_MAX_DEPTH, ma
     return rows
 
 
+def _in_notebook():
+    try:
+        from IPython import get_ipython
+        ip = get_ipython()
+        return ip is not None and "IPKernelApp" in ip.config
+    except Exception:          # noqa: BLE001
+        return False
+
+
+def _html_table(table):
+    """Notebook の中の表（HTML。数値は右寄せ）。表示だけで、値・列は文字の表と同じ"""
+    import html
+    from IPython.display import HTML, display
+
+    def num(v):
+        try:
+            float(v.replace(",", ""))
+            return True
+        except ValueError:
+            return False
+    th = "".join(f'<th style="text-align:center;padding:4px 10px;border-bottom:2px solid #555">{html.escape(c)}</th>' for c in table[0])
+    body = "".join("<tr>" + "".join(f'<td style="text-align:{"right" if num(v) else "left"};padding:3px 10px;border-bottom:1px solid #ddd">'
+                                    f'{html.escape(v)}</td>' for v in r) + "</tr>" for r in table[1:])
+    display(HTML(f'<table style="border-collapse:collapse;font-size:14px;margin:6px 0"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>'))
+
+
 def print_table(rows, columns=("case_id", "scramble_length", "algorithm", "status", "solution_length",
                                "verified", "expanded", "generated", "duplicates", "max_frontier",
                                "visited", "time_median")):
-    """結果の表を表示する"""
+    """結果の表を表示する（Notebook の中では HTML の表。それ以外は文字の表。値・列は同じ）"""
     if not rows:
         print("（結果がありません）")
         return
@@ -120,6 +146,8 @@ def print_table(rows, columns=("case_id", "scramble_length", "algorithm", "statu
         return "-" if value is None else str(value)
 
     table = [list(columns)] + [[fmt(row[c]) for c in columns] for row in rows]
+    if _in_notebook():          # v1.2 Visual Learning Edition：Notebook の中では HTML の表
+        return _html_table(table)
     widths = [max(len(r[i]) for r in table) for i in range(len(columns))]
     for i, r in enumerate(table):
         print("  ".join(v.rjust(w) if i else v.ljust(w) for v, w in zip(r, widths)))
