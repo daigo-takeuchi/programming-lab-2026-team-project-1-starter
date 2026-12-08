@@ -36,7 +36,7 @@ class TestStudentPackage(unittest.TestCase):
         self.assertNotIn("CLAUDE.md", self.files)
         self.assertNotIn("tests/test_student_package.py", self.files)
         for required in ["README.md", "TASKS.md", "requirements.txt", "C4_blockchain_starter.ipynb",
-                         "bcdata.py", "bcviz.py", "bccheck.py", "bcbench.py", "data/data_dictionary.md",
+                         "bcdata.py", "bcviz.py", "visual_style.py", "bccheck.py", "bcbench.py", "data/data_dictionary.md",
                          "data/tiny/chain_valid.json", "data/tiny/expected_results.json", "tests/notebook_tasks.py"]:
             self.assertIn(required, self.files)
 

@@ -4,39 +4,63 @@
   draw_chain(chain, invalid=(), title="")  : ブロックの連結図（matplotlib があるとき。なければ show_chain と同じ）
   plot_curves(series, ..., logy=False)     : 折れ線グラフ（難易度と試行回数など）。logy=True で縦軸を対数にする
   label(ja, en)                            : 日本語フォントがあれば日本語、なければ英語のラベル
+  setup_japanese_font()                    : 図の日本語フォントの準備（visual_style.setup_japanese_font と同じ）
+文字の大きさ・日本語フォントなど課題に依存しない設定は visual_style.py にある（v1.2 Visual Learning Edition）。
 
 ハッシュ値は表示のために先頭だけを見せるが、検証にはいつも完全な 64 文字を使うこと。
 """
 
 try:
-    import matplotlib
     import matplotlib.pyplot as plt
-    from matplotlib import font_manager
     from matplotlib.patches import FancyBboxPatch
+    from matplotlib.ticker import MaxNLocator
     HAS_MPL = True
 except ImportError:          # matplotlib がなくても、文字の表示で進められる
     HAS_MPL = False
 
 import bcdata
+import visual_style as vs
 
 MAX_DRAW_BLOCKS = 12
 _MARKERS = ["o", "s", "^", "D", "v", "P", "X", "*"]
-_COLORS = ["#4C72B0", "#DD8452", "#55A868", "#C44E52", "#8172B3", "#937860", "#DA8BC3", "#8C8C8C"]
+_COLORS = ["#1F77B4", "#E66100", "#2CA02C", "#9467BD", "#8C564B", "#D81B60", "#5D5D5D", "#BCBD22"]
 
-_JP_FONT = None
-if HAS_MPL:
-    _installed = {f.name for f in font_manager.fontManager.ttflist}
-    for _name in ["Yu Gothic", "Meiryo", "MS Gothic", "BIZ UDGothic", "Noto Sans CJK JP",
-                  "Noto Sans JP", "IPAexGothic", "IPAGothic", "Hiragino Sans", "TakaoGothic"]:
-        if _name in _installed:
-            _JP_FONT = _name
-            matplotlib.rcParams["font.family"] = _name
-            break
+_JP_FONT = vs.japanese_font()       # v1.1 との互換のため残す（日本語フォントの名前、なければ None）
+SIZES = vs.SIZES
+FIGSIZE = vs.FIGSIZE
+_PER_ROW = 4                        # 連結図の 1 行のブロック数（横に広げず、折り返す）
+
+
+def setup_japanese_font(install="colab", verbose=True):
+    """日本語フォントの準備（visual_style.setup_japanese_font の説明を参照）"""
+    global _JP_FONT
+    st = vs.setup_japanese_font(install=install, verbose=verbose)
+    _JP_FONT = st["font"]
+    return st
 
 
 def label(ja, en):
     """日本語フォントがあれば ja、なければ en を返す（図の文字化けを防ぐ）"""
-    return ja if _JP_FONT else en
+    return ja if vs.japanese_available() else en
+
+
+class _Text:
+    """図に描く文字。日本語フォントがなく英語の表記もない文字は [1]・[2] … とし、図の下に対応を文字で示す"""
+
+    def __init__(self):
+        self.notes = []
+
+    def __call__(self, s):
+        s = "" if s is None else str(s)
+        if vs.displayable(s):
+            return s
+        if s not in self.notes:
+            self.notes.append(s)
+        return f"[{self.notes.index(s) + 1}]"
+
+    def report(self):
+        if self.notes:
+            print("（日本語フォントがないため、図の [番号] は次の意味です）" + "／".join(f"[{k}] {s}" for k, s in enumerate(self.notes, 1)))
 
 
 def _get(block, key):
@@ -73,30 +97,38 @@ def draw_chain(chain, invalid=(), title=""):
         show_chain(chain, invalid)
         return None
     invalid = set(invalid)
-    fig, ax = plt.subplots(figsize=(2.3 * len(chain) + 0.5, 2.6))
-    for i, block in enumerate(chain):
-        bad = i in invalid
-        x = i * 2.3
-        ax.add_patch(FancyBboxPatch((x, 0), 1.8, 1.6, boxstyle="round,pad=0.05",
-                                    facecolor="#FCE4E4" if bad else "#E8F1FB",
-                                    edgecolor="#C44E52" if bad else "#4C72B0", linewidth=2.5 if bad else 1.2,
-                                    linestyle="--" if bad else "-"))
-        txs = _get(block, "transactions")
-        text = (f"{'✗ ' if bad else ''}#{_get(block, 'index')}\n"
-                f"tx: {len(txs) if isinstance(txs, list) else '?'}  nonce: {_get(block, 'nonce')}\n"
-                f"prev: {bcdata.short(_get(block, 'previous_hash'), 6)}\nhash: {bcdata.short(_get(block, 'hash'), 6)}")
-        ax.text(x + 0.9, 0.8, text, ha="center", va="center", fontsize=8, family="monospace")
-        if i + 1 < len(chain):
-            nxt = chain[i + 1]
-            linked = isinstance(nxt, dict) and isinstance(block, dict) and nxt.get("previous_hash") == block.get("hash")
-            ax.annotate("", xy=(x + 2.3, 0.8), xytext=(x + 1.85, 0.8),
-                        arrowprops={"arrowstyle": "->", "color": "#333333" if linked else "#C44E52",
-                                    "linestyle": "-" if linked else ":"})
-    ax.set_xlim(-0.2, 2.3 * len(chain))
-    ax.set_ylim(-0.2, 1.9)
-    ax.axis("off")
-    ax.set_title(title + (label("（✗・赤い点線＝不整合）", " (x / dashed = invalid)") if invalid else ""))
-    plt.show()
+    tx = _Text()
+    rows = (len(chain) + _PER_ROW - 1) // _PER_ROW
+    with vs.style():
+        fig, ax = plt.subplots(figsize=(8.0, 2.3 * rows + 0.7))
+        pos = [((i % _PER_ROW) * 2.3, -(i // _PER_ROW) * 2.3) for i in range(len(chain))]
+        for i, block in enumerate(chain):
+            bad = i in invalid
+            x, y = pos[i]
+            ax.add_patch(FancyBboxPatch((x, y), 1.8, 1.6, boxstyle="round,pad=0.05",
+                                        facecolor="#FCE4E4" if bad else "#E8F1FB",
+                                        edgecolor="#C44E52" if bad else "#4C72B0", linewidth=2.8 if bad else 1.4,
+                                        linestyle="--" if bad else "-"))
+            txs = _get(block, "transactions")
+            text = (f"{'✗ ' if bad else ''}#{_get(block, 'index')}\n"
+                    f"tx: {len(txs) if isinstance(txs, list) else '?'}\nnonce: {_get(block, 'nonce')}\n"
+                    f"prev: {bcdata.short(_get(block, 'previous_hash'), 6)}\nhash: {bcdata.short(_get(block, 'hash'), 6)}")
+            ax.text(x + 0.9, y + 0.8, tx(text), ha="center", va="center", fontsize=SIZES["tick"] - 2, family="monospace", linespacing=1.25)
+            if i + 1 < len(chain):
+                nxt = chain[i + 1]
+                linked = isinstance(nxt, dict) and isinstance(block, dict) and nxt.get("previous_hash") == block.get("hash")
+                style = {"arrowstyle": "->", "color": "#333333" if linked else "#C44E52", "linestyle": "-" if linked else ":", "lw": 1.8}
+                nx, ny = pos[i + 1]
+                if ny == y:
+                    ax.annotate("", xy=(nx, y + 0.8), xytext=(x + 1.85, y + 0.8), arrowprops=style)
+                else:       # 行の折り返し：右端のブロックの下から、次の行の先頭のブロックの上へ
+                    ax.annotate("", xy=(nx + 0.9, ny + 1.68), xytext=(x + 0.9, y - 0.08), arrowprops=dict(style, connectionstyle="arc3,rad=0.0"))
+        ax.set_xlim(-0.2, 2.3 * _PER_ROW - 0.3)
+        ax.set_ylim(-(rows - 1) * 2.3 - 0.3, 1.9)
+        ax.axis("off")
+        ax.set_title(vs.wrap_title(tx(title + (label("（✗・赤い点線＝不整合）", " (x / dashed = invalid)") if invalid else ""))))
+        plt.show()
+        tx.report()
     return ax
 
 
@@ -110,17 +142,27 @@ def plot_curves(series, xlabel="", ylabel="", title="", logy=False):
         for name, (xs, ys) in series.items():
             print(f"  {name}: " + ", ".join(f"({x}, {y if y is None else round(y, 4)})" for x, y in zip(xs, ys)))
         return None
-    _, ax = plt.subplots(figsize=(6, 4))
-    for i, (name, (xs, ys)) in enumerate(series.items()):
-        pts = [(x, y) for x, y in zip(xs, ys) if y is not None]
-        ax.plot([p[0] for p in pts], [p[1] for p in pts], marker=_MARKERS[i % len(_MARKERS)],
-                color=_COLORS[i % len(_COLORS)], label=name)
-    if logy:
-        ax.set_yscale("log")
-    ax.set_xlabel(xlabel)
-    ax.set_ylabel(ylabel)
-    ax.set_title(title)
-    ax.grid(alpha=0.3)
-    ax.legend(fontsize=8)
-    plt.show()
+    tx = _Text()
+    with vs.style():
+        _, ax = plt.subplots(figsize=FIGSIZE["curve"])
+        for i, (name, (xs, ys)) in enumerate(series.items()):
+            pts = [(x, y) for x, y in zip(xs, ys) if y is not None]
+            style = "--" if any(w in name for w in ("理論", "theory")) else "-"
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], style, marker=_MARKERS[i % len(_MARKERS)],
+                    color=_COLORS[i % len(_COLORS)], markersize=7, label=tx(name))
+        if logy:
+            ax.set_yscale("log")
+        if all(isinstance(x, int) and not isinstance(x, bool) for xs, _ in series.values() for x in xs):
+            ax.xaxis.set_major_locator(MaxNLocator(integer=True))     # 難易度など整数の横軸に 0.5 の目盛を付けない
+        ax.set_xlabel(tx(xlabel))
+        ax.set_ylabel(tx(ylabel))
+        ax.set_title(vs.wrap_title(tx(title)))
+        ax.grid(alpha=0.3)
+        if len(series) <= 3:
+            ax.legend(loc="best")
+        else:
+            h = ax.get_position().height * ax.figure.get_figheight()
+            ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.85 / h), ncol=2, frameon=True, borderaxespad=0.0, handlelength=3.0)
+        plt.show()
+        tx.report()
     return ax
