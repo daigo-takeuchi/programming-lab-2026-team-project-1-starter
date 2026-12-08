@@ -1,0 +1,258 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.2 候補。教員の確認待ち・未リリース）",
+ "topic": "E1",
+ "notebooks": {
+  "main": {
+   "source": "E1_robot_path_planning_starter.ipynb",
+   "prototype": "E1_robot_path_planning_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": null,
+    "cell_edition": "1.2-visual-learning-phase2-2"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "E1-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E1-Fig01.png",
+   "sha256": "a8f2a132102ba157580f94857c46184e17ac6253e0cac111962a4c19309b64a6",
+   "bytes": 41355,
+   "width": 1000,
+   "height": 1180,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e1-002",
+   "design_id": "E1-Fig01",
+   "title": "実環境から Occupancy Grid へ（架空の倉庫）",
+   "kind": "概念図・模式図",
+   "alt": "架空の倉庫の見取り図を 1 m ごとのセルに分け、棚のセルを OCCUPIED、通れるセルを FREE とした Occupancy Grid と、プログラムの中の 2 次元のリスト",
+   "caption": "架空の倉庫（10 m × 6 m）を 1 m ごとのセルに分けた **Occupancy Grid** と、プログラムの中の表し方です。\n\n- ロボットの経路計画は、迷路の最短路に加えて、**ロボットの大きさ・連続した動き・地図にない障害物・見える範囲**を扱います（第0章）。\n- 棚の端がセルの中心にかからないところは FREE になります。格子は近似で、第1.2・1.3 章で補います。地図は図のための架空の例です。",
+   "purpose": "課題の全体像（実環境 → グリッド → データ）を数分でつかむ",
+   "review_points": [
+    "第0.2 章の座標系・セルの記法と一致しているか"
+   ],
+   "anchor_source_sha256": "7a037dc1e27fefcf67f3a6206128630bf61e8e25b0669b58bab23788d64e94a6",
+   "anchor_heading": "第0章　研究の目的：ロボットの経路計画は「迷路の最短路」と何が違うか",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E1-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E1-Fig02.png",
+   "sha256": "f374bfb640194105b0d9ac80b0f8d7b0457b8249059960d429c24ba49fa5aeec",
+   "bytes": 24703,
+   "width": 1000,
+   "height": 760,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e1-013",
+   "design_id": "E1-Fig02",
+   "title": "4 近傍・8 近傍と、角のすり抜けの禁止",
+   "kind": "概念図・模式図",
+   "alt": "4 近傍の上下左右の移動はコスト 1、8 近傍の斜めの移動はコスト √2 で、斜めは横に並ぶ 2 つのセルが両方とも自由なときだけ許す様子",
+   "caption": "`get_valid_neighbors` の仕様を図にしたものです。4 近傍は上・右・下・左（コスト 1）、8 近傍は斜めの 4 方向（コスト √2）を加えます。\n\n- 斜めの移動は、**横に並ぶ 2 つのセルの両方が自由なときだけ**許します（角のすり抜けの禁止）。",
+   "purpose": "近傍とコスト、斜めの条件を図でつかむ",
+   "review_points": [
+    "第1.1 章の仕様と一致しているか",
+    "近傍の順番など【動作確認】の期待値を示していないか"
+   ],
+   "anchor_source_sha256": "7098f2cbe058945085c2dcf6a9c5a4d762566dc21a44e49fc90862709e459257",
+   "anchor_heading": "第1.1章　Occupancy Grid の近傍（4 近傍・8 近傍・角のすり抜けの禁止）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E1-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E1-Fig03.png",
+   "sha256": "667d3454283d4361b1e8bfdbd6da718a89b23149efebde1a2b2d125d0feeafe4",
+   "bytes": 26107,
+   "width": 1000,
+   "height": 820,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e1-020",
+   "design_id": "E1-Fig03",
+   "title": "ロボットの大きさと障害物の膨張（C 空間）",
+   "kind": "概念図・模式図",
+   "alt": "半径 0.5 m のロボットと margin 0.1 m で R 0.6 m とし、5 × 5 の地図で障害物の上下左右の隣と外周のセルを障害物にした膨張した地図と、斜めの隣は自由のまま残る様子",
+   "caption": "`inflate_obstacles` の考え方です。障害物を R ＝ radius ＋ margin だけ膨らませれば、ロボットを**点**として探索できます。\n\n- 判定はセルの**中心**から障害物（正方形）・地図の辺までの距離が R **以下**かどうかです（接するときも障害物）。\n- この例では上下左右の隣（0.5）は障害物、斜めの隣（約 0.71）は自由です。値は図のための例で、【動作確認】の地図とは別です。",
+   "purpose": "C 空間と、膨張の判定の基準（中心からの距離）を図でつかむ",
+   "review_points": [
+    "第1.2 章の定義（以下・中心・外周）と一致しているか",
+    "inflate_obstacles の完成コードになっていないか"
+   ],
+   "anchor_source_sha256": "c666e1908e07acd6abdf2e4bc5016462784602e6f589c754211f848bdae9acfe",
+   "anchor_heading": "第1.2章　Configuration Space：ロボットの大きさと障害物の膨張",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E1-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E1-Fig04.png",
+   "sha256": "74a396ad2ddef6e04b527105d5b2ba82c44e10abc5aae2654fe02f522d2fd17b",
+   "bytes": 26004,
+   "width": 1000,
+   "height": 700,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e1-029",
+   "design_id": "E1-Fig04",
+   "title": "線分の上の点だけを調べると、細い障害物をすり抜ける",
+   "kind": "概念図・模式図",
+   "alt": "p から q への線分の上の 5 点にロボットの円を置いて調べる方法では細い障害物に当たらないが、線分全体を動く円の通る帯は障害物と重なる様子",
+   "caption": "線分の上の何点かだけを調べる方法（サンプリング）は、間隔より細い障害物を**すり抜けます**。`is_collision_free` は線分全体を正確に判定します。\n\n- 条件は、両端が地図の辺から radius より離れていること、どの障害物とも線分が交わらず、距離が radius より大きいことです（上の説明）。",
+   "purpose": "正確な衝突判定が必要な理由を図でつかむ",
+   "review_points": [
+    "第1.3 章の条件と一致しているか"
+   ],
+   "anchor_source_sha256": "041cab833c5f26e9bf532fe6a67caeeeacefdd3dee97840cd3f38922b223e9dd",
+   "anchor_heading": "第1.3章　連続空間の衝突判定（線分と障害物）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E1-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E1-Fig05.png",
+   "sha256": "fd38aa4d251630a05df179145413528331479b6418aab10b78308937ea54852e",
+   "bytes": 16235,
+   "width": 1000,
+   "height": 560,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e1-053",
+   "design_id": "E1-Fig05",
+   "title": "BFS・Dijkstra・A* が展開する範囲の違い（模式図）",
+   "kind": "概念図・模式図",
+   "alt": "障害物のない地図で S から G まで探すとき、BFS は手数の菱形、Dijkstra は距離の円、A* は S と G を焦点とする細長い範囲を展開する模式図",
+   "caption": "3 つの探索が**どちらの方向に広がるか**の模式図です（実測ではありません）。A* は f ＝ g ＋ h の小さい順に展開するので、ゴールの方向に偏ります。\n\n- 展開したセルの数は、実験 C1・C2 で自分の実装を使って数えます。障害物がある地図では形が変わります。",
+   "purpose": "f ＝ g ＋ h の効果の見通しを、実験の前に図でつかむ",
+   "review_points": [
+    "実測値と誤解されないか",
+    "実験 C1・C2 の結果の答えになりすぎていないか"
+   ],
+   "anchor_source_sha256": "b6b86490c4a010ee5c6248b38ef628c4c3a74a18ff4136c1987934977d81746c",
+   "anchor_heading": "第1.6章　A*（ヒューリスティック）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E1-Fig06",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E1-Fig06.png",
+   "sha256": "e46044cdcfe59d6244ed8bd2d4b8e08e53799366ce36ccbb144441cf72fc9b9a",
+   "bytes": 20939,
+   "width": 1000,
+   "height": 700,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e1-081",
+   "design_id": "E1-Fig06",
+   "title": "RRT の 1 回の拡張（サンプル・最も近いノード・steer・衝突判定）",
+   "kind": "概念図・模式図",
+   "alt": "乱数のサンプル x_rand に最も近い木のノードから step_size だけ進んだ x_new を作り、線分が衝突しなければ木に加える RRT の 1 ステップ",
+   "caption": "Route A の `rrt_plan` の 1 回の拡張です。①サンプル → ②最も近いノード（`nearest_node`）→ ③`steer` → ④衝突判定、をくり返して木を伸ばします。\n\n- 乱数の seed を固定すると同じ木ができ、結果を再現できます。木と点の位置は図のための架空の例です。",
+   "purpose": "RRT の部品（nearest_node・steer・衝突判定）の役割を図でつかむ",
+   "review_points": [
+    "第2A 章の仕様と一致しているか",
+    "rrt_plan の完成コードの代わりになっていないか"
+   ],
+   "anchor_source_sha256": "ab689c9f2e9a7312045e2373e585296f078783a47750ebdb8623a6a8ffdc03a8",
+   "anchor_heading": "第2A.2章　RRT",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E1-Fig07",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E1-Fig07.png",
+   "sha256": "fee3f4c4b1d1e57ca4dd155b627dd5d5abcfdcaa8684d826fd99412f98ccab3a",
+   "bytes": 34736,
+   "width": 1000,
+   "height": 820,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e1-100",
+   "design_id": "E1-Fig07",
+   "title": "動的な環境：観測 → 地図の更新 → 再計画の判定 → 移動",
+   "kind": "概念図・模式図",
+   "alt": "真の環境と観測した地図を区別し、観測、地図の更新、再計画の判定、必要なら現在位置からの再計画、1 マス移動または安全停止をくり返す流れ",
+   "caption": "Route B のシミュレータ（`pathsim.simulate_dynamic`）の 1 ステップです。計画器が使ってよいのは**観測した地図 known だけ**です（上の表）。\n\n- 破線の枠（地図の更新・再計画の判定）が学生の実装です。再計画の方式は上の表の 3 つです。",
+   "purpose": "真の環境と観測の区別、再計画の判定の位置づけを図でつかむ",
+   "review_points": [
+    "第2B.1 章の表と一致しているか"
+   ],
+   "anchor_source_sha256": "a30fb17597e800e1080bfa457b19aeb83ea2bf9ba397ddf5ec3781f66fdc42ea",
+   "anchor_heading": "第2B.1章　動的な環境：観測と地図の更新・再計画の判定",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E1-Fig08",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E1-Fig08.png",
+   "sha256": "a9691eb2ef7a44e5b90eeef6fc61e4fac82c649fdc13edd445d72fc8a66b3c91",
+   "bytes": 18081,
+   "width": 1000,
+   "height": 720,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e1-124",
+   "design_id": "E1-Fig08",
+   "title": "Pure Pursuit：先読み点と向きの誤差 α",
+   "kind": "概念図・模式図",
+   "alt": "経路の上でロボットに最も近い点から経路に沿って lookahead 先の先読み点と、ロボットの向きと先読み点への向きの差 α、距離 L_d、2 つの追従の方法の式",
+   "caption": "Route C の先読み点（`select_lookahead_point`）と、2 つの追従の方法の入力です（式は上の表と同じ）。\n\n- lookahead が小さいと経路に忠実だが振動しやすく、大きいと滑らかだが角を内側に切ります。経路とロボットの位置は図のための例です。",
+   "purpose": "先読み点・α・L_d の意味を図でつかむ",
+   "review_points": [
+    "第2C.2 章の定義と一致しているか"
+   ],
+   "anchor_source_sha256": "1ee1b26542632898cf2e965c3f9e1f25ec6d773b0c9064e108eb26ac11083491",
+   "anchor_heading": "第2C.2章　経路の追従：先読み点・向きの制御・Pure Pursuit",
+   "mime_type": "image/png",
+   "image_version": 1
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}

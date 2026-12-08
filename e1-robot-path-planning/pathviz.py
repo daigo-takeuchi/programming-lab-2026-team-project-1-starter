@@ -7,6 +7,8 @@ matplotlib は**任意**です。入っていなければ、図の代わりに�
     show_trajectory(grid, trajectory, path, title) : 経路の追従の軌跡
     show_series(xs, series, xlabel, ylabel, title, logy) : 実験結果の折れ線（series は {名前: 値のリスト}）
 図は results/ に PNG で保存することもできる（save=ファイル名）。日本語のフォントがない環境でも崩れないよう、図の中の文字は英語にしている。
+文字の大きさ・線の太さは、ほかの課題の visual_style.py（v1.2 Visual Learning Edition）と同じ値を _RC に持つ。
+E1 は図の文字が英語なので、日本語フォントの導入は行わない（このファイルは OS のコマンドを実行しない）。描く内容・関数の引数は v1.1 と同じ。
 """
 
 from pathlib import Path
@@ -19,7 +21,29 @@ try:
 except Exception:          # noqa: BLE001  入っていない・使えない環境では図を省略する
     AVAILABLE = False
 
+# visual_style.SIZES・rc_params と同じ値（文字 14・題 17・軸のラベル 15・目盛 13・凡例 13、DPI 100）
+_RC = {"font.size": 14, "axes.titlesize": 17, "axes.labelsize": 15, "xtick.labelsize": 13, "ytick.labelsize": 13,
+       "legend.fontsize": 13, "legend.title_fontsize": 14, "figure.dpi": 100, "savefig.dpi": 100, "lines.linewidth": 2.5,
+       "lines.markersize": 8, "axes.unicode_minus": False, "axes.titlepad": 10, "legend.framealpha": 0.92,
+       "figure.facecolor": "white", "savefig.facecolor": "white"}
+
 RESULTS = Path(__file__).resolve().parent / "results"
+
+
+def _style():
+    """共通スタイルの文脈（with の中だけ。matplotlib の既定は変えない）"""
+    return matplotlib.rc_context(_RC)
+
+
+def _legend(ax, n):
+    """凡例は図の下に置く（経路・木・障害物と重ならないように）"""
+    h = ax.get_position().height * ax.figure.get_figheight()
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.9 / h), ncol=min(n, 4), frameon=True, borderaxespad=0.0, handlelength=2.5)
+
+
+def _size(grid):
+    """地図の縦横比に合わせた図の大きさ（横 8 インチを基準に、縦は 3〜9 インチ）"""
+    return (8.0, min(9.0, max(3.0, 8.0 * grid.height / max(grid.width, 1) + 0.8)))
 
 
 def _finish(fig, title, save):
@@ -57,17 +81,19 @@ def show_grid(grid, path=None, marks=None, title=None, save=None):
         print(title or grid.name)
         print(grid.render(path, marks))
         return
-    fig, ax = plt.subplots(figsize=(6, 6 * grid.height / max(grid.width, 1) + 0.5))
-    _draw_cells(ax, grid)
-    if path:
-        pts = grid.cells_to_points(path)
-        ax.plot([p[0] for p in pts], [p[1] for p in pts], "-o", color="tab:blue", markersize=3)
-    for ch, cell in (marks or {}).items():
-        if cell is not None:
-            x, y = grid.cell_to_world(cell)
-            ax.plot(x, y, "s", color="tab:green" if ch == "S" else "tab:red", markersize=8)
-            ax.annotate(ch, (x, y), color="black", ha="center", va="bottom")
-    _finish(fig, title, save)
+    with _style():
+        fig, ax = plt.subplots(figsize=_size(grid))
+        _draw_cells(ax, grid)
+        if path:
+            pts = grid.cells_to_points(path)
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], "-o", color="tab:blue", markersize=4, linewidth=2)
+        for ch, cell in (marks or {}).items():
+            if cell is not None:
+                x, y = grid.cell_to_world(cell)
+                ax.plot(x, y, "s", color="tab:green" if ch == "S" else "tab:red", markersize=10)
+                ax.annotate(ch, (x, y), color="black", ha="center", va="bottom", fontsize=13, weight="bold",
+                            xytext=(0, 5), textcoords="offset points")
+        _finish(fig, title, save)
 
 
 def show_world(grid, paths=None, tree=None, title=None, radius=None, save=None):
@@ -75,51 +101,58 @@ def show_world(grid, paths=None, tree=None, title=None, radius=None, save=None):
     if not AVAILABLE:
         _note(title)
         return
-    fig, ax = plt.subplots(figsize=(6, 6 * grid.height / max(grid.width, 1) + 0.5))
-    _draw_cells(ax, grid)
-    if tree:
-        nodes, parents = tree
-        for i, p in enumerate(parents):
-            if p is not None:
-                ax.plot([nodes[p][0], nodes[i][0]], [nodes[p][1], nodes[i][1]], "-", color="#9ecae1", linewidth=0.6)
-    for k, (name, pts) in enumerate((paths or {}).items()):
-        if pts:
-            ax.plot([p[0] for p in pts], [p[1] for p in pts], "-", linewidth=1.8, label=name, color=f"C{k}")
-            if radius:
-                for p in pts:
-                    ax.add_patch(Circle(p, radius, fill=False, color=f"C{k}", alpha=0.4, linewidth=0.6))
-    if paths:
-        ax.legend(loc="best", fontsize=8)
-    _finish(fig, title, save)
+    with _style():
+        fig, ax = plt.subplots(figsize=_size(grid))
+        _draw_cells(ax, grid)
+        if tree:
+            nodes, parents = tree
+            for i, p in enumerate(parents):
+                if p is not None:
+                    ax.plot([nodes[p][0], nodes[i][0]], [nodes[p][1], nodes[i][1]], "-", color="#9ecae1", linewidth=0.8)
+        for k, (name, pts) in enumerate((paths or {}).items()):
+            if pts:
+                ax.plot([p[0] for p in pts], [p[1] for p in pts], "-", linewidth=2.4, label=name, color=f"C{k}")
+                if radius:
+                    for p in pts:
+                        ax.add_patch(Circle(p, radius, fill=False, color=f"C{k}", alpha=0.4, linewidth=0.8))
+        if paths:
+            _legend(ax, len(paths))
+        _finish(fig, title, save)
 
 
 def show_trajectory(grid, trajectory, path=None, title=None, save=None):
     if not AVAILABLE:
         _note(title)
         return
-    fig, ax = plt.subplots(figsize=(6, 6 * grid.height / max(grid.width, 1) + 0.5))
-    _draw_cells(ax, grid)
-    if path:
-        ax.plot([p[0] for p in path], [p[1] for p in path], "--", color="gray", label="path")
-    ax.plot(trajectory["x"], trajectory["y"], "-", color="tab:orange", label="trajectory")
-    hits = [k for k, h in enumerate(trajectory["collision"]) if h]
-    if hits:
-        ax.plot([trajectory["x"][k] for k in hits], [trajectory["y"][k] for k in hits], "x", color="red", label="collision")
-    ax.legend(loc="best", fontsize=8)
-    _finish(fig, title, save)
+    with _style():
+        fig, ax = plt.subplots(figsize=_size(grid))
+        _draw_cells(ax, grid)
+        n = 1
+        if path:
+            ax.plot([p[0] for p in path], [p[1] for p in path], "--", color="gray", label="path", linewidth=1.8)
+            n += 1
+        ax.plot(trajectory["x"], trajectory["y"], "-", color="tab:orange", label="trajectory", linewidth=2.4)
+        hits = [k for k, h in enumerate(trajectory["collision"]) if h]
+        if hits:
+            ax.plot([trajectory["x"][k] for k in hits], [trajectory["y"][k] for k in hits], "x", color="red", label="collision", markersize=9)
+            n += 1
+        _legend(ax, n)
+        _finish(fig, title, save)
 
 
 def show_series(xs, series, xlabel="", ylabel="", title=None, logy=False, save=None):
     if not AVAILABLE:
         _note(title)
         return
-    fig, ax = plt.subplots(figsize=(6, 4))
-    for name, ys in series.items():
-        ax.plot(xs, ys, "-o", label=name, markersize=3)
-    ax.set_xlabel(xlabel)
-    ax.set_ylabel(ylabel)
-    if logy:
-        ax.set_yscale("log")
-    ax.legend(fontsize=8)
-    ax.grid(alpha=0.3)
-    _finish(fig, title, save)
+    markers = ["o", "s", "^", "D", "v", "P", "X", "*"]
+    with _style():
+        fig, ax = plt.subplots(figsize=(8.0, 5.0))
+        for k, (name, ys) in enumerate(series.items()):
+            ax.plot(xs, ys, "-", marker=markers[k % len(markers)], label=name, markersize=7, linewidth=2)
+        ax.set_xlabel(xlabel)
+        ax.set_ylabel(ylabel)
+        if logy:
+            ax.set_yscale("log")
+        _legend(ax, len(series))
+        ax.grid(alpha=0.3)
+        _finish(fig, title, save)

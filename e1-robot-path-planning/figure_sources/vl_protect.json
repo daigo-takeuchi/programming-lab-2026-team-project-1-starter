@@ -1,0 +1,17 @@
+{
+ "note": "教員用。tools/visual_learning/vlprotect.py の設定（E1 v1.2 Visual Learning Edition 候補、Phase 2.2）。学生配布物に含めない。",
+ "notebook": "E1_robot_path_planning_starter.ipynb",
+ "task_prefixes": [
+  "# 【学生実装課題"
+ ],
+ "viz_modules": [
+  "pathviz"
+ ],
+ "data_globs": [
+  "data/*",
+  "data/**/*"
+ ],
+ "declared_changes": {
+  "pathviz.py": "図のスタイル（他の課題の visual_style と同じ文字の大きさ・DPI を _RC に持つ・図の大きさ 8 インチ基準・凡例を図の下・線と点の太さ）だけを変更。図の中の文字は v1.1 と同じ英語。描く内容・関数の引数・matplotlib がないときの文字の表示は同じ。E1 の配布物の検査（subprocess の禁止）に合わせ visual_style.py は同梱しない"
+ }
+}
