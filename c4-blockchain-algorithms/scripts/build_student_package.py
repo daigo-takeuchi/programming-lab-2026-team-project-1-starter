@@ -32,7 +32,7 @@ N_TASKS = 17
 
 ALLOWLIST = [
     "README.md", "TASKS.md", "requirements.txt", NOTEBOOK_NAME,
-    "bcdata.py", "bcviz.py", "bccheck.py", "bcbench.py",
+    "bcdata.py", "bcviz.py", "visual_style.py", "bccheck.py", "bcbench.py",
     "data/README.md", "data/data_dictionary.md", "data/dataset_sources.md",
     "tests/__init__.py", "tests/notebook_tasks.py", "tests/test_hashing.py", "tests/test_data.py",
     "tests/test_blockchain.py", "tests/test_pow.py", "tests/test_merkle.py", "tests/test_benchmark.py",
