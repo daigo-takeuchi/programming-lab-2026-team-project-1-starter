@@ -1,0 +1,203 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.2 候補。教員の確認待ち・未リリース）",
+ "topic": "E3",
+ "notebooks": {
+  "main": {
+   "source": "E3_spiking_neural_network_starter.ipynb",
+   "prototype": "E3_spiking_neural_network_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": null,
+    "cell_edition": "1.2-visual-learning-phase2-2"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "E3-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E3-Fig01.png",
+   "sha256": "3a1cc8faaa83d9e175cfb1d1323f3a60f9ad4a7c5677e42f013728ba78f3d43a",
+   "bytes": 28654,
+   "width": 1000,
+   "height": 900,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e3-001",
+   "design_id": "E3-Fig01",
+   "title": "この課題で比べる 3 つの計算方式",
+   "kind": "概念図・模式図",
+   "alt": "従来の ANN の積和と ReLU、SNN のシミュレーションの時間ステップごとの積分と発火、潜時ベクトルの anchor pair の比較と LUT の参照の 3 つの流れの比較",
+   "caption": "上の表の 3 つの計算方式を、処理の流れとして並べたものです。**主な演算**の違い（積和・時間ステップごとの加算と比較・比較と表の参照）に注目します。\n\n- C は SNN 一般の定義ではありません（B と C は計算の仕方が違う）。",
+   "purpose": "3 つの方式の違いを最初に図でつかむ",
+   "review_points": [
+    "上の表と一致しているか",
+    "C を SNN 一般と誤解させないか"
+   ],
+   "anchor_source_sha256": "c8b8980aed53ea782d10fdc09481cb538fd1672f00f94860ff74df401fe379a9",
+   "anchor_heading": "0.1 この課題で比べる 3 つの計算方式",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E3-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E3-Fig02.png",
+   "sha256": "551afd45a71bbfccc58c91e846986054120f04673a039c81d82f1229e8861b56",
+   "bytes": 14928,
+   "width": 1000,
+   "height": 640,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e3-020",
+   "design_id": "E3-Fig02",
+   "title": "人工ニューロン 1 個：重み付き和＋バイアス → ReLU",
+   "kind": "概念図・模式図",
+   "alt": "入力 1、0、2 と重み 0.5、マイナス 1、0.25、バイアス 0.1 から z が 1.1 になり、ReLU を通して y が 1.1 になる人工ニューロンの例",
+   "caption": "人工ニューロン 1 個の計算の例です（値は図のための例で、【動作確認】とは別です）。\n\n- z ＝ Σ w_j x_j ＋ b を計算し、ReLU で負の値を 0 にします。出力が m 個ある層では、これを行列 W の行ごとに行います（上の説明）。",
+   "purpose": "重み付き和と ReLU を手で追えるようにする",
+   "review_points": [
+    "ann_forward の完成コード・テストの値になっていないか"
+   ],
+   "anchor_source_sha256": "ed096a2a4000651121eb85e0f6299322876c435c2963fba2bf777c1ea4cc51f7",
+   "anchor_heading": "1.1 人工ニューロン（artificial neuron）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E3-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E3-Fig03.png",
+   "sha256": "7dbf0db0229d844a368fcf354e529ae4adad4fd0530866c2df50f3bcf16a56c4",
+   "bytes": 31285,
+   "width": 1000,
+   "height": 700,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e3-028",
+   "design_id": "E3-Fig03",
+   "title": "LIF ニューロンの模式図（積分・発火・リセット・漏れ）",
+   "kind": "概念図・模式図",
+   "alt": "一定の入力で膜電位が上がり、閾値に届くと発火してリセットされることをくり返し、入力が止まると漏れで静止電位へ戻る様子の模式の曲線",
+   "caption": "LIF ニューロンの**形**を示す模式図です（連続時間の曲線。実際の値・発火の時刻は `lif_step` と【動作確認】で確かめます）。\n\n- 更新した後の v が閾値**以上**（等しい場合も）なら発火して v_reset に戻ります（下の仕様）。",
+   "purpose": "積分・発火・リセット・漏れの順番を図でつかむ",
+   "review_points": [
+    "lif_step の期待値・テストの条件を示していないか",
+    "第1.2 章の仕様（等しい場合も発火）と矛盾しないか"
+   ],
+   "anchor_source_sha256": "743701665c979cf21f05f3717235224961af9dd9cdc43a2edcc7c924c6025389",
+   "anchor_heading": "1.2 LIF ニューロン（Leaky Integrate-and-Fire）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E3-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E3-Fig04.png",
+   "sha256": "486941c2fc997e7d09a1dc315a71bc1dbbd60cfd6cf512bc12bc17b037bf8c93",
+   "bytes": 26459,
+   "width": 1000,
+   "height": 760,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e3-036",
+   "design_id": "E3-Fig04",
+   "title": "スパイク列の 2 つの表現：密な表とイベント列",
+   "kind": "概念図・模式図",
+   "alt": "6 ステップ 4 ニューロンの 0 と 1 の表と、同じ発火を時刻とニューロン番号の組 5 個で表したイベント列の比較",
+   "caption": "同じスパイク列を、**密な表** S[t][n] と**疎なイベント列** (t, n) で表したものです（架空の例）。\n\n- 発火が少ないほど、イベント列のほうが記憶する値が少なくなります。並べ方と T・N の扱いは上の約束のとおりです。",
+   "purpose": "2 つのデータ構造の対応を図でつかむ",
+   "review_points": [
+    "第1.3 章の約束（並べ方・軸）と一致しているか"
+   ],
+   "anchor_source_sha256": "759dd430e2750b85486ac706a7552d4863837667232aa5125225b5fba2a72b18",
+   "anchor_heading": "1.3 スパイク列の 2 つの表現",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E3-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E3-Fig05.png",
+   "sha256": "ef3fec4d0e60b43c286bb33a65a0d1012ca53a36a74d9a748eb30c639a2f3882",
+   "bytes": 29710,
+   "width": 1000,
+   "height": 860,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e3-054",
+   "design_id": "E3-Fig05",
+   "title": "anchor pair の比較 → ビット → 番号 → LUT の行",
+   "kind": "概念図・模式図",
+   "alt": "潜時ベクトル 3、1、4、2 と anchor pair 3 組の比較からビット 1、1、0 を作り、2 進数 110 として番号 6 を求め、LUT の 6 行目を選ぶ例",
+   "caption": "第1.6 章の 4 段階（比較・連結・番号・選択）を、本文とは別の値で手で追ったものです。\n\n- **1 つ目の比較が最上位ビット**です。等しいときは 0 です。乗算はしません。",
+   "purpose": "LUT 型の計算の 4 段階を図でつかむ",
+   "review_points": [
+    "第1.6 章の仕様（比較の向き・MSB・等しいとき 0）と一致しているか",
+    "テスト・【動作確認】の値を使っていないか"
+   ],
+   "anchor_source_sha256": "967f45757366fe9b0a7a768126e80d17958bb1d726dee2626d4ecc0b07a0466e",
+   "anchor_heading": "1.5 潜時ベクトル（latency vector）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E3-Fig06",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E3-Fig06.png",
+   "sha256": "bb54ca65a3baea5b5e56ce5e623e36d93c073ea46e4718f6e77d4bc75dffbcaf",
+   "bytes": 30615,
+   "width": 1000,
+   "height": 760,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e3-152",
+   "design_id": "E3-Fig06",
+   "title": "時間ステップの全走査とイベント駆動",
+   "kind": "概念図・模式図",
+   "alt": "5 ステップ 6 ニューロンの表で、密な行列の走査はすべてのセルを処理し、イベント駆動は発火した送り手 3 個の結合だけを処理する比較",
+   "caption": "上の表の 1 行目（密な行列を毎ステップ全部走査）と 3 行目（発火した送り手の結合だけを処理）の違いを図にしたものです（架空の例）。\n\n- シナプスの処理の量だけが全体の計算量ではありません。どの条件で減るかは Route B の実験で数えます。",
+   "purpose": "イベント駆動で処理が減る理由を図でつかむ",
+   "review_points": [
+    "Route B の実験の結果の答えになっていないか"
+   ],
+   "anchor_source_sha256": "6f9ce6082acb89920cbfa7066011f555008ab5a8afea1c325987433ff5009c9f",
+   "anchor_heading": "Route B：疎な表現とイベント駆動の計算 — Sparse Representation / Event-driven Computing",
+   "mime_type": "image/png",
+   "image_version": 1
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}
