@@ -29,3 +29,10 @@ Claude Code でこのディレクトリを開発するときのルール。作�
   torch（CPU）の経路と matplotlib のない確認は /usr/bin/python3。**CUDA・PyTorch・CuPy を新しく入れない。**
 - 確認：参照実装の差し込み・状態の検証・誤りの例（mutation）は教員専用の場所のツール（Git 管理外。場所は公開しない）。
   `scripts/build_student_package.py`（2 回作って SHA-256 が同じこと）、`tests/test_student_package.py`（教員用。ZIP には入らない）。
+
+## Visual Learning Edition（v1.2 候補、Phase 2.2）
+
+- 図表は `figure_manifest.json` と `figure_sources/make_figures.py` が正本（`FIGURE_SOURCES.md`）。Notebook は `tools/visual_learning/vlbuild.py` で「生成 → 図表の埋め込み → 検証」を一度に行う。`scripts/build_notebook.py` を直接 `--force` で実行しない（図表があると止まる）。
+- E2 は図の文字が英語のため、`visual_style.py` を同梱しない（visual_style は Colab でのフォント導入に subprocess を使い、`build_student_package.py` の FORBIDDEN_MODULES に当たるため）。文字の大きさ・DPI・図の大きさ（8 × 5）は visual_style と同じ値を `perfviz._RC` に持つ。日本語フォントの導入はしない。
+- 可視化の改訂で計算・学生実装・データ・テスト・測定の方法を変えない。確認は `tools/visual_learning/vlprotect.py`（設定 `figure_sources/vl_protect.json`。変更したセル・ファイルは理由を書いて申告する）。
+- 図の生成スクリプトに学生課題の完成コード・実測値を書かない（理論・模式図は手で求めた値、仮想の値と明記する）。

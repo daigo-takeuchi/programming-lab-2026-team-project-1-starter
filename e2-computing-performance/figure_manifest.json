@@ -1,0 +1,198 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.2 候補。教員の確認待ち・未リリース）",
+ "topic": "E2",
+ "notebooks": {
+  "main": {
+   "source": "E2_cpu_gpu_computational_complexity_starter.ipynb",
+   "prototype": "E2_cpu_gpu_computational_complexity_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": null,
+    "cell_edition": "1.2-visual-learning-phase2-2"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "E2-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E2-Fig02.png",
+   "sha256": "71a7f26bd85ea009cd01b2626e14f283b877b44b4854dcf31320bc0e5a68f289",
+   "bytes": 27236,
+   "width": 1000,
+   "height": 620,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e2-010",
+   "design_id": "E2-Fig02",
+   "title": "GPU の処理の時間の内訳と、測る範囲",
+   "kind": "概念図・模式図",
+   "alt": "転送、起動、計算、同期、戻りの転送の流れと、計算だけの device-resident と転送を含む end-to-end の測る範囲の違い",
+   "caption": "1 回の GPU の処理の時間の内訳です。**device-resident**（計算だけ）と **end-to-end**（転送を含む）の**どちらを測ったかを必ず書きます**（第2.6章・実験 C10）。\n\n- 同期しないで測ると、GPU の時間を短く見積もります。最初の 1 回（cold start）は別に記録し、warmup の後に複数回測って中央値を使います（下の説明）。\n- 幅は模式です（実際の割合は入力の大きさで変わる）。",
+   "purpose": "公平な比較のために「何を測ったか」を図でつかむ",
+   "review_points": [
+    "第0.3・2.6章の説明と一致しているか"
+   ],
+   "anchor_source_sha256": "b3586f29ebca91477d99448ce5cdc857f923252b5d530d57fc63889c0dd25ae2",
+   "anchor_heading": "第0.3章　実行環境の記録とベンチマークの基本",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E2-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E2-Fig01.png",
+   "sha256": "64c4ab768f1ace641acb71e11536077552e7b0d46d136e84200d8fb5da81b792",
+   "bytes": 43672,
+   "width": 1000,
+   "height": 900,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e2-014",
+   "design_id": "E2-Fig01",
+   "title": "CPU と GPU の概念的な構造",
+   "kind": "概念図・模式図",
+   "alt": "CPU は少数の複雑なコアと大きなキャッシュ、GPU は多数の単純な演算器を持つ SM と帯域の高いデバイスメモリからなり、CPU との間に転送が必要な概念図",
+   "caption": "CPU と GPU の**概念的な**構造です（特定の製品ではありません。くわしくは下の説明）。\n\n- CPU も SIMD・マルチコアで並列に計算します。GPU は同じ命令を多数のスレッドが別々のデータに実行します（SIMT）。\n- CPU のコアの数と GPU の演算器の数を単純に比べません。GPU を使うには転送・起動・同期の固定の時間がかかります。",
+   "purpose": "構造の違いを図でつかむ",
+   "review_points": [
+    "製品の性能と誤解されないか",
+    "第0.5章の説明と一致しているか"
+   ],
+   "anchor_source_sha256": "30d8968e5bfc47046b3a2128463e738ebb69456f3f29aa2e683fa783c4f81df3",
+   "anchor_heading": "第0.5章　CPU と GPU の仕組み",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E2-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E2-Fig03.png",
+   "sha256": "50365f3c3ec9435197e75ec064c3ba83e2af547bbb4f173bbceca8d4018e0ed2",
+   "bytes": 27698,
+   "width": 1000,
+   "height": 700,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e2-107",
+   "design_id": "E2-Fig03",
+   "title": "逐次処理とデータ並列（AXPY）",
+   "kind": "概念図・模式図",
+   "alt": "y の i 番目を a 掛ける x の i 番目と y の i 番目の和にする計算を、1 つずつ順番に 8 ステップで行う逐次と、8 つの演算器で 1 ステップで行うデータ並列の比較",
+   "caption": "要素ごとの演算（AXPY）は各要素が**互いに独立**なので、データ並列にできます。\n\n- ただし 1 要素あたりの演算が少なく、読み書きが多いので、多くの場合**メモリの帯域**で速さが決まります（第2.5章）。演算器の数だけでは決まりません。",
+   "purpose": "データ並列の考え方を図でつかむ",
+   "review_points": [
+    "memory-bound の注意が伝わるか"
+   ],
+   "anchor_source_sha256": "06335e722731b7f4ad229e9b683b7f1ea88e1447066d3c0121b01bb5d7a828ce",
+   "anchor_heading": "第2.1章　要素ごとの配列演算（Elementwise）とデータ並列",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E2-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E2-Fig04.png",
+   "sha256": "ebcaa96ef48d6e62fbbf48aec56bfed88bdc013c464e760765dd7a9111b10af6",
+   "bytes": 36182,
+   "width": 1000,
+   "height": 900,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e2-109",
+   "design_id": "E2-Fig04",
+   "title": "Reduction：逐次と木構造",
+   "kind": "概念図・模式図",
+   "alt": "8 つの要素 x0 から x7 の総和を、前の結果を待って 1 つずつ足す逐次では依存の鎖が 7、となりどうしを同時に足す木構造では段の数が 3 になる様子",
+   "caption": "8 つの要素の総和の 2 つの方法です（記号だけ。値は使いません）。**Work**（足し算の総数）は同じ N − 1、**Span**（最も長い依存の鎖）が違います。\n\n- 逐次の Span は N − 1、木は ⌈log2 N⌉ です。要素の数が 2 の累乗でないときの扱いは、上の説明と課題の仕様を見てください。",
+   "purpose": "Work と Span の違いを図でつかむ",
+   "review_points": [
+    "sequential_reduce・tree_reduce の完成コード・テストの値になっていないか",
+    "奇数の要素の扱いを決めつけていないか"
+   ],
+   "anchor_source_sha256": "abe46da56c399fd8721bfc547abf5a10d0447986bf15e4cd8785dd59b66cdaf9",
+   "anchor_heading": "第2.2章　Reduction（総和）：逐次と木構造",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E2-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/E2-Fig05.png",
+   "sha256": "6f68ed6c78c38280606c68ec89b274e2d3c32b7ee3fa1e3bc7f8ef26fa7ea9a2",
+   "bytes": 26032,
+   "width": 1000,
+   "height": 700,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "e2-126",
+   "design_id": "E2-Fig05",
+   "title": "Roofline の読み方（理論の形）",
+   "kind": "理論的な関係を示す図",
+   "alt": "演算強度が小さい範囲では帯域かける演算強度、大きい範囲ではピーク性能が上限になり、その境目が ridge point になる両対数のグラフ。値は記号で実測ではない",
+   "caption": "**Roofline** の理論の形です（値は記号。実測でも、実在の製品の値でもありません）。到達できる性能は **min(ピーク性能, 帯域 × I)** です。\n\n- Intensity が ridge point より小さい処理（A）は memory-bound、大きい処理（B）は compute-bound です。実測の点は線より下に来ます（下の説明）。",
+   "purpose": "Roofline の線と点の読み方を、実験 C9 の前に図でつかむ",
+   "review_points": [
+    "実測値・製品の値と誤解されないか",
+    "A・B の例の置き方が本文と矛盾しないか"
+   ],
+   "anchor_source_sha256": "b712f409917ed969f41cc1907b2c9b27c04ab7234eaf02b86fdd84f8a5302c3d",
+   "anchor_heading": "第2.5章　Arithmetic Intensity と Roofline モデル",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "E2-Tab01",
+   "notebook": "main",
+   "type": "table",
+   "markdown_file": "figure_sources/tables/E2-Tab01.md",
+   "generator": "figure_sources/make_figures.py",
+   "anchor_cell_id": "e2-134",
+   "design_id": "E2-Tab01",
+   "title": "CPU と GPU に向く処理（性質ごと）",
+   "kind": "表",
+   "alt": "処理の性質ごとに GPU と CPU のどちらに向くかと、その理由をまとめた表",
+   "caption": "処理の**性質**ごとの向き・不向きの目安です（本文の第0.5・2.1・2.2・2.5・2.6 章のまとめ）。GPU が常に速いわけではありません。\n\n- 第4.2章の統合の表には、自分たちの計算について**実測で**確かめた結果を書きます。",
+   "purpose": "「GPU は常に速い」という誤解を防ぐ",
+   "review_points": [
+    "第4.2章の記入欄の答えになっていないか",
+    "本文の各章と一致しているか"
+   ],
+   "data_files": [],
+   "source_license": "",
+   "anchor_source_sha256": "2b5a22662566ebfa942f8d23bb5a5691bfbadfdf0f96ee0929c8a13d3317300c",
+   "anchor_heading": "第2.6章　CPU と GPU の比較の方法（公平な比較）"
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}

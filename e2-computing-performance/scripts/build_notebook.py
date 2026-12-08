@@ -97,8 +97,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default=str(OUTPUT))
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--drop-figures", action="store_true", help="図表（vl- のセル）を含む Notebook を、図表なしで上書きしてよい")
     args = parser.parse_args()
     out = Path(args.output)
+    if out.exists() and not args.drop_figures and any(str(c.get("id", "")).startswith("vl-") for c in nbformat.read(out, as_version=4).cells):
+        # Visual Learning Edition：このスクリプトは図表を扱わない。--force でも図表が消えないよう、ここで止める
+        raise SystemExit(f"{out.name}：図表（vl- のセル）が入っています。再生成は starter リポジトリの直下で\n"
+                         "  <python> tools/visual_learning/vlbuild.py --topic-dir e2-computing-performance --notebook main\n"
+                         "を使ってください（生成と図表の埋め込みを一度に行う）。図表なしで上書きしてよい場合だけ --drop-figures を付けます。")
     if out.exists() and not args.force:
         old = json.loads(out.read_text(encoding="utf-8"))
         if any(c.get("outputs") for c in old["cells"] if c["cell_type"] == "code"):
