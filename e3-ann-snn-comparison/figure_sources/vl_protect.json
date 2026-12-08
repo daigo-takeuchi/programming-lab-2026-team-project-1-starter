@@ -1,0 +1,17 @@
+{
+ "note": "教員用。tools/visual_learning/vlprotect.py の設定（E3 v1.2 Visual Learning Edition 候補、Phase 2.2）。学生配布物に含めない。",
+ "notebook": "E3_spiking_neural_network_starter.ipynb",
+ "task_prefixes": [
+  "# 【学生実装課題"
+ ],
+ "viz_modules": [
+  "snnviz"
+ ],
+ "data_globs": [
+  "data/*",
+  "data/**/*"
+ ],
+ "declared_changes": {
+  "snnviz.py": "図のスタイル（他の課題の visual_style と同じ文字の大きさ・DPI を _RC に持つ・図の大きさ 8 インチ基準・凡例を図の下・目盛と小さな題の文字の大きさ）、Notebook の中の table の HTML 表示、日本語フォントがないときの英語へのフォールバック（図の中は英数字だけ・元の日本語は図の上に文字で表示。v1.1 は □ になっていた）だけを変更。描く内容・関数の引数・戻り値・USE_TEXT のときと matplotlib がないときの文字の表示・フォントの探し方は v1.1 と同じ。E3 の配布物の検査（subprocess の禁止）に合わせ visual_style.py は同梱しない"
+ }
+}
