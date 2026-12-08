@@ -1,0 +1,230 @@
+{
+ "schema": "visual-learning-manifest/1",
+ "edition": "v1.2 Visual Learning Edition（Phase 2.2 候補。教員の確認待ち・未リリース）",
+ "topic": "C2",
+ "notebooks": {
+  "main": {
+   "source": "C2_network_resilience_starter.ipynb",
+   "prototype": "C2_network_resilience_starter.ipynb",
+   "build": {
+    "command": [
+     "scripts/build_notebook.py",
+     "--output",
+     "{out}"
+    ],
+    "generator_key": "c2_generator",
+    "cell_edition": "1.2-visual-learning-phase2-2"
+   }
+  }
+ },
+ "note": "教員用。学生配布物（build_student_package.py の ALLOWLIST）には含めない。図は figure_sources の生成スクリプトで再現できる。",
+ "items": [
+  {
+   "id": "C2-Fig01",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C2-Fig01.png",
+   "sha256": "8a7df4b45987184e3d88b95db99bcf258f4d344342534fb0b80758c1481b84c2",
+   "bytes": 46518,
+   "width": 1000,
+   "height": 1180,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-002",
+   "design_id": "C2-Fig01",
+   "title": "この課題の全体像：ネットワークを表し、障害を起こし、回復させる",
+   "alt": "上に第2〜7章の流れ（表す・調べる・障害・比べる・回復）、下に障害で指標が下がり復旧で戻る模式図と、Robustness・Recovery・Resilience の位置",
+   "kind": "概念図・模式図",
+   "caption": "上はこの課題の流れです。破線の枠の章（第2〜5章）は、学生が実装する関数（隣接リスト・BFS・DFS・連結成分・障害の関数）が中心です。下は、障害が起きてから復旧するまでの「つながりの指標」の変化の**模式図**です（数値はありません）。\n\n- **Robustness**：障害で指標がどれだけ下がらずに済むか。**Recovery**：復旧の操作でどれだけ戻るか。**Resilience**：両方を含む広い考え方（0.3 の表）。\n- この課題の指標は**構造的な接続性**（最大連結成分など）で、通信の速さ・供給量そのものではありません。",
+   "purpose": "課題全体の像と、Robustness・Recovery・Resilience の違いを数分でつかむ",
+   "review_points": [
+    "0.3 の表の定義と一致しているか",
+    "模式図が実測のように見えないか"
+   ],
+   "anchor_source_sha256": "2b40c1da0f89226aefd14f22359287315562dfb2909780f30823346908a25de5",
+   "anchor_heading": "第0章　チーム課題の目的と進め方",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C2-Fig02",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C2-Fig02.png",
+   "sha256": "d14fd4cebe958fd3628666933400c32e07740ae31407125136fbfa349e4a6203",
+   "bytes": 90610,
+   "width": 1000,
+   "height": 1560,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-017",
+   "design_id": "C2-Fig02",
+   "title": "典型的なネットワーク構造（同じ 12 ノード、6 種類）",
+   "alt": "12 ノードのリング型・スター型・メッシュ型（3×4 の格子）・ランダム型・スモールワールド型・スケールフリー型を 2 列 3 段に並べた図。各構造のエッジの本数とハブ",
+   "kind": "架空データを用いた説明図",
+   "caption": "同じ 12 ノードで、つなぎ方だけを変えた**架空の例**です（`netdata` の生成関数の出力ではありません。ランダム型・スケールフリー型のエッジは手で選んだもの）。\n\n- スター型の中心、スケールフリー型のハブ（赤）は、次数が大きく、**単一障害点**になりやすいノードです。\n- リング型・メッシュ型・スモールワールド型には閉路があり、1 か所の障害で迂回できることがあります。\n- ランダム型・スモールワールド型・スケールフリー型の詳しい作り方は第6章で扱います。",
+   "purpose": "構造の違いを目で比べる",
+   "review_points": [
+    "スモールワールド型・スケールフリー型の例として妥当か",
+    "2.2 の表の定義（メッシュ型＝格子）と一致しているか"
+   ],
+   "anchor_source_sha256": "55655bcc34e47aa5dcd6f5561b35b6fbe97dec639e86fbeafd25f28235fedd30",
+   "anchor_heading": "2.2 典型的なネットワーク構造",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C2-Fig03",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C2-Fig03.png",
+   "sha256": "31ad048dc18e4884a6c377d711a1b6cf283bd2a026b32f9245df6fc69e495b61",
+   "bytes": 24861,
+   "width": 1000,
+   "height": 1160,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-021",
+   "design_id": "C2-Fig03",
+   "title": "同じグラフの 3 つの表現：図・隣接リスト・隣接行列",
+   "alt": "4 ノード A・B・C・D のグラフの図、隣接リスト（dict）、4×4 の隣接行列を上から並べ、エッジ A–B がそれぞれのどこに対応するかを赤で示した図",
+   "kind": "概念図・模式図",
+   "caption": "3.1 の本文と同じ 4 ノードのグラフです。赤のエッジ **A–B** が、隣接リストでは A と B の**両方の行**に、隣接行列では **2 つのマス**（A 行 B 列と B 行 A 列）に現れます（無向グラフ）。\n\n- この教材は隣接リスト（隣接ノードは小さい順の list）を使います（3.2 の約束）。",
+   "purpose": "データ構造の対応を理解してから build_adjacency_list を実装する",
+   "review_points": [
+    "本文の例と一致しているか"
+   ],
+   "anchor_source_sha256": "4ee54193efd6dd6d4d82e2d08709d3ce717d56ff96d7a0d138630a009ca3d55a",
+   "anchor_heading": "第3章　グラフのデータ構造と基本操作",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C2-Fig04",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C2-Fig04.png",
+   "sha256": "8aa9d4f980a92621acf6f32729f6c9cd2c4dea80bd2f44ee21f16ed2383d07e6",
+   "bytes": 21900,
+   "width": 1000,
+   "height": 640,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-056",
+   "design_id": "C2-Fig04",
+   "title": "連結成分と最大連結成分（架空の 9 ノード）",
+   "alt": "9 ノード 8 エッジの架空のグラフが 3 つの連結成分（4・3・2 ノード）に分かれ、それぞれを色・記号・枠で示し、最大連結成分を実線の枠で示した図",
+   "kind": "架空データを用いた説明図",
+   "caption": "**架空の** 9 ノードのグラフです（本文の例 islands とは別のグラフ）。色・記号・枠で連結成分を分けています。\n\n- **連結成分**：互いに行き来できるノードの、それ以上広げられない集まり。ここでは 3 つ（4・3・2 ノード）。\n- **最大連結成分**：ノード数が最も多い成分（4 ノード）。障害の実験では、これが障害の前のノード数に対してどれだけ残るか（S_initial）を見ます。\n- 成分の並び順・各成分のノードの並び順は、関数の約束（4.4）に従います。",
+   "purpose": "connected_components・largest_component_size の意味",
+   "review_points": [
+    "本文の例・tests の答えを示していないか"
+   ],
+   "anchor_source_sha256": "407e30cf038f4bb66209b3a271354c9efed9b71feb9708aba1b6f87600995a35",
+   "anchor_heading": "4.4 C2-L1-5　連結成分 `connected_components(graph)`",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C2-Fig05",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C2-Fig05.png",
+   "sha256": "dd58bfa9fff6303562a43c9b5e8498dabd89bf7bd529923856bfd81aca4c9ca6",
+   "bytes": 34687,
+   "width": 1000,
+   "height": 1180,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-067",
+   "design_id": "C2-Fig05",
+   "title": "ノード障害とエッジ障害の違い（架空の 7 ノード）",
+   "alt": "7 ノード 8 エッジのグラフで、(a) 障害の前、(b) ノード U の障害で U と 3 本のエッジが使えなくなる、(c) エッジ U–V だけが切れる、の 3 段の図",
+   "kind": "架空データを用いた説明図",
+   "caption": "同じグラフで、**ノード障害**（ノードと、そのノードにつながるエッジがすべて使えない）と**エッジ障害**（エッジだけが切れ、ノードは残る）を比べます。灰色の × が除いたノード、灰色の点線が使えなくなったエッジです。\n\n- どちらも島（連結成分）は 2 つになりますが、ノード障害ではノードの数も減ります。S_initial（障害の前のノード数で割る）と S_remaining（残ったノード数で割る）の違いは 5.2 で扱います。\n- `remove_nodes`・`remove_edges` は元のグラフを変えず、新しいグラフを返します（5.1 の約束）。",
+   "purpose": "障害の種類の区別",
+   "review_points": [
+    "島の数・本数の数え方が正しいか（手で確認）"
+   ],
+   "anchor_source_sha256": "539aec55e44d29bc47ed3d2cb0c4545f85f87c4b626fa06fbe1e30f58d122090",
+   "anchor_heading": "第5章　ノード障害・エッジ障害のシミュレーション",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C2-Fig06",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C2-Fig06.png",
+   "sha256": "b3c4be3152824faa979d1df076875179448b904ba686e6d79f1639a9810ec150",
+   "bytes": 37372,
+   "width": 1000,
+   "height": 900,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-081",
+   "design_id": "C2-Fig06",
+   "title": "ランダム障害と次数の大きいノードの障害（模式図）",
+   "alt": "上はハブを持つ小さなネットワーク。下は、ノードの除去率に対して S_initial がランダム障害ではゆっくり、次数の大きい順の障害では早く下がる模式的な 2 本の曲線（目盛の数値なし）",
+   "kind": "概念図・模式図",
+   "caption": "**模式図**です（目盛の数値はなく、実験の結果ではありません）。ハブのあるネットワークでは、ランダムに選ぶと次数の小さいノードが多く選ばれ、つながりはゆっくり下がります。次数の大きいノードから除くと、早く分断されることがあります。\n\n- 実際の曲線の形は、構造・大きさ・試行の回数で変わります。第5章の【実験】（BA 型 30 ノード）と第6章（400 ノード）で、自分の関数で確かめます。\n- ランダム障害は 1 回だけでは偶然に左右されるので、複数回の平均で比べます。",
+   "purpose": "実験の見通しを持ってから、障害系列と曲線を実装する",
+   "review_points": [
+    "曲線が実験の答えになっていないか（形の傾向だけか）",
+    "スケールフリー型以外にも同じ傾向だと誤解されないか"
+   ],
+   "anchor_source_sha256": "0d33c9ed0379997e98d085dc9c686d66563c999d76c90df28b2d9ef36a56b27c",
+   "anchor_heading": "5.4 障害の順番（障害系列）",
+   "mime_type": "image/png",
+   "image_version": 1
+  },
+  {
+   "id": "C2-Fig07",
+   "notebook": "main",
+   "type": "figure",
+   "file": "figures/C2-Fig07.png",
+   "sha256": "fd805bc4ee627621c71a1bcf88774f8aa0a62230413b606f18f84ae342bd1a8d",
+   "bytes": 25278,
+   "width": 1000,
+   "height": 900,
+   "generator": "figure_sources/make_figures.py",
+   "data_files": [],
+   "source_license": "",
+   "anchor_cell_id": "cell-121",
+   "design_id": "C2-Fig07",
+   "title": "代替経路（迂回路）による通信の回復（架空の 8 ノード）",
+   "alt": "8 ノードのはしご形のグラフで、(a) S から T への上側の経路、(b) ノード b の障害の後に下側を通る迂回路で T に届く様子",
+   "kind": "架空データを用いた説明図",
+   "caption": "**架空の** 8 ノードのグラフです。(a) S から T へ上側を通る経路、(b) 途中のノード b が故障しても、下側を通る**迂回路**で T に届きます（経路は長くなる）。\n\n- 迂回路があるのは閉路があるからです。冗長なエッジ（第7章のエッジの追加）は、このような迂回路を増やします。\n- この教材の基本演習は重みなしのグラフなので、経路の長さはエッジの本数で数えます。",
+   "purpose": "回復と冗長性の理解",
+   "review_points": [
+    "7.1 の復旧のルールと矛盾しないか"
+   ],
+   "anchor_source_sha256": "552b820ee43113260b11ee3e59da1c173321f0b34d330c14e1f8f4b82f41561a",
+   "anchor_heading": "第7章　障害からの回復とネットワークの改善（Level 3 を含む）",
+   "mime_type": "image/png",
+   "image_version": 1
+  }
+ ],
+ "display": {
+  "method": "embedded_base64",
+  "decided": "2026-12-04 教員の Colab 実測（比較テスト Test D：Markdown＋Base64 Data URI が表示、Test A・B の attachment は表示されない）",
+  "alternatives": {
+   "html_img_base64": "互換性の問題が出た場合の予備",
+   "release_https": "将来の軽量オンライン版（未実装）",
+   "local_relative": "ローカル環境向け",
+   "legacy_attachment": "旧方式。回帰の検証専用"
+  }
+ },
+ "release": {
+  "public_release": false,
+  "student_distribution": false,
+  "note": "公開可否（画像を外部に公開してよいか）と学生への配布可否は別に判断する。どちらも教員の承認前は false。"
+ }
+}
