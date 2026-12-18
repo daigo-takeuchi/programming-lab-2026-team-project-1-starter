@@ -1,0 +1,104 @@
+{
+ "note": "教員用。scripts/validate_datasets.py が書き出す（学生配布物に含めない）",
+ "files": [
+  {
+   "dataset": "A",
+   "path": "data/sample_products.csv",
+   "rows": 20,
+   "bytes": 687,
+   "sha256": "dcfc91f6d10a94d433f634252fba25e1218c54f5f27d770419430737f7618da6",
+   "generator": "手作業（v1.0〜）"
+  },
+  {
+   "dataset": "B-CSV",
+   "path": "data/products_100.csv",
+   "rows": 100,
+   "bytes": 3569,
+   "sha256": "1e902dc37a6de212e5e0295f1e9d2584aad1884eb9a21c727959b79308c7f7d1",
+   "seed": 2026,
+   "generator": "ecdata.generate_products(n, seed=2026)（scripts/export_standard_datasets.py）"
+  },
+  {
+   "dataset": "B-CSV",
+   "path": "data/products_1000.csv",
+   "rows": 1000,
+   "bytes": 36500,
+   "sha256": "f9bb5bc26b4b4c27f3964813a078c9fda60cb519125c9cf428ed9cefb73d84d0",
+   "seed": 2026,
+   "generator": "ecdata.generate_products(n, seed=2026)（scripts/export_standard_datasets.py）"
+  },
+  {
+   "dataset": "B-CSV",
+   "path": "data/products_10000.csv",
+   "rows": 10000,
+   "bytes": 374316,
+   "sha256": "572b34a54295c878da8edb8be5e09759b95dec098d36a4dd9a9c3af7012beea5",
+   "seed": 2026,
+   "generator": "ecdata.generate_products(n, seed=2026)（scripts/export_standard_datasets.py）"
+  },
+  {
+   "dataset": "B-CSV",
+   "path": "data/products_100000.csv",
+   "rows": 100000,
+   "bytes": 3849624,
+   "sha256": "044160777b2214e4a63f40b5e6a3c55d5e3ae569bd7bc42bb092c51127627365",
+   "seed": 2026,
+   "generator": "ecdata.generate_products(n, seed=2026)（scripts/export_standard_datasets.py）"
+  },
+  {
+   "dataset": "C",
+   "path": "data/realistic_products_100.csv",
+   "rows": 100,
+   "bytes": 5586,
+   "sha256": "7e16004fcc4a87edbc612d916e0ecd54eb6bd349b9941284a8b2080485a84e37",
+   "seed": 2026,
+   "generator": "scripts/generate_realistic_products.py（c5-realistic-v1）"
+  },
+  {
+   "dataset": "C",
+   "path": "data/realistic_products_1000.csv",
+   "rows": 1000,
+   "bytes": 56247,
+   "sha256": "0fc592da1f4fd8f7f0f57a89ea5db0c68f6973657169d79ab6acdbdd11c1b1cd",
+   "seed": 2026,
+   "generator": "scripts/generate_realistic_products.py（c5-realistic-v1）"
+  },
+  {
+   "dataset": "C",
+   "path": "data/realistic_products_10000.csv",
+   "rows": 10000,
+   "bytes": 565675,
+   "sha256": "a67323fc5791f2f0c10f7980319490baf1373ab31c90ccdb5126a90ec50e4376",
+   "seed": 2026,
+   "generator": "scripts/generate_realistic_products.py（c5-realistic-v1）"
+  },
+  {
+   "dataset": "C",
+   "path": "data/realistic_products_100000.csv",
+   "rows": 100000,
+   "bytes": 5652632,
+   "sha256": "24688c1000857e8a31e6a2022108435c17638c1d449cd887aa7746e67b79156f",
+   "seed": 2026,
+   "generator": "scripts/generate_realistic_products.py（c5-realistic-v1）"
+  },
+  {
+   "dataset": "D",
+   "path": "data/real_world/online_retail_ii_products.csv",
+   "rows": 4707,
+   "bytes": 263280,
+   "sha256": "8b6fe5e9fe2f7da670aeefba2e0ab254cb8b346509c265fea5b969100a32725b",
+   "generator": "scripts/prepare_online_retail_ii.py",
+   "price_unit": "GBP pence",
+   "source_zip_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+   "license": "CC BY 4.0"
+  },
+  {
+   "dataset": "D",
+   "path": "data/real_world/online_retail_ii_id_map.csv",
+   "rows": 4707,
+   "bytes": 62524,
+   "sha256": "5fe94f30de67679d614707db9b0b2410567f894a25e9df703fc079964dab3fcd",
+   "generator": "scripts/prepare_online_retail_ii.py"
+  }
+ ]
+}
