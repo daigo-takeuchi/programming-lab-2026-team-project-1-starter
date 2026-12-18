@@ -1,0 +1,86 @@
+{
+ "dataset": "Online Retail II",
+ "author": "Daqing Chen",
+ "publisher": "UCI Machine Learning Repository",
+ "doi": "https://doi.org/10.24432/C5CG6D",
+ "dataset_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+ "source_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+ "retrieved_on": "2026-12-18",
+ "source_zip_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+ "source_zip_bytes": 45622418,
+ "processing_script": "scripts/prepare_online_retail_ii.py",
+ "stock_seed": 2026,
+ "stock_generator": "c5-oretail-stock-v1",
+ "price_unit": "GBP pence (integer)",
+ "category": "Uncategorized",
+ "synthetic_columns": [
+  "stock"
+ ],
+ "dropped_source_columns": [
+  "Invoice",
+  "Quantity",
+  "InvoiceDate",
+  "Customer ID",
+  "Country"
+ ],
+ "sheets_rows": {
+  "xl/worksheets/sheet1.xml": 525461,
+  "xl/worksheets/sheet2.xml": 541910
+ },
+ "counts": {
+  "rows_total": 1067371,
+  "valid_sale_rows": 1036877,
+  "excluded_non_product_code_rows": 6093,
+  "excluded_cancellation_rows": 18285,
+  "excluded_nonpositive_quantity_rows": 3426,
+  "excluded_nonpositive_price_rows": 2690
+ },
+ "unique_product_like_codes_in_source": 5070,
+ "product_codes_without_valid_sale": 363,
+ "products_in_catalog": 4707,
+ "excluded_non_product_codes": 61,
+ "excluded_non_product_code_examples": [
+  "POST",
+  "DOT",
+  "M",
+  "C2",
+  "D",
+  "S",
+  "BANK CHARGES",
+  "ADJUST",
+  "AMAZONFEE",
+  "DCGS0058",
+  "GIFT_0001_20",
+  "GIFT_0001_30",
+  "DCGSSGIRL",
+  "DCGSSBOY",
+  "PADS",
+  "GIFT_0001_10",
+  "CRUK",
+  "DCGS0076",
+  "TEST001",
+  "DCGS0003"
+ ],
+ "codes_merged_by_uppercasing": 172,
+ "codes_with_multiple_descriptions": 596,
+ "price_pence": {
+  "min": 4,
+  "max": 29500,
+  "median": 210
+ },
+ "out_of_stock_products": 371,
+ "outputs": {
+  "online_retail_ii_products.csv": {
+   "bytes": 263280,
+   "sha256": "8b6fe5e9fe2f7da670aeefba2e0ab254cb8b346509c265fea5b969100a32725b",
+   "rows": 4707
+  },
+  "online_retail_ii_id_map.csv": {
+   "bytes": 62524,
+   "sha256": "5fe94f30de67679d614707db9b0b2410567f894a25e9df703fc079964dab3fcd",
+   "rows": 4707
+  }
+ }
+}
